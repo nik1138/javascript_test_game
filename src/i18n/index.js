@@ -70,11 +70,13 @@ export function loadQuestions(language) {
 // (e.g. "fr-CA" -> "fr", "zh-CN" -> "zh"), then the default.
 export function detectLanguage(savedLanguage) {
   if (isSupportedLanguage(savedLanguage)) return savedLanguage;
-  const browserLanguage = (navigator.language || '').toLowerCase();
-  const match = SUPPORTED_LANGUAGES.find((lang) =>
-    browserLanguage.startsWith(lang.code),
-  );
-  return match ? match.code : DEFAULT_LANGUAGE;
+  const browserLanguages = navigator.languages?.length ? navigator.languages : [navigator.language];
+  for (const raw of browserLanguages) {
+    const browserLanguage = (raw || '').toLowerCase();
+    const match = SUPPORTED_LANGUAGES.find((lang) => browserLanguage.startsWith(lang.code));
+    if (match) return match.code;
+  }
+  return DEFAULT_LANGUAGE;
 }
 
 // Replace "{name}" placeholders: format('Hi {name}', { name: 'Sam' }) -> "Hi Sam"
