@@ -91,10 +91,10 @@ checks stay offline and fast.
   matches any selected topic).
 - **Question types:** `src/data/questionTypes.json` is the generated
   `{ "<id>": "theoretical" | "practical" }` map for all 530 ids. It is produced
-  by `scripts/generate-question-types.mjs` from the standalone bank in
-  `../question_banks/javascript_test_game/` (ids 31-530) plus the game-only ids
-  1-30, and it is committed so the game stays self-contained - nothing in
-  `src/` imports the bank at runtime. `questionType()` throws for an id that
+  by `scripts/generate-question-types.mjs` (ids 31-530 come from the standalone
+  JavaScript question bank this game was built from; ids 1-30 are game-only),
+  and it is committed so the game stays self-contained - nothing in
+  `src/` imports any external bank at runtime. `questionType()` throws for an id that
   has no type; `npm run verify` catches that before any build.
 - **Documentation links:** `src/data/mdnLinks.js` builds the language-matched
   MDN link for every question from `src/data/mdnTopics.js`; an id without a
@@ -107,9 +107,9 @@ checks stay offline and fast.
 - **Preferences storage:** `src/storage.js` (`STORAGE_KEYS`, safe reads/writes)
 - **Styling / themes:** `src/styles.css` (semantic CSS variables for dark &
   light, retro-PC panels, responsive breakpoints, reduced motion, print)
-- **Shared design rules:** `../design/` (`design-system.md`,
-  `components.md`, `responsive-accessibility.md`, `game-checklist.md`,
-  `tokens.css`)
+- **Design and themes:** `src/styles.css` holds the retro-PC design system
+  (semantic tokens for dark & light, panels, typography, responsive rules).
+  Keep the token names stable when restyling.
 
 ## Languages (i18n)
 
@@ -137,9 +137,8 @@ MDN locale in `src/data/mdnLinks.js`, then register the code in
 `src/i18n/index.js` (`SUPPORTED_LANGUAGES`, `uiByLanguage`, `questionLoaders`).
 No component changes needed.
 
-## Planned siblings
+## Making another game
 
-More IT test games (HTML, CSS, Python, Git…) can reuse the same structure and
-the shared design system in `../design/` - copy the folder, swap the files in
-`src/i18n/questions/`, set a new accent colour, and the UI translations and
-language switcher carry over unchanged.
+Copy this folder, swap the files in `src/i18n/questions/`, set a new accent
+colour and title, and the UI translations and language switcher carry over
+unchanged.
