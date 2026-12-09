@@ -14,6 +14,7 @@ import {
   format,
   getUI,
   loadQuestions,
+  plural,
 } from './i18n/index.js';
 import { readStoredValue, STORAGE_KEYS, writeStoredValue } from './storage.js';
 import { EndlessSession, buildRound, timeLimitFor } from './game/engine.js';
@@ -568,44 +569,50 @@ export default function App() {
               <p id="mode-help" className="mode-help">{tr.questionModeHelp}</p>
             </div>
 
-            <fieldset className="topic-picker" aria-describedby="topic-filter-help">
-              <legend>{tr.topicFilterLabel}</legend>
-              <p id="topic-filter-help" className="mode-help">{tr.topicFilterHelp}</p>
-              <div className="topic-options">
-                <label className="topic-option all-topics">
-                  <input
-                    type="checkbox"
-                    checked={questionTopics.length === 0}
-                    onChange={() => setQuestionTopics([])}
-                  />
-                  <span>{tr.allTopics}</span>
-                  <small>{topicSourceQuestions.length}</small>
-                </label>
-                {QUESTION_TOPICS.map((topic) => {
-                  const topicCount = topicSourceQuestions.filter((question) =>
-                    questionTopicSlugs(question).includes(topic),
-                  ).length;
-                  return (
-                    <label className="topic-option" key={topic}>
-                      <input
-                        type="checkbox"
-                        checked={questionTopics.includes(topic)}
-                        onChange={() => toggleQuestionTopic(topic)}
-                      />
-                      <span>{questionTopicLabel(topic, language)}</span>
-                      <small>{topicCount}</small>
-                    </label>
-                  );
-                })}
-              </div>
-              {questionsLoading ? (
-                <p className="mode-help filter-empty" role="status">{tr.loadingQuestions}</p>
-              ) : (
-                availableQuestions.length === 0 && (
-                  <p className="mode-help filter-empty" role="status">{tr.noQuestionsForFilter}</p>
-                )
-              )}
-            </fieldset>
+            <details className="topic-picker">
+              <summary className="topic-picker-summary">
+                <span>{tr.topicFilterLabel}</span>
+                <span className="topic-picker-caret" aria-hidden="true">▸</span>
+              </summary>
+              <fieldset className="topic-picker-body" aria-describedby="topic-filter-help">
+                <legend className="sr-only">{tr.topicFilterLabel}</legend>
+                <p id="topic-filter-help" className="mode-help">{tr.topicFilterHelp}</p>
+                <div className="topic-options">
+                  <label className="topic-option all-topics">
+                    <input
+                      type="checkbox"
+                      checked={questionTopics.length === 0}
+                      onChange={() => setQuestionTopics([])}
+                    />
+                    <span>{tr.allTopics}</span>
+                    <small>{topicSourceQuestions.length}</small>
+                  </label>
+                  {QUESTION_TOPICS.map((topic) => {
+                    const topicCount = topicSourceQuestions.filter((question) =>
+                      questionTopicSlugs(question).includes(topic),
+                    ).length;
+                    return (
+                      <label className="topic-option" key={topic}>
+                        <input
+                          type="checkbox"
+                          checked={questionTopics.includes(topic)}
+                          onChange={() => toggleQuestionTopic(topic)}
+                        />
+                        <span>{questionTopicLabel(topic, language)}</span>
+                        <small>{topicCount}</small>
+                      </label>
+                    );
+                  })}
+                </div>
+                {questionsLoading ? (
+                  <p className="mode-help filter-empty" role="status">{tr.loadingQuestions}</p>
+                ) : (
+                  availableQuestions.length === 0 && (
+                    <p className="mode-help filter-empty" role="status">{tr.noQuestionsForFilter}</p>
+                  )
+                )}
+              </fieldset>
+            </details>
 
             <ul className="rules">
               <li className="rule">
@@ -671,7 +678,7 @@ export default function App() {
                         <span key={i} className={i < lives ? '' : 'lost'}>❤️</span>
                       ))}
                     </span>
-                    <span className="sr-only">{format(tr.livesLeftAria, { lives })}</span>
+                    <span className="sr-only">{plural(tr.livesLeftAria, language, lives, { lives })}</span>
                   </>
                 )}
               </span>
@@ -776,7 +783,7 @@ export default function App() {
                 {masteryNote && (
                   <p className="mastery-note">
                     {masteryNote.retry
-                      ? format(tr.retryNotice, { count: GAME_CONFIG.retryAfter })
+                      ? plural(tr.retryNotice, language, GAME_CONFIG.retryAfter)
                       : format(tr.masteryProgress, masteryNote)}
                   </p>
                 )}

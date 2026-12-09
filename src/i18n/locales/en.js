@@ -34,7 +34,7 @@ export const en = {
   ruleRoundLabel: 'Per round',
   startButton: '▶ Start the test',
 
-  livesLeftAria: '{lives} lives left',
+  livesLeftAria: ['{lives} life left', '{lives} lives left'],
   questionLabel: 'Question',
   questionOf: 'Question {current} of {total}',
   questionModeLabel: 'Question type',
@@ -61,7 +61,10 @@ export const en = {
   timeoutFeedbackEndless: '⏰ Time is up!',
   wrongFeedbackEndless: '❌ Not quite',
   endlessOpenLabel: 'To master',
-  retryNotice: 'This question returns in {count} questions.',
+  retryNotice: [
+    'This question returns in {count} question.',
+    'This question returns in {count} questions.',
+  ],
   masteryProgress: '{streak}/{target} correct in a row',
   nextButton: 'Next question →',
   finishButton: 'Finish 🏁',

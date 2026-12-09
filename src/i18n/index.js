@@ -83,3 +83,26 @@ export function format(template, params = {}) {
     String(params[key] ?? `{${key}}`),
   );
 }
+
+// Plural form index for a count. English and French need two forms,
+// Russian three, Chinese a single one.
+export function pluralIndex(language, count) {
+  if (language === 'zh') return 0;
+  if (language === 'ru') {
+    const n = Math.abs(count) % 100;
+    const last = n % 10;
+    if (n > 10 && n < 20) return 2;
+    if (last > 1 && last < 5) return 1;
+    if (last === 1) return 0;
+    return 2;
+  }
+  return count === 1 ? 0 : 1;
+}
+
+// Locale entry may be a single string (no plural) or an array of forms;
+// `{count}`/`{lives}` are filled in after the right form is picked.
+export function plural(entry, language, count, params = {}) {
+  const forms = Array.isArray(entry) ? entry : [entry];
+  const form = forms[Math.min(pluralIndex(language, count), forms.length - 1)];
+  return format(form, { count, ...params });
+}

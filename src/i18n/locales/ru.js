@@ -37,7 +37,11 @@ export const ru = {
   ruleRoundLabel: 'На раунд',
   startButton: '▶ Начать тест',
 
-  livesLeftAria: 'Осталось жизней: {lives}',
+  livesLeftAria: [
+    'Осталась {lives} жизнь',
+    'Осталось {lives} жизни',
+    'Осталось {lives} жизней',
+  ],
   questionLabel: 'Вопрос',
   questionOf: 'Вопрос {current} из {total}',
   questionModeLabel: 'Тип вопросов',
@@ -63,7 +67,11 @@ export const ru = {
   timeoutFeedbackEndless: '⏰ Время вышло!',
   wrongFeedbackEndless: '❌ Не совсем',
   endlessOpenLabel: 'Освоить',
-  retryNotice: 'Этот вопрос вернётся через {count} вопросов.',
+  retryNotice: [
+    'Этот вопрос вернётся через {count} вопрос.',
+    'Этот вопрос вернётся через {count} вопроса.',
+    'Этот вопрос вернётся через {count} вопросов.',
+  ],
   masteryProgress: 'Верно подряд: {streak}/{target}',
   nextButton: 'Следующий вопрос →',
   finishButton: 'Завершить 🏁',

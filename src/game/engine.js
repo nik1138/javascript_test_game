@@ -64,6 +64,7 @@ export class EndlessSession {
     this.pending = new Map(); // id -> serve number when it may return
     this.served = 0;
     this.lastId = null;
+    this.lastWasRetry = false;
     this.current = null;
   }
 
@@ -95,24 +96,32 @@ export class EndlessSession {
     );
   }
 
-  // Due retries are slipped into the near future, not served immediately, so
-  // they stay mixed with other questions.
-  #insertDue() {
-    for (const [id, dueAt] of [...this.pending]) {
-      if (dueAt > this.served) continue;
-      this.pending.delete(id);
-      const position = Math.min(
-        this.upcoming.length,
-        1 + Math.floor(this.random() * 3),
-      );
-      this.upcoming.splice(position, 0, id);
+  // The oldest due retry wins, so a missed question comes back after
+  // `retryAfter` other questions instead of being pushed further away by a
+  // random insertion.
+  #takeDue() {
+    let dueId = null;
+    let dueAt = Infinity;
+    for (const [id, at] of this.pending) {
+      if (at <= this.served && at < dueAt) {
+        dueId = id;
+        dueAt = at;
+      }
     }
+    if (dueId !== null) this.pending.delete(dueId);
+    return dueId;
   }
 
   next() {
-    if (!this.upcoming.length) this.#refill();
-    this.#insertDue();
-    const id = this.upcoming.shift();
+    // Retries take priority over fresh questions, but never two in a row, so
+    // they stay mixed with other questions.
+    const dueId = this.lastWasRetry ? null : this.#takeDue();
+    let id = dueId;
+    if (id === null) {
+      if (!this.upcoming.length) this.#refill();
+      id = this.upcoming.shift();
+    }
+    this.lastWasRetry = dueId !== null;
     this.served += 1;
     this.lastId = id;
     this.current = prepareQuestion(this.byId.get(id), this.random);

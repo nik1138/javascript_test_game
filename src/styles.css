@@ -464,7 +464,7 @@ fieldset {
 }
 
 .mode-picker > label,
-.topic-picker legend,
+.topic-picker-summary,
 .game-mode-picker legend {
   font-size: 0.78rem;
   font-weight: 800;
@@ -472,9 +472,46 @@ fieldset {
   text-transform: uppercase;
 }
 
-.topic-picker legend,
 .game-mode-picker legend {
   padding: 0 6px;
+}
+
+/* Collapsible topic filter: native disclosure, collapsed until opened. */
+.topic-picker-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 32px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.topic-picker-summary::-webkit-details-marker {
+  display: none;
+}
+
+.topic-picker-summary:hover {
+  color: var(--accent);
+}
+
+.topic-picker-caret {
+  flex: 0 0 auto;
+  font-size: 0.85em;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.topic-picker[open] .topic-picker-caret {
+  transform: rotate(90deg);
+}
+
+.topic-picker-body {
+  min-width: 0;
+  margin: 10px 0 0;
+  border: 0;
+  padding: 0;
 }
 
 .game-mode-options {
@@ -1645,6 +1682,7 @@ dialog.game-menu .menu-actions {
   .secondary-button,
   .theme-toggle,
   .menu-toggle,
+  .topic-picker-summary,
   .topic-option {
     min-height: var(--touch-target);
   }

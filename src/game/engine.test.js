@@ -140,3 +140,50 @@ test('endless: a fresh question needs no mastery retries', () => {
   session.record(true);
   assert.equal(session.openCount, 0);
 });
+
+test('endless: a missed question returns after exactly retryAfter others', () => {
+  for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
+    const session = new EndlessSession(makeQuestions(12), {
+      retryAfter: 3,
+      masteryTarget: 3,
+      random: seeded(seed),
+    });
+    const missed = session.next();
+    session.record(false);
+    let others = 0;
+    let returned = false;
+    for (let i = 0; i < 10; i += 1) {
+      const question = session.next();
+      if (question.id === missed.id) {
+        returned = true;
+        break;
+      }
+      others += 1;
+      session.record(true);
+    }
+    assert.equal(returned, true, `seed ${seed}: missed question never returned`);
+    assert.equal(others, 3, `seed ${seed}: returned after ${others} other questions`);
+  }
+});
+
+test('endless: several missed questions all return without starving', () => {
+  const session = new EndlessSession(makeQuestions(12), {
+    retryAfter: 3,
+    masteryTarget: 3,
+    random: seeded(5),
+  });
+  const missed = [];
+  for (let i = 0; i < 5; i += 1) {
+    missed.push(session.next().id);
+    session.record(false);
+  }
+
+  const seen = new Set();
+  for (let i = 0; i < 10; i += 1) {
+    seen.add(session.next().id);
+    session.record(true);
+  }
+  for (const id of missed) {
+    assert.ok(seen.has(id), `missed question ${id} never came back`);
+  }
+});

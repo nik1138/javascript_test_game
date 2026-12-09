@@ -38,7 +38,7 @@ export const fr = {
   ruleRoundLabel: 'Par manche',
   startButton: '▶ Commencer le test',
 
-  livesLeftAria: '{lives} vies restantes',
+  livesLeftAria: ['{lives} vie restante', '{lives} vies restantes'],
   questionLabel: 'Question',
   questionOf: 'Question {current} sur {total}',
   questionModeLabel: 'Type de questions',
@@ -65,7 +65,10 @@ export const fr = {
   timeoutFeedbackEndless: '⏰ Temps écoulé !',
   wrongFeedbackEndless: '❌ Pas tout à fait',
   endlessOpenLabel: 'À maîtriser',
-  retryNotice: 'Cette question revient dans {count} questions.',
+  retryNotice: [
+    'Cette question revient dans {count} question.',
+    'Cette question revient dans {count} questions.',
+  ],
   masteryProgress: '{streak}/{target} bonnes réponses d’affilée',
   nextButton: 'Question suivante →',
   finishButton: 'Terminer 🏁',
