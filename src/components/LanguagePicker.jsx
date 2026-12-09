@@ -4,7 +4,6 @@ import LanguageFlag from './LanguageFlag.jsx';
 // A small listbox: native <option> elements cannot contain rendered SVG flags.
 export default function LanguagePicker({ value, languages, label, onChange }) {
   const [open, setOpen] = useState(false);
-  const [activeCode, setActiveCode] = useState(value);
   const rootRef = useRef(null);
   const triggerRef = useRef(null);
   const optionRefs = useRef({});
@@ -13,7 +12,6 @@ export default function LanguagePicker({ value, languages, label, onChange }) {
   useEffect(() => {
     if (!open) return undefined;
 
-    setActiveCode(value);
     const frame = window.requestAnimationFrame(() => {
       const selectedOption = optionRefs.current[value];
       if (selectedOption) selectedOption.focus();
@@ -32,7 +30,6 @@ export default function LanguagePicker({ value, languages, label, onChange }) {
   }, [open, value]);
 
   function focusOption(code) {
-    setActiveCode(code);
     window.requestAnimationFrame(() => optionRefs.current[code]?.focus());
   }
 
@@ -47,7 +44,7 @@ export default function LanguagePicker({ value, languages, label, onChange }) {
     triggerRef.current?.focus();
   }
 
-    function onTriggerKeyDown(event) {
+  function onTriggerKeyDown(event) {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       setOpen(true);
@@ -108,7 +105,6 @@ export default function LanguagePicker({ value, languages, label, onChange }) {
           className="language-menu"
           role="listbox"
           aria-label={label}
-          aria-activedescendant={activeCode ? `language-option-${activeCode}` : undefined}
         >
           {languages.map((lang, index) => (
             <li key={lang.code} role="presentation">

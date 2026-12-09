@@ -12,8 +12,8 @@ import {
   SUPPORTED_LANGUAGES,
   detectLanguage,
   format,
-  getQuestions,
   getUI,
+  loadQuestions,
 } from './i18n/index.js';
 import { readStoredValue, STORAGE_KEYS, writeStoredValue } from './storage.js';
 import { EndlessSession, buildRound, timeLimitFor } from './game/engine.js';
@@ -60,10 +60,6 @@ function getInitialGameMode() {
   return GAME_MODES.includes(saved) ? saved : 'standard';
 }
 
-function focusAfterRender(id) {
-  window.requestAnimationFrame(() => document.getElementById(id)?.focus());
-}
-
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme);
   const [language, setLanguage] = useState(() =>
@@ -86,26 +82,70 @@ export default function App() {
   const [masteryNote, setMasteryNote] = useState(null);
   const [review, setReview] = useState([]); // Mistakes, with explanation + MDN.
   const [celebration, setCelebration] = useState(null);
+  const [roundSerial, setRoundSerial] = useState(0);
+  const [questions, setQuestions] = useState([]); // Loaded bank for `language`.
+  const [questionsLoading, setQuestionsLoading] = useState(true);
   const timerRef = useRef(null);
+  const timeLeftRef = useRef(FULL_TIME);
+  const pendingFocusRef = useRef(null);
   const menuButtonRef = useRef(null);
   const celebrationTimerRef = useRef(null);
   const celebrationIndexRef = useRef(0);
   const endlessRef = useRef(null);
 
   const tr = useMemo(() => getUI(language), [language]);
-  const localizedQuestions = useMemo(() => getQuestions(language), [language]);
   const topicSourceQuestions = useMemo(
-    () => questionsForMode(localizedQuestions, questionMode),
-    [localizedQuestions, questionMode],
+    () => questionsForMode(questions, questionMode),
+    [questions, questionMode],
   );
   const availableQuestions = useMemo(
-    () => questionsForMode(localizedQuestions, questionMode, questionTopics),
-    [localizedQuestions, questionMode, questionTopics],
+    () => questionsForMode(questions, questionMode, questionTopics),
+    [questions, questionMode, questionTopics],
   );
-  const current = round[currentIndex];
+  // Endless keeps only the current question in `round` (no unbounded growth);
+  // `currentIndex` still counts every served question.
+  const current = gameMode === 'endless' ? round[0] : round[currentIndex];
   const isLastQuestion = gameMode !== 'endless' && currentIndex === round.length - 1;
   const isCorrectAnswer = selectedIndex === current?.correctIndex;
   const currentTimeLimit = timeLimitFor(current, FULL_TIME);
+
+  // Focus is requested by handlers and applied after the next commit, once the
+  // target element actually exists in the DOM.
+  const focusAfterRender = useCallback((id) => {
+    pendingFocusRef.current = id;
+  }, []);
+
+  useEffect(() => {
+    const id = pendingFocusRef.current;
+    if (!id) return;
+    pendingFocusRef.current = null;
+    document.getElementById(id)?.focus();
+  });
+
+  // Load the question bank for the current language. Out-of-order responses
+  // are ignored, and the previous list is dropped so a round can never start
+  // from stale or empty questions.
+  useEffect(() => {
+    let cancelled = false;
+    setQuestionsLoading(true);
+    setQuestions([]);
+
+    loadQuestions(language)
+      .then((loaded) => {
+        if (cancelled) return;
+        setQuestions(loaded);
+        setQuestionsLoading(false);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setQuestions([]);
+        setQuestionsLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [language]);
 
   // Persist display + filter preferences only. No quiz progress or results are persisted.
   useEffect(() => {
@@ -160,10 +200,12 @@ export default function App() {
   }
 
   const startGame = useCallback(() => {
-    const selectedQuestions = questionsForMode(getQuestions(language), questionMode, questionTopics);
+    if (questionsLoading || questions.length === 0) return;
+    const selectedQuestions = questionsForMode(questions, questionMode, questionTopics);
     if (selectedQuestions.length === 0) return;
 
     resetProgress();
+    setRoundSerial((serial) => serial + 1);
     if (gameMode === 'endless') {
       const session = new EndlessSession(selectedQuestions, {
         retryAfter: GAME_CONFIG.retryAfter,
@@ -183,21 +225,21 @@ export default function App() {
     setScreen('playing');
     setMenuOpen(false);
     focusAfterRender('question-text');
-  }, [language, questionMode, questionTopics, gameMode, resetProgress]);
+  }, [questions, questionsLoading, questionMode, questionTopics, gameMode, resetProgress, focusAfterRender]);
 
   const resumeGame = useCallback(() => {
     if (round.length === 0) return;
     setMenuOpen(false);
     setScreen('playing');
     focusAfterRender(phase === 'feedback' ? 'next-question' : 'question-text');
-  }, [phase, round.length]);
+  }, [phase, round.length, focusAfterRender]);
 
   const returnToMenu = useCallback(() => {
     // Keep this in-memory round + correct count + review available; nothing is persisted.
     setMenuOpen(false);
     setScreen('start');
     focusAfterRender(round.length > 0 ? 'resume-round' : 'start-game');
-  }, [round.length]);
+  }, [round.length, focusAfterRender]);
 
   function handleLanguageChange(code) {
     setLanguage(code);
@@ -208,7 +250,7 @@ export default function App() {
   const returnToMainMenu = useCallback(() => {
     resetProgress();
     focusAfterRender('start-game');
-  }, [resetProgress]);
+  }, [resetProgress, focusAfterRender]);
 
   function handleGameModeChange(mode) {
     if (mode === gameMode) return;
@@ -227,9 +269,16 @@ export default function App() {
   const finishGame = useCallback(() => {
     setScreen('finished');
     setMenuOpen(false);
-    triggerCelebration('fireworks');
+    // Celebrate only a genuinely successful round: lives not exhausted (standard
+    // mode) and at least half of the answered questions correct. A round with
+    // no answered question is never celebrated.
+    const roundWasSuccessful =
+      answeredCount > 0 &&
+      (gameMode === 'endless' || lives > 0) &&
+      correctCount / answeredCount >= 0.5;
+    if (roundWasSuccessful) triggerCelebration('fireworks');
     focusAfterRender('results-title');
-  }, []);
+  }, [answeredCount, correctCount, lives, gameMode, focusAfterRender]);
 
   const answer = useCallback(
     (optionIndex) => {
@@ -266,27 +315,29 @@ export default function App() {
         } else {
           setLives((remaining) => remaining - 1);
         }
-        setReview((mistakes) =>
-          mistakes.some((item) => item.id === current.id)
-            ? mistakes
-            : [
-                ...mistakes,
-                {
-                  id: current.id,
-                  question: current.question,
-                  correctAnswer: current.options[current.correctIndex],
-                  yourAnswer: optionIndex === null ? tr.timeoutAnswer : current.options[optionIndex],
-                  explanation: current.explanation,
-                  type: current.type,
-                  topics: questionTopicSlugs(current),
-                  mdnUrl: current.mdnUrl,
-                },
-              ],
-        );
+        setReview((mistakes) => {
+          // A question missed again keeps its place but gets the latest answer
+          // and refreshed data, instead of being silently skipped.
+          const entry = {
+            id: current.id,
+            question: current.question,
+            correctAnswer: current.options[current.correctIndex],
+            yourAnswer: optionIndex === null ? tr.timeoutAnswer : current.options[optionIndex],
+            explanation: current.explanation,
+            type: current.type,
+            topics: questionTopicSlugs(current),
+            mdnUrl: current.mdnUrl,
+          };
+          const existing = mistakes.findIndex((item) => item.id === current.id);
+          if (existing === -1) return [...mistakes, entry];
+          const updated = [...mistakes];
+          updated[existing] = entry;
+          return updated;
+        });
       }
       focusAfterRender('next-question');
     },
-    [screen, phase, current, menuOpen, tr, gameMode],
+    [screen, phase, current, menuOpen, tr, gameMode, focusAfterRender],
   );
 
   const nextQuestion = useCallback(() => {
@@ -299,7 +350,7 @@ export default function App() {
         return;
       }
       const next = session.next();
-      setRound((questions) => [...questions, next]);
+      setRound([next]);
       setCurrentIndex((index) => index + 1);
       setPhase('question');
       setSelectedIndex(null);
@@ -319,16 +370,28 @@ export default function App() {
     setSelectedIndex(null);
     setTimeLeft(timeLimitFor(next, FULL_TIME));
     focusAfterRender('question-text');
-  }, [screen, phase, menuOpen, gameMode, lives, isLastQuestion, round, currentIndex, finishGame]);
+  }, [screen, phase, menuOpen, gameMode, lives, isLastQuestion, round, currentIndex, finishGame, focusAfterRender]);
+
+  // Mirror the committed remaining time so the countdown effect can read the
+  // value it must resume from without re-running on every tick.
+  useEffect(() => {
+    timeLeftRef.current = timeLeft;
+  });
 
   // Paused while menu open; no progress checkpoint is written.
+  // Wall-clock based: every tick is derived from `performance.now()` and a
+  // deadline, so background throttling and interval jitter cannot make the
+  // countdown drift. Pausing restarts the effect with the remaining time.
   useEffect(() => {
     if (screen !== 'playing' || phase !== 'question' || menuOpen) return undefined;
+
+    const deadline = performance.now() + timeLeftRef.current * 1000;
     timerRef.current = window.setInterval(() => {
-      setTimeLeft((remaining) => Math.max(0, +(remaining - 0.1).toFixed(1)));
+      const remaining = Math.max(0, (deadline - performance.now()) / 1000);
+      setTimeLeft(Math.round(remaining * 10) / 10);
     }, 100);
     return () => window.clearInterval(timerRef.current);
-  }, [screen, phase, currentIndex, menuOpen]);
+  }, [screen, phase, currentIndex, menuOpen, roundSerial]);
 
   useEffect(() => {
     if (screen === 'playing' && phase === 'question' && !menuOpen && timeLeft <= 0) answer(null);
@@ -354,11 +417,25 @@ export default function App() {
       }
 
       if (phase === 'question') {
-        const key = event.key.toLowerCase();
-        const indexByKey = { 1: 0, 2: 1, 3: 2, 4: 3, a: 0, b: 1, c: 2, d: 3 };
-        if (key in indexByKey) {
+        // Physical key positions (`event.code`), so AZERTY / Cyrillic / CJK
+        // layouts can still answer with 1-4 or A-D.
+        const indexByCode = {
+          Digit1: 0,
+          Digit2: 1,
+          Digit3: 2,
+          Digit4: 3,
+          Numpad1: 0,
+          Numpad2: 1,
+          Numpad3: 2,
+          Numpad4: 3,
+          KeyA: 0,
+          KeyB: 1,
+          KeyC: 2,
+          KeyD: 3,
+        };
+        if (event.code in indexByCode) {
           event.preventDefault();
-          answer(indexByKey[key]);
+          answer(indexByCode[event.code]);
         }
       } else if (event.key === 'Enter' || event.key === ' ') {
         if (target instanceof HTMLButtonElement) return; // Native button activation.
@@ -483,7 +560,7 @@ export default function App() {
                   <option key={mode} value={mode}>
                     {format(tr.questionModeOption, {
                       label: tr[QUESTION_MODE_LABEL_KEYS[mode]],
-                      count: questionsForMode(localizedQuestions, mode, questionTopics).length,
+                      count: questionsForMode(questions, mode, questionTopics).length,
                     })}
                   </option>
                 ))}
@@ -521,8 +598,12 @@ export default function App() {
                   );
                 })}
               </div>
-              {availableQuestions.length === 0 && (
-                <p className="mode-help filter-empty" role="status">{tr.noQuestionsForFilter}</p>
+              {questionsLoading ? (
+                <p className="mode-help filter-empty" role="status">{tr.loadingQuestions}</p>
+              ) : (
+                availableQuestions.length === 0 && (
+                  <p className="mode-help filter-empty" role="status">{tr.noQuestionsForFilter}</p>
+                )
               )}
             </fieldset>
 
@@ -566,7 +647,7 @@ export default function App() {
                 type="button"
                 className={round.length > 0 ? 'secondary-button' : 'primary-button'}
                 onClick={startGame}
-                disabled={availableQuestions.length === 0}
+                disabled={questionsLoading || availableQuestions.length === 0}
               >
                 {round.length > 0 ? tr.startNewRound : tr.startButton}
               </button>
@@ -621,7 +702,7 @@ export default function App() {
                   style={{ width: `${timerPercent}%` }}
                 />
               </div>
-              <output className="timer-text" htmlFor="timer-progress">{timerText}</output>
+              <output className="timer-text" aria-live="off">{timerText}</output>
             </div>
 
             <p className="progress-text">
@@ -642,7 +723,7 @@ export default function App() {
               </p>
             </div>
 
-            <h2 id="question-text" className="question-text" tabIndex={-1}>{current.question}</h2>
+            <h1 id="question-text" className="question-text" tabIndex={-1}>{current.question}</h1>
 
             <fieldset className="answers" disabled={phase === 'feedback'} aria-describedby="keyboard-hint">
               <legend className="sr-only">{tr.answerLegend}</legend>
@@ -675,13 +756,17 @@ export default function App() {
                 aria-live="polite"
                 aria-atomic="true"
               >
-                <h3 id="feedback-title" className="feedback-title">
+                <h2 id="feedback-title" className="feedback-title">
                   {isCorrectAnswer
                     ? tr.correctFeedback
                     : selectedIndex === null
-                      ? tr.timeoutFeedback
-                      : tr.wrongFeedback}
-                </h3>
+                      ? gameMode === 'endless'
+                        ? tr.timeoutFeedbackEndless
+                        : tr.timeoutFeedback
+                      : gameMode === 'endless'
+                        ? tr.wrongFeedbackEndless
+                        : tr.wrongFeedback}
+                </h2>
                 {!isCorrectAnswer && (
                   <p className="correct-answer">
                     {format(tr.reviewCorrect, { answer: current.options[current.correctIndex] })}

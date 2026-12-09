@@ -1,7 +1,6 @@
 # ⚡ JavaScript Test Game
 
-A fast IT quiz game about JavaScript, built with React + Vite and ready to
-host on GitHub Pages.
+A fast IT quiz game about JavaScript, built with React + Vite.
 
 - ❓ 530 questions in the bank, 20 per round (shuffled order and answers every
   run), each with a short explanation shown after answering
@@ -61,8 +60,8 @@ npm run preview   # optional: check the production build locally
 ```
 
 The static site is generated into `dist/`. The Vite config uses a relative
-base path (`base: './'`), so the build works from any GitHub Pages project
-path - no configuration needed.
+base path (`base: './'`), so the build can be served from any sub-path without
+extra configuration.
 
 ## Verify the data
 
@@ -74,36 +73,13 @@ node scripts/verify.mjs --links   # opt-in: real HTTP check of every unique
 ```
 
 `npm run verify` fails with a non-zero exit code on any problem, so it runs
-before every build and in CI (`.github/workflows/deploy.yml`). It checks that
-every locale has exactly the same keys as `locales/en.js`, that every question
+before every build. It checks that every locale has exactly the same keys as
+`locales/en.js`, that every question
 file keeps the ids, option order and `correctIndex` of the English bank, that
 every id has a type in `src/data/questionTypes.json`, that every question
 resolves to 1-3 registered topic slugs, and that every question has an MDN
-topic. The `--links` flag is deliberately **not** part of the build: CI and
-pre-build checks stay offline and fast.
-
-## Deploy to GitHub Pages
-
-This folder is meant to become its own repository named
-`javascript_test_game` (username.github.io/javascript_test_game/).
-
-1. Create an empty repository called `javascript_test_game` on GitHub.
-2. Push this folder to it:
-
-   ```bash
-   git init
-   git add .
-   git commit -m "JavaScript test game"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/javascript_test_game.git
-   git push -u origin main
-   ```
-
-3. In the repository, go to **Settings → Pages** and set the source to
-   **GitHub Actions**.
-4. The included workflow (`.github/workflows/deploy.yml`) builds and deploys
-   automatically on every push to `main`. After a minute your game is live at
-   `https://<your-username>.github.io/javascript_test_game/`.
+topic. The `--links` flag is deliberately **not** part of the build: pre-build
+checks stay offline and fast.
 
 ## Customize
 
@@ -145,7 +121,7 @@ returns to the start screen so a round never mixes languages.
 ```
 src/i18n/
 ├── index.js            # registry: SUPPORTED_LANGUAGES, detectLanguage(),
-│                       # getUI(), getQuestions(), format("{key}", params)
+│                       # getUI(), loadQuestions(), format("{key}", params)
 ├── locales/            # UI strings: en.js fr.js zh.js ru.js
 └── questions/          # translated questions: en.js fr.js zh.js ru.js
 ```
@@ -158,8 +134,8 @@ translated.
 **Add a language:** copy `locales/en.js` → `locales/<code>.js` and
 `questions/en.js` → `questions/<code>.js`, translate both, add the language's
 MDN locale in `src/data/mdnLinks.js`, then register the code in
-`src/i18n/index.js` (`SUPPORTED_LANGUAGES`, `uiByLanguage`,
-`questionsByLanguage`). No component changes needed.
+`src/i18n/index.js` (`SUPPORTED_LANGUAGES`, `uiByLanguage`, `questionLoaders`).
+No component changes needed.
 
 ## Planned siblings
 

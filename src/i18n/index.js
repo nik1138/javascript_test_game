@@ -3,10 +3,6 @@ import { fr as frUI } from './locales/fr.js';
 import { zh as zhUI } from './locales/zh.js';
 import { ru as ruUI } from './locales/ru.js';
 
-import { questions as enQuestions } from './questions/en.js';
-import { questions as frQuestions } from './questions/fr.js';
-import { questions as zhQuestions } from './questions/zh.js';
-import { questions as ruQuestions } from './questions/ru.js';
 import { questionType, questionTopicSlugs } from '../data/questionTypes.js';
 import { mdnUrlFor } from '../data/mdnLinks.js';
 
@@ -23,12 +19,18 @@ export const SUPPORTED_LANGUAGES = [
 export const DEFAULT_LANGUAGE = 'en';
 
 const uiByLanguage = { en: enUI, fr: frUI, zh: zhUI, ru: ruUI };
-const questionsByLanguage = {
-  en: enQuestions,
-  fr: frQuestions,
-  zh: zhQuestions,
-  ru: ruQuestions,
+
+// Question banks are loaded on demand so each language is its own chunk.
+// The UI strings above stay statically imported: they are tiny and needed
+// synchronously to render the first paint.
+const questionLoaders = {
+  en: () => import('./questions/en.js'),
+  fr: () => import('./questions/fr.js'),
+  zh: () => import('./questions/zh.js'),
+  ru: () => import('./questions/ru.js'),
 };
+
+const questionsByLanguage = new Map(); // language -> Promise<question[]>
 
 export function isSupportedLanguage(code) {
   return SUPPORTED_LANGUAGES.some((lang) => lang.code === code);
@@ -38,15 +40,30 @@ export function getUI(language) {
   return uiByLanguage[language] ?? enUI;
 }
 
-export function getQuestions(language) {
-  const sourceLanguage = questionsByLanguage[language] ? language : DEFAULT_LANGUAGE;
-  const sourceQuestions = questionsByLanguage[sourceLanguage];
-  return sourceQuestions.map((question) => ({
-    ...question,
-    type: questionType(question),
-    topics: questionTopicSlugs(question),
-    mdnUrl: mdnUrlFor(sourceLanguage, question.id),
-  }));
+// Async, cached per language. Resolves to the mapped question list (type,
+// topics and a language-matched mdnUrl added to every question).
+export function loadQuestions(language) {
+  const sourceLanguage = questionLoaders[language] ? language : DEFAULT_LANGUAGE;
+  const cached = questionsByLanguage.get(sourceLanguage);
+  if (cached) return cached;
+
+  const pending = questionLoaders[sourceLanguage]()
+    .then((module) =>
+      module.questions.map((question) => ({
+        ...question,
+        type: questionType(question),
+        topics: questionTopicSlugs(question),
+        mdnUrl: mdnUrlFor(sourceLanguage, question.id),
+      })),
+    )
+    .catch((error) => {
+      // Never keep a failed load in the cache, so a retry can succeed.
+      questionsByLanguage.delete(sourceLanguage);
+      throw error;
+    });
+
+  questionsByLanguage.set(sourceLanguage, pending);
+  return pending;
 }
 
 // Pick a language: explicit saved choice first, then the browser language
