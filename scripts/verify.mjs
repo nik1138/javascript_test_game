@@ -246,23 +246,31 @@ function checkBankSize(banks) {
 
 // 6. Documentation links ---------------------------------------------------
 async function checkDocLinks(banks) {
-  const reference = banks.get('en');
-  if (!reference) return [];
+  if (!banks.get('en')) return [];
 
   const { MDN_TOPICS_BY_ID } = await importModule(path.join(srcDir, 'data', 'mdnTopics.js'));
   const { mdnUrlFor } = await importModule(path.join(srcDir, 'data', 'mdnLinks.js'));
 
-  for (const question of reference.questions) {
-    const topic = MDN_TOPICS_BY_ID[question.id] ?? MDN_TOPICS_BY_ID[String(question.id)];
-    if (!isNonEmptyString(topic)) {
-      report(`src/data/mdnTopics.js: no MDN topic for question id ${question.id}`);
-    }
-  }
-
-  const languages = [...banks.keys()];
   const urls = new Set();
-  for (const language of languages) {
-    for (const question of reference.questions) {
+  for (const [language, { file, questions }] of banks) {
+    for (const question of questions) {
+      // Questions from the standalone bank carry their own doc link, already
+      // matched to the language. Game-only ids still resolve through the map.
+      if (question.mdnUrl !== undefined) {
+        if (!isHttpsUrl(question.mdnUrl)) {
+          report(
+            `questions/${file} (id ${question.id}): invalid https mdnUrl ${JSON.stringify(question.mdnUrl)}`,
+          );
+        } else {
+          urls.add(question.mdnUrl);
+        }
+        continue;
+      }
+      const topic = MDN_TOPICS_BY_ID[question.id] ?? MDN_TOPICS_BY_ID[String(question.id)];
+      if (!isNonEmptyString(topic)) {
+        report(`src/data/mdnTopics.js: no MDN topic for question id ${question.id}`);
+        continue;
+      }
       let url;
       try {
         url = mdnUrlFor(language, question.id);

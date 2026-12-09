@@ -4,7 +4,7 @@
 // It reads the authoritative question-type data from the standalone bank that
 // lives next to this game:
 //
-//   ../question_banks/javascript_test_game/   (ids 31-530, explicit `type`)
+//   ../question_banks/javascript_test_game/   (ids 31-1552, explicit `type`)
 //
 // Ids 1-30 exist only in this game, so their classification is kept here as an
 // explicit literal (18 theoretical, 12 practical).

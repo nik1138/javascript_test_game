@@ -2,7 +2,7 @@
 
 A fast IT quiz game about JavaScript, built with React + Vite.
 
-- ❓ 530 questions in the bank, 20 per round (shuffled order and answers every
+- ❓ 1,552 questions in the bank, 20 per round (shuffled order and answers every
   run), each with a short explanation shown after answering
 - 🎯 **Question types:** *Mixed interview*, *Theoretical* (conceptual /
   interview questions) and *Practical* (code-reading, output-prediction and
@@ -77,28 +77,30 @@ before every build. It checks that every locale has exactly the same keys as
 `locales/en.js`, that every question
 file keeps the ids, option order and `correctIndex` of the English bank, that
 every id has a type in `src/data/questionTypes.json`, that every question
-resolves to 1-3 registered topic slugs, and that every question has an MDN
-topic. The `--links` flag is deliberately **not** part of the build: pre-build
+resolves to 1-3 registered topic slugs, and that every question has a
+documentation link (its own `mdnUrl`, or an MDN topic for the game-only ids). The `--links` flag is deliberately **not** part of the build: pre-build
 checks stay offline and fast.
 
 ## Customize
 
 - **Questions & explanations:** `src/i18n/questions/<code>.js`
-  (`id`, `question`, `options` ×4, `correctIndex`, `explanation`)
+  (`id`, `question`, `options` ×4, `correctIndex`, `explanation`, plus `type`,
+  `topics` and a language-matched `mdnUrl`)
 - **Topics:** `topics.json` is the canonical registry (slug, label, group,
   MDN link, question ids). `src/data/questionTypes.js` maps types and validates
   slugs; `questionsForMode()` performs type + topic filtering (a question
   matches any selected topic).
 - **Question types:** `src/data/questionTypes.json` is the generated
-  `{ "<id>": "theoretical" | "practical" }` map for all 530 ids. It is produced
-  by `scripts/generate-question-types.mjs` (ids 31-530 come from the standalone
+  `{ "<id>": "theoretical" | "practical" }` map for all 1,552 ids. It is produced
+  by `scripts/generate-question-types.mjs` (ids 31-1552 come from the standalone
   JavaScript question bank this game was built from; ids 1-30 are game-only),
   and it is committed so the game stays self-contained - nothing in
   `src/` imports any external bank at runtime. `questionType()` throws for an id that
   has no type; `npm run verify` catches that before any build.
-- **Documentation links:** `src/data/mdnLinks.js` builds the language-matched
-  MDN link for every question from `src/data/mdnTopics.js`; an id without a
-  topic throws instead of falling back to a generic page.
+- **Documentation links:** every question carries its own language-matched
+  `mdnUrl`; for the game-only ids 1-30, `src/data/mdnLinks.js` builds it from
+  `src/data/mdnTopics.js`. An id with neither throws instead of falling back to
+  a generic page.
 - **Game rules** (seconds per question, lives, questions per round, retry gap,
   mastery target): `GAME_CONFIG` in `src/data/questions.js`; the endless queue
   lives in `src/game/engine.js`

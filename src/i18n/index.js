@@ -53,7 +53,9 @@ export function loadQuestions(language) {
         ...question,
         type: questionType(question),
         topics: questionTopicSlugs(question),
-        mdnUrl: mdnUrlFor(sourceLanguage, question.id),
+        // Questions carry their own language-matched doc link; ids without one
+        // (game-only questions) resolve through the MDN topic map.
+        mdnUrl: question.mdnUrl ?? mdnUrlFor(sourceLanguage, question.id),
       })),
     )
     .catch((error) => {
