@@ -561,7 +561,7 @@ export const questions = [
       "ReferenceError"
     ],
     "correctIndex": 0,
-    "explanation": "基本类型的数值是按值复制的。`b` 被重新赋值不会影响 `a`，因此 `a` 仍然等于 10。",
+    "explanation": "基本类型的值是按值复制的。`b` 被重新赋值不会影响 `a`，因此 `a` 仍然等于 10。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Data_structures",
     "topics": [
       "variables",
@@ -579,7 +579,7 @@ export const questions = [
       "TypeError"
     ],
     "correctIndex": 2,
-    "explanation": "对象绑定持有对同一个对象的引用。`b` 通过修改来改变 `a` 也引用的对象。",
+    "explanation": "对象绑定持有对同一个对象的引用。通过 `b` 修改对象，会同时改变 `a` 所引用的同一个对象。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Data_structures",
     "topics": [
       "data-types",
@@ -634,7 +634,7 @@ export const questions = [
       "x 被转换为数字 0"
     ],
     "correctIndex": 0,
-    "explanation": "`null` 是一个常用的值，用来表示有意不设置对象值。不过这个属性在对象上仍然存在。",
+    "explanation": "`null` 是一种基本类型的值，常用来表示有意缺失的对象值。不过这个属性在对象上仍然存在。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/null",
     "topics": [
       "data-types"
@@ -827,7 +827,7 @@ export const questions = [
     "options": [
       "只有最近的块",
       "只有当前语句",
-      "最外层函数的作用域，如果在函数外则是全局作用域",
+      "所在（最近外层）函数的作用域，如果在函数外则是全局作用域",
       "只有声明它的文件"
     ],
     "correctIndex": 2,
@@ -841,7 +841,7 @@ export const questions = [
   {
     "id": 47,
     "type": "theoretical",
-    "question": "在函数内部，`console.log(x); var x = 3; log;` 打印什么？",
+    "question": "在函数内部，`console.log(x); var x = 3;` 会打印什么？",
     "options": [
       "undefined",
       "3",
@@ -999,7 +999,7 @@ export const questions = [
       "0, 1, 2"
     ],
     "correctIndex": 3,
-    "explanation": "`let` 在 for 循环中声明会在每次迭代中创建一个新的绑定。每个回调都闭合着自己独立的 `i` 值。",
+    "explanation": "`let` 在 for 循环中声明会在每次迭代中创建一个新的绑定。每个回调都捕获了自己那一轮迭代的 `i` 值。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/let",
     "topics": [
       "closures",
@@ -1208,7 +1208,7 @@ export const questions = [
   {
     "id": 67,
     "type": "theoretical",
-    "question": "use strict 指令可以在一个脚本或函数体中启用严格模式吗？",
+    "question": "`use strict` 指令可以放在哪里，从而为整个脚本或函数启用严格模式？",
     "options": [
       "在任何可执行语句之后",
       "只能在类构造函数内部",
@@ -2908,7 +2908,7 @@ export const questions = [
   {
     "id": 161,
     "type": "theoretical",
-    "question": "哪个良构符号（well-known symbol）把对象标记为异步可迭代？",
+    "question": "哪个众所周知的符号（well-known symbol）把对象标记为异步可迭代？",
     "options": [
       "Symbol.iterator",
       "Symbol.toPrimitive",
@@ -3053,7 +3053,7 @@ export const questions = [
     "type": "theoretical",
     "question": "什么时候 promise 拒绝会被视为未处理？",
     "options": [
-      "promise 一创建就是",
+      "promise 一创建就被视为未处理",
       "只有当它以 Error 对象拒绝时",
       "只有当 promise 在 setTimeout 内创建时",
       "当微任务检查点结束时仍未附加拒绝处理函数"
@@ -4530,7 +4530,7 @@ export const questions = [
       "因为非简单头使请求成为非简单请求，浏览器会先询问许可再发送"
     ],
     "correctIndex": 3,
-    "explanation": "CORS 预检可保护服务器免受简单跨域请求无法产生的头或方法的影响。自定义头不属于 CORS 安全列出的头，因此浏览器会先发送 OPTIONS 来检查服务器策略。",
+    "explanation": "CORS 预检可以保护服务器，使其免受使用简单跨域请求无法产生的头或方法的请求影响。自定义头不属于 CORS 安全列出的头，因此浏览器会先发送 OPTIONS 来检查服务器策略。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/CORS",
     "topics": [
       "cors",
@@ -4904,7 +4904,7 @@ export const questions = [
       "在循环中使用 let",
       "对小对象调用 JSON.parse",
       "对事件处理程序函数使用 const",
-      "把已从文档中移除的脱离 DOM 节点继续保存在全局数组中"
+      "把已从文档中移除的游离 DOM 节点继续保存在全局数组中"
     ],
     "correctIndex": 3,
     "explanation": "从文档中移除节点并不会释放它，只要应用代码仍持有引用。全局缓存和被遗忘的监听器是让脱离的子树保持存活的常见根。",
@@ -7141,7 +7141,7 @@ export const questions = [
       "AggregateError"
     ],
     "correctIndex": 0,
-    "explanation": "Promise.any 忽略拒绝，并以第一个已完成的值完成。b 对应的 Promise 在 c 之前完成。",
+    "explanation": "Promise.any 忽略拒绝，并以第一个兑现的输入值兑现。b 对应的 Promise 在 c 之前完成。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/any",
     "topics": [
       "promises"
