@@ -8,6 +8,7 @@ export const en = {
   themeLight: '☀️ Light',
   themeDark: '🌙 Dark',
   languageLabel: 'Language',
+  moreGames: 'More games',
 
   menuButton: 'Menu',
   menuTitle: 'Game menu',

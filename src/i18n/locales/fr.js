@@ -11,6 +11,7 @@ export const fr = {
   themeLight: '☀️ Clair',
   themeDark: '🌙 Sombre',
   languageLabel: 'Langue',
+  moreGames: 'Plus de jeux',
 
   menuButton: 'Menu',
   menuTitle: 'Menu du jeu',
