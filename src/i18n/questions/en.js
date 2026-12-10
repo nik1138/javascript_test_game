@@ -1341,7 +1341,7 @@ export const questions = [
       "A plain object wrapping fn",
       "undefined"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "explanation": "bind does not call the function immediately. It returns a new function that, when invoked, has its this value fixed to the supplied object.",
     "mdnUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind",
     "topics": [

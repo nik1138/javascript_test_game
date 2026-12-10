@@ -1341,7 +1341,7 @@ export const questions = [
       "Обычный объект, оборачивающий fn",
       "undefined"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "explanation": "Метод bind не вызывает функцию немедленно. Он возвращает новую функцию, которая при вызове имеет this с фиксированным значением, равным переданному объекту.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Function/bind",
     "topics": [

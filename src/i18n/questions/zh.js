@@ -1341,7 +1341,7 @@ export const questions = [
       "一个包装 fn 的普通对象",
       "undefined"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "explanation": "`bind` 不会立即调用函数。它返回一个新的函数，之后调用它的时候才会把 `this` 固定到指定的对象上。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/bind",
     "topics": [

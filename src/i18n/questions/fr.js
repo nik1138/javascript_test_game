@@ -579,7 +579,7 @@ export const questions = [
       "TypeError"
     ],
     "correctIndex": 2,
-    "explanation": "Les liaisons d'objets référencent le même objet. Modifier via b change l'objet auquel a fait référence aussi.",
+    "explanation": "Les liaisons d'objets référencent le même objet. Modifier via b modifie aussi l'objet auquel a fait référence.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Data_structures",
     "topics": [
       "data-types",
@@ -628,7 +628,7 @@ export const questions = [
     "type": "theoretical",
     "question": "Que signifie l'affectation obj.x = null ?",
     "options": [
-      "x a volontairement aucune valeur d'objet",
+      "x n'a volontairement aucune valeur d'objet",
       "x crée un nouvel objet",
       "x devient indéclaré",
       "x est converti en nombre zéro"
@@ -751,7 +751,7 @@ export const questions = [
   {
     "id": 42,
     "type": "theoretical",
-    "question": "Que fait le code const x = 0 || \"fallback\" ; pour assigner à x ?",
+    "question": "Quelle valeur le code const x = 0 || \"fallback\"; assigne-t-il à x ?",
     "options": [
       "true",
       "false",
@@ -823,7 +823,7 @@ export const questions = [
   {
     "id": 46,
     "type": "theoretical",
-    "question": "Dans une fonction, quelle portée une déclaration var appartient-elle ?",
+    "question": "Dans une fonction, à quelle portée appartient une déclaration var ?",
     "options": [
       "Uniquement le bloc le plus proche",
       "Uniquement l'instruction actuelle",
@@ -1341,7 +1341,7 @@ export const questions = [
       "Un objet simple enveloppant fn",
       "undefined"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "explanation": "bind n'appelle pas la fonction immédiatement. Il renvoie une nouvelle fonction qui, lorsqu'elle est invoquée, a son this fixé à l'objet fourni.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/bind",
     "topics": [
@@ -1452,7 +1452,7 @@ export const questions = [
       "Les déclarations et les expressions ont une grammaire identique"
     ],
     "correctIndex": 1,
-    "explanation": "Une expression de fonction s'évalue en un objet Function, elle peut donc être assignée, passée comme argument ou invoquée immédiatement. Une déclaration est une forme de déclaration.",
+    "explanation": "Une expression de fonction s'évalue en un objet Function, elle peut donc être assignée, passée comme argument ou invoquée immédiatement. Une déclaration est une forme d'instruction.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/function",
     "topics": [
       "functions",
@@ -1498,7 +1498,7 @@ export const questions = [
   {
     "id": 83,
     "type": "theoretical",
-    "question": "Que utilise Object.create(proto) comme prototype du nouvel objet ?",
+    "question": "Qu'utilise Object.create(proto) comme prototype du nouvel objet ?",
     "options": [
       "Une copie superficielle de proto comme propriétés propres",
       "Toujours Object.prototype",
@@ -1980,7 +1980,7 @@ export const questions = [
       "Le nombre 1 sans conversion",
       "La chaîne '1'",
       "Un symbole nommé 1",
-      "Deux clés, une nombre et une chaîne"
+      "Deux clés, un nombre et une chaîne"
     ],
     "correctIndex": 1,
     "explanation": "Les clés de propriété doivent être des chaînes ou des symboles. Les expressions numériques sont converties en chaînes avant la recherche, donc obj[1] accède à la même clé que obj['1'].",
@@ -3415,7 +3415,7 @@ export const questions = [
     "question": "Que fait obj.method?.() lorsque method est absent ?",
     "options": [
       "Lève une TypeError en permanence",
-      "Appelle obj.method avec ce point sur undefined",
+      "Appelle obj.method avec this à undefined",
       "Retourne undefined sans rien appeler",
       "Retourne null"
     ],
@@ -3438,7 +3438,7 @@ export const questions = [
       "Retourne undefined"
     ],
     "correctIndex": 3,
-    "explanation": "La chaîne optionnelle avec crochets gère les clés dynamiques, et la deuxième accès optionnel court-circuite lorsque obj est nullif.",
+    "explanation": "Le chaînage optionnel avec crochets gère les clés dynamiques, et le deuxième accès optionnel court-circuite lorsque obj vaut null ou undefined.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
     "topics": [
       "optional-chaining",
@@ -3522,7 +3522,7 @@ export const questions = [
     "type": "theoretical",
     "question": "Dans un template tagué, que reçoit la fonction tag comme premier argument ?",
     "options": [
-      "Un tableau de chaînes cuisinées avec une propriété raw contenant les chaînes source",
+      "Un tableau de chaînes interprétées (« cooked ») avec une propriété raw contenant les chaînes source",
       "Uniquement la dernière chaîne",
       "La fonction tag elle-même",
       "Un objet indexé par les valeurs d'expression"
@@ -3634,7 +3634,7 @@ export const questions = [
       "9007199254740993n"
     ],
     "correctIndex": 3,
-    "explanation": "Le suffixe n crée une littéral BigInt ; BigInt() fonctionne aussi pour les entiers et les chaînes d'entiers, mais pas pour les nombres fractionnaires.",
+    "explanation": "Le suffixe n crée un littéral BigInt ; BigInt() fonctionne aussi pour les entiers et les chaînes d'entiers, mais pas pour les nombres fractionnaires.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
     "topics": [
       "bigint",
@@ -3688,7 +3688,7 @@ export const questions = [
       "24"
     ],
     "correctIndex": 1,
-    "explanation": "L'exponentiation est droite-associative, donc ceci équivaut à 2 ** (3 ** 2), ce qui vaut 512.",
+    "explanation": "L'exponentiation est associative à droite, donc ceci équivaut à 2 ** (3 ** 2), ce qui vaut 512.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Exponentiation",
     "topics": [
       "operators"
@@ -3803,7 +3803,7 @@ export const questions = [
   {
     "id": 211,
     "type": "theoretical",
-    "question": "Pourquoi une WeakMap ne peut-elle pas être itérée ou interroger sa taille ?",
+    "question": "Pourquoi une WeakMap ne peut-elle pas être itérée ou que sa taille soit interrogée ?",
     "options": [
       "Parce que les valeurs doivent être primitives",
       "Parce que les clés sont tenues faiblement et peuvent être collectées, donc l'énumération exposerait un état non déterministe",
@@ -3864,7 +3864,7 @@ export const questions = [
       "Un itérable a Symbol.iterator qui retourne un itérateur"
     ],
     "correctIndex": 3,
-    "explanation": "for...of demande au source Symbol.iterator, puis consomme l'itérateur que cette méthode retourne.",
+    "explanation": "for...of demande à la source Symbol.iterator, puis consomme l'itérateur que cette méthode retourne.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Iteration_protocols",
     "topics": [
       "iterators",
@@ -4098,7 +4098,7 @@ export const questions = [
     "question": "Dans s.replace(pattern, callback), que reçoit callback ?",
     "options": [
       "Uniquement la sous-chaîne correspondante",
-      "Le motif, les groupes de capture, le décalage et la chaîne complète",
+      "La correspondance, les groupes de capture, le décalage et la chaîne complète",
       "Uniquement la chaîne de remplacement",
       "Une Map des remplacements"
     ],
@@ -4350,7 +4350,7 @@ export const questions = [
       "Il enregistre un écouteur de clic sur l'élément",
       "Il annule tous les écouteurs de clic de l'élément",
       "Il invoque de façon synchrone les écouteurs de clic de l'élément comme si l'événement s'était produit, sans déclencher les actions par défaut du navigateur",
-      "Il navigue le navigateur vers l'élément"
+      "Il fait naviguer le navigateur vers l'élément"
     ],
     "correctIndex": 2,
     "explanation": "dispatchEvent fait traverser les phases de l'événement DOM et appelle les écouteurs enregistrés de façon synchrone. Les événements déclenchés par programme n'effectuent pas d'actions par défaut comme l'activation d'un lien.",
@@ -5063,7 +5063,7 @@ export const questions = [
   {
     "id": 281,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(1 + 2 + \"3\" + 4 + 5);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(1 + 2 + \"3\" + 4 + 5);",
     "options": [
       "12",
       "15",
@@ -5081,7 +5081,7 @@ export const questions = [
   {
     "id": 282,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(\"5\" - 2 + \"3\");",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(\"5\" - 2 + \"3\");",
     "options": [
       "33",
       "5",
@@ -5099,7 +5099,7 @@ export const questions = [
   {
     "id": 283,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log([] + {});",
+    "question": "Qu'affiche ce code ?\n\nconsole.log([] + {});",
     "options": [
       "[object Object]0",
       "[object Object]",
@@ -5118,7 +5118,7 @@ export const questions = [
   {
     "id": 284,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(typeof [], typeof NaN, typeof /x/);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(typeof [], typeof NaN, typeof /x/);",
     "options": [
       "object function object",
       "object number function",
@@ -5136,7 +5136,7 @@ export const questions = [
   {
     "id": 285,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(NaN === NaN, Object.is(NaN, NaN));",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(NaN === NaN, Object.is(NaN, NaN));",
     "options": [
       "true true",
       "false false",
@@ -5154,7 +5154,7 @@ export const questions = [
   {
     "id": 286,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(\"0\" == false, \"\" == 0, \"0\" == 0);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(\"0\" == false, \"\" == 0, \"0\" == 0);",
     "options": [
       "true true true",
       "true false true",
@@ -5172,7 +5172,7 @@ export const questions = [
   {
     "id": 287,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(null == 0, null >= 0, null > 0);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(null == 0, null >= 0, null > 0);",
     "options": [
       "true true false",
       "false true false",
@@ -5191,7 +5191,7 @@ export const questions = [
   {
     "id": 288,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(undefined == null, undefined == 0, null == 0);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(undefined == null, undefined == 0, null == 0);",
     "options": [
       "false false true",
       "true true false",
@@ -5209,7 +5209,7 @@ export const questions = [
   {
     "id": 289,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(\"\" == false, [] == false, [0] == false);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(\"\" == false, [] == false, [0] == false);",
     "options": [
       "true false true",
       "false true true",
@@ -5227,7 +5227,7 @@ export const questions = [
   {
     "id": 290,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log([0] == false, [1] == true, [\"1\"] == 2);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log([0] == false, [1] == true, [\"1\"] == 2);",
     "options": [
       "true true false",
       "false true false",
@@ -5245,7 +5245,7 @@ export const questions = [
   {
     "id": 291,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(JSON.stringify(\" \" + null + undefined + NaN));",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(JSON.stringify(\" \" + null + undefined + NaN));",
     "options": [
       "\"nullundefinedNaN\"",
       "\" nullundefinedNaN\"",
@@ -5263,7 +5263,7 @@ export const questions = [
   {
     "id": 292,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(3 * \"2\" - 1, \"3\" / \"1\", \"2\" ** 3);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(3 * \"2\" - 1, \"3\" / \"1\", \"2\" ** 3);",
     "options": [
       "5 3 6",
       "3 3 8",
@@ -5281,7 +5281,7 @@ export const questions = [
   {
     "id": 293,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(5 % \"2\", -5 % 2, 5 % -2);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(5 % \"2\", -5 % 2, 5 % -2);",
     "options": [
       "1 1 -1",
       "1 -1 -1",
@@ -5299,7 +5299,7 @@ export const questions = [
   {
     "id": 294,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(+\"3\", +\"\", +\"abc\", -\"3\");",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(+\"3\", +\"\", +\"abc\", -\"3\");",
     "options": [
       "3 0 NaN -3",
       "3 NaN NaN -3",
@@ -5317,7 +5317,7 @@ export const questions = [
   {
     "id": 295,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log([] && {} ? \"truthy\" : \"falsy\");",
+    "question": "Qu'affiche ce code ?\n\nconsole.log([] && {} ? \"truthy\" : \"falsy\");",
     "options": [
       "falsy",
       "truthy",
@@ -5335,7 +5335,7 @@ export const questions = [
   {
     "id": 296,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(Boolean(\"false\"), Boolean(0), Boolean([]));",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(Boolean(\"false\"), Boolean(0), Boolean([]));",
     "options": [
       "false false true",
       "true true false",
@@ -5353,7 +5353,7 @@ export const questions = [
   {
     "id": 297,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nlet x = 0;\nconsole.log(x && 5, x || 7, x ?? 7);",
+    "question": "Qu'affiche ce code ?\n\nlet x = 0;\nconsole.log(x && 5, x || 7, x ?? 7);",
     "options": [
       "5 7 7",
       "0 7 7",
@@ -5372,7 +5372,7 @@ export const questions = [
   {
     "id": 298,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(JSON.stringify([null ?? \"d\", undefined ?? \"d\", 0 ?? \"d\", \"\" ?? \"d\"]));",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(JSON.stringify([null ?? \"d\", undefined ?? \"d\", 0 ?? \"d\", \"\" ?? \"d\"]));",
     "options": [
       "[\"d\",\"d\",0,\"\"]",
       "[\"d\",\"d\",\"d\",\"d\"]",
@@ -5390,7 +5390,7 @@ export const questions = [
   {
     "id": 299,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(1 || 2, 0 || 2, null || 3, \"\" || 4);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(1 || 2, 0 || 2, null || 3, \"\" || 4);",
     "options": [
       "2 2 3 4",
       "1 2 3 4",
@@ -5408,7 +5408,7 @@ export const questions = [
   {
     "id": 300,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nlet x = 0;\nconsole.log(x || 10, x ?? 10);",
+    "question": "Qu'affiche ce code ?\n\nlet x = 0;\nconsole.log(x || 10, x ?? 10);",
     "options": [
       "0 0",
       "10 10",
@@ -5426,7 +5426,7 @@ export const questions = [
   {
     "id": 301,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(a);\nvar a = 2;\nconsole.log(a);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(a);\nvar a = 2;\nconsole.log(a);",
     "options": [
       "undefined 2",
       "ReferenceError",
@@ -5445,7 +5445,7 @@ export const questions = [
   {
     "id": 302,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(f());\nfunction f() { return 3; }",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(f());\nfunction f() { return 3; }",
     "options": [
       "undefined",
       "ReferenceError",
@@ -5463,7 +5463,7 @@ export const questions = [
   {
     "id": 303,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(typeof g);\nvar g = function () {};\nconsole.log(typeof g);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(typeof g);\nvar g = function () {};\nconsole.log(typeof g);",
     "options": [
       "function function",
       "undefined function",
@@ -5482,7 +5482,7 @@ export const questions = [
   {
     "id": 304,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nfunction demo() {\n  console.log(typeof f);\n  var f = 1;\n  function f() {}\n  console.log(f);\n}\ndemo();",
+    "question": "Qu'affiche ce code ?\n\nfunction demo() {\n  console.log(typeof f);\n  var f = 1;\n  function f() {}\n  console.log(f);\n}\ndemo();",
     "options": [
       "undefined 1",
       "function function",
@@ -5520,7 +5520,7 @@ export const questions = [
   {
     "id": 306,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nlet x = 1;\ntry {\n  { console.log(x); let x = 2; }\n} catch (e) {\n  console.log(e.name, x);\n}",
+    "question": "Qu'affiche ce code ?\n\nlet x = 1;\ntry {\n  { console.log(x); let x = 2; }\n} catch (e) {\n  console.log(e.name, x);\n}",
     "options": [
       "ReferenceError 1",
       "1 2",
@@ -5538,7 +5538,7 @@ export const questions = [
   {
     "id": 307,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nvar x = 1;\n{ let x = 2; console.log(x); }\nconsole.log(x);",
+    "question": "Qu'affiche ce code ?\n\nvar x = 1;\n{ let x = 2; console.log(x); }\nconsole.log(x);",
     "options": [
       "1 2",
       "2 1",
@@ -5556,7 +5556,7 @@ export const questions = [
   {
     "id": 308,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconst fs = [];\nfor (var i = 0; i < 3; i++) fs.push(() => i);\nconsole.log(fs[0](), fs[1](), fs[2]());",
+    "question": "Qu'affiche ce code ?\n\nconst fs = [];\nfor (var i = 0; i < 3; i++) fs.push(() => i);\nconsole.log(fs[0](), fs[1](), fs[2]());",
     "options": [
       "0 1 2",
       "1 2 3",
@@ -5575,7 +5575,7 @@ export const questions = [
   {
     "id": 309,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconst fs = [];\nfor (let i = 0; i < 3; i++) fs.push(() => i);\nconsole.log(JSON.stringify(fs.map(f => f())));",
+    "question": "Qu'affiche ce code ?\n\nconst fs = [];\nfor (let i = 0; i < 3; i++) fs.push(() => i);\nconsole.log(JSON.stringify(fs.map(f => f())));",
     "options": [
       "[3,3,3]",
       "[0,0,0]",
@@ -5594,7 +5594,7 @@ export const questions = [
   {
     "id": 310,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconst obj = {\n  x: 1,\n  f: function () { \"use strict\"; return this && this.x; }\n};\nconst g = obj.f;\nconsole.log(obj.f(), g());",
+    "question": "Qu'affiche ce code ?\n\nconst obj = {\n  x: 1,\n  f: function () { \"use strict\"; return this && this.x; }\n};\nconst g = obj.f;\nconsole.log(obj.f(), g());",
     "options": [
       "1 undefined",
       "1 1",
@@ -5613,7 +5613,7 @@ export const questions = [
   {
     "id": 311,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nfunction f() { \"use strict\"; return this === undefined; }\nconsole.log(f());",
+    "question": "Qu'affiche ce code ?\n\nfunction f() { \"use strict\"; return this === undefined; }\nconsole.log(f());",
     "options": [
       "false",
       "true",
@@ -5621,7 +5621,7 @@ export const questions = [
       "TypeError"
     ],
     "correctIndex": 1,
-    "explanation": "La directive de mode strict rend this à undefined dans un appel de fonction simple. La comparaison avec undefined renvoie donc true.",
+    "explanation": "La directive de mode strict met this à undefined dans un appel de fonction simple. La comparaison avec undefined renvoie donc true.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Strict_mode",
     "topics": [
       "strict-mode",
@@ -5631,7 +5631,7 @@ export const questions = [
   {
     "id": 312,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconst obj = { x: 2, f() { return this.x; } };\nconst nested = { x: 5, f: obj.f };\nconsole.log(nested.f(), obj.f.call({ x: 9 }));",
+    "question": "Qu'affiche ce code ?\n\nconst obj = { x: 2, f() { return this.x; } };\nconst nested = { x: 5, f: obj.f };\nconsole.log(nested.f(), obj.f.call({ x: 9 }));",
     "options": [
       "2 9",
       "5 2",
@@ -5649,7 +5649,7 @@ export const questions = [
   {
     "id": 313,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nlet x = 1;\nswitch (x) {\n  case 1: console.log(\"a\");\n  case 2: console.log(\"b\"); break;\n  default: console.log(\"c\");\n}",
+    "question": "Qu'affiche ce code ?\n\nlet x = 1;\nswitch (x) {\n  case 1: console.log(\"a\");\n  case 2: console.log(\"b\"); break;\n  default: console.log(\"c\");\n}",
     "options": [
       "a",
       "a b c",
@@ -5666,7 +5666,7 @@ export const questions = [
   {
     "id": 314,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nlet x = 3;\nswitch (x) {\n  case 1: console.log(\"a\"); break;\n  case 3: console.log(\"c\");\n  case 4: console.log(\"d\"); break;\n  default: console.log(\"z\");\n}",
+    "question": "Qu'affiche ce code ?\n\nlet x = 3;\nswitch (x) {\n  case 1: console.log(\"a\"); break;\n  case 3: console.log(\"c\");\n  case 4: console.log(\"d\"); break;\n  default: console.log(\"z\");\n}",
     "options": [
       "c d",
       "c",
@@ -5683,7 +5683,7 @@ export const questions = [
   {
     "id": 315,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nswitch (\"1\") {\n  case 1: console.log(\"number\"); break;\n  default: console.log(\"other\");\n}",
+    "question": "Qu'affiche ce code ?\n\nswitch (\"1\") {\n  case 1: console.log(\"number\"); break;\n  default: console.log(\"other\");\n}",
     "options": [
       "number",
       "other",
@@ -5701,7 +5701,7 @@ export const questions = [
   {
     "id": 316,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log((1, 2, 3));",
+    "question": "Qu'affiche ce code ?\n\nconsole.log((1, 2, 3));",
     "options": [
       "1",
       "2",
@@ -5718,7 +5718,7 @@ export const questions = [
   {
     "id": 317,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nlet x = 0;\nconsole.log((x++, x + 1, x));",
+    "question": "Qu'affiche ce code ?\n\nlet x = 0;\nconsole.log((x++, x + 1, x));",
     "options": [
       "0",
       "2",
@@ -5735,7 +5735,7 @@ export const questions = [
   {
     "id": 318,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nfor (let i = 0, j = 5; i < j; i++, j--) console.log(i + j);",
+    "question": "Qu'affiche ce code ?\n\nfor (let i = 0, j = 5; i < j; i++, j--) console.log(i + j);",
     "options": [
       "5 5 5",
       "5 5",
@@ -5752,7 +5752,7 @@ export const questions = [
   {
     "id": 319,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(2 + true, 2 + false, true + true);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(2 + true, 2 + false, true + true);",
     "options": [
       "2 2 2",
       "3 2 2",
@@ -5770,7 +5770,7 @@ export const questions = [
   {
     "id": 320,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(\"3\" * \"2\" + \"1\");",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(\"3\" * \"2\" + \"1\");",
     "options": [
       "6",
       "7",
@@ -5788,7 +5788,7 @@ export const questions = [
   {
     "id": 321,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(1 < 2 < 3, 3 < 2 < 1);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(1 < 2 < 3, 3 < 2 < 1);",
     "options": [
       "true false",
       "false true",
@@ -5806,7 +5806,7 @@ export const questions = [
   {
     "id": 322,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(\"b\" > \"a\", \"10\" > \"9\", \"10\" > 9);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(\"b\" > \"a\", \"10\" > \"9\", \"10\" > 9);",
     "options": [
       "true false true",
       "true true true",
@@ -5824,7 +5824,7 @@ export const questions = [
   {
     "id": 323,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log({} + 1, 1 + {});",
+    "question": "Qu'affiche ce code ?\n\nconsole.log({} + 1, 1 + {});",
     "options": [
       "1[object Object] [object Object]1",
       "[object Object]1 1[object Object]",
@@ -5843,7 +5843,7 @@ export const questions = [
   {
     "id": 324,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(typeof (function () {}), typeof (class C {}), typeof Symbol(\"x\"), typeof 1n);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(typeof (function () {}), typeof (class C {}), typeof Symbol(\"x\"), typeof 1n);",
     "options": [
       "function object symbol bigint",
       "function function symbol number",
@@ -5862,7 +5862,7 @@ export const questions = [
   {
     "id": 325,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(typeof NaN, typeof Infinity, typeof -Infinity);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(typeof NaN, typeof Infinity, typeof -Infinity);",
     "options": [
       "string number number",
       "number string number",
@@ -5879,7 +5879,7 @@ export const questions = [
   {
     "id": 326,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(void 0, void \"x\", typeof void 0);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(void 0, void \"x\", typeof void 0);",
     "options": [
       "undefined undefined undefined",
       "undefined x undefined",
@@ -5897,7 +5897,7 @@ export const questions = [
   {
     "id": 327,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(+[], +[1], +[1, 2], +\"\");",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(+[], +[1], +[1, 2], +\"\");",
     "options": [
       "0 1 0 NaN",
       "0 1 NaN 0",
@@ -5916,7 +5916,7 @@ export const questions = [
   {
     "id": 328,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(!\"\", !0, !1, ![], !!{});",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(!\"\", !0, !1, ![], !!{});",
     "options": [
       "false false true true false",
       "true true false true false",
@@ -5934,7 +5934,7 @@ export const questions = [
   {
     "id": 329,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log((null ?? 0) || 5, (0 ?? 1) || 2);",
+    "question": "Qu'affiche ce code ?\n\nconsole.log((null ?? 0) || 5, (0 ?? 1) || 2);",
     "options": [
       "0 2",
       "5 1",
@@ -5953,7 +5953,7 @@ export const questions = [
   {
     "id": 330,
     "type": "practical",
-    "question": "Que affiche ce code ?\n\nconsole.log(typeof (0, function () {}), (0, 1, 2));",
+    "question": "Qu'affiche ce code ?\n\nconsole.log(typeof (0, function () {}), (0, 1, 2));",
     "options": [
       "function 2",
       "function 0",
@@ -6398,7 +6398,7 @@ export const questions = [
       "TypeError"
     ],
     "correctIndex": 1,
-    "explanation": "La décomposition de tableau crée un nouveau tableau externe, mais copie les références imbriquées. L'objet à l'index 0 est partagé : modifier n est donc visible via a.",
+    "explanation": "La propagation de tableau crée un nouveau tableau externe, mais copie les références imbriquées. L'objet à l'index 0 est partagé : modifier n est donc visible via a.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
     "topics": [
       "spread-rest",
@@ -6417,7 +6417,7 @@ export const questions = [
       "[3]"
     ],
     "correctIndex": 2,
-    "explanation": "Une chaîne est itérable : la décomposition de tableau la développe en caractères individuels. JSON.stringify affiche les trois chaînes d'un caractère.",
+    "explanation": "Une chaîne est itérable : la propagation de tableau la développe en caractères individuels. JSON.stringify affiche les trois chaînes d'un caractère.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
     "topics": [
       "spread-rest",
@@ -6798,7 +6798,7 @@ export const questions = [
       "[[\"a\",1],[\"b\",2]]"
     ],
     "correctIndex": 3,
-    "explanation": "Décomposer une Map donne ses entrées dans l'ordre d'insertion. Chaque entrée est un tableau de deux éléments contenant la clé et la valeur.",
+    "explanation": "La propagation d'une Map donne ses entrées dans l'ordre d'insertion. Chaque entrée est un tableau de deux éléments contenant la clé et la valeur.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Map",
     "topics": [
       "map-set",
@@ -6852,7 +6852,7 @@ export const questions = [
       "3"
     ],
     "correctIndex": 2,
-    "explanation": "Décomposer a donne [1,2], et filter supprime toute valeur contenue dans b. Il ne reste que 1, et join produit la chaîne 1.",
+    "explanation": "La propagation de a donne [1,2], et filter supprime toute valeur contenue dans b. Il ne reste que 1, et join produit la chaîne 1.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Set",
     "topics": [
       "map-set",
@@ -6926,7 +6926,7 @@ export const questions = [
       "NaN"
     ],
     "correctIndex": 0,
-    "explanation": "Une fonction de rappel de then qui renvoie une promesse fait attendre la chaîne cette promesse. La valeur résolue 5 est transmise au then suivant.",
+    "explanation": "Une fonction de rappel de then qui renvoie une promesse fait attendre cette promesse à la chaîne. La valeur résolue 5 est transmise au then suivant.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise/then",
     "topics": [
       "promises"
@@ -8189,7 +8189,7 @@ export const questions = [
       "SyntaxError"
     ],
     "correctIndex": 0,
-    "explanation": "La vérification private-in demande si o porte la marque du champ privé pour #x. L'instance a la porte, donc le résultat est true.",
+    "explanation": "La vérification private-in demande si o porte la marque du champ privé pour #x. L'instance a possède cette marque, donc le résultat est true.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Classes/Private_properties",
     "topics": [
       "classes"
@@ -9180,7 +9180,7 @@ export const questions = [
       "true false"
     ],
     "correctIndex": 3,
-    "explanation": "every renvoie true pour un tableau vide car aucun élément ne manque au test. some renvoie false car aucun élément ne satisfait le test.",
+    "explanation": "every renvoie true pour un tableau vide car aucun élément n'échoue au test. some renvoie false car aucun élément ne satisfait le test.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/every",
     "topics": [
       "array-methods",
@@ -9271,7 +9271,7 @@ export const questions = [
       "undefined undefined"
     ],
     "correctIndex": 0,
-    "explanation": "L'accumulateur commence comme un objet vide et est modifié à chaque appel. L'opérateur virgule renvoie acc pour que la réduction continue, donnant des comptes de 2 et 1.",
+    "explanation": "L'accumulateur commence comme un objet vide et est modifié à chaque appel. L'opérateur virgule renvoie acc pour que la réduction continue, donnant des décomptes de 2 et 1.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
     "topics": [
       "array-methods",
@@ -20579,7 +20579,7 @@ export const questions = [
       "3 a|😀|b"
     ],
     "correctIndex": 3,
-    "explanation": "L'itération de chaînes travaille par point de code Unicode, pas par unité de code UTF-16. L'emoji est un seul point de code, donc la décomposition a 3 éléments : a, l'emoji et b.",
+    "explanation": "L'itération de chaînes travaille par point de code Unicode, pas par unité de code UTF-16. L'emoji est un seul point de code, donc la propagation donne 3 éléments : a, l'emoji et b.",
     "mdnUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
     "topics": [
       "iterators"
@@ -20715,7 +20715,7 @@ export const questions = [
       "undefined"
     ],
     "correctIndex": 1,
-    "explanation": "Les itérateurs intégrés sont eux-mêmes itérables : leur méthode Symbol.iterator renvoie le même objet itérateur. C'est pourquoi les itérateurs peuvent être passés directement à for...of ou à la décomposition.",
+    "explanation": "Les itérateurs intégrés sont eux-mêmes itérables : leur méthode Symbol.iterator renvoie le même objet itérateur. C'est pourquoi les itérateurs peuvent être passés directement à for...of ou à la propagation.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator",
     "topics": [
       "iterators"
@@ -20732,7 +20732,7 @@ export const questions = [
       "13"
     ],
     "correctIndex": 1,
-    "explanation": "L'itération de tableau visite chaque indice, donnant undefined pour le trou. La décomposition donne [1, undefined, 3], et join rend undefined comme un champ vide : \"1--3\".",
+    "explanation": "L'itération de tableau visite chaque indice, donnant undefined pour le trou. La propagation donne [1, undefined, 3], et join rend undefined comme un champ vide : \"1--3\".",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/@@iterator",
     "topics": [
       "iterators"
@@ -20766,7 +20766,7 @@ export const questions = [
       "TypeError à la seconde décomposition"
     ],
     "correctIndex": 1,
-    "explanation": "Symbol.iterator est appelé à neuf pour chaque itération et renvoie un nouvel itérateur positionné à l'indice 0. Les deux décompositions produisent donc \"12\".",
+    "explanation": "Symbol.iterator est appelé à neuf pour chaque itération et renvoie un nouvel itérateur positionné à l'indice 0. Les deux propagations produisent donc \"12\".",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator",
     "topics": [
       "iterators"
@@ -20903,7 +20903,7 @@ export const questions = [
       "TypeError"
     ],
     "correctIndex": 0,
-    "explanation": "yield* délègue à l'itérable interne, transmettant chacune de ses valeurs (1, 2) avant que le générateur externe ne yield 3. La décomposition est donc 1,2,3.",
+    "explanation": "yield* délègue à l'itérable interne, transmettant chacune de ses valeurs (1, 2) avant que le générateur externe ne yield 3. La propagation donne donc 1,2,3.",
     "mdnUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/yield",
     "topics": [
       "generators",
