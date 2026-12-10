@@ -9992,7 +9992,7 @@ export const questions = [
     "type": "theoretical",
     "question": "两个分别创建、元素完全相同的数组用 === 比较，结果如何，为什么？",
     "options": [
-      "true，因为它们的的元素匹配",
+      "true，因为它们的元素匹配",
       "false，因为对象只有在是同一对象时才严格相等",
       "如果两个数组都为空则为 true",
       "undefined，因为数组不能使用 ==="
@@ -10510,7 +10510,7 @@ export const questions = [
       "它们被提升到该代码块顶部，绑定存在但未初始化，直到声明运行",
       "像 var 一样提升到最近的函数作用域",
       "像隐式全局一样提升到全局作用域",
-      "不存在此说：let/const 绑定在它们所在行之前根本不存在"
+      "哪里都不提升：let/const 绑定在它们所在行之前根本不存在"
     ],
     "correctIndex": 0,
     "explanation": "进入代码块会将块的词法声明实例化到块顶部。因此在到达声明行之前，内层 let 已在整个块内遮蔽外层同名绑定。",
@@ -10649,7 +10649,7 @@ export const questions = [
   {
     "id": 587,
     "type": "theoretical",
-    "question": "外层 var 从 1 开始，创建了返回它的闭包，然后在闭包从未调用前该 var 被重新赋为 2。闭包返回什么？",
+    "question": "外层 var 从 1 开始，创建了返回它的闭包，随后在闭包被调用之前该 var 被重新赋为 2。闭包返回什么？",
     "options": [
       "1，因为闭包冻结了其创建时作用域中的值",
       "2，因为闭包在调用时读取共享的提升绑定，而不是创建时的快照",
@@ -10729,7 +10729,7 @@ export const questions = [
       "最近运行的函数所赋的值"
     ],
     "correctIndex": 1,
-    "explanation": "提升 var 会在进入函数时以 undefined 初始化在函数作用域中创建绑定。作用域解析先找到该本地绑定，因此即使在声明行上方同名全局也被遮蔽。",
+    "explanation": "提升 var 会在进入函数时在函数作用域中创建绑定，并将其初始化为 undefined。作用域解析先找到该本地绑定，因此即使在声明行上方，同名全局变量也被遮蔽。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Hoisting",
     "topics": [
       "hoisting",
@@ -10757,7 +10757,7 @@ export const questions = [
   {
     "id": 593,
     "type": "theoretical",
-    "question": "两个辅助函数定义在试图调用它们的闭包之后。一个是函数声明，一个是赋给 var 的函数表达式。任一定行运行前闭包被调用并调用两者。结果如何？",
+    "question": "两个辅助函数定义在试图调用它们的闭包之后。一个是函数声明，一个是赋给 var 的函数表达式。在任一定义行运行之前，闭包被调用并调用两者。结果如何？",
     "options": [
       "两调用都成功，因为所有函数都连值一起提升",
       "两调用都抛 ReferenceError，因为两个辅助函数尚不存在",
@@ -10777,7 +10777,7 @@ export const questions = [
     "type": "theoretical",
     "question": "外层函数内，某 var 在嵌套代码块中声明，该块后同一函数内的内层闭包读取它。闭包为何能看到该变量？",
     "options": [
-      "因为 var 声明被提升到外层函数作用域，因此块内声明创建正是闭包所捕获的绑定",
+      "因为 var 声明被提升到外层函数作用域，因此块内声明创建的正是闭包所捕获的绑定",
       "因为代码块将其 let 与 var 声明导出到文件中的每个闭包",
       "因为闭包能读取任何已执行代码块中的变量",
       "因为该块声明在全局对象上创建了属性"
@@ -10870,7 +10870,7 @@ export const questions = [
       "栈展开"
     ],
     "correctIndex": 2,
-    "explanation": "fib(n) 的调用树包含 fib(n-2)、fib(n-3) 等一次又一次。这些重叠子问题使朴素版本为指数级；备忘录或迭代可避免重复。",
+    "explanation": "fib(n) 的调用树包含 fib(n-2)、fib(n-3) 等一次又一次。这些重叠子问题使朴素版本为指数级；记忆化（memoization）或迭代可避免重复。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Recursion",
     "topics": [
       "recursion"
@@ -10955,7 +10955,7 @@ export const questions = [
       "实参求值顺序错误"
     ],
     "correctIndex": 1,
-    "explanation": "无 return 地调用 f(n - 1); 会算出嵌套结果又将其抛弃；外层调用接着返回 undefined。每次调用方都必须返回（通常并合并）递归结果。",
+    "explanation": "无 return 地调用 f(n - 1); 会算出嵌套结果又将其抛弃；外层调用接着返回 undefined。每次调用方都必须返回（通常还要合并）递归结果。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Functions",
     "topics": [
       "recursion"
@@ -11139,7 +11139,7 @@ export const questions = [
     "question": "严格模式对 with 语句做什么？",
     "options": [
       "允许 with，但要求严格对象",
-      "严格模式使用 with 是 SyntaxError",
+      "严格模式中使用 with 是 SyntaxError",
       "使 with 回退到全局对象",
       "静默忽略 with 代码块"
     ],
@@ -12028,7 +12028,7 @@ export const questions = [
       "从不，除非导入者调 reload 函数"
     ],
     "correctIndex": 0,
-    "explanation": "模块图按已解析 URL 去复。给定模块实例化并求值一次，所有导入者共享其顶层状态。",
+    "explanation": "模块图按已解析 URL 去重。给定模块只实例化并求值一次，所有导入者共享其顶层状态。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
     "topics": [
       "modules"
@@ -12570,7 +12570,7 @@ export const questions = [
       "引擎把循环内 await 优化为一个 Promise.all"
     ],
     "correctIndex": 1,
-    "explanation": "在循环内放 await 把工作串行化：第 n+1 迭代不开始于第 n 迭代确定之后。先启动 Promise 再之后 await 才启用并发。",
+    "explanation": "在循环内放 await 把工作串行化：第 n+1 次迭代在第 n 次迭代确定之后才开始。先启动 Promise 再 await 才能并发。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
     "topics": [
       "async-await"
@@ -12581,7 +12581,7 @@ export const questions = [
     "type": "theoretical",
     "question": "async 函数的 rejection 何时被报告为未处理 rejection？",
     "options": [
-      "返回 Promise 兑现为 rejection 且到该 turn 结束无人以 catch 或 await 处理",
+      "返回的 Promise 被拒绝，且到本轮结束时仍无人以 catch 或 await 处理",
       "函数抛出时立即，在任何调用方代码运行前",
       "页面以 Promise 仍 pending 被关时才报告",
       "从不，因为 async 函数 Promise 恒被视为已处理"
@@ -13320,7 +13320,7 @@ export const questions = [
     "type": "theoretical",
     "question": "跨源 fetch 的 credentials: \"include\" 改变什么？",
     "options": [
-      "请求中发送 cookies 与 authorization 头，且 CORS 允许时暴露携信凭据的响应",
+      "请求中发送 cookie 与 authorization 头，并在 CORS 允许时暴露带凭据的响应",
       "移除请求中一切头",
       "使请求完全绕 CORS",
       "只影响 GET 请求"
@@ -13369,11 +13369,11 @@ export const questions = [
   {
     "id": 742,
     "type": "theoretical",
-    "question": "每轮应在启动下一轮前等待的重复工作中，递递归 setTimeout 为何常胜 setInterval？",
+    "question": "每轮应在启动下一轮前等待的重复工作中，递归 setTimeout 为何常优于 setInterval？",
     "options": [
       "setTimeout 恒更毫秒精确",
       "setInterval 不能被清除",
-      "递递归 setTimeout 在单独线程运行",
+      "递归 setTimeout 在单独线程运行",
       "下一轮只在前轮完成后调度，避免重叠及长回调引起的漂移"
     ],
     "correctIndex": 3,
@@ -13638,7 +13638,7 @@ export const questions = [
       "把每片限到 2 字符",
       "至多拆 2 次，余部不拆保存在末片，像其它语言一样",
       "返回至多 2 片，截断余下拆分结果",
-      "每超 2 分隔符时抛错"
+      "分隔符超过 2 个时抛错"
     ],
     "correctIndex": 2,
     "explanation": "split(separator, limit) 返回至多 limit 片；其余片被丢弃而非合并入末片。这不同于某些语言末片保留未拆余部。",
@@ -13658,7 +13658,7 @@ export const questions = [
       "两字符：a 后跟换行字符；转义是一个字符"
     ],
     "correctIndex": 3,
-    "explanation": "带引号字符串中，\\n 是表示一个换行字符的转义序列。所以 \"a\\nb\" length 为 2，尽管写像三可见符号。",
+    "explanation": "带引号字符串中，\\n 是表示一个换行字符的转义序列。所以 \"a\\nb\" length 为 2，尽管写起来像三个可见符号。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String",
     "topics": [
       "strings"
@@ -14496,7 +14496,7 @@ export const questions = [
       "对象模式根本不能出现于赋值"
     ],
     "correctIndex": 0,
-    "explanation": "语句不起以 { 而被读作代码块，所以向已有变量赋值解构需括号围模式。",
+    "explanation": "语句不能以 { 开头，否则会被读作代码块，所以向已有变量赋值的解构需要把模式括在括号里。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
     "topics": [
       "destructuring"
@@ -15278,7 +15278,7 @@ export const questions = [
       "标签自动消毒任意收到的代入",
       "反引号防浏览器解析 HTML",
       "标签内代入被解析器当纯文本",
-      "tag 函数可每动态值别处理后再决定如何纳入，如转义它"
+      "tag 函数可以分别处理每个动态值，再决定如何纳入它，例如转义它"
     ],
     "correctIndex": 3,
     "explanation": "因 tag 分别收代入，lit-html 之类库可在把不受信值插到标记之前转义或校验它。",
@@ -15293,7 +15293,7 @@ export const questions = [
     "type": "theoretical",
     "question": "模板字面量含无效转义（如孤立 unicode 转义）时怎样？",
     "options": [
-      "无标签中是 SyntaxError，标签模板代偿 raw 段收 undefined 而非失败",
+      "无标签模板中是 SyntaxError，而带标签模板对相应片段收到 undefined，而不是失败",
       "两例都默成问号",
       "只标签模板才错",
       "全字面量空字符串"
@@ -17040,7 +17040,7 @@ export const questions = [
   {
     "id": 950,
     "type": "theoretical",
-    "question": "你还无法复现 bug 报告后，通常最好的第一步调试是什么？",
+    "question": "在收到一个你还无法复现的 bug 报告后，通常最好的第一步调试是什么？",
     "options": [
       "从零重写整个模块",
       "同时添加多个推测性修复",
@@ -17231,7 +17231,7 @@ export const questions = [
     "question": "为什么加 console 输出会改变异步 bug 的时序到足以隐藏它？",
     "options": [
       "Console 输出会删除待定计时器",
-      "日志会强制所有 Promise 同步 resolves",
+      "日志会强制所有 Promise 同步完成",
       "日志本身耗时，可改变回调之间的竞态",
       "浏览器打开控制台时忽略计时器"
     ],
@@ -17318,7 +17318,7 @@ export const questions = [
       "回流只在 Web Worker 中发生",
       "重绘总会改变 DOM 结构",
       "它们是同一确切步骤的两个名字",
-      "回流重算布局几何；重绘重绘像素而未必重算布局"
+      "回流重算布局几何；重绘只重画像素而未必重算布局"
     ],
     "correctIndex": 3,
     "explanation": "布局计算盒子的几何；绘制绘制像素，可在几何不变时发生。",
@@ -17922,7 +17922,7 @@ export const questions = [
       "生产服务器无停机替换",
       "模块加热直到错误消失",
       "更新模块被替换进运行中的页面而不是整页重载，尽量保留状态",
-      "每次变更都重启浏览器整个"
+      "每次变更都重启整个浏览器"
     ],
     "correctIndex": 2,
     "explanation": "HMR 把变更模块换入存活页面，尽量保留运行时状态。",
@@ -18109,7 +18109,7 @@ export const questions = [
     "options": [
       "使测试能安全共享全局变量",
       "使失败指向坏掉的行为而非另一测试的残留状态",
-      "顺序无关意测无需 setup",
+      "顺序无关意味着测试永远不需要 setup",
       "它让套件可跳过断言"
     ],
     "correctIndex": 1,
@@ -18142,7 +18142,7 @@ export const questions = [
     "question": "间谍（spy/mock）让测试能对协作者验证什么？",
     "options": [
       "其源文件的确切字节",
-      "协作者哪都不 bug",
+      "协作者在任何地方都没有 bug",
       "开发者编写时的意图",
       "它如何被调用：参数、调用次数和时机"
     ],
