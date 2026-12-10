@@ -18654,7 +18654,7 @@ export const questions = [
       "0 none"
     ],
     "correctIndex": 2,
-    "explanation": "0 ложно, поэтому || проваливается к \"none\", но 0 не является nullish, поэтому ?? сохраняет 0. Печатаемая пара — поэтому \"none\" и 0.",
+    "explanation": "0 ложно, поэтому || проваливается к \"none\", но 0 не является nullish, поэтому ?? сохраняет 0. Поэтому печатаемая пара — \"none\" и 0.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
     "topics": [
       "variables",
@@ -19259,7 +19259,7 @@ export const questions = [
   {
     "id": 1077,
     "type": "practical",
-    "question": "Что будет залогировано, в порядке?\n\nfunction down(n) {\n  console.log(n);\n  if (n > 0) down(n - 1);\n}\ndown(3);",
+    "question": "Что будет выведено и в каком порядке?\n\nfunction down(n) {\n  console.log(n);\n  if (n > 0) down(n - 1);\n}\ndown(3);",
     "options": [
       "0, 1, 2, 3",
       "3, 2, 1",
@@ -19470,7 +19470,7 @@ export const questions = [
       "Бросает SyntaxError на устаревшем восьмеричном литерале",
       "Печатает 755",
       "Печатает 493",
-      "Печатает 755 в форме восьмерично-десятичной"
+      "Печатает 755 в восьмерично-десятичной форме"
     ],
     "correctIndex": 0,
     "explanation": "Восьмеричные литералы с ведущим нулём — это SyntaxError в строгом режиме, поэтому скрипт не разбирается. Современная явная форма 0o755 напечатала бы 493.",
@@ -19552,13 +19552,13 @@ export const questions = [
     "type": "practical",
     "question": "Что произойдёт?\n\n\"use strict\";\nNaN = 5;\nconsole.log(NaN);",
     "options": [
-      "Бросает TypeError, потому что NaN — непишущее глобальное свойство, а строгое присваивание громко проваливается",
+      "Бросает TypeError, потому что NaN — глобальное свойство, доступное только для чтения, а строгое присваивание в этом случае явно бросает ошибку",
       "Печатает 5",
       "Печатает NaN",
       "Печатает \"NaN\" как строку"
     ],
     "correctIndex": 0,
-    "explanation": "NaN — непишущее, неконфигурируемое глобальное свойство. Нестрогое присваивание молча ничего не делает, но строгий режим бросает TypeError.",
+    "explanation": "NaN — глобальное свойство, недоступное для записи и непереопределяемое. Нестрогое присваивание молча ничего не делает, но строгий режим бросает TypeError.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Strict_mode",
     "topics": [
       "strict-mode"
@@ -19626,7 +19626,7 @@ export const questions = [
       "Бросает TypeError, потому что свойство доступно только для чтения в строгом режиме"
     ],
     "correctIndex": 3,
-    "explanation": "Object.freeze делает свойства непишущими. Присваивание одному из них в строгом режиме бросает TypeError, а не молча проваливается, как в нестрогом режиме.",
+    "explanation": "Object.freeze делает свойства доступными только для чтения. Присваивание одному из них в строгом режиме бросает TypeError, а не молча проваливается, как в нестрогом режиме.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Strict_mode",
     "topics": [
       "strict-mode"
@@ -19661,7 +19661,7 @@ export const questions = [
       "NaN"
     ],
     "correctIndex": 0,
-    "explanation": "Стрелочная функция лексически захватывает this из make(), где this — counter. Отцепление и поздний вызов всё ещё читают counter.n, печатая 8 даже в строгом режиме.",
+    "explanation": "Стрелочная функция лексически захватывает this из make(), где this — counter. Отсоединение функции от объекта и её поздний вызов всё равно читают counter.n, печатая 8 даже в строгом режиме.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Operators/this",
     "topics": [
       "strict-mode",
@@ -19734,7 +19734,7 @@ export const questions = [
       "ничего"
     ],
     "correctIndex": 2,
-    "explanation": "В производном классе this нельзя использовать до возврата super(). Предварительное касание this.y бросает ReferenceError.",
+    "explanation": "В производном классе this нельзя использовать до возврата super(). Обращение к this.y до вызова super() бросает ReferenceError.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Classes/extends",
     "topics": [
       "inheritance",
@@ -19806,7 +19806,7 @@ export const questions = [
       "undefined"
     ],
     "correctIndex": 2,
-    "explanation": "Методы классов живут нечислимо на A.prototype, а this.x — перечислимое собственное свойство, поэтому Object.keys — просто \"x\".",
+    "explanation": "Методы классов живут на A.prototype как неперечисляемые свойства, а this.x — перечисляемое собственное свойство, поэтому Object.keys — просто \"x\".",
     "mdnUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes",
     "topics": [
       "classes",
@@ -19841,7 +19841,7 @@ export const questions = [
       "undefined|visible"
     ],
     "correctIndex": 0,
-    "explanation": "Нечислимое свойство всё ещё читается как o.hidden, но Object.keys перечисляет только числимые собственные ключи.",
+    "explanation": "Неперечисляемое свойство всё ещё читается как o.hidden, но Object.keys перечисляет только перечисляемые собственные ключи.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
     "topics": [
       "property-descriptors"
@@ -19858,7 +19858,7 @@ export const questions = [
       "SyntaxError, затем 5"
     ],
     "correctIndex": 1,
-    "explanation": "Не-конфигурируемое, непишущее свойство данных нельзя переопределить новым значением, поэтому defineProperty бросает TypeError и x остаётся 5.",
+    "explanation": "Неконфигурируемое свойство данных, доступное только для чтения, нельзя переопределить новым значением, поэтому defineProperty бросает TypeError и x остаётся 5.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
     "topics": [
       "property-descriptors"
@@ -20038,7 +20038,7 @@ export const questions = [
       "object|false|false"
     ],
     "correctIndex": 0,
-    "explanation": "Getter класса — это accessor-дескриптор на прототипе: get — функция, а члены классов нечислимы, но конфигурируемы.",
+    "explanation": "Getter класса — это accessor-дескриптор на прототипе: get — функция, а члены классов неперечисляемы, но конфигурируемы.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor",
     "topics": [
       "getters-setters",
@@ -20057,7 +20057,7 @@ export const questions = [
       "1|2|3|c"
     ],
     "correctIndex": 1,
-    "explanation": "Все три значения читаемы, но b нечислим, поэтому Object.keys перечисляет только a и c.",
+    "explanation": "Все три значения читаемы, но b неперечисляем, поэтому Object.keys перечисляет только a и c.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperties",
     "topics": [
       "property-descriptors"
@@ -20163,7 +20163,7 @@ export const questions = [
       "function|false|true"
     ],
     "correctIndex": 0,
-    "explanation": "Литеральный getter создаёт числимый, конфигурируемый accessor-дескриптор, у которого set равен undefined.",
+    "explanation": "Литеральный getter создаёт перечисляемый, конфигурируемый accessor-дескриптор, у которого set равен undefined.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor",
     "topics": [
       "property-descriptors",
@@ -20270,7 +20270,7 @@ export const questions = [
       "undefined|true|true|true"
     ],
     "correctIndex": 0,
-    "explanation": "Обычное литеральное свойство writable, enumerable и configurable — противоположные умолчания defineProperty с опущенными атрибутами.",
+    "explanation": "У обычного литерального свойства атрибуты writable, enumerable и configurable истинны — это противоположность умолчаниям defineProperty при опущенных атрибутах.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor",
     "topics": [
       "property-descriptors"
@@ -20455,7 +20455,7 @@ export const questions = [
     "question": "Каков порядок вывода?\n\n// lib.js\nexport const value = 7;\n// main.js\nconsole.log(\"sync\");\nimport(\"./lib.js\").then((m) => console.log(m.value));",
     "options": [
       "7, затем sync",
-      "ничего; динамический импорт только синтаксический",
+      "ничего; динамический импорт — лишь синтаксис",
       "sync, затем undefined",
       "sync, затем 7"
     ],
@@ -20472,7 +20472,7 @@ export const questions = [
     "question": "Что выведет этот код?\n\n// lib.js\nexport const data = await Promise.resolve(42);\n// main.js\nimport { data } from \"./lib.js\";\nconsole.log(data);",
     "options": [
       "undefined",
-      "a Promise object",
+      "объект Promise",
       "42",
       "SyntaxError"
     ],
@@ -20524,7 +20524,7 @@ export const questions = [
     "options": [
       "Печатает before, затем undefined",
       "Печатает before, затем after undefined",
-      "Ничего не печатает; linking завершается SyntaxError об отсутствующем экспорте",
+      "Ничего не печатает; связывание модулей падает с SyntaxError из-за отсутствующего экспорта",
       "Печатает before, затем after 1"
     ],
     "correctIndex": 2,
@@ -20596,7 +20596,7 @@ export const questions = [
       "30"
     ],
     "correctIndex": 3,
-    "explanation": "for...of вызывает метод Symbol.iterator для получения итератора, затем repeatedly вызывает next() до done:true. Он даёт 10, затем 20, поэтому sum равен 30.",
+    "explanation": "for...of вызывает метод Symbol.iterator для получения итератора, затем многократно вызывает next() до done:true. Он даёт 10, затем 20, поэтому sum равен 30.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator",
     "topics": [
       "iterators"
@@ -20664,7 +20664,7 @@ export const questions = [
       "TypeError: Map is not iterable"
     ],
     "correctIndex": 1,
-    "explanation": "Map итерируем по массивам записей [key, value]. Spread одноэлементного Map даёт [[\"a\", 1]], что именно так и stringify-ется.",
+    "explanation": "Map итерируем по массивам записей [key, value]. Spread одноэлементного Map даёт [[\"a\", 1]], что именно так и сериализуется в строку.",
     "mdnUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/@@iterator",
     "topics": [
       "iterators"
@@ -20677,7 +20677,7 @@ export const questions = [
     "options": [
       "a",
       "1",
-      "no output",
+      "нет вывода",
       "TypeError"
     ],
     "correctIndex": 3,
@@ -20763,7 +20763,7 @@ export const questions = [
       "12 (сначала), затем ничего",
       "12 12",
       "undefined undefined",
-      "TypeError on second spread"
+      "TypeError при втором spread"
     ],
     "correctIndex": 1,
     "explanation": "Symbol.iterator вызывается заново при каждой итерации и возвращает новый итератор, позиционированный на индексе 0. Поэтому оба spread дают \"12\".",
@@ -20834,7 +20834,7 @@ export const questions = [
       "TypeError: generators are not iterable"
     ],
     "correctIndex": 0,
-    "explanation": "Вызов генераторной функции возвращает объект генератора, который сам итерируем. Spread потребляет yields 1, 2 и 3 по порядку.",
+    "explanation": "Вызов генераторной функции возвращает объект генератора, который сам итерируем. Spread потребляет его выдачи 1, 2 и 3 по порядку.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Statements/function*",
     "topics": [
       "generators",
@@ -20869,7 +20869,7 @@ export const questions = [
       "42"
     ],
     "correctIndex": 3,
-    "explanation": "Аргумент, переданный next(), становится результатом приостановленного выражения yield. Здесь 41 присваивается x, генератор возобновляется и yields x + 1, то есть 42.",
+    "explanation": "Аргумент, переданный next(), становится результатом приостановленного выражения yield. Здесь 41 присваивается x, генератор возобновляется и выдаёт x + 1, то есть 42.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Generator/next",
     "topics": [
       "generators"
@@ -20903,7 +20903,7 @@ export const questions = [
       "TypeError"
     ],
     "correctIndex": 0,
-    "explanation": "yield* делегирует внутреннему итерируемому объекту, пересылая каждое его значение (1, 2) до того, как внешний генератор yields 3. Поэтому spread равен 1,2,3.",
+    "explanation": "yield* делегирует внутреннему итерируемому объекту, пересылая каждое его значение (1, 2) до того, как внешний генератор выдаст 3. Поэтому spread равен 1,2,3.",
     "mdnUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/yield",
     "topics": [
       "generators",
@@ -20939,7 +20939,7 @@ export const questions = [
       "программа падает с boom"
     ],
     "correctIndex": 1,
-    "explanation": "Вызов throw() на приостановленном генераторе поднимает ошибку в точке yield внутри него. Внутренний catch её обрабатывает и yields \"caught boom\".",
+    "explanation": "Вызов throw() на приостановленном генераторе поднимает ошибку в точке yield внутри него. Внутренний catch её обрабатывает и выдаёт \"caught boom\".",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Generator/throw",
     "topics": [
       "generators"
@@ -21008,7 +21008,7 @@ export const questions = [
       "42"
     ],
     "correctIndex": 3,
-    "explanation": "Первый next() запускает генератор и приостанавливает его на голом yield. Значение, отправленное вторым next(21), становится v, поэтому генератор затем yields v * 2, то есть 42.",
+    "explanation": "Первый next() запускает генератор и приостанавливает его на голом yield. Значение, отправленное вторым next(21), становится v, поэтому генератор затем выдаёт v * 2, то есть 42.",
     "mdnUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/yield",
     "topics": [
       "generators"
@@ -21095,7 +21095,7 @@ export const questions = [
       "1,2,3"
     ],
     "correctIndex": 3,
-    "explanation": "Модуль экспортирует генераторную функцию range; импорт даёт ту же функцию. Spread range(3) исчерпывает его yields 1, 2 и 3.",
+    "explanation": "Модуль экспортирует генераторную функцию range; импорт даёт ту же функцию. Spread range(3) исчерпывает его выдачи 1, 2 и 3.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Statements/export",
     "topics": [
       "modules",
@@ -21113,7 +21113,7 @@ export const questions = [
       "10 100 11"
     ],
     "correctIndex": 3,
-    "explanation": "Каждый вызов импортированной генераторной функции создаёт независимый генератор со своей привязкой start. a yields 10, затем 11; b yields 100, вперемешку в порядке вызовов next().",
+    "explanation": "Каждый вызов импортированной генераторной функции создаёт независимый генератор со своей привязкой start. a выдаёт 10, затем 11; b выдаёт 100, вперемешку в порядке вызовов next().",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Statements/function*",
     "topics": [
       "modules",
@@ -21125,7 +21125,7 @@ export const questions = [
     "type": "practical",
     "question": "Что выведет этот код?\n\n// lib.js\nexport function* make() { yield \"x\"; yield \"y\"; }\n// barrel.js\nexport { make } from \"./lib.js\";\n// main.js\nimport { make } from \"./barrel.js\";\nconsole.log([...make()].join(\",\"));",
     "options": [
-      "xy as one string from a single yield",
+      "xy одной строкой из одной выдачи",
       "x,y",
       "undefined,undefined",
       "TypeError: cannot re-export a generator"
@@ -21167,7 +21167,7 @@ export const questions = [
       "6-5"
     ],
     "correctIndex": 0,
-    "explanation": "Импорт пространства имён открывает экспортированную генераторную функцию как lib.gen. Её вызов создаёт генератор, чьи yields 5 и 6 spread-ятся в массив.",
+    "explanation": "Импорт пространства имён открывает экспортированную генераторную функцию как lib.gen. Её вызов создаёт генератор, чьи выдачи 5 и 6 разворачиваются в массив.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Statements/import",
     "topics": [
       "modules",
@@ -21186,7 +21186,7 @@ export const questions = [
       "0,1,1,2,3"
     ],
     "correctIndex": 3,
-    "explanation": "Каждая итерация yields текущее a, затем продвигает пару. Пять yields дают 0, 1, 1, 2 и 3 до того, как ограниченный цикл завершит генератор.",
+    "explanation": "Каждая итерация выдаёт текущее a, затем продвигает пару. Пять выдач дают 0, 1, 1, 2 и 3 до того, как ограниченный цикл завершит генератор.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Statements/function*",
     "topics": [
       "generators"
@@ -21238,7 +21238,7 @@ export const questions = [
       "TypeError"
     ],
     "correctIndex": 2,
-    "explanation": "yield* пересылает внутренние значения, а его результат — возвращаемое значение внутреннего генератора. inner yields 1 и возвращает 99, поэтому outer yields 1, затем 99.",
+    "explanation": "yield* пересылает внутренние значения, а его результат — возвращаемое значение внутреннего генератора. inner выдаёт 1 и возвращает 99, поэтому outer выдаёт 1, затем 99.",
     "mdnUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/yield",
     "topics": [
       "generators"
@@ -21474,7 +21474,7 @@ export const questions = [
       "1, 4, 2, 3 9"
     ],
     "correctIndex": 1,
-    "explanation": "Исполнитель промиса выполняется синхронно во время выражения await, логируя \"2\". Ожидание уже разрешённого промиса всё равно приостанавливает f, поэтому вызывающий логирует \"4\" до того, как f возобновится как микротаска и залоггирует \"3 9\".",
+    "explanation": "Исполнитель промиса выполняется синхронно во время выражения await, логируя \"2\". Ожидание уже разрешённого промиса всё равно приостанавливает f, поэтому вызывающий логирует \"4\" до того, как f возобновится как микротаска и выведет в лог \"3 9\".",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Statements/async_function",
     "topics": [
       "async-await",
@@ -22516,7 +22516,7 @@ export const questions = [
       "Строка объекта промиса"
     ],
     "correctIndex": 2,
-    "explanation": "for await...of ожидает каждый похожй на fetch промис в порядке массива, строя \"ab\" из разрешённых значений.",
+    "explanation": "for await...of ожидает каждый похожий на fetch промис в порядке массива, строя \"ab\" из разрешённых значений.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Statements/for-await...of",
     "topics": [
       "async-iteration",
@@ -22751,7 +22751,7 @@ export const questions = [
       "1 55357"
     ],
     "correctIndex": 2,
-    "explanation": "Строки — последовательности 16-битных кодовых единиц, поэтому этот астральный символ занимает суррогатную пару, и length равна 2. codePointAt(0) декодирует пару в полный кодовый пункт 128512, тогда как charCodeAt(0) вернул бы только первую кодовую единицу, 55357.",
+    "explanation": "Строки — последовательности 16-битных кодовых единиц, поэтому этот астральный символ занимает суррогатную пару, и length равна 2. codePointAt(0) декодирует пару в полную кодовую точку 128512, тогда как charCodeAt(0) вернул бы только первую кодовую единицу, 55357.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/String/codePointAt",
     "topics": [
       "strings",
@@ -22787,7 +22787,7 @@ export const questions = [
       "1 2"
     ],
     "correctIndex": 2,
-    "explanation": "Буквал — это 'e', за которым следует combining acute accent (маркировка ударения), две кодовые единицы. Нормализзация NFC соединяет их в один кодовый пункт 'é', поэтому нормированная длина равна 1.",
+    "explanation": "Литерал — это 'e', за которым следует комбинирующий знак ударения (acute accent), две кодовые единицы. Нормализация NFC соединяет их в одну кодовую точку 'é', поэтому нормализованная длина равна 1.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/String/normalize",
     "topics": [
       "strings",
@@ -23230,7 +23230,7 @@ export const questions = [
       "{}"
     ],
     "correctIndex": 1,
-    "explanation": "Распространение объектов null и undefined не вносит свойств вместо выбрасывания, оставляя только ready.",
+    "explanation": "Spread null и undefined не добавляет свойств вместо того, чтобы бросить исключение, поэтому остаётся только ready.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
     "topics": [
       "spread-rest"
@@ -24522,7 +24522,7 @@ export const questions = [
       "Выводится NaN"
     ],
     "correctIndex": 1,
-    "explanation": "BigInt() отклоняет нецелые числа RangeError, потому что у значений BigInt нет дробной части.",
+    "explanation": "BigInt() отклоняет нецелые числа с RangeError, потому что у значений BigInt нет дробной части.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
     "topics": [
       "bigint",
@@ -25638,7 +25638,7 @@ export const questions = [
   {
     "id": 1439,
     "type": "practical",
-    "question": "Origin страницы: https://evil.example. Она fetches https://api.example/data с credentials \"include\". Ответ отправляет Access-Control-Allow-Origin: * и Access-Control-Allow-Credentials: true. fetch(...).then(() => console.log(\"ok\")).catch(() => console.log(\"blocked\")) выводит что?",
+    "question": "Origin страницы: https://evil.example. Она запрашивает https://api.example/data с credentials \"include\". Ответ отправляет Access-Control-Allow-Origin: * и Access-Control-Allow-Credentials: true. fetch(...).then(() => console.log(\"ok\")).catch(() => console.log(\"blocked\")) что выведет?",
     "options": [
       "ok",
       "blocked",
@@ -26713,7 +26713,7 @@ export const questions = [
       "Ничего не выводится"
     ],
     "correctIndex": 2,
-    "explanation": "Примитивные ключи WeakMap отклоняются TypeError.",
+    "explanation": "Примитивные ключи WeakMap отклоняются с TypeError.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/WeakMap",
     "topics": [
       "memory-management"
@@ -26900,7 +26900,7 @@ export const questions = [
       "null"
     ],
     "correctIndex": 1,
-    "explanation": "Объект всё ещё сильно ссылается target, поэтому deref возвращает его, и идентичность выполняется.",
+    "explanation": "target всё ещё держит сильную ссылку на объект, поэтому deref возвращает его, и проверка идентичности проходит.",
     "mdnUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakRef",
     "topics": [
       "memory-management"
@@ -27013,7 +27013,7 @@ export const questions = [
     "type": "practical",
     "question": "Модуль, помеченный без побочных эффектов, имеет верхнеуровневый `console.log('setup')` и неиспользуемый экспорт. Бандлер отбрасывает весь модуль. Что выводится из этого модуля?",
     "options": [
-      "Nothing",
+      "Ничего",
       "setup",
       "unused",
       "setup, затем unused"
@@ -27498,7 +27498,7 @@ export const questions = [
       "Выбрасывает, потому что стаб немедленно возвращает строку"
     ],
     "correctIndex": 0,
-    "explanation": "Ожидаемый стаб разрешается в 'Ada', совпадая с ожиданием.",
+    "explanation": "Стаб после await разрешается в 'Ada', что совпадает с ожидаемым значением.",
     "mdnUrl": "https://developer.mozilla.org/ru/docs/Learn_web_development/Extensions/Testing/Introduction",
     "topics": [
       "testing"
