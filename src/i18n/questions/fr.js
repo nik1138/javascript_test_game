@@ -10342,7 +10342,7 @@ export const questions = [
   {
     "id": 570,
     "type": "theoretical",
-    "question": "Une seule espace saisie dans un champ de formulaire est truthy, pourtant Number(\" \") vaut 0. Qu'explique la différence ?",
+    "question": "Une seule espace saisie dans un champ de formulaire est truthy, pourtant Number(\" \") vaut 0. Qu'est-ce qui explique cette différence ?",
     "options": [
       "Les deux devraient être falsy par cohérence",
       "ToBoolean vérifie seulement si la chaîne est vide, tandis que Number supprime les espaces et analyse un reste vide comme 0",
@@ -11657,7 +11657,7 @@ export const questions = [
     "options": [
       "Les setters rendent les propriétés énumérables automatiquement",
       "Les setters s'exécutent avant le constructeur, contrairement aux champs",
-      "Un setter est un point d'étranglement unique qui peut valider, normaliser ou dériver l'état avant que quoi que ce soit ne soit stocké",
+      "Un setter est un point de passage unique qui peut valider, normaliser ou dériver l'état avant tout stockage",
       "Un setter empêche la propriété d'être lue"
     ],
     "correctIndex": 2,
@@ -12162,7 +12162,7 @@ export const questions = [
     "type": "theoretical",
     "question": "Que retourne une fonction async si elle se termine sans valeur de retour explicite ?",
     "options": [
-      "Une promesse qui se remplit avec undefined",
+      "Une promesse qui s'accomplit avec undefined",
       "undefined directement, et non une promesse",
       "Un tableau vide qui agit comme une promesse",
       "Ce que retourne la fonction englobante la plus proche"
@@ -13569,7 +13569,7 @@ export const questions = [
       "Cela lève une RangeError sauf si length est d'abord relevée"
     ],
     "correctIndex": 2,
-    "explanation": "Les tableaux mettent à jour length automatiquement : affecter a[5] fixe length à 6 et crée un tableau creux avec des trous aux index 2 à 4. Length n'est pas une capacité fixe mais suit un au-delà du plus haut index présent.",
+    "explanation": "Les tableaux mettent à jour length automatiquement : affecter a[5] fixe length à 6 et crée un tableau creux avec des trous aux index 2 à 4. Length n'est pas une capacité fixe : elle vaut un de plus que l'index le plus élevé présent.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/length",
     "topics": [
       "arrays",
@@ -14143,7 +14143,7 @@ export const questions = [
       "Il compte les correspondances et lève une erreur après 5",
       "Il commence la recherche à l'index 5",
       "Position est ignoré pour endsWith",
-      "endsWith recherche vers l'arrière à partir de position : la chaîne est traitée comme tronquée aux premiers position unités de code, puis vérifiée pour le suffixe s'y terminant"
+      "endsWith recherche vers l'arrière à partir de position : la chaîne est traitée comme tronquée aux `position` premières unités de code, puis vérifiée pour le suffixe s'y terminant"
     ],
     "correctIndex": 3,
     "explanation": "endsWith(search, position) traite position comme l'index de fin d'une sous-chaîne hypothétique s.slice(0, position) et teste si elle se termine par search. Il ne commence pas la recherche à cet index.",
@@ -14859,7 +14859,7 @@ export const questions = [
       "Toute valeur dont le type n'est pas number"
     ],
     "correctIndex": 1,
-    "explanation": "La coalescence nullish ne teste que la nullité ; les valeurs falsy mais définies comme 0, '' , false et NaN sont conservées telles quelles.",
+    "explanation": "La coalescence nullish ne teste que le caractère nullish (null ou undefined) ; les valeurs falsy mais définies comme 0, '' , false et NaN sont conservées telles quelles.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
     "topics": [
       "nullish-coalescing"
@@ -15724,10 +15724,10 @@ export const questions = [
   {
     "id": 876,
     "type": "theoretical",
-    "question": "Les littéraux de gabarit conservent-ils les retours à la ligne et les tabulations écrits littéralement à l'intérieur ?",
+    "question": "Les littéraux de gabarit conservent-ils les retours chariot et les tabulations écrits littéralement à l'intérieur ?",
     "options": [
       "Tous les caractères littéraux, y compris les sauts de ligne, les retours chariot et les tabulations, sont conservés (les terminateurs de ligne étant normalisés en LF)",
-      "Les tabulations sont conservées mais les retours chariot sont normalisés et supprimés",
+      "Les tabulations sont conservées mais les retours chariot sont normalisés (en LF)",
       "Les espaces sont rognés au début de chaque ligne",
       "Seuls les espaces sont conservés ; les autres espaces sont réduits"
     ],
@@ -17639,7 +17639,7 @@ export const questions = [
   {
     "id": 985,
     "type": "theoretical",
-    "question": "Comment un écouteur d'événement oublié peut-il fuir de la mémoire dans une application monopage durable ?",
+    "question": "Comment un écouteur d'événement oublié peut-il provoquer une fuite de mémoire dans une application monopage de longue durée ?",
     "options": [
       "Les écouteurs sont toujours retirés lorsqu'une vue change",
       "Un écouteur ne peut jamais retenir quoi que ce soit",
@@ -17717,7 +17717,7 @@ export const questions = [
       "Il rend les métadonnées énumérables pour le débogage"
     ],
     "correctIndex": 2,
-    "explanation": "La sémantique d'éphéméride laisse les valeurs WeakMap mourir avec leurs clés, évitant les fuites de métadonnées.",
+    "explanation": "La sémantique des éphémérons (paires clé-valeur faibles) laisse les valeurs WeakMap disparaître avec leurs clés, évitant les fuites de métadonnées.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/WeakMap",
     "topics": [
       "memory-management"
@@ -17899,7 +17899,7 @@ export const questions = [
   {
     "id": 1000,
     "type": "theoretical",
-    "question": "Qu'aide un rapport d'analyseur de bundle à décider à une équipe ?",
+    "question": "En quoi un rapport d'analyseur de bundle aide-t-il une équipe à décider ?",
     "options": [
       "Quelle police le système d'exploitation doit utiliser",
       "Quelles dépendances et quels morceaux contribuent le plus à la taille de téléchargement",
