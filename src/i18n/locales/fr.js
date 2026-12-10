@@ -12,6 +12,7 @@ export const fr = {
   themeDark: '🌙 Sombre',
   languageLabel: 'Langue',
   moreGames: 'Plus de jeux',
+  githubRepo: 'Voir le dépôt du projet sur GitHub',
 
   menuButton: 'Menu',
   menuTitle: 'Menu du jeu',
