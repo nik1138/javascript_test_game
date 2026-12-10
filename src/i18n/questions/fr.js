@@ -19301,7 +19301,7 @@ export const questions = [
       "3"
     ],
     "correctIndex": 0,
-    "explanation": "Chaque appel prépose un \"*\" et récursivement jusqu'à ce que n atteigne 0, donnant \"*\" + \"*\" + \"*\" + \"\" = \"***\".",
+    "explanation": "Chaque appel prépose un \"*\" et récurse jusqu'à ce que n atteigne 0, donnant \"*\" + \"*\" + \"*\" + \"\" = \"***\".",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Glossary/Recursion",
     "topics": [
       "recursion"
@@ -19946,7 +19946,7 @@ export const questions = [
       "undefined"
     ],
     "correctIndex": 1,
-    "explanation": "Le getter area hérité utilise this.w, qui se répartit vers le getter Sq redéfini (10), donc area vaut 10 * 3 = 30.",
+    "explanation": "Le getter area hérité utilise this.w, qui est résolu par le getter Sq redéfini (10), donc area vaut 10 * 3 = 30.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Classes/extends",
     "topics": [
       "inheritance",
@@ -20766,7 +20766,7 @@ export const questions = [
       "TypeError à la seconde décomposition"
     ],
     "correctIndex": 1,
-    "explanation": "Symbol.iterator est appelé à neuf pour chaque itération et renvoie un nouvel itérateur positionné à l'indice 0. Les deux propagations produisent donc \"12\".",
+    "explanation": "Symbol.iterator est appelé de nouveau pour chaque itération et renvoie un nouvel itérateur positionné à l'indice 0. Les deux propagations produisent donc \"12\".",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator",
     "topics": [
       "iterators"
@@ -22769,7 +22769,7 @@ export const questions = [
       "true true true"
     ],
     "correctIndex": 0,
-    "explanation": "Le deuxième argument de startsWith est la position de départ de la recherche, donc 'cd' à l'index 2 correspond. Le deuxième argument de endsWith est l'index final de la chaîne à considérer : considérer uniquement les 4 premiers caractères 'abcd' se termine par 'cd', mais considérer uniquement 'ab' non.",
+    "explanation": "Le deuxième argument de startsWith est la position de départ de la recherche, donc 'cd' à l'index 2 correspond. Le deuxième argument de endsWith est l'index final de la chaîne à considérer : considérer uniquement les 4 premiers caractères 'abcd' se termine par 'cd', mais pas si l'on ne considère que 'ab'.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith",
     "topics": [
       "strings",
@@ -23697,7 +23697,7 @@ export const questions = [
       "{\"tailItems\":[9,10,11]}"
     ],
     "correctIndex": 0,
-    "explanation": "headItem lie le premier élément et le reste tableau collecte les éléments restants dans un nouveau tableau.",
+    "explanation": "headItem lie le premier élément et le paramètre rest collecte les éléments restants dans un nouveau tableau.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Destructuring",
     "topics": [
       "destructuring",
@@ -23715,7 +23715,7 @@ export const questions = [
       "[\"Ana\",true]"
     ],
     "correctIndex": 1,
-    "explanation": "id est extrait par nom, et le reste objet collecte les propriétés propres énumérables restantes dans un nouvel objet.",
+    "explanation": "id est extrait par nom, et le reste de l'objet collecte les propriétés propres énumérables restantes dans un nouvel objet.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Destructuring",
     "topics": [
       "destructuring",
@@ -23751,7 +23751,7 @@ export const questions = [
       "pen=blue"
     ],
     "correctIndex": 3,
-    "explanation": "label est déstructuré depuis l'argument et le reste objet rassemble color et size dans meta, donc meta.color vaut 'blue'.",
+    "explanation": "label est déstructuré depuis l'argument et le reste de l'objet rassemble color et size dans meta, donc meta.color vaut 'blue'.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Destructuring",
     "topics": [
       "destructuring",
@@ -23769,7 +23769,7 @@ export const questions = [
       "{\"sourceList\":[1],\"listTail\":[2,3,99]}"
     ],
     "correctIndex": 0,
-    "explanation": "Le reste tableau crée un nouveau tableau, donc pousser 99 sur listTail ne modifie pas sourceList.",
+    "explanation": "Le reste du tableau crée un nouveau tableau, donc pousser 99 sur listTail ne modifie pas sourceList.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Destructuring",
     "topics": [
       "destructuring",
@@ -23787,7 +23787,7 @@ export const questions = [
       "TypeError"
     ],
     "correctIndex": 1,
-    "explanation": "Le reste objet est une copie superficielle : restObject.nested est le même objet que originalNested.nested, donc la mutation se voit à travers.",
+    "explanation": "Le reste de l'objet est une copie superficielle : restObject.nested est le même objet que originalNested.nested, donc la mutation se voit à travers.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Destructuring",
     "topics": [
       "destructuring",
@@ -23841,7 +23841,7 @@ export const questions = [
       "2"
     ],
     "correctIndex": 3,
-    "explanation": "Les modèles littéraux conservent les sauts de ligne littéraux à l'intérieur des backticks. La chaîne contient un saut de ligne, donc la division sur '\\n' donne 2 morceaux.",
+    "explanation": "Les modèles littéraux conservent les sauts de ligne littéraux à l'intérieur des backticks. La chaîne contient un saut de ligne, donc le découpage sur '\\n' donne 2 morceaux.",
     "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Template_literals",
     "topics": [
       "template-literals",
