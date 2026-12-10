@@ -1542,12 +1542,69 @@ dialog.game-menu .menu-actions {
   }
 
   .card {
-    padding: 16px 12px;
+    padding: 14px 12px;
     box-shadow: 3px 3px 0 var(--shadow);
   }
 
   .lead {
     font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Compact, even spacing on phones: same style, tighter rhythm. */
+  .mode-picker,
+  .topic-picker,
+  .game-mode-picker {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+  }
+
+  .mode-picker {
+    gap: 6px;
+  }
+
+  select {
+    min-height: 48px;
+    padding: 10px 34px 10px 12px;
+  }
+
+  .topic-picker-summary {
+    min-height: 44px;
+  }
+
+  .game-mode-option {
+    padding: 10px;
+  }
+
+  .rules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .rule {
+    padding: 8px 10px;
+    gap: 0 8px;
+  }
+
+  .rule-icon {
+    font-size: 1.1rem;
+  }
+
+  .rule-value {
+    font-size: 1rem;
+  }
+
+  .topic-option {
+    padding: 8px 10px;
+  }
+
+  .answers {
+    gap: 8px;
+  }
+
+  .menu-actions {
+    margin-top: 12px;
   }
 
   .hud-item {
@@ -1561,12 +1618,13 @@ dialog.game-menu .menu-actions {
   .answer-button {
     min-height: 56px;
     gap: 8px;
-    padding: 9px 10px;
+    padding: 10px 12px;
   }
 
   .primary-button,
   .secondary-button {
-    padding: 10px 12px;
+    min-height: 52px;
+    padding: 12px 14px;
     font-size: 0.86rem;
   }
 
@@ -1642,7 +1700,6 @@ dialog.game-menu .menu-actions {
     padding-inline: 7px;
   }
 
-  .rules,
   .stats {
     grid-template-columns: 1fr;
   }
