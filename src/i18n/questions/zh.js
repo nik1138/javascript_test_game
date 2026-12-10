@@ -18727,7 +18727,7 @@ export const questions = [
       "other empty-case"
     ],
     "correctIndex": 2,
-    "explanation": "字符串 \"0\" 非空因此为真，而 \"\" 为假。取走两分支是 \"zero-string\" 和 \"empty-case\"。",
+    "explanation": "字符串 \"0\" 非空因此为真，而 \"\" 为假。实际走的两分支是 \"zero-string\" 和 \"empty-case\"。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Truthy",
     "topics": [
       "truthiness",
@@ -18942,10 +18942,10 @@ export const questions = [
     "type": "practical",
     "question": "以下代码打印什么？\n\nfunction f() {\n  console.log(count);\n  var count = 7;\n  console.log(count);\n}\nf();",
     "options": [
-      "undefined\\n7",
-      "7\\n7",
+      "undefined\n7",
+      "7\n7",
       "ReferenceError",
-      "7\\nundefined"
+      "7\nundefined"
     ],
     "correctIndex": 0,
     "explanation": "var 绑定在函数入口创建并初始化为 undefined，赋值 7 在其单独行发生。因此首读打印 undefined，第二次打印 7。",
@@ -18978,10 +18978,10 @@ export const questions = [
     "type": "practical",
     "question": "以下代码打印什么？\n\nfunction f() {\n  let x = 10;\n  if (true) {\n    let x = 20;\n    console.log(x);\n  }\n  console.log(x);\n}\nf();",
     "options": [
-      "10\\n20",
-      "20\\n20",
-      "20\\n10",
-      "10\\n10"
+      "10\n20",
+      "20\n20",
+      "20\n10",
+      "10\n10"
     ],
     "correctIndex": 2,
     "explanation": "内层 let x 是独立块作用域绑定，在块内遮蔽外层 x。块后外层 let x 仍为 10。",
@@ -19002,7 +19002,7 @@ export const questions = [
       "TypeError"
     ],
     "correctIndex": 2,
-    "explanation": "函数声明在外层作用域实例化时初始化，在任何语句运行之前。因此理解可在其文本行上方被调用。",
+    "explanation": "函数声明在外层作用域实例化时初始化，在任何语句运行之前。因此 `helper` 可在其文本行上方被调用。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function",
     "topics": [
       "hoisting",
@@ -19050,10 +19050,10 @@ export const questions = [
     "type": "practical",
     "question": "以下代码打印什么？\n\nlet label = 'outer';\nfunction f() {\n  try {\n    console.log(label);\n    let label = 'inner';\n  } catch (e) {\n    console.log(e.name);\n  }\n}\nf();\nconsole.log(label);",
     "options": [
-      "inner\\ninner",
-      "ReferenceError\\nouter",
-      "outer\\nouter",
-      "undefined\\nouter"
+      "inner\ninner",
+      "ReferenceError\nouter",
+      "outer\nouter",
+      "undefined\nouter"
     ],
     "correctIndex": 1,
     "explanation": "函数自身的 let label 对整个函数作用域遮蔽外层 label，包括声明上方的读取。那次读取撞上暂时性死区，而外层 label 事后不变。",
@@ -19086,10 +19086,10 @@ export const questions = [
     "type": "practical",
     "question": "以下代码打印什么？\n\nfunction outer() {\n  const get = () => x;\n  try { get(); } catch (e) { console.log(e.name); }\n  let x = 9;\n  console.log(get());\n}\nouter();",
     "options": [
-      "ReferenceError\\n9",
-      "undefined\\n9",
-      "9\\n9",
-      "ReferenceError\\nundefined"
+      "ReferenceError\n9",
+      "undefined\n9",
+      "9\n9",
+      "ReferenceError\nundefined"
     ],
     "correctIndex": 0,
     "explanation": "创建闭包不触碰 x，但声明执行前调用它会读取未初始化绑定并抛错。声明执行后同一闭包返回 9。",
@@ -19403,7 +19403,7 @@ export const questions = [
       "打印 undefined"
     ],
     "correctIndex": 2,
-    "explanation": "严格模式下 arguments.callee 被毒化：读取它抛出 TypeError。\"use strict\" 下 via arguments.callee 的匿名函数递归技巧不可用。",
+    "explanation": "严格模式下 arguments.callee 被毒化：读取它抛出 TypeError。\"use strict\" 下，通过 arguments.callee 实现匿名函数递归的技巧不可用。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Strict_mode",
     "topics": [
       "recursion",
@@ -19435,7 +19435,7 @@ export const questions = [
     "options": [
       "\"undefined\"",
       "\"function\"",
-      "Throws a ReferenceError",
+      "抛出 ReferenceError",
       "\"object\""
     ],
     "correctIndex": 0,
@@ -19453,7 +19453,7 @@ export const questions = [
       "true true { a: 1, b: 2 }",
       "true true {}",
       "false false {}",
-      "Throws a SyntaxError"
+      "抛出 SyntaxError"
     ],
     "correctIndex": 1,
     "explanation": "严格模式下 delete 属性是合法的，删除可配置属性时返回 true，留下空对象。（删除裸标识符则是 SyntaxError。）",
@@ -19524,7 +19524,7 @@ export const questions = [
       "把变量重命名为 _implements"
     ],
     "correctIndex": 2,
-    "explanation": "严格模式保留包括 implements、interface 和 package 的未来字，作绑定名使用。声明 let implements 是 SyntaxError。",
+    "explanation": "严格模式把 implements、interface、package 等未来保留字保留作绑定名。声明 let implements 是 SyntaxError。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Strict_mode",
     "topics": [
       "strict-mode"
@@ -19572,7 +19572,7 @@ export const questions = [
       "\"number\"",
       "\"undefined\"",
       "\"object\"",
-      "Throws a ReferenceError"
+      "抛出 ReferenceError"
     ],
     "correctIndex": 1,
     "explanation": "严格 eval 在自有作用域运行，所以 var hidden 留在 eval 内，不泄漏到调用作用域。对不存在名称的 typeof 得 \"undefined\"。",
@@ -19589,7 +19589,7 @@ export const questions = [
       "99",
       "1",
       "undefined",
-      "Throws a TypeError"
+      "抛出 TypeError"
     ],
     "correctIndex": 1,
     "explanation": "严格模式下 arguments 与形参脱钩，所以写 arguments[0] 不改变 n。函数返回原始参数 1（非严格会返回 99）。",
@@ -19639,7 +19639,7 @@ export const questions = [
     "options": [
       "false",
       "true",
-      "Throws a TypeError",
+      "抛出 TypeError",
       "undefined"
     ],
     "correctIndex": 1,
@@ -19657,7 +19657,7 @@ export const questions = [
     "options": [
       "8",
       "undefined",
-      "Throws a TypeError",
+      "抛出 TypeError",
       "NaN"
     ],
     "correctIndex": 0,
@@ -20338,7 +20338,7 @@ export const questions = [
       "TypeError then 2",
       "99 then 99",
       "TypeError then 99",
-      "no output; SyntaxError at parse time"
+      "无输出；解析阶段抛出 SyntaxError"
     ],
     "correctIndex": 0,
     "explanation": "模块代码是严格的，import 绑定对 import 方只读：赋值抛 TypeError。导出方仍持有 2，所以最终日志打印 2。",
@@ -20455,7 +20455,7 @@ export const questions = [
     "question": "输出顺序是什么？\n\n// lib.js\nexport const value = 7;\n// main.js\nconsole.log(\"sync\");\nimport(\"./lib.js\").then((m) => console.log(m.value));",
     "options": [
       "7 then sync",
-      "nothing; dynamic import is syntax-only",
+      "无输出；动态 import 仅是语法形式",
       "sync then undefined",
       "sync then 7"
     ],
@@ -20539,10 +20539,10 @@ export const questions = [
     "type": "practical",
     "question": "以下代码打印什么？\n\n// lib.js\nconsole.log(\"eval once\");\nexport const v = 1;\n// barrel.js\nexport * from \"./lib.js\";\n// main.js\nimport { v } from \"./lib.js\";\nimport { v as v2 } from \"./barrel.js\";\nconsole.log(v + v2);",
     "options": [
-      "eval once printed twice, then 2",
-      "eval once printed once, then 2",
-      "eval once printed twice, then 1",
-      "nothing; duplicate import of v is an error"
+      "eval once 打印两次，然后 2",
+      "eval once 打印一次，然后 2",
+      "eval once 打印两次，然后 1",
+      "无输出；重复导入 v 是错误"
     ],
     "correctIndex": 1,
     "explanation": "模块按 URL 只求值一次；barrel 仅再导出同一实例。两 import 读同一 v，日志出现一次，打印 1 + 1 即 2。",
