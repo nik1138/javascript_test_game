@@ -41,6 +41,19 @@ test('prepareQuestion keeps the correct answer attached to its option', () => {
   }
 });
 
+test('prepareQuestion preserves a markdown question with a fenced snippet', () => {
+  const question = {
+    id: 1030,
+    question:
+      'What does this print?\n\n```\nconst limit = 3;\ntry {\n  limit = 4;\n} catch (e) {\n  console.log(e.name);\n}\nconsole.log(limit);\n```',
+    options: ['TypeError then 3', 'TypeError then 4', 'SyntaxError then 4', 'no output'],
+    correctIndex: 0,
+    explanation: 'Because.',
+  };
+  const prepared = prepareQuestion(question, seeded(5));
+  assert.equal(prepared.question, question.question);
+});
+
 test('buildRound draws the requested size and prepares answers', () => {
   const questions = makeQuestions(50);
   const round = buildRound(questions, 20, seeded(3));

@@ -85,7 +85,19 @@ checks stay offline and fast.
 
 - **Questions & explanations:** `src/i18n/questions/<code>.js`
   (`id`, `question`, `options` ×4, `correctIndex`, `explanation`, plus `type`,
-  `topics` and a language-matched `mdnUrl`)
+  `topics` and a language-matched `mdnUrl`). Trial on this branch
+  (`experiment/question-message-codes`): the first 30 questions are coded —
+  their texts live in `src/i18n/messages/<code>.js` under codes `q001`…`q030`
+  and the questions file keeps only a one-line skeleton per question
+  (`id`, `code`, metadata), expanded back at module load so the exported
+  bank is unchanged. Regenerate with
+  `node scripts/extract-question-messages.mjs --limit=30`. Question texts
+  use a small markdown subset — blank-line paragraphs, triple-backtick
+  fenced code blocks (rendered as mono `<pre>` blocks in reading order,
+  including snippets before/between/after text paragraphs), and backtick
+  inline spans in prose (options stay verbatim) — converted by
+  `node scripts/to-markdown-questions.mjs`, which preserves every text line
+  and is idempotent. 666 English / 663 fr/zh/ru questions contain fences.
 - **Topics:** `topics.json` is the canonical registry (slug, label, group,
   MDN link, question ids). `src/data/questionTypes.js` maps types and validates
   slugs; `questionsForMode()` performs type + topic filtering (a question

@@ -1,555 +1,57 @@
-// French questions. Keep the same ids, options order and correctIndex
+// Français questions. Keep the same ids, options order and correctIndex
 // in every other language file - only the texts are translated.
-export const questions = [
-  {
-    "id": 1,
-    "type": "theoretical",
-    "question": "Quel mot-clé déclare une constante qui ne peut pas être réassignée ?",
-    "options": [
-      "var",
-      "let",
-      "const",
-      "static"
-    ],
-    "correctIndex": 2,
-    "explanation": "`const` crée une liaison en lecture seule. La réassigner lève une TypeError. Notez : les propriétés d’un objet `const` peuvent toujours être modifiées — seule la liaison elle-même est fixe.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/const",
-    "topics": [
-      "variables",
-      "scope"
-    ]
-  },
-  {
-    "id": 2,
-    "type": "practical",
-    "question": "Qu’affiche ceci ?\n\nconsole.log(typeof null);",
-    "options": [
-      "\"null\"",
-      "\"undefined\"",
-      "\"object\"",
-      "\"string\""
-    ],
-    "correctIndex": 2,
-    "explanation": "C’est un célèbre bogue historique du premier moteur JavaScript : `typeof null` vaut `\"object\"`. Il n’a jamais été corrigé, car le faire casserait du vieux code.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/typeof",
-    "topics": [
-      "data-types",
-      "operators"
-    ]
-  },
-  {
-    "id": 3,
-    "type": "theoretical",
-    "question": "Quelle est la différence entre `==` et `===` ?",
-    "options": [
-      "`===` est plus rapide",
-      "`==` ne fonctionne qu’avec les nombres",
-      "=== compare la valeur et le type, sans conversion",
-      "Il n’y a aucune différence"
-    ],
-    "correctIndex": 2,
-    "explanation": "`==` convertit les types avant de comparer (l’égalité \"souple\" : `1 == \"1\"` est vrai). `===` (égalité stricte) exige le même type et la même valeur, donc `1 === \"1\"` est faux.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Strict_equality",
-    "topics": [
-      "coercion",
-      "equality"
-    ]
-  },
-  {
-    "id": 4,
-    "type": "practical",
-    "question": "Qu’affiche ceci ?\n\nconsole.log(2 + \"2\");",
-    "options": [
-      "4",
-      "\"22\"",
-      "NaN",
-      "Error"
-    ],
-    "correctIndex": 1,
-    "explanation": "Quand `+` a un opérande chaîne, JavaScript convertit l’autre opérande en chaîne et concatène : `2 + \"2\"` devient `\"22\"`.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Addition",
-    "topics": [
-      "coercion",
-      "operators",
-      "strings"
-    ]
-  },
-  {
-    "id": 5,
-    "type": "theoretical",
-    "question": "Quelle valeur JavaScript attribue-t-il automatiquement à une variable déclarée sans valeur initiale ?",
-    "options": [
-      "null",
-      "undefined",
-      "NaN",
-      "false"
-    ],
-    "correctIndex": 1,
-    "explanation": "`let x;` laisse `x` à `undefined`. `null` est différent — c’est une valeur que le programmeur définit délibérément pour dire \"pas d’objet ici\".",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined",
-    "topics": [
-      "variables",
-      "data-types"
-    ]
-  },
-  {
-    "id": 6,
-    "type": "practical",
-    "question": "Quelle méthode de tableau crée un NOUVEAU tableau en transformant chaque élément ?",
-    "options": [
-      "forEach",
-      "map",
-      "push",
-      "sort"
-    ],
-    "correctIndex": 1,
-    "explanation": "`map` appelle votre fonction pour chaque élément et collecte les valeurs de retour dans un nouveau tableau. `forEach` se contente de boucler — il renvoie `undefined`.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
-    "topics": [
-      "arrays",
-      "array-methods"
-    ]
-  },
-  {
-    "id": 7,
-    "type": "theoretical",
-    "question": "Dans une fonction fléchée, `this` est...",
-    "options": [
-      "Lié à l’élément cliqué",
-      "Toujours l’objet global",
-      "Pris lexicalement depuis le périmètre environnant",
-      "Undefined"
-    ],
-    "correctIndex": 2,
-    "explanation": "Les fonctions fléchées ne créent pas leur propre `this` — elles utilisent celui du périmètre où elles ont été définies. C’est pourquoi elles sont si pratiques dans les méthodes de classe et les rappels.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions",
-    "topics": [
-      "scope",
-      "functions",
-      "this-binding"
-    ]
-  },
-  {
-    "id": 8,
-    "type": "theoretical",
-    "question": "Que renvoie toujours une fonction `async` ?",
-    "options": [
-      "La valeur de retour directement",
-      "Une Promise",
-      "undefined",
-      "Un générateur"
-    ],
-    "correctIndex": 1,
-    "explanation": "Une fonction `async` renvoie toujours une Promise. `return 5` dedans résout cette Promise avec `5`, et une erreur levée la rejette.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function",
-    "topics": [
-      "functions",
-      "promises",
-      "async-await"
-    ]
-  },
-  {
-    "id": 9,
-    "type": "theoretical",
-    "question": "Qu’est-ce qu’une fermeture (closure) ?",
-    "options": [
-      "Un moyen de fermer un fichier",
-      "Une fonction qui conserve l’accès aux variables du lieu où elle a été créée, même après la fin de ce périmètre",
-      "Un champ privé de classe",
-      "Une balise fermante en HTML"
-    ],
-    "correctIndex": 1,
-    "explanation": "Quand une fonction est créée dans une autre fonction, elle \"ferme\" les variables externes et les garde en vie. C’est ainsi que se construisent les compteurs, les fabriques et l’état privé en JS.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Closures",
-    "topics": [
-      "scope",
-      "closures",
-      "functions"
-    ]
-  },
-  {
-    "id": 10,
-    "type": "practical",
-    "question": "Que se passe-t-il ici ?\n\nconsole.log(x);\nlet x = 10;",
-    "options": [
-      "Affiche 10",
-      "Affiche undefined",
-      "Affiche null",
-      "Lève une ReferenceError"
-    ],
-    "correctIndex": 3,
-    "explanation": "Les déclarations `let` et `const` sont hissées mais restent dans la \"zone morte temporaire\" jusqu’à ce que l’exécution les atteigne. Y accéder avant lève une ReferenceError.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/let",
-    "topics": [
-      "variables",
-      "scope",
-      "hoisting"
-    ]
-  },
-  {
-    "id": 11,
-    "type": "theoretical",
-    "question": "Quel est le résultat de `NaN === NaN` ?",
-    "options": [
-      "true",
-      "false",
-      "undefined",
-      "Error"
-    ],
-    "correctIndex": 1,
-    "explanation": "`NaN` n’est égal à rien — pas même à lui-même. Voilà pourquoi `NaN === NaN` est `false`. Utilisez `Number.isNaN(value)` pour le tester.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/NaN",
-    "topics": [
-      "data-types",
-      "equality"
-    ]
-  },
-  {
-    "id": 12,
-    "type": "practical",
-    "question": "Qu’affiche ceci ?\n\nconst [a, b] = [1, 2, 3];\nconsole.log(b);",
-    "options": [
-      "1",
-      "2",
-      "3",
-      "undefined"
-    ],
-    "correctIndex": 1,
-    "explanation": "La déstructuration de tableau prend les éléments par position : `a` reçoit `1`, `b` reçoit `2`. Le troisième élément (3) n’est tout simplement pas assigné ici.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Destructuring",
-    "topics": [
-      "variables",
-      "arrays",
-      "destructuring"
-    ]
-  },
-  {
-    "id": 13,
-    "type": "practical",
-    "question": "Que fait l’opérateur spread dans `[1, ...[2, 3], 4]` ?",
-    "options": [
-      "Ajoute le tableau [2, 3] comme un seul élément",
-      "Multiplie les éléments",
-      "Éparpille [2, 3] en éléments individuels, donnant [1, 2, 3, 4]",
-      "Lève une erreur"
-    ],
-    "correctIndex": 2,
-    "explanation": "`...` déballe un itérable en éléments individuels. `[1, ...[2, 3], 4]` produit `[1, 2, 3, 4]`. Le spread sert aussi à copier tableaux/objets sans muter l’original.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
-    "topics": [
-      "arrays",
-      "spread-rest"
-    ]
-  },
-  {
-    "id": 14,
-    "type": "practical",
-    "question": "Dans quel ordre ces lignes s’affichent-elles ?\n\nconsole.log(\"1\");\nsetTimeout(() => console.log(\"2\"), 0);\nconsole.log(\"3\");",
-    "options": [
-      "1, 2, 3",
-      "1, 3, 2",
-      "2, 1, 3",
-      "3, 1, 2"
-    ],
-    "correctIndex": 1,
-    "explanation": "Les rappels `setTimeout` attendent que la pile d’appels soit vide (la boucle d’événements). Les journaux synchrones partent donc en premier : 1, puis 3, et le rappel du minuteur en dernier : 2.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Execution_model",
-    "topics": [
-      "event-loop",
-      "timers"
-    ]
-  },
-  {
-    "id": 15,
-    "type": "theoretical",
-    "question": "Après ce code, pouvez-vous encore modifier l’objet ?\n\nconst user = { name: \"Sam\" };\nuser.name = \"Alex\";",
-    "options": [
-      "Non — les objets const sont figés",
-      "Oui — const empêche seulement de réassigner la variable, pas de modifier ses propriétés",
-      "Non — cela lève une erreur",
-      "Oui, mais uniquement en mode strict"
-    ],
-    "correctIndex": 1,
-    "explanation": "`const` empêche de réassigner la liaison (`user = {...}` lèverait une erreur), mais l’objet lui-même peut être modifié. Utilisez `Object.freeze(user)` pour le rendre vraiment immuable.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/const",
-    "topics": [
-      "variables",
-      "objects"
-    ]
-  },
-  {
-    "id": 16,
-    "type": "theoretical",
-    "question": "Laquelle de ces valeurs est FALSY en JavaScript ?",
-    "options": [
-      "\"0\"",
-      "[]",
-      "{}",
-      "\"\" (chaîne vide)"
-    ],
-    "correctIndex": 3,
-    "explanation": "Il n’y a que quelques valeurs falsy : `false`, `0`, `\"\"`, `null`, `undefined` et `NaN`. Étonnamment, `[]` et `{}` sont truthy — même vides.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Glossary/Falsy",
-    "topics": [
-      "data-types",
-      "truthiness"
-    ]
-  },
-  {
-    "id": 17,
-    "type": "practical",
-    "question": "Que renvoie `parseInt(\"42px\")` ?",
-    "options": [
-      "Error",
-      "42",
-      "NaN",
-      "420"
-    ],
-    "correctIndex": 1,
-    "explanation": "`parseInt` lit les chiffres de tête et s’arrête au premier caractère non numérique, donc `\"42px\"` devient `42`. Sans chiffres de tête, il renvoie `NaN`.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/parseInt",
-    "topics": [
-      "coercion",
-      "strings"
-    ]
-  },
-  {
-    "id": 18,
-    "type": "theoretical",
-    "question": "Que fait l’enchaînement optionnel (`?.`) ?\n\nuser?.address?.city",
-    "options": [
-      "Lève une erreur si un élément manque",
-      "Renvoie undefined en toute sécurité au lieu de lever une erreur quand une valeur est null ou undefined",
-      "Supprime les propriétés manquantes",
-      "Trie les clés de l’objet"
-    ],
-    "correctIndex": 1,
-    "explanation": "Si la valeur avant `?.` est `null` ou `undefined`, toute l’expression devient `undefined` au lieu de lever une TypeError. Cela rend l’accès imbriqué sûr et lisible.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
-    "topics": [
-      "objects",
-      "optional-chaining"
-    ]
-  },
-  {
-    "id": 19,
-    "type": "practical",
-    "question": "Quel est le résultat de `\"5\" - 1` ?",
-    "options": [
-      "\"51\"",
-      "4",
-      "\"4\"",
-      "NaN"
-    ],
-    "correctIndex": 1,
-    "explanation": "Contrairement à `+`, l’opérateur `-` convertit toujours les opérandes en nombres. `\"5\" - 1` convertit `\"5\"` en `5`, donnant `4`.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Subtraction",
-    "topics": [
-      "coercion",
-      "operators"
-    ]
-  },
-  {
-    "id": 20,
-    "type": "theoretical",
-    "question": "Quelle méthode renvoie un nouveau tableau ne contenant que les éléments qui passent un test ?",
-    "options": [
-      "slice",
-      "filter",
-      "find",
-      "splice"
-    ],
-    "correctIndex": 1,
-    "explanation": "`filter` conserve les éléments pour lesquels votre rappel renvoie une valeur truthy. `find` ne renvoie que la première correspondance, et `slice`/`splice` découpent des plages contiguës.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
-    "topics": [
-      "arrays",
-      "array-methods"
-    ]
-  },
-  {
-    "id": 21,
-    "type": "theoretical",
-    "question": "Que fait `\"use strict\"` en haut d’un fichier ?",
-    "options": [
-      "Rend le code plus rapide",
-      "Active le mode strict : les erreurs silencieuses (comme les variables non déclarées) deviennent des erreurs",
-      "Force toutes les chaînes en majuscules",
-      "Désactive la console"
-    ],
-    "correctIndex": 1,
-    "explanation": "Le mode strict transforme les erreurs silencieuses courantes en erreurs levées — assigner à une variable non déclarée, par exemple — et interdit certaines syntaxes obsolètes. Les modules modernes tournent automatiquement en mode strict.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Strict_mode",
-    "topics": [
-      "strict-mode",
-      "error-handling"
-    ]
-  },
-  {
-    "id": 22,
-    "type": "theoretical",
-    "question": "Comment vérifier qu’un objet est une instance d’une classe/constructeur ?",
-    "options": [
-      "typeof obj === MyClass",
-      "obj instanceof MyClass",
-      "obj is MyClass",
-      "MyClass.of(obj)"
-    ],
-    "correctIndex": 1,
-    "explanation": "L’opérateur `instanceof` remonte la chaîne des prototypes et indique si le prototype du constructeur y figure. `[] instanceof Array` est `true`.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/instanceof",
-    "topics": [
-      "operators",
-      "prototypes",
-      "classes"
-    ]
-  },
-  {
-    "id": 23,
-    "type": "practical",
-    "question": "Que renvoie `[1, 2, 3].reduce((sum, n) => sum + n, 0)` ?",
-    "options": [
-      "6",
-      "3",
-      "0",
-      "[1, 2, 3]"
-    ],
-    "correctIndex": 0,
-    "explanation": "`reduce` replie le tableau en une seule valeur : il démarre de la valeur initiale `0` et fait passer chaque élément dans le rappel. 0 + 1 + 2 + 3 = 6.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
-    "topics": [
-      "arrays",
-      "array-methods"
-    ]
-  },
-  {
-    "id": 24,
-    "type": "theoretical",
-    "question": "Les littéraux de gabarit (avec des backticks) permettent de...",
-    "options": [
-      "Écrire des chaînes multilignes et y intégrer des ${expressions}",
-      "Exécuter des requêtes SQL",
-      "Définir des classes",
-      "Ne contenir que du HTML"
-    ],
-    "correctIndex": 0,
-    "explanation": "Les chaînes entre backticks peuvent s’étendre sur plusieurs lignes et interpoler des valeurs avec `${...}` : `` `Hello, ${name}!` ``. C’est le remplacement moderne de la concaténation avec `+`.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Template_literals",
-    "topics": [
-      "strings",
-      "template-literals"
-    ]
-  },
-  {
-    "id": 25,
-    "type": "practical",
-    "question": "Quel est le résultat de `console.log(Boolean([]))` ?",
-    "options": [
-      "false",
-      "true",
-      "undefined",
-      "Error"
-    ],
-    "correctIndex": 1,
-    "explanation": "Les tableaux sont des objets, et tous les objets sont truthy en JavaScript — même vides. `Boolean([])` vaut donc `true`. Seules les quelques valeurs falsy vues plus tôt se convertissent en `false`.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean",
-    "topics": [
-      "data-types",
-      "truthiness"
-    ]
-  },
-  {
-    "id": 26,
-    "type": "theoretical",
-    "question": "Une fonction définie ainsi s’exécute immédiatement, une fois :\n\n(function () { /* ... */ })();\n\nComment l’appelle-t-on ?",
-    "options": [
-      "Un rappel",
-      "Une IIFE (fonction immédiatement invoquée)",
-      "Une fermeture",
-      "Une fabrique"
-    ],
-    "correctIndex": 1,
-    "explanation": "Une IIFE est une expression de fonction entourée de parenthèses et invoquée aussitôt. Avant les modules, c’était le moyen standard de créer un périmètre privé.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Glossary/IIFE",
-    "topics": [
-      "scope",
-      "closures",
-      "functions"
-    ]
-  },
-  {
-    "id": 27,
-    "type": "theoretical",
-    "question": "Que fait `await` dans une fonction `async` ?",
-    "options": [
-      "Pause l’exécution jusqu’à ce que la Promise se règle, puis continue avec sa valeur",
-      "Bloque tout le navigateur",
-      "Démarre un nouveau thread",
-      "Répète la fonction"
-    ],
-    "correctIndex": 0,
-    "explanation": "`await` pause uniquement la fonction async courante (pas la page) jusqu’à la résolution de la Promise, puis reprend avec la valeur résolue. Si elle est rejetée, vous atterrissez dans `catch`.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/await",
-    "topics": [
-      "promises",
-      "async-await"
-    ]
-  },
-  {
-    "id": 28,
-    "type": "theoretical",
-    "question": "Comment gérer une Promise rejetée avec async/await ?",
-    "options": [
-      "Avec un bloc try/catch autour de l’await",
-      "Avec `await.catch()`",
-      "C’est impossible — ça plante",
-      "Avec un switch"
-    ],
-    "correctIndex": 0,
-    "explanation": "Une Promise rejetée attendue dans un `try` saute dans `catch`, comme une erreur levée. Sans catch, le rejet se propage à l’appelant de la fonction async.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/try...catch",
-    "topics": [
-      "error-handling",
-      "promises",
-      "async-await"
-    ]
-  },
-  {
-    "id": 29,
-    "type": "practical",
-    "question": "Quel est le résultat de `console.log(0.1 + 0.2 === 0.3)` ?",
-    "options": [
-      "true",
-      "false",
-      "Error",
-      "undefined"
-    ],
-    "correctIndex": 1,
-    "explanation": "Les nombres JavaScript sont des doubles IEEE-754, et 0.1 + 0.2 vaut en réalité 0.30000000000000004. Les comparaisons d’égalité en virgule flottante sont peu fiables — comparez avec une petite tolérance.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Number",
-    "topics": [
-      "data-types",
-      "equality"
-    ]
-  },
-  {
-    "id": 30,
-    "type": "theoretical",
-    "question": "Quelle affirmation sur `===` avec des objets est correcte ?",
-    "options": [
-      "Deux objets aux propriétés identiques sont ===",
-      "Les objets sont === seulement s’ils partagent la même référence",
-      "=== compare les objets en les convertissant en chaînes",
-      "=== renvoie toujours false pour les objets"
-    ],
-    "correctIndex": 1,
-    "explanation": "Pour les objets, `===` compare des références, pas des contenus : `const a = {}; a === {}` vaut `false`, mais `a === a` vaut `true`. L’égalité profonde exige un utilitaire ou une comparaison JSON.",
-    "mdnUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Strict_equality",
-    "topics": [
-      "equality",
-      "objects"
-    ]
-  },
+//
+// TRIAL (experiment/question-message-codes): the first 30 questions are
+// coded - their texts live in ../messages/fr.js under "q001"...
+// and this file only carries the skeleton (id, code, metadata). The rest stay
+// inline. To change a coded question's wording, edit the message catalog; to
+// change its metadata (correctIndex, topics, mdnUrl), edit the skeleton here.
+// Regenerate with: node scripts/extract-question-messages.mjs --limit=30
+import { messages as messageCatalog } from '../messages/fr.js';
+
+const CODED_QUESTIONS = [
+  {"id":1,"code":"q001","type":"theoretical","correctIndex":2,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/const","topics":["variables","scope"]},
+  {"id":2,"code":"q002","type":"practical","correctIndex":2,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/typeof","topics":["data-types","operators"]},
+  {"id":3,"code":"q003","type":"theoretical","correctIndex":2,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Strict_equality","topics":["coercion","equality"]},
+  {"id":4,"code":"q004","type":"practical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Addition","topics":["coercion","operators","strings"]},
+  {"id":5,"code":"q005","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined","topics":["variables","data-types"]},
+  {"id":6,"code":"q006","type":"practical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/map","topics":["arrays","array-methods"]},
+  {"id":7,"code":"q007","type":"theoretical","correctIndex":2,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions","topics":["scope","functions","this-binding"]},
+  {"id":8,"code":"q008","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function","topics":["functions","promises","async-await"]},
+  {"id":9,"code":"q009","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Closures","topics":["scope","closures","functions"]},
+  {"id":10,"code":"q010","type":"practical","correctIndex":3,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/let","topics":["variables","scope","hoisting"]},
+  {"id":11,"code":"q011","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/NaN","topics":["data-types","equality"]},
+  {"id":12,"code":"q012","type":"practical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Destructuring","topics":["variables","arrays","destructuring"]},
+  {"id":13,"code":"q013","type":"practical","correctIndex":2,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax","topics":["arrays","spread-rest"]},
+  {"id":14,"code":"q014","type":"practical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Execution_model","topics":["event-loop","timers"]},
+  {"id":15,"code":"q015","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/const","topics":["variables","objects"]},
+  {"id":16,"code":"q016","type":"theoretical","correctIndex":3,"mdnUrl":"https://developer.mozilla.org/fr/docs/Glossary/Falsy","topics":["data-types","truthiness"]},
+  {"id":17,"code":"q017","type":"practical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/parseInt","topics":["coercion","strings"]},
+  {"id":18,"code":"q018","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Optional_chaining","topics":["objects","optional-chaining"]},
+  {"id":19,"code":"q019","type":"practical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Subtraction","topics":["coercion","operators"]},
+  {"id":20,"code":"q020","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/filter","topics":["arrays","array-methods"]},
+  {"id":21,"code":"q021","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Strict_mode","topics":["strict-mode","error-handling"]},
+  {"id":22,"code":"q022","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/instanceof","topics":["operators","prototypes","classes"]},
+  {"id":23,"code":"q023","type":"practical","correctIndex":0,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce","topics":["arrays","array-methods"]},
+  {"id":24,"code":"q024","type":"theoretical","correctIndex":0,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Template_literals","topics":["strings","template-literals"]},
+  {"id":25,"code":"q025","type":"practical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean","topics":["data-types","truthiness"]},
+  {"id":26,"code":"q026","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Glossary/IIFE","topics":["scope","closures","functions"]},
+  {"id":27,"code":"q027","type":"theoretical","correctIndex":0,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/await","topics":["promises","async-await"]},
+  {"id":28,"code":"q028","type":"theoretical","correctIndex":0,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/try...catch","topics":["error-handling","promises","async-await"]},
+  {"id":29,"code":"q029","type":"practical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Number","topics":["data-types","equality"]},
+  {"id":30,"code":"q030","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Strict_equality","topics":["equality","objects"]},
+];
+
+function expandCodedQuestion(entry) {
+  const messages = messageCatalog[entry.code];
+  if (!messages) {
+    throw new Error(`questions/fr.js: no message for code "${entry.code}" (id ${entry.id})`);
+  }
+  const { code, ...rest } = entry;
+  return { ...rest, question: messages.question, options: messages.options, explanation: messages.explanation };
+}
+
+const INLINE_QUESTIONS = [
   {
     "id": 31,
     "type": "theoretical",
@@ -5063,7 +4565,7 @@ export const questions = [
   {
     "id": 281,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(1 + 2 + \"3\" + 4 + 5);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(1 + 2 + \"3\" + 4 + 5);\n```",
     "options": [
       "12",
       "15",
@@ -5081,7 +4583,7 @@ export const questions = [
   {
     "id": 282,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(\"5\" - 2 + \"3\");",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(\"5\" - 2 + \"3\");\n```",
     "options": [
       "33",
       "5",
@@ -5099,7 +4601,7 @@ export const questions = [
   {
     "id": 283,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log([] + {});",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log([] + {});\n```",
     "options": [
       "[object Object]0",
       "[object Object]",
@@ -5118,7 +4620,7 @@ export const questions = [
   {
     "id": 284,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(typeof [], typeof NaN, typeof /x/);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(typeof [], typeof NaN, typeof /x/);\n```",
     "options": [
       "object function object",
       "object number function",
@@ -5136,7 +4638,7 @@ export const questions = [
   {
     "id": 285,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(NaN === NaN, Object.is(NaN, NaN));",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(NaN === NaN, Object.is(NaN, NaN));\n```",
     "options": [
       "true true",
       "false false",
@@ -5154,7 +4656,7 @@ export const questions = [
   {
     "id": 286,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(\"0\" == false, \"\" == 0, \"0\" == 0);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(\"0\" == false, \"\" == 0, \"0\" == 0);\n```",
     "options": [
       "true true true",
       "true false true",
@@ -5172,7 +4674,7 @@ export const questions = [
   {
     "id": 287,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(null == 0, null >= 0, null > 0);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(null == 0, null >= 0, null > 0);\n```",
     "options": [
       "true true false",
       "false true false",
@@ -5191,7 +4693,7 @@ export const questions = [
   {
     "id": 288,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(undefined == null, undefined == 0, null == 0);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(undefined == null, undefined == 0, null == 0);\n```",
     "options": [
       "false false true",
       "true true false",
@@ -5209,7 +4711,7 @@ export const questions = [
   {
     "id": 289,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(\"\" == false, [] == false, [0] == false);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(\"\" == false, [] == false, [0] == false);\n```",
     "options": [
       "true false true",
       "false true true",
@@ -5227,7 +4729,7 @@ export const questions = [
   {
     "id": 290,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log([0] == false, [1] == true, [\"1\"] == 2);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log([0] == false, [1] == true, [\"1\"] == 2);\n```",
     "options": [
       "true true false",
       "false true false",
@@ -5245,7 +4747,7 @@ export const questions = [
   {
     "id": 291,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(JSON.stringify(\" \" + null + undefined + NaN));",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(JSON.stringify(\" \" + null + undefined + NaN));\n```",
     "options": [
       "\"nullundefinedNaN\"",
       "\" nullundefinedNaN\"",
@@ -5263,7 +4765,7 @@ export const questions = [
   {
     "id": 292,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(3 * \"2\" - 1, \"3\" / \"1\", \"2\" ** 3);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(3 * \"2\" - 1, \"3\" / \"1\", \"2\" ** 3);\n```",
     "options": [
       "5 3 6",
       "3 3 8",
@@ -5281,7 +4783,7 @@ export const questions = [
   {
     "id": 293,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(5 % \"2\", -5 % 2, 5 % -2);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(5 % \"2\", -5 % 2, 5 % -2);\n```",
     "options": [
       "1 1 -1",
       "1 -1 -1",
@@ -5299,7 +4801,7 @@ export const questions = [
   {
     "id": 294,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(+\"3\", +\"\", +\"abc\", -\"3\");",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(+\"3\", +\"\", +\"abc\", -\"3\");\n```",
     "options": [
       "3 0 NaN -3",
       "3 NaN NaN -3",
@@ -5317,7 +4819,7 @@ export const questions = [
   {
     "id": 295,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log([] && {} ? \"truthy\" : \"falsy\");",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log([] && {} ? \"truthy\" : \"falsy\");\n```",
     "options": [
       "falsy",
       "truthy",
@@ -5335,7 +4837,7 @@ export const questions = [
   {
     "id": 296,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(Boolean(\"false\"), Boolean(0), Boolean([]));",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(Boolean(\"false\"), Boolean(0), Boolean([]));\n```",
     "options": [
       "false false true",
       "true true false",
@@ -5353,7 +4855,7 @@ export const questions = [
   {
     "id": 297,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nlet x = 0;\nconsole.log(x && 5, x || 7, x ?? 7);",
+    "question": "Qu'affiche ce code ?\n\n```\nlet x = 0;\nconsole.log(x && 5, x || 7, x ?? 7);\n```",
     "options": [
       "5 7 7",
       "0 7 7",
@@ -5372,7 +4874,7 @@ export const questions = [
   {
     "id": 298,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(JSON.stringify([null ?? \"d\", undefined ?? \"d\", 0 ?? \"d\", \"\" ?? \"d\"]));",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(JSON.stringify([null ?? \"d\", undefined ?? \"d\", 0 ?? \"d\", \"\" ?? \"d\"]));\n```",
     "options": [
       "[\"d\",\"d\",0,\"\"]",
       "[\"d\",\"d\",\"d\",\"d\"]",
@@ -5390,7 +4892,7 @@ export const questions = [
   {
     "id": 299,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(1 || 2, 0 || 2, null || 3, \"\" || 4);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(1 || 2, 0 || 2, null || 3, \"\" || 4);\n```",
     "options": [
       "2 2 3 4",
       "1 2 3 4",
@@ -5408,7 +4910,7 @@ export const questions = [
   {
     "id": 300,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nlet x = 0;\nconsole.log(x || 10, x ?? 10);",
+    "question": "Qu'affiche ce code ?\n\n```\nlet x = 0;\nconsole.log(x || 10, x ?? 10);\n```",
     "options": [
       "0 0",
       "10 10",
@@ -5426,7 +4928,7 @@ export const questions = [
   {
     "id": 301,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(a);\nvar a = 2;\nconsole.log(a);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(a);\nvar a = 2;\nconsole.log(a);\n```",
     "options": [
       "undefined 2",
       "ReferenceError",
@@ -5445,7 +4947,7 @@ export const questions = [
   {
     "id": 302,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(f());\nfunction f() { return 3; }",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(f());\nfunction f() { return 3; }\n```",
     "options": [
       "undefined",
       "ReferenceError",
@@ -5463,7 +4965,7 @@ export const questions = [
   {
     "id": 303,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(typeof g);\nvar g = function () {};\nconsole.log(typeof g);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(typeof g);\nvar g = function () {};\nconsole.log(typeof g);\n```",
     "options": [
       "function function",
       "undefined function",
@@ -5482,7 +4984,7 @@ export const questions = [
   {
     "id": 304,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nfunction demo() {\n  console.log(typeof f);\n  var f = 1;\n  function f() {}\n  console.log(f);\n}\ndemo();",
+    "question": "Qu'affiche ce code ?\n\n```\nfunction demo() {\n  console.log(typeof f);\n  var f = 1;\n  function f() {}\n  console.log(f);\n}\ndemo();\n```",
     "options": [
       "undefined 1",
       "function function",
@@ -5501,7 +5003,7 @@ export const questions = [
   {
     "id": 305,
     "type": "practical",
-    "question": "Quelle erreur est signalée ?\n\ntry {\n  console.log(x);\n  let x = 1;\n} catch (e) {\n  console.log(e.name);\n}",
+    "question": "Quelle erreur est signalée ?\n\n```\ntry {\n  console.log(x);\n  let x = 1;\n} catch (e) {\n  console.log(e.name);\n}\n```",
     "options": [
       "TypeError",
       "SyntaxError",
@@ -5520,7 +5022,7 @@ export const questions = [
   {
     "id": 306,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nlet x = 1;\ntry {\n  { console.log(x); let x = 2; }\n} catch (e) {\n  console.log(e.name, x);\n}",
+    "question": "Qu'affiche ce code ?\n\n```\nlet x = 1;\ntry {\n  { console.log(x); let x = 2; }\n} catch (e) {\n  console.log(e.name, x);\n}\n```",
     "options": [
       "ReferenceError 1",
       "1 2",
@@ -5538,7 +5040,7 @@ export const questions = [
   {
     "id": 307,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nvar x = 1;\n{ let x = 2; console.log(x); }\nconsole.log(x);",
+    "question": "Qu'affiche ce code ?\n\n```\nvar x = 1;\n{ let x = 2; console.log(x); }\nconsole.log(x);\n```",
     "options": [
       "1 2",
       "2 1",
@@ -5556,7 +5058,7 @@ export const questions = [
   {
     "id": 308,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconst fs = [];\nfor (var i = 0; i < 3; i++) fs.push(() => i);\nconsole.log(fs[0](), fs[1](), fs[2]());",
+    "question": "Qu'affiche ce code ?\n\n```\nconst fs = [];\nfor (var i = 0; i < 3; i++) fs.push(() => i);\nconsole.log(fs[0](), fs[1](), fs[2]());\n```",
     "options": [
       "0 1 2",
       "1 2 3",
@@ -5575,7 +5077,7 @@ export const questions = [
   {
     "id": 309,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconst fs = [];\nfor (let i = 0; i < 3; i++) fs.push(() => i);\nconsole.log(JSON.stringify(fs.map(f => f())));",
+    "question": "Qu'affiche ce code ?\n\n```\nconst fs = [];\nfor (let i = 0; i < 3; i++) fs.push(() => i);\nconsole.log(JSON.stringify(fs.map(f => f())));\n```",
     "options": [
       "[3,3,3]",
       "[0,0,0]",
@@ -5594,7 +5096,7 @@ export const questions = [
   {
     "id": 310,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconst obj = {\n  x: 1,\n  f: function () { \"use strict\"; return this && this.x; }\n};\nconst g = obj.f;\nconsole.log(obj.f(), g());",
+    "question": "Qu'affiche ce code ?\n\n```\nconst obj = {\n  x: 1,\n  f: function () { \"use strict\"; return this && this.x; }\n};\nconst g = obj.f;\nconsole.log(obj.f(), g());\n```",
     "options": [
       "1 undefined",
       "1 1",
@@ -5613,7 +5115,7 @@ export const questions = [
   {
     "id": 311,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nfunction f() { \"use strict\"; return this === undefined; }\nconsole.log(f());",
+    "question": "Qu'affiche ce code ?\n\n```\nfunction f() { \"use strict\"; return this === undefined; }\nconsole.log(f());\n```",
     "options": [
       "false",
       "true",
@@ -5631,7 +5133,7 @@ export const questions = [
   {
     "id": 312,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconst obj = { x: 2, f() { return this.x; } };\nconst nested = { x: 5, f: obj.f };\nconsole.log(nested.f(), obj.f.call({ x: 9 }));",
+    "question": "Qu'affiche ce code ?\n\n```\nconst obj = { x: 2, f() { return this.x; } };\nconst nested = { x: 5, f: obj.f };\nconsole.log(nested.f(), obj.f.call({ x: 9 }));\n```",
     "options": [
       "2 9",
       "5 2",
@@ -5649,7 +5151,7 @@ export const questions = [
   {
     "id": 313,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nlet x = 1;\nswitch (x) {\n  case 1: console.log(\"a\");\n  case 2: console.log(\"b\"); break;\n  default: console.log(\"c\");\n}",
+    "question": "Qu'affiche ce code ?\n\n```\nlet x = 1;\nswitch (x) {\n  case 1: console.log(\"a\");\n  case 2: console.log(\"b\"); break;\n  default: console.log(\"c\");\n}\n```",
     "options": [
       "a",
       "a b c",
@@ -5666,7 +5168,7 @@ export const questions = [
   {
     "id": 314,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nlet x = 3;\nswitch (x) {\n  case 1: console.log(\"a\"); break;\n  case 3: console.log(\"c\");\n  case 4: console.log(\"d\"); break;\n  default: console.log(\"z\");\n}",
+    "question": "Qu'affiche ce code ?\n\n```\nlet x = 3;\nswitch (x) {\n  case 1: console.log(\"a\"); break;\n  case 3: console.log(\"c\");\n  case 4: console.log(\"d\"); break;\n  default: console.log(\"z\");\n}\n```",
     "options": [
       "c d",
       "c",
@@ -5683,7 +5185,7 @@ export const questions = [
   {
     "id": 315,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nswitch (\"1\") {\n  case 1: console.log(\"number\"); break;\n  default: console.log(\"other\");\n}",
+    "question": "Qu'affiche ce code ?\n\n```\nswitch (\"1\") {\n  case 1: console.log(\"number\"); break;\n  default: console.log(\"other\");\n}\n```",
     "options": [
       "number",
       "other",
@@ -5701,7 +5203,7 @@ export const questions = [
   {
     "id": 316,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log((1, 2, 3));",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log((1, 2, 3));\n```",
     "options": [
       "1",
       "2",
@@ -5718,7 +5220,7 @@ export const questions = [
   {
     "id": 317,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nlet x = 0;\nconsole.log((x++, x + 1, x));",
+    "question": "Qu'affiche ce code ?\n\n```\nlet x = 0;\nconsole.log((x++, x + 1, x));\n```",
     "options": [
       "0",
       "2",
@@ -5735,7 +5237,7 @@ export const questions = [
   {
     "id": 318,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nfor (let i = 0, j = 5; i < j; i++, j--) console.log(i + j);",
+    "question": "Qu'affiche ce code ?\n\n```\nfor (let i = 0, j = 5; i < j; i++, j--) console.log(i + j);\n```",
     "options": [
       "5 5 5",
       "5 5",
@@ -5752,7 +5254,7 @@ export const questions = [
   {
     "id": 319,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(2 + true, 2 + false, true + true);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(2 + true, 2 + false, true + true);\n```",
     "options": [
       "2 2 2",
       "3 2 2",
@@ -5770,7 +5272,7 @@ export const questions = [
   {
     "id": 320,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(\"3\" * \"2\" + \"1\");",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(\"3\" * \"2\" + \"1\");\n```",
     "options": [
       "6",
       "7",
@@ -5788,7 +5290,7 @@ export const questions = [
   {
     "id": 321,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(1 < 2 < 3, 3 < 2 < 1);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(1 < 2 < 3, 3 < 2 < 1);\n```",
     "options": [
       "true false",
       "false true",
@@ -5806,7 +5308,7 @@ export const questions = [
   {
     "id": 322,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(\"b\" > \"a\", \"10\" > \"9\", \"10\" > 9);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(\"b\" > \"a\", \"10\" > \"9\", \"10\" > 9);\n```",
     "options": [
       "true false true",
       "true true true",
@@ -5824,7 +5326,7 @@ export const questions = [
   {
     "id": 323,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log({} + 1, 1 + {});",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log({} + 1, 1 + {});\n```",
     "options": [
       "1[object Object] [object Object]1",
       "[object Object]1 1[object Object]",
@@ -5843,7 +5345,7 @@ export const questions = [
   {
     "id": 324,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(typeof (function () {}), typeof (class C {}), typeof Symbol(\"x\"), typeof 1n);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(typeof (function () {}), typeof (class C {}), typeof Symbol(\"x\"), typeof 1n);\n```",
     "options": [
       "function object symbol bigint",
       "function function symbol number",
@@ -5862,7 +5364,7 @@ export const questions = [
   {
     "id": 325,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(typeof NaN, typeof Infinity, typeof -Infinity);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(typeof NaN, typeof Infinity, typeof -Infinity);\n```",
     "options": [
       "string number number",
       "number string number",
@@ -5879,7 +5381,7 @@ export const questions = [
   {
     "id": 326,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(void 0, void \"x\", typeof void 0);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(void 0, void \"x\", typeof void 0);\n```",
     "options": [
       "undefined undefined undefined",
       "undefined x undefined",
@@ -5897,7 +5399,7 @@ export const questions = [
   {
     "id": 327,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(+[], +[1], +[1, 2], +\"\");",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(+[], +[1], +[1, 2], +\"\");\n```",
     "options": [
       "0 1 0 NaN",
       "0 1 NaN 0",
@@ -5916,7 +5418,7 @@ export const questions = [
   {
     "id": 328,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(!\"\", !0, !1, ![], !!{});",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(!\"\", !0, !1, ![], !!{});\n```",
     "options": [
       "false false true true false",
       "true true false true false",
@@ -5934,7 +5436,7 @@ export const questions = [
   {
     "id": 329,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log((null ?? 0) || 5, (0 ?? 1) || 2);",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log((null ?? 0) || 5, (0 ?? 1) || 2);\n```",
     "options": [
       "0 2",
       "5 1",
@@ -5953,7 +5455,7 @@ export const questions = [
   {
     "id": 330,
     "type": "practical",
-    "question": "Qu'affiche ce code ?\n\nconsole.log(typeof (0, function () {}), (0, 1, 2));",
+    "question": "Qu'affiche ce code ?\n\n```\nconsole.log(typeof (0, function () {}), (0, 1, 2));\n```",
     "options": [
       "function 2",
       "function 0",
@@ -5971,7 +5473,7 @@ export const questions = [
   {
     "id": 331,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst a = [1, , 3];\nconst r = a.map(x => x * 2);\nconsole.log(JSON.stringify(r));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst a = [1, , 3];\nconst r = a.map(x => x * 2);\nconsole.log(JSON.stringify(r));\n```",
     "options": [
       "[2,NaN,6]",
       "[2,null,6]",
@@ -5990,7 +5492,7 @@ export const questions = [
   {
     "id": 332,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify([NaN, 0, -1, 2].filter(Boolean)));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify([NaN, 0, -1, 2].filter(Boolean)));\n```",
     "options": [
       "[NaN,-1,2]",
       "[0,-1,2]",
@@ -6009,7 +5511,7 @@ export const questions = [
   {
     "id": 333,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ou levé ?\n\nconst r = [].reduce((a, b) => a + b);\nconsole.log(r);",
+    "question": "Qu'est-ce qui est affiché ou levé ?\n\n```\nconst r = [].reduce((a, b) => a + b);\nconsole.log(r);\n```",
     "options": [
       "TypeError",
       "undefined",
@@ -6027,7 +5529,7 @@ export const questions = [
   {
     "id": 334,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log([].reduce((a, b) => a + b, 5));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log([].reduce((a, b) => a + b, 5));\n```",
     "options": [
       "undefined",
       "5",
@@ -6044,7 +5546,7 @@ export const questions = [
   {
     "id": 335,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify({ every: [].every(Boolean), some: [].some(Boolean) }));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify({ every: [].every(Boolean), some: [].some(Boolean) }));\n```",
     "options": [
       "{\"every\":false,\"some\":false}",
       "{\"every\":false,\"some\":true}",
@@ -6063,7 +5565,7 @@ export const questions = [
   {
     "id": 336,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log([NaN].find(x => x === NaN));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log([NaN].find(x => x === NaN));\n```",
     "options": [
       "NaN",
       "0",
@@ -6081,7 +5583,7 @@ export const questions = [
   {
     "id": 337,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log([1, NaN, 3].findIndex(Number.isNaN));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log([1, NaN, 3].findIndex(Number.isNaN));\n```",
     "options": [
       "1",
       "-1",
@@ -6099,7 +5601,7 @@ export const questions = [
   {
     "id": 338,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify([1, [2, [3]]].flat()));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify([1, [2, [3]]].flat()));\n```",
     "options": [
       "[1,2,3]",
       "[1,2,[3]]",
@@ -6117,7 +5619,7 @@ export const questions = [
   {
     "id": 339,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify([1, [2, [3, [4]]]].flat(Infinity)));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify([1, [2, [3, [4]]]].flat(Infinity)));\n```",
     "options": [
       "[1,2,[3,[4]]]",
       "[1,2,3,[4]]",
@@ -6135,7 +5637,7 @@ export const questions = [
   {
     "id": 340,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify([10, 2, 1].sort()));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify([10, 2, 1].sort()));\n```",
     "options": [
       "[1,2,10]",
       "[10,1,2]",
@@ -6154,7 +5656,7 @@ export const questions = [
   {
     "id": 341,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst a = [3, 1, 2];\nconst r = a.sort((x, y) => x - y);\nconsole.log(JSON.stringify({ same: a === r, a }));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst a = [3, 1, 2];\nconst r = a.sort((x, y) => x - y);\nconsole.log(JSON.stringify({ same: a === r, a }));\n```",
     "options": [
       "{\"same\":true,\"a\":[1,2,3]}",
       "{\"same\":false,\"a\":[1,2,3]}",
@@ -6172,7 +5674,7 @@ export const questions = [
   {
     "id": 342,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst a = [1, 2, 3];\nconst b = a.slice(1);\nb.push(9);\nconsole.log(JSON.stringify({ a, b }));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst a = [1, 2, 3];\nconst b = a.slice(1);\nb.push(9);\nconsole.log(JSON.stringify({ a, b }));\n```",
     "options": [
       "{\"a\":[1,2,3,9],\"b\":[2,3,9]}",
       "{\"a\":[1,2,3],\"b\":[2,3,9]}",
@@ -6190,7 +5692,7 @@ export const questions = [
   {
     "id": 343,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst a = [1, 2, 3, 4];\nconst r = a.splice(1, 2, 9);\nconsole.log(JSON.stringify({ a, r }));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst a = [1, 2, 3, 4];\nconst r = a.splice(1, 2, 9);\nconsole.log(JSON.stringify({ a, r }));\n```",
     "options": [
       "{\"a\":[1,9,4],\"r\":[1,2]}",
       "{\"a\":[1,2,9,4],\"r\":[2,3]}",
@@ -6208,7 +5710,7 @@ export const questions = [
   {
     "id": 344,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst a = [1, 2, 3];\nconst r = a.splice(-1, 1);\nconsole.log(JSON.stringify({ a, r }));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst a = [1, 2, 3];\nconst r = a.splice(-1, 1);\nconsole.log(JSON.stringify({ a, r }));\n```",
     "options": [
       "{\"a\":[1,2,3],\"r\":[3]}",
       "{\"a\":[1],\"r\":[2,3]}",
@@ -6226,7 +5728,7 @@ export const questions = [
   {
     "id": 345,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst a = [1, 2, 3];\nconst r = a.reverse();\nconsole.log(JSON.stringify({ same: a === r, first: a[0] }));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst a = [1, 2, 3];\nconst r = a.reverse();\nconsole.log(JSON.stringify({ same: a === r, first: a[0] }));\n```",
     "options": [
       "{\"same\":true,\"first\":3}",
       "{\"same\":false,\"first\":3}",
@@ -6244,7 +5746,7 @@ export const questions = [
   {
     "id": 346,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst a = [1];\nconst b = a.concat([2]);\nconsole.log(JSON.stringify({ a, b }));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst a = [1];\nconst b = a.concat([2]);\nconsole.log(JSON.stringify({ a, b }));\n```",
     "options": [
       "{\"a\":[1,2],\"b\":[1,2]}",
       "{\"a\":[1],\"b\":[1,2]}",
@@ -6262,7 +5764,7 @@ export const questions = [
   {
     "id": 347,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst obj = { x: 0 };\nconst a = Array(3).fill(obj);\na[0].x = 1;\nconsole.log(JSON.stringify(a));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst obj = { x: 0 };\nconst a = Array(3).fill(obj);\na[0].x = 1;\nconsole.log(JSON.stringify(a));\n```",
     "options": [
       "[{\"x\":1},{\"x\":0},{\"x\":0}]",
       "[{\"x\":1},{\"x\":1},{\"x\":0}]",
@@ -6281,7 +5783,7 @@ export const questions = [
   {
     "id": 348,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify(Array.from({ length: 3 }, (_, i) => i * 2)));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify(Array.from({ length: 3 }, (_, i) => i * 2)));\n```",
     "options": [
       "[0,1,2]",
       "[1,2,3]",
@@ -6299,7 +5801,7 @@ export const questions = [
   {
     "id": 349,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify({ of: Array.of(3).length, ctor: Array(3).length }));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify({ of: Array.of(3).length, ctor: Array(3).length }));\n```",
     "options": [
       "{\"of\":1,\"ctor\":3}",
       "{\"of\":3,\"ctor\":3}",
@@ -6317,7 +5819,7 @@ export const questions = [
   {
     "id": 350,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify([1, 2, 3, 4, 5].copyWithin(0, 3)));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify([1, 2, 3, 4, 5].copyWithin(0, 3)));\n```",
     "options": [
       "[1,2,3,4,5]",
       "[4,5,3,4,5]",
@@ -6335,7 +5837,7 @@ export const questions = [
   {
     "id": 351,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log([NaN].includes(NaN));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log([NaN].includes(NaN));\n```",
     "options": [
       "false",
       "0",
@@ -6353,7 +5855,7 @@ export const questions = [
   {
     "id": 352,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log([NaN].indexOf(NaN));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log([NaN].indexOf(NaN));\n```",
     "options": [
       "0",
       "1",
@@ -6371,7 +5873,7 @@ export const questions = [
   {
     "id": 353,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst a = [1];\nconst b = a;\nb.push(2);\nconsole.log(a.length);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst a = [1];\nconst b = a;\nb.push(2);\nconsole.log(a.length);\n```",
     "options": [
       "2",
       "1",
@@ -6390,7 +5892,7 @@ export const questions = [
   {
     "id": 354,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst a = [{ n: 1 }];\nconst b = [...a];\nb[0].n = 2;\nconsole.log(a[0].n);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst a = [{ n: 1 }];\nconst b = [...a];\nb[0].n = 2;\nconsole.log(a[0].n);\n```",
     "options": [
       "1",
       "2",
@@ -6409,7 +5911,7 @@ export const questions = [
   {
     "id": 355,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify([...\"abc\"]));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify([...\"abc\"]));\n```",
     "options": [
       "[\"abc\"]",
       "[\"a,b,c\"]",
@@ -6428,7 +5930,7 @@ export const questions = [
   {
     "id": 356,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst [first, ...rest] = [1, 2, 3];\nconsole.log(JSON.stringify({ first, rest }));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst [first, ...rest] = [1, 2, 3];\nconsole.log(JSON.stringify({ first, rest }));\n```",
     "options": [
       "{\"first\":1,\"rest\":[3]}",
       "{\"first\":[1],\"rest\":[2,3]}",
@@ -6447,7 +5949,7 @@ export const questions = [
   {
     "id": 357,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst { a = 1, b = 2 } = { a: undefined, b: null };\nconsole.log(JSON.stringify({ a, b }));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst { a = 1, b = 2 } = { a: undefined, b: null };\nconsole.log(JSON.stringify({ a, b }));\n```",
     "options": [
       "{\"a\":1,\"b\":null}",
       "{\"a\":1,\"b\":2}",
@@ -6465,7 +5967,7 @@ export const questions = [
   {
     "id": 358,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst { n: value } = { n: 7 };\nconsole.log(value);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst { n: value } = { n: 7 };\nconsole.log(value);\n```",
     "options": [
       "undefined",
       "7",
@@ -6483,7 +5985,7 @@ export const questions = [
   {
     "id": 359,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst { user: { name = \"guest\" } = {} } = {};\nconsole.log(name);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst { user: { name = \"guest\" } = {} } = {};\nconsole.log(name);\n```",
     "options": [
       "undefined",
       "null",
@@ -6501,7 +6003,7 @@ export const questions = [
   {
     "id": 360,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst k = \"id\";\nconst o = { [k]: 1, k: 2 };\nconsole.log(JSON.stringify(o));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst k = \"id\";\nconst o = { [k]: 1, k: 2 };\nconsole.log(JSON.stringify(o));\n```",
     "options": [
       "{\"k\":1,\"k\":2}",
       "{\"id\":1,\"id\":2}",
@@ -6519,7 +6021,7 @@ export const questions = [
   {
     "id": 361,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst o = { b: 1, 2: \"two\", 1: \"one\", a: 3 };\nconsole.log(Object.keys(o).join(\",\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { b: 1, 2: \"two\", 1: \"one\", a: 3 };\nconsole.log(Object.keys(o).join(\",\"));\n```",
     "options": [
       "1,2,b,a",
       "b,2,1,a",
@@ -6537,7 +6039,7 @@ export const questions = [
   {
     "id": 362,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(Object.values({ a: 1, b: 2 }).reduce((s, n) => s + n, 0));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(Object.values({ a: 1, b: 2 }).reduce((s, n) => s + n, 0));\n```",
     "options": [
       "0",
       "3",
@@ -6556,7 +6058,7 @@ export const questions = [
   {
     "id": 363,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify(Object.entries({ a: 1, b: 2 })));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify(Object.entries({ a: 1, b: 2 })));\n```",
     "options": [
       "{\"a\":1,\"b\":2}",
       "[\"a\",\"b\"]",
@@ -6574,7 +6076,7 @@ export const questions = [
   {
     "id": 364,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify(Object.fromEntries([[\"a\", 1], [\"b\", 2]])));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify(Object.fromEntries([[\"a\", 1], [\"b\", 2]])));\n```",
     "options": [
       "[[\"a\",1],[\"b\",2]]",
       "[\"a\",\"b\"]",
@@ -6592,7 +6094,7 @@ export const questions = [
   {
     "id": 365,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst src = { n: 1 };\nconst dst = Object.assign({}, src);\ndst.n = 2;\nconsole.log(JSON.stringify({ src, dst }));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst src = { n: 1 };\nconst dst = Object.assign({}, src);\ndst.n = 2;\nconsole.log(JSON.stringify({ src, dst }));\n```",
     "options": [
       "{\"src\":{\"n\":1},\"dst\":{\"n\":2}}",
       "{\"src\":{\"n\":2},\"dst\":{\"n\":2}}",
@@ -6610,7 +6112,7 @@ export const questions = [
   {
     "id": 366,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst target = { a: 1 };\nconst r = Object.assign(target, { b: 2 });\nconsole.log(JSON.stringify({ same: r === target, target }));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst target = { a: 1 };\nconst r = Object.assign(target, { b: 2 });\nconsole.log(JSON.stringify({ same: r === target, target }));\n```",
     "options": [
       "{\"same\":false,\"target\":{\"a\":1,\"b\":2}}",
       "{\"same\":true,\"target\":{\"a\":1,\"b\":2}}",
@@ -6628,7 +6130,7 @@ export const questions = [
   {
     "id": 367,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst o = { a: { b: 1 } };\nconsole.log(o.x?.b);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { a: { b: 1 } };\nconsole.log(o.x?.b);\n```",
     "options": [
       "null",
       "0",
@@ -6646,7 +6148,7 @@ export const questions = [
   {
     "id": 368,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst o = {};\nconsole.log(o.fn?.());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = {};\nconsole.log(o.fn?.());\n```",
     "options": [
       "null",
       "TypeError",
@@ -6664,7 +6166,7 @@ export const questions = [
   {
     "id": 369,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify([0 ?? 5, 0 || 5]));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify([0 ?? 5, 0 || 5]));\n```",
     "options": [
       "[0,5]",
       "[5,5]",
@@ -6683,7 +6185,7 @@ export const questions = [
   {
     "id": 370,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst n = NaN;\nconsole.log(n ?? 1);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst n = NaN;\nconsole.log(n ?? 1);\n```",
     "options": [
       "1",
       "NaN",
@@ -6701,7 +6203,7 @@ export const questions = [
   {
     "id": 371,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst o = { a: 1, b: undefined, c: function () {} };\nconsole.log(JSON.stringify(JSON.parse(JSON.stringify(o))));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { a: 1, b: undefined, c: function () {} };\nconsole.log(JSON.stringify(JSON.parse(JSON.stringify(o))));\n```",
     "options": [
       "{\"a\":1,\"b\":null}",
       "{\"a\":1,\"c\":null}",
@@ -6719,7 +6221,7 @@ export const questions = [
   {
     "id": 372,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst o = { d: new Date(0) };\nconsole.log(JSON.stringify(JSON.parse(JSON.stringify(o))));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { d: new Date(0) };\nconsole.log(JSON.stringify(JSON.parse(JSON.stringify(o))));\n```",
     "options": [
       "{\"d\":{}}",
       "{\"d\":0}",
@@ -6737,7 +6239,7 @@ export const questions = [
   {
     "id": 373,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst s = '{\"n\":2}';\nconsole.log(JSON.parse(s, (k, v) => k === \"n\" ? v * 2 : v).n);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst s = '{\"n\":2}';\nconsole.log(JSON.parse(s, (k, v) => k === \"n\" ? v * 2 : v).n);\n```",
     "options": [
       "4",
       "2",
@@ -6755,7 +6257,7 @@ export const questions = [
   {
     "id": 374,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst m = new Map();\nconst k = {};\nm.set(k, 1);\nconsole.log(m.get({}));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst m = new Map();\nconst k = {};\nm.set(k, 1);\nconsole.log(m.get({}));\n```",
     "options": [
       "1",
       "undefined",
@@ -6773,7 +6275,7 @@ export const questions = [
   {
     "id": 375,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst m = new Map([[1, \"a\"], [1, \"b\"]]);\nconsole.log(JSON.stringify({ size: m.size, value: m.get(1) }));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst m = new Map([[1, \"a\"], [1, \"b\"]]);\nconsole.log(JSON.stringify({ size: m.size, value: m.get(1) }));\n```",
     "options": [
       "{\"size\":2,\"value\":\"a\"}",
       "{\"size\":2,\"value\":\"b\"}",
@@ -6790,7 +6292,7 @@ export const questions = [
   {
     "id": 376,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify([...new Map([[\"a\", 1], [\"b\", 2]])]));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify([...new Map([[\"a\", 1], [\"b\", 2]])]));\n```",
     "options": [
       "[\"a\",\"b\"]",
       "[1,2]",
@@ -6808,7 +6310,7 @@ export const questions = [
   {
     "id": 377,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(new Set([1, 2, 2, NaN, NaN]).size);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(new Set([1, 2, 2, NaN, NaN]).size);\n```",
     "options": [
       "3",
       "2",
@@ -6826,7 +6328,7 @@ export const questions = [
   {
     "id": 378,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(new Set([NaN]).has(NaN));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(new Set([NaN]).has(NaN));\n```",
     "options": [
       "false",
       "true",
@@ -6844,7 +6346,7 @@ export const questions = [
   {
     "id": 379,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst a = new Set([1, 2]);\nconst b = new Set([2, 3]);\nconsole.log([...a].filter(x => !b.has(x)).join(\",\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst a = new Set([1, 2]);\nconst b = new Set([2, 3]);\nconsole.log([...a].filter(x => !b.has(x)).join(\",\"));\n```",
     "options": [
       "2",
       "1,2",
@@ -6863,7 +6365,7 @@ export const questions = [
   {
     "id": 380,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst groups = [1, 2, 3, 4].reduce((g, n) => (g[n % 2 ? \"odd\" : \"even\"].push(n), g), { odd: [], even: [] });\nconsole.log(JSON.stringify(groups));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst groups = [1, 2, 3, 4].reduce((g, n) => (g[n % 2 ? \"odd\" : \"even\"].push(n), g), { odd: [], even: [] });\nconsole.log(JSON.stringify(groups));\n```",
     "options": [
       "{\"odd\":[2,4],\"even\":[1,3]}",
       "{\"odd\":[1,2,3,4],\"even\":[]}",
@@ -6882,7 +6384,7 @@ export const questions = [
   {
     "id": 381,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\nconsole.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");",
+    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\n```\nconsole.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");\n```",
     "options": [
       "A B C D",
       "A D C B",
@@ -6901,7 +6403,7 @@ export const questions = [
   {
     "id": 382,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.resolve(2)\n  .then(v => v + 1)\n  .then(v => console.log(v));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.resolve(2)\n  .then(v => v + 1)\n  .then(v => console.log(v));\n```",
     "options": [
       "2",
       "4",
@@ -6918,7 +6420,7 @@ export const questions = [
   {
     "id": 383,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.resolve(1)\n  .then(v => Promise.resolve(v + 4))\n  .then(v => console.log(v));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.resolve(1)\n  .then(v => Promise.resolve(v + 4))\n  .then(v => console.log(v));\n```",
     "options": [
       "5",
       "1",
@@ -6935,7 +6437,7 @@ export const questions = [
   {
     "id": 384,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.resolve()\n  .then(() => { throw new Error(\"x\"); })\n  .catch(e => console.log(e.message));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.resolve()\n  .then(() => { throw new Error(\"x\"); })\n  .catch(e => console.log(e.message));\n```",
     "options": [
       "rien",
       "Error: x",
@@ -6953,7 +6455,7 @@ export const questions = [
   {
     "id": 385,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.reject(\"bad\")\n  .then(v => console.log(\"ok\", v))\n  .catch(e => console.log(\"caught\", e));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.reject(\"bad\")\n  .then(v => console.log(\"ok\", v))\n  .catch(e => console.log(\"caught\", e));\n```",
     "options": [
       "ok bad",
       "caught bad",
@@ -6971,7 +6473,7 @@ export const questions = [
   {
     "id": 386,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\nPromise.resolve(7)\n  .finally(() => console.log(\"cleanup\"))\n  .then(v => console.log(v));",
+    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\n```\nPromise.resolve(7)\n  .finally(() => console.log(\"cleanup\"))\n  .then(v => console.log(v));\n```",
     "options": [
       "7",
       "cleanup",
@@ -6988,7 +6490,7 @@ export const questions = [
   {
     "id": 387,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.resolve(1)\n  .finally(() => 99)\n  .then(v => console.log(v));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.resolve(1)\n  .finally(() => 99)\n  .then(v => console.log(v));\n```",
     "options": [
       "1",
       "99",
@@ -7005,7 +6507,7 @@ export const questions = [
   {
     "id": 388,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.resolve(1)\n  .finally(() => Promise.reject(\"oops\"))\n  .catch(e => console.log(e));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.resolve(1)\n  .finally(() => Promise.reject(\"oops\"))\n  .catch(e => console.log(e));\n```",
     "options": [
       "1",
       "oops",
@@ -7023,7 +6525,7 @@ export const questions = [
   {
     "id": 389,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.all([Promise.resolve(1), 2, Promise.resolve(3)])\n  .then(v => console.log(v));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.all([Promise.resolve(1), 2, Promise.resolve(3)])\n  .then(v => console.log(v));\n```",
     "options": [
       "[1,3]",
       "[1,2,3]",
@@ -7041,7 +6543,7 @@ export const questions = [
   {
     "id": 390,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.all([Promise.resolve(1), Promise.reject(\"x\"), Promise.resolve(3)])\n  .catch(e => console.log(e));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.all([Promise.resolve(1), Promise.reject(\"x\"), Promise.resolve(3)])\n  .catch(e => console.log(e));\n```",
     "options": [
       "1",
       "undefined",
@@ -7059,7 +6561,7 @@ export const questions = [
   {
     "id": 391,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.race([\n  new Promise(r => setTimeout(() => r(\"timer\"), 0)),\n  Promise.resolve(\"now\")\n]).then(v => console.log(v));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.race([\n  new Promise(r => setTimeout(() => r(\"timer\"), 0)),\n  Promise.resolve(\"now\")\n]).then(v => console.log(v));\n```",
     "options": [
       "now",
       "timer",
@@ -7078,7 +6580,7 @@ export const questions = [
   {
     "id": 392,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.race([\n  new Promise((_, rej) => setTimeout(() => rej(\"late\"), 50)),\n  Promise.reject(\"early\")\n]).catch(e => console.log(e));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.race([\n  new Promise((_, rej) => setTimeout(() => rej(\"late\"), 50)),\n  Promise.reject(\"early\")\n]).catch(e => console.log(e));\n```",
     "options": [
       "late",
       "late early",
@@ -7097,7 +6599,7 @@ export const questions = [
   {
     "id": 393,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.allSettled([Promise.resolve(1), Promise.reject(\"x\")])\n  .then(r => console.log(r.map(x => x.status).join(\",\")));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.allSettled([Promise.resolve(1), Promise.reject(\"x\")])\n  .then(r => console.log(r.map(x => x.status).join(\",\")));\n```",
     "options": [
       "fulfilled,fulfilled",
       "fulfilled,rejected",
@@ -7115,7 +6617,7 @@ export const questions = [
   {
     "id": 394,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.allSettled([Promise.reject(\"x\"), Promise.resolve(4)])\n  .then(r => console.log(r[0].reason, r[1].value));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.allSettled([Promise.reject(\"x\"), Promise.resolve(4)])\n  .then(r => console.log(r[0].reason, r[1].value));\n```",
     "options": [
       "undefined 4",
       "x undefined",
@@ -7133,7 +6635,7 @@ export const questions = [
   {
     "id": 395,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.any([\n  Promise.reject(\"a\"),\n  Promise.resolve(\"b\"),\n  Promise.resolve(\"c\")\n]).then(v => console.log(v));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.any([\n  Promise.reject(\"a\"),\n  Promise.resolve(\"b\"),\n  Promise.resolve(\"c\")\n]).then(v => console.log(v));\n```",
     "options": [
       "b",
       "c",
@@ -7150,7 +6652,7 @@ export const questions = [
   {
     "id": 396,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.any([Promise.reject(\"a\"), Promise.reject(\"b\")])\n  .catch(e => console.log(e.constructor.name));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.any([Promise.reject(\"a\"), Promise.reject(\"b\")])\n  .catch(e => console.log(e.constructor.name));\n```",
     "options": [
       "a",
       "b",
@@ -7168,7 +6670,7 @@ export const questions = [
   {
     "id": 397,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nasync function f() {\n  const v = await Promise.resolve(3);\n  return v + 1;\n}\nf().then(console.log);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nasync function f() {\n  const v = await Promise.resolve(3);\n  return v + 1;\n}\nf().then(console.log);\n```",
     "options": [
       "3",
       "4",
@@ -7186,7 +6688,7 @@ export const questions = [
   {
     "id": 398,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\nconsole.log(\"A\");\nasync function f() {\n  console.log(\"B\");\n  await 0;\n  console.log(\"C\");\n}\nf();\nconsole.log(\"D\");",
+    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\n```\nconsole.log(\"A\");\nasync function f() {\n  console.log(\"B\");\n  await 0;\n  console.log(\"C\");\n}\nf();\nconsole.log(\"D\");\n```",
     "options": [
       "A B C D",
       "A D B C",
@@ -7205,7 +6707,7 @@ export const questions = [
   {
     "id": 399,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nasync function f() {\n  throw new Error(\"boom\");\n}\nf().catch(e => console.log(e.message));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nasync function f() {\n  throw new Error(\"boom\");\n}\nf().catch(e => console.log(e.message));\n```",
     "options": [
       "boom",
       "Error",
@@ -7223,7 +6725,7 @@ export const questions = [
   {
     "id": 400,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\nasync function f() {\n  try { await Promise.reject(\"bad\"); }\n  catch (e) { console.log(\"caught\", e); }\n  return \"done\";\n}\nf().then(v => console.log(v));",
+    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\n```\nasync function f() {\n  try { await Promise.reject(\"bad\"); }\n  catch (e) { console.log(\"caught\", e); }\n  return \"done\";\n}\nf().then(v => console.log(v));\n```",
     "options": [
       "done caught bad",
       "caught done bad",
@@ -7242,7 +6744,7 @@ export const questions = [
   {
     "id": 401,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\nasync function f() {\n  try { await Promise.reject(\"bad\"); }\n  finally { console.log(\"finally\"); }\n}\nf().catch(e => console.log(e));",
+    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\n```\nasync function f() {\n  try { await Promise.reject(\"bad\"); }\n  finally { console.log(\"finally\"); }\n}\nf().catch(e => console.log(e));\n```",
     "options": [
       "bad finally",
       "finally bad",
@@ -7261,7 +6763,7 @@ export const questions = [
   {
     "id": 402,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nasync function inner() { await null; return 1; }\nasync function outer() {\n  const v = await inner();\n  console.log(v + 1);\n}\nouter();",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nasync function inner() { await null; return 1; }\nasync function outer() {\n  const v = await inner();\n  console.log(v + 1);\n}\nouter();\n```",
     "options": [
       "1",
       "undefined",
@@ -7279,7 +6781,7 @@ export const questions = [
   {
     "id": 403,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\nconst d = (v, ms) => new Promise(r => setTimeout(() => { console.log(v); r(v); }, ms));\nasync function f() {\n  const a = d(\"A\", 20);\n  const b = d(\"B\", 1);\n  await Promise.all([a, b]);\n}\nf();",
+    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\n```\nconst d = (v, ms) => new Promise(r => setTimeout(() => { console.log(v); r(v); }, ms));\nasync function f() {\n  const a = d(\"A\", 20);\n  const b = d(\"B\", 1);\n  await Promise.all([a, b]);\n}\nf();\n```",
     "options": [
       "B A",
       "A B",
@@ -7298,7 +6800,7 @@ export const questions = [
   {
     "id": 404,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst d = v => new Promise(r => setTimeout(() => r(v), 10));\nasync function seq() {\n  const a = await d(\"A\");\n  const b = await d(\"B\");\n  return a + b;\n}\nseq().then(console.log);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst d = v => new Promise(r => setTimeout(() => r(v), 10));\nasync function seq() {\n  const a = await d(\"A\");\n  const b = await d(\"B\");\n  return a + b;\n}\nseq().then(console.log);\n```",
     "options": [
       "BA",
       "A",
@@ -7317,7 +6819,7 @@ export const questions = [
   {
     "id": 405,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\n(async () => {\n  const v = await Promise.resolve(2);\n  console.log(v * 3);\n})();",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\n(async () => {\n  const v = await Promise.resolve(2);\n  console.log(v * 3);\n})();\n```",
     "options": [
       "2",
       "6",
@@ -7335,7 +6837,7 @@ export const questions = [
   {
     "id": 406,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst thenable = { then(resolve) { resolve(\"thenable\"); } };\n(async () => {\n  console.log(await thenable);\n})();",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst thenable = { then(resolve) { resolve(\"thenable\"); } };\n(async () => {\n  console.log(await thenable);\n})();\n```",
     "options": [
       "undefined",
       "[object Object]",
@@ -7353,7 +6855,7 @@ export const questions = [
   {
     "id": 407,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nasync function f() { return 5; }\nPromise.resolve(1)\n  .then(() => f())\n  .then(v => console.log(v));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nasync function f() { return 5; }\nPromise.resolve(1)\n  .then(() => f())\n  .then(v => console.log(v));\n```",
     "options": [
       "5",
       "1",
@@ -7371,7 +6873,7 @@ export const questions = [
   {
     "id": 408,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\nPromise.resolve()\n  .then(() => { throw \"one\"; })\n  .catch(e => { console.log(e); return \"fallback\"; })\n  .then(v => console.log(v));",
+    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\n```\nPromise.resolve()\n  .then(() => { throw \"one\"; })\n  .catch(e => { console.log(e); return \"fallback\"; })\n  .then(v => console.log(v));\n```",
     "options": [
       "fallback",
       "one",
@@ -7389,7 +6891,7 @@ export const questions = [
   {
     "id": 409,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst p = new Promise(() => { throw new Error(\"bad\"); });\np.catch(e => console.log(e.message));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst p = new Promise(() => { throw new Error(\"bad\"); });\np.catch(e => console.log(e.message));\n```",
     "options": [
       "rien",
       "bad",
@@ -7407,7 +6909,7 @@ export const questions = [
   {
     "id": 410,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.resolve(Promise.reject(\"x\"))\n  .catch(e => console.log(e));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.resolve(Promise.reject(\"x\"))\n  .catch(e => console.log(e));\n```",
     "options": [
       "Promise { x }",
       "undefined",
@@ -7424,7 +6926,7 @@ export const questions = [
   {
     "id": 411,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.reject(\"x\")\n  .then(null, e => e + \"!\")\n  .then(v => console.log(v));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.reject(\"x\")\n  .then(null, e => e + \"!\")\n  .then(v => console.log(v));\n```",
     "options": [
       "x!",
       "x",
@@ -7442,7 +6944,7 @@ export const questions = [
   {
     "id": 412,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.reject(\"x\")\n  .then(null, e => { throw e + \"1\"; })\n  .catch(e => console.log(e));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.reject(\"x\")\n  .then(null, e => { throw e + \"1\"; })\n  .catch(e => console.log(e));\n```",
     "options": [
       "x",
       "x!",
@@ -7460,7 +6962,7 @@ export const questions = [
   {
     "id": 413,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\nconsole.log(\"1\");\nPromise.resolve().then(() => console.log(\"2\"));\nasync function f() { await null; console.log(\"3\"); }\nf();\nconsole.log(\"4\");",
+    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\n```\nconsole.log(\"1\");\nPromise.resolve().then(() => console.log(\"2\"));\nasync function f() { await null; console.log(\"3\"); }\nf();\nconsole.log(\"4\");\n```",
     "options": [
       "1 2 3 4",
       "1 4 2 3",
@@ -7479,7 +6981,7 @@ export const questions = [
   {
     "id": 414,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\nsetTimeout(() => console.log(\"timer\"), 0);\nPromise.resolve()\n  .then(() => Promise.resolve())\n  .then(() => console.log(\"micro\"));",
+    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\n```\nsetTimeout(() => console.log(\"timer\"), 0);\nPromise.resolve()\n  .then(() => Promise.resolve())\n  .then(() => console.log(\"micro\"));\n```",
     "options": [
       "timer micro",
       "timer",
@@ -7498,7 +7000,7 @@ export const questions = [
   {
     "id": 415,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\nsetTimeout(() => {\n  console.log(\"timer\");\n  Promise.resolve().then(() => console.log(\"inner\"));\n}, 0);\nPromise.resolve().then(() => console.log(\"outer\"));",
+    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\n```\nsetTimeout(() => {\n  console.log(\"timer\");\n  Promise.resolve().then(() => console.log(\"inner\"));\n}, 0);\nPromise.resolve().then(() => console.log(\"outer\"));\n```",
     "options": [
       "outer timer inner",
       "timer outer inner",
@@ -7517,7 +7019,7 @@ export const questions = [
   {
     "id": 416,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\nconsole.log(\"A\");\nqueueMicrotask(() => console.log(\"B\"));\nPromise.resolve().then(() => console.log(\"C\"));\nsetTimeout(() => console.log(\"D\"), 0);\nconsole.log(\"E\");",
+    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\n```\nconsole.log(\"A\");\nqueueMicrotask(() => console.log(\"B\"));\nPromise.resolve().then(() => console.log(\"C\"));\nsetTimeout(() => console.log(\"D\"), 0);\nconsole.log(\"E\");\n```",
     "options": [
       "A B C D E",
       "A E C B D",
@@ -7536,7 +7038,7 @@ export const questions = [
   {
     "id": 417,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nasync function a() { return Promise.reject(\"x\"); }\nasync function b() {\n  try { await a(); }\n  catch (e) { console.log(e); }\n}\nb();",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nasync function a() { return Promise.reject(\"x\"); }\nasync function b() {\n  try { await a(); }\n  catch (e) { console.log(e); }\n}\nb();\n```",
     "options": [
       "rien",
       "x",
@@ -7555,7 +7057,7 @@ export const questions = [
   {
     "id": 418,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nasync function f() {\n  return { then(resolve) { resolve(42); } };\n}\nf().then(v => console.log(v));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nasync function f() {\n  return { then(resolve) { resolve(42); } };\n}\nf().then(v => console.log(v));\n```",
     "options": [
       "undefined",
       "[object Object]",
@@ -7574,7 +7076,7 @@ export const questions = [
   {
     "id": 419,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst p = Promise.reject(\"x\");\nPromise.resolve().then(() => p.catch(e => console.log(e)));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst p = Promise.reject(\"x\");\nPromise.resolve().then(() => p.catch(e => console.log(e)));\n```",
     "options": [
       "x",
       "rien",
@@ -7593,7 +7095,7 @@ export const questions = [
   {
     "id": 420,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst d = (v, ms) => new Promise(r => setTimeout(() => r(v), ms));\nPromise.all([d(\"A\", 30), d(\"B\", 5)])\n  .then(v => console.log(v.join(\" \")));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst d = (v, ms) => new Promise(r => setTimeout(() => r(v), ms));\nPromise.all([d(\"A\", 30), d(\"B\", 5)])\n  .then(v => console.log(v.join(\" \")));\n```",
     "options": [
       "B A",
       "A",
@@ -7612,7 +7114,7 @@ export const questions = [
   {
     "id": 421,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst d = (v, ms) => new Promise(r => setTimeout(() => r(v), ms));\nPromise.race([d(\"slow\", 50), d(\"fast\", 5)])\n  .then(v => console.log(v));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst d = (v, ms) => new Promise(r => setTimeout(() => r(v), ms));\nPromise.race([d(\"slow\", 50), d(\"fast\", 5)])\n  .then(v => console.log(v));\n```",
     "options": [
       "slow",
       "fast",
@@ -7630,7 +7132,7 @@ export const questions = [
   {
     "id": 422,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.allSettled([\n  Promise.reject(\"x\"),\n  new Promise(r => setTimeout(() => r(9), 0))\n]).then(r => console.log(r[1].value));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.allSettled([\n  Promise.reject(\"x\"),\n  new Promise(r => setTimeout(() => r(9), 0))\n]).then(r => console.log(r[1].value));\n```",
     "options": [
       "undefined",
       "x",
@@ -7649,7 +7151,7 @@ export const questions = [
   {
     "id": 423,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\nasync function f() {\n  for (const n of [1, 2]) {\n    const v = await Promise.resolve(n);\n    console.log(v);\n  }\n}\nf();",
+    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\n```\nasync function f() {\n  for (const n of [1, 2]) {\n    const v = await Promise.resolve(n);\n    console.log(v);\n  }\n}\nf();\n```",
     "options": [
       "1 2",
       "2 1",
@@ -7667,7 +7169,7 @@ export const questions = [
   {
     "id": 424,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\nPromise.resolve(1)\n  .then(v => { console.log(v); })\n  .then(v => console.log(v));",
+    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\n```\nPromise.resolve(1)\n  .then(v => { console.log(v); })\n  .then(v => console.log(v));\n```",
     "options": [
       "1 1",
       "undefined undefined",
@@ -7685,7 +7187,7 @@ export const questions = [
   {
     "id": 425,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\nPromise.reject(\"x\")\n  .catch(e => \"recovered\")\n  .finally(() => console.log(\"done\"))\n  .then(v => console.log(v));",
+    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\n```\nPromise.reject(\"x\")\n  .catch(e => \"recovered\")\n  .finally(() => console.log(\"done\"))\n  .then(v => console.log(v));\n```",
     "options": [
       "recovered",
       "done recovered",
@@ -7703,7 +7205,7 @@ export const questions = [
   {
     "id": 426,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.resolve(1)\n  .then(() => Promise.reject(\"x\"))\n  .then(() => console.log(\"success\"))\n  .catch(e => console.log(e));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.resolve(1)\n  .then(() => Promise.reject(\"x\"))\n  .then(() => console.log(\"success\"))\n  .catch(e => console.log(e));\n```",
     "options": [
       "success",
       "success x",
@@ -7721,7 +7223,7 @@ export const questions = [
   {
     "id": 427,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\nPromise.reject(\"a\")\n  .catch(e => { console.log(e); return Promise.reject(\"b\"); })\n  .catch(e => console.log(e));",
+    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\n```\nPromise.reject(\"a\")\n  .catch(e => { console.log(e); return Promise.reject(\"b\"); })\n  .catch(e => console.log(e));\n```",
     "options": [
       "a b",
       "b a",
@@ -7739,7 +7241,7 @@ export const questions = [
   {
     "id": 428,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nasync function f() {\n  try {\n    const v = await Promise.reject(\"x\");\n    console.log(v);\n  } catch (e) { console.log(\"caught\", e); }\n}\nf();",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nasync function f() {\n  try {\n    const v = await Promise.reject(\"x\");\n    console.log(v);\n  } catch (e) { console.log(\"caught\", e); }\n}\nf();\n```",
     "options": [
       "x",
       "caught",
@@ -7757,7 +7259,7 @@ export const questions = [
   {
     "id": 429,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\nsetTimeout(() => console.log(\"timer\"), 0);\nnew Promise((res, rej) => rej(\"x\"))\n  .catch(e => console.log(e));",
+    "question": "Qu'est-ce qui est affiché, dans quel ordre ?\n\n```\nsetTimeout(() => console.log(\"timer\"), 0);\nnew Promise((res, rej) => rej(\"x\"))\n  .catch(e => console.log(e));\n```",
     "options": [
       "timer x",
       "x timer",
@@ -7776,7 +7278,7 @@ export const questions = [
   {
     "id": 430,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst t = v => new Promise(r => setTimeout(() => r(v), 0));\n(async () => {\n  const [a, b] = await Promise.all([t(1), t(2)]);\n  console.log(a + b);\n})();",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst t = v => new Promise(r => setTimeout(() => r(v), 0));\n(async () => {\n  const [a, b] = await Promise.all([t(1), t(2)]);\n  console.log(a + b);\n})();\n```",
     "options": [
       "0",
       "1 2",
@@ -7795,7 +7297,7 @@ export const questions = [
   {
     "id": 431,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction make() {\n  let n = 1;\n  return { inc: () => ++n, value: () => n };\n}\nconst x = make();\nx.inc();\nconsole.log(x.value());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction make() {\n  let n = 1;\n  return { inc: () => ++n, value: () => n };\n}\nconst x = make();\nx.inc();\nconsole.log(x.value());\n```",
     "options": [
       "0",
       "1",
@@ -7813,7 +7315,7 @@ export const questions = [
   {
     "id": 432,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst fns = [];\nfor (var i = 0; i < 3; i++) {\n  fns.push(() => i);\n}\nconsole.log(fns[1]());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst fns = [];\nfor (var i = 0; i < 3; i++) {\n  fns.push(() => i);\n}\nconsole.log(fns[1]());\n```",
     "options": [
       "0",
       "1",
@@ -7832,7 +7334,7 @@ export const questions = [
   {
     "id": 433,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst fns = [];\nfor (let i = 0; i < 3; i++) {\n  fns.push(() => i);\n}\nconsole.log(fns[1]());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst fns = [];\nfor (let i = 0; i < 3; i++) {\n  fns.push(() => i);\n}\nconsole.log(fns[1]());\n```",
     "options": [
       "0",
       "1",
@@ -7851,7 +7353,7 @@ export const questions = [
   {
     "id": 434,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst obj = { x: 2, f: function (a) { return this.x + a; } };\nconsole.log(obj.f.call({ x: 5 }, 3));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst obj = { x: 2, f: function (a) { return this.x + a; } };\nconsole.log(obj.f.call({ x: 5 }, 3));\n```",
     "options": [
       "5",
       "8",
@@ -7869,7 +7371,7 @@ export const questions = [
   {
     "id": 435,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst obj = { x: 10 };\nfunction f(a, b) { return this.x + a + b; }\nconsole.log(f.apply(obj, [1, 2]));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst obj = { x: 10 };\nfunction f(a, b) { return this.x + a + b; }\nconsole.log(f.apply(obj, [1, 2]));\n```",
     "options": [
       "3",
       "11",
@@ -7887,7 +7389,7 @@ export const questions = [
   {
     "id": 436,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction f() { return this.n; }\nconst g = f.bind({ n: 4 });\nconsole.log(g.call({ n: 9 }));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction f() { return this.n; }\nconst g = f.bind({ n: 4 });\nconsole.log(g.call({ n: 9 }));\n```",
     "options": [
       "4",
       "9",
@@ -7905,7 +7407,7 @@ export const questions = [
   {
     "id": 437,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction F(n) { this.n = n; }\nconst B = F.bind(null, 7);\nconsole.log(new B().n);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction F(n) { this.n = n; }\nconst B = F.bind(null, 7);\nconsole.log(new B().n);\n```",
     "options": [
       "7",
       "null",
@@ -7924,7 +7426,7 @@ export const questions = [
   {
     "id": 438,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ou levé ?\n\"use strict\";\nfunction run(cb) { return cb(); }\nconst o = { v: 4, f() { return this.v; } };\nconsole.log(run(o.f));",
+    "question": "Qu'est-ce qui est affiché ou levé ?\n\n```\n\"use strict\";\nfunction run(cb) { return cb(); }\nconst o = { v: 4, f() { return this.v; } };\nconsole.log(run(o.f));\n```",
     "options": [
       "4",
       "undefined",
@@ -7942,7 +7444,7 @@ export const questions = [
   {
     "id": 439,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = { v: 5, f() { return [1].map(() => this.v); } };\nconsole.log(o.f()[0]);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { v: 5, f() { return [1].map(() => this.v); } };\nconsole.log(o.f()[0]);\n```",
     "options": [
       "0",
       "1",
@@ -7961,7 +7463,7 @@ export const questions = [
   {
     "id": 440,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = { v: 5, f() { return [1].map(function () { return this.v; }, this); } };\nconsole.log(o.f()[0]);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { v: 5, f() { return [1].map(function () { return this.v; }, this); } };\nconsole.log(o.f()[0]);\n```",
     "options": [
       "undefined",
       "1",
@@ -7980,7 +7482,7 @@ export const questions = [
   {
     "id": 441,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction P(n) { this.n = n; return { n: 9 }; }\nconsole.log(new P(2).n);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction P(n) { this.n = n; return { n: 9 }; }\nconsole.log(new P(2).n);\n```",
     "options": [
       "2",
       "9",
@@ -7998,7 +7500,7 @@ export const questions = [
   {
     "id": 442,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction P(n) { this.n = n; return 7; }\nconsole.log(new P(2).n);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction P(n) { this.n = n; return 7; }\nconsole.log(new P(2).n);\n```",
     "options": [
       "2",
       "7",
@@ -8016,7 +7518,7 @@ export const questions = [
   {
     "id": 443,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction A() {}\nA.prototype.x = 1;\nconst a = new A();\nA.prototype.x = 2;\nconsole.log(a.x);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction A() {}\nA.prototype.x = 1;\nconst a = new A();\nA.prototype.x = 2;\nconsole.log(a.x);\n```",
     "options": [
       "1",
       "2",
@@ -8034,7 +7536,7 @@ export const questions = [
   {
     "id": 444,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction A() {}\nA.prototype.x = 1;\nconst a = new A();\na.x = 3;\ndelete a.x;\nconsole.log(a.x);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction A() {}\nA.prototype.x = 1;\nconst a = new A();\na.x = 3;\ndelete a.x;\nconsole.log(a.x);\n```",
     "options": [
       "1",
       "3",
@@ -8052,7 +7554,7 @@ export const questions = [
   {
     "id": 445,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst proto = { x: 1 };\nconst o = Object.create(proto);\no.x = 2;\nconsole.log([proto.x, o.x].join(\"-\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst proto = { x: 1 };\nconst o = Object.create(proto);\no.x = 2;\nconsole.log([proto.x, o.x].join(\"-\"));\n```",
     "options": [
       "1-1",
       "1-2",
@@ -8070,7 +7572,7 @@ export const questions = [
   {
     "id": 446,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = Object.create(null);\nconsole.log(o.toString);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = Object.create(null);\nconsole.log(o.toString);\n```",
     "options": [
       "Object",
       "[object Object]",
@@ -8088,7 +7590,7 @@ export const questions = [
   {
     "id": 447,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction A() {}\nconst a = new A();\nA.prototype = {};\nconsole.log(a instanceof A);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction A() {}\nconst a = new A();\nA.prototype = {};\nconsole.log(a instanceof A);\n```",
     "options": [
       "true",
       "false",
@@ -8106,7 +7608,7 @@ export const questions = [
   {
     "id": 448,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { f() { return 1; } }\nconst a = new A();\nconsole.log(a.hasOwnProperty(\"f\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { f() { return 1; } }\nconst a = new A();\nconsole.log(a.hasOwnProperty(\"f\"));\n```",
     "options": [
       "true",
       "false",
@@ -8125,7 +7627,7 @@ export const questions = [
   {
     "id": 449,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { static f() { return this.n; } }\nA.n = 3;\nconst B = class extends A {};\nB.n = 4;\nconsole.log(B.f());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { static f() { return this.n; } }\nA.n = 3;\nconst B = class extends A {};\nB.n = 4;\nconsole.log(B.f());\n```",
     "options": [
       "3",
       "4",
@@ -8144,7 +7646,7 @@ export const questions = [
   {
     "id": 450,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { static n = 2; static f() { return this.n; } }\nclass B extends A {}\nB.n = 6;\nconsole.log(B.f());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { static n = 2; static f() { return this.n; } }\nclass B extends A {}\nB.n = 6;\nconsole.log(B.f());\n```",
     "options": [
       "2",
       "4",
@@ -8163,7 +7665,7 @@ export const questions = [
   {
     "id": 451,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A {\n  #x = 1;\n  get x() { return this.#x; }\n  inc() { return ++this.#x; }\n}\nconst a = new A();\na.inc();\nconsole.log(a.x);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A {\n  #x = 1;\n  get x() { return this.#x; }\n  inc() { return ++this.#x; }\n}\nconst a = new A();\na.inc();\nconsole.log(a.x);\n```",
     "options": [
       "0",
       "1",
@@ -8181,7 +7683,7 @@ export const questions = [
   {
     "id": 452,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A {\n  #x = 1;\n  has(o) { return #x in o; }\n}\nconst a = new A();\nconsole.log(a.has(a));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A {\n  #x = 1;\n  has(o) { return #x in o; }\n}\nconst a = new A();\nconsole.log(a.has(a));\n```",
     "options": [
       "true",
       "false",
@@ -8198,7 +7700,7 @@ export const questions = [
   {
     "id": 453,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = { _v: 1, get v() { return this._v * 2; }, set v(x) { this._v = x + 1; } };\no.v = 4;\nconsole.log(o.v);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { _v: 1, get v() { return this._v * 2; }, set v(x) { this._v = x + 1; } };\no.v = 4;\nconsole.log(o.v);\n```",
     "options": [
       "4",
       "5",
@@ -8217,7 +7719,7 @@ export const questions = [
   {
     "id": 454,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst p = { set v(x) { this._v = x; }, get v() { return this._v + 1; } };\nconst o = Object.create(p);\no.v = 4;\nconsole.log(o.v);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst p = { set v(x) { this._v = x; }, get v() { return this._v + 1; } };\nconst o = Object.create(p);\no.v = 4;\nconsole.log(o.v);\n```",
     "options": [
       "4",
       "5",
@@ -8236,7 +7738,7 @@ export const questions = [
   {
     "id": 455,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { f() { return 1; } }\nclass B extends A { f() { return super.f() + 2; } }\nconsole.log(new B().f());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { f() { return 1; } }\nclass B extends A { f() { return super.f() + 2; } }\nconsole.log(new B().f());\n```",
     "options": [
       "1",
       "2",
@@ -8254,7 +7756,7 @@ export const questions = [
   {
     "id": 456,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { constructor() { this.x = 1; } }\nclass B extends A { constructor() { super(); this.y = 2; } }\nconsole.log(Object.keys(new B()).join(\"-\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { constructor() { this.x = 1; } }\nclass B extends A { constructor() { super(); this.y = 2; } }\nconsole.log(Object.keys(new B()).join(\"-\"));\n```",
     "options": [
       "x-y",
       "y-x",
@@ -8272,7 +7774,7 @@ export const questions = [
   {
     "id": 457,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { x = 1; f() { return this.x; } }\nclass B extends A { x = 2; }\nconsole.log(new B().f());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { x = 1; f() { return this.x; } }\nclass B extends A { x = 2; }\nconsole.log(new B().f());\n```",
     "options": [
       "1",
       "2",
@@ -8290,7 +7792,7 @@ export const questions = [
   {
     "id": 458,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { f() { return \"A\"; } }\nclass B extends A { f() { return super.f() + \"B\"; } }\nclass C extends B { f() { return super.f() + \"C\"; } }\nconsole.log(new C().f());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { f() { return \"A\"; } }\nclass B extends A { f() { return super.f() + \"B\"; } }\nclass C extends B { f() { return super.f() + \"C\"; } }\nconsole.log(new C().f());\n```",
     "options": [
       "A",
       "ABC",
@@ -8308,7 +7810,7 @@ export const questions = [
   {
     "id": 459,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction once(fn) {\n  let done = false, value;\n  return () => {\n    if (!done) { done = true; value = fn(); }\n    return value;\n  };\n}\nlet n = 0;\nconst f = once(() => ++n);\nf(); f();\nconsole.log(n);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction once(fn) {\n  let done = false, value;\n  return () => {\n    if (!done) { done = true; value = fn(); }\n    return value;\n  };\n}\nlet n = 0;\nconst f = once(() => ++n);\nf(); f();\nconsole.log(n);\n```",
     "options": [
       "0",
       "1",
@@ -8326,7 +7828,7 @@ export const questions = [
   {
     "id": 460,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst memo = new Map();\nfunction fib(n) {\n  if (n < 2) return n;\n  if (memo.has(n)) return memo.get(n);\n  const v = fib(n - 1) + fib(n - 2);\n  memo.set(n, v);\n  return v;\n}\nconsole.log(fib(5));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst memo = new Map();\nfunction fib(n) {\n  if (n < 2) return n;\n  if (memo.has(n)) return memo.get(n);\n  const v = fib(n - 1) + fib(n - 2);\n  memo.set(n, v);\n  return v;\n}\nconsole.log(fib(5));\n```",
     "options": [
       "3",
       "5",
@@ -8345,7 +7847,7 @@ export const questions = [
   {
     "id": 461,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst f = function g(n) { return n === 0 ? 1 : n * g(n - 1); };\nconst alias = f;\nconsole.log(alias(3));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst f = function g(n) { return n === 0 ? 1 : n * g(n - 1); };\nconst alias = f;\nconsole.log(alias(3));\n```",
     "options": [
       "1",
       "3",
@@ -8363,7 +7865,7 @@ export const questions = [
   {
     "id": 462,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = (function () {\n  let n = 0;\n  return { inc() { return ++n; }, dec() { return --n; } };\n})();\no.inc();\nconsole.log(o.dec());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = (function () {\n  let n = 0;\n  return { inc() { return ++n; }, dec() { return --n; } };\n})();\no.inc();\nconsole.log(o.dec());\n```",
     "options": [
       "0",
       "1",
@@ -8382,7 +7884,7 @@ export const questions = [
   {
     "id": 463,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction add(a, b, c) { return a + b + c; }\nconst add5 = add.bind(null, 5);\nconsole.log(add5(2, 3));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction add(a, b, c) { return a + b + c; }\nconst add5 = add.bind(null, 5);\nconsole.log(add5(2, 3));\n```",
     "options": [
       "5",
       "7",
@@ -8400,7 +7902,7 @@ export const questions = [
   {
     "id": 464,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction sum() { return Array.prototype.reduce.call(arguments, (a, b) => a + b, 0); }\nconsole.log(sum(1, 2, 3));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction sum() { return Array.prototype.reduce.call(arguments, (a, b) => a + b, 0); }\nconsole.log(sum(1, 2, 3));\n```",
     "options": [
       "0",
       "3",
@@ -8419,7 +7921,7 @@ export const questions = [
   {
     "id": 465,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { constructor() { this.n = 2; this.f = () => this.n; } }\nconst g = new A().f;\nconsole.log(g());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { constructor() { this.n = 2; this.f = () => this.n; } }\nconst g = new A().f;\nconsole.log(g());\n```",
     "options": [
       "0",
       "2",
@@ -8438,7 +7940,7 @@ export const questions = [
   {
     "id": 466,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ou levé ?\nclass A { constructor() { this.n = 2; } f() { return this.n; } }\nconst g = new A().f;\nconsole.log(g());",
+    "question": "Qu'est-ce qui est affiché ou levé ?\n\n```\nclass A { constructor() { this.n = 2; } f() { return this.n; } }\nconst g = new A().f;\nconsole.log(g());\n```",
     "options": [
       "0",
       "2",
@@ -8457,7 +7959,7 @@ export const questions = [
   {
     "id": 467,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction A(n) { this.n = n; }\nA.prototype.f = function () { return this.n; };\nconst o = { n: 9 };\nconsole.log(A.prototype.f.call(o));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction A(n) { this.n = n; }\nA.prototype.f = function () { return this.n; };\nconst o = { n: 9 };\nconsole.log(A.prototype.f.call(o));\n```",
     "options": [
       "0",
       "2",
@@ -8476,7 +7978,7 @@ export const questions = [
   {
     "id": 468,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction A() {}\nA.prototype.arr = [];\nconst a = new A(), b = new A();\na.arr.push(1);\nconsole.log(b.arr.length);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction A() {}\nA.prototype.arr = [];\nconst a = new A(), b = new A();\na.arr.push(1);\nconsole.log(b.arr.length);\n```",
     "options": [
       "0",
       "1",
@@ -8495,7 +7997,7 @@ export const questions = [
   {
     "id": 469,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A {\n  static [Symbol.hasInstance](x) { return x && x.tag === \"A\"; }\n}\nconsole.log({ tag: \"A\" } instanceof A);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A {\n  static [Symbol.hasInstance](x) { return x && x.tag === \"A\"; }\n}\nconsole.log({ tag: \"A\" } instanceof A);\n```",
     "options": [
       "true",
       "false",
@@ -8513,7 +8015,7 @@ export const questions = [
   {
     "id": 470,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = Object.create(null);\nconsole.log(o instanceof Object);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = Object.create(null);\nconsole.log(o instanceof Object);\n```",
     "options": [
       "true",
       "false",
@@ -8531,7 +8033,7 @@ export const questions = [
   {
     "id": 471,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = { get x() { throw new Error(\"boom\"); } };\ntry { o.x; } catch (e) { console.log(e.message); }",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { get x() { throw new Error(\"boom\"); } };\ntry { o.x; } catch (e) { console.log(e.message); }\n```",
     "options": [
       "boom",
       "Error",
@@ -8550,7 +8052,7 @@ export const questions = [
   {
     "id": 472,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = { set x(v) { this.y = v + 1; } };\no.x = 4;\nconsole.log(o.x);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { set x(v) { this.y = v + 1; } };\no.x = 4;\nconsole.log(o.x);\n```",
     "options": [
       "4",
       "5",
@@ -8568,7 +8070,7 @@ export const questions = [
   {
     "id": 473,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A {\n  #double(x) { return x * 2; }\n  value(x) { return this.#double(x); }\n}\nconsole.log(new A().value(3));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A {\n  #double(x) { return x * 2; }\n  value(x) { return this.#double(x); }\n}\nconsole.log(new A().value(3));\n```",
     "options": [
       "3",
       "6",
@@ -8585,7 +8087,7 @@ export const questions = [
   {
     "id": 474,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A {\n  static #n = 1;\n  static get n() { return this.#n; }\n  static inc() { return ++this.#n; }\n}\nA.inc();\nconsole.log(A.n);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A {\n  static #n = 1;\n  static get n() { return this.#n; }\n  static inc() { return ++this.#n; }\n}\nA.inc();\nconsole.log(A.n);\n```",
     "options": [
       "1",
       "2",
@@ -8603,7 +8105,7 @@ export const questions = [
   {
     "id": 475,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction method(name) { return function () { return this[name]; }; }\nconst o = { x: 7, getX: method(\"x\") };\nconsole.log(o.getX());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction method(name) { return function () { return this[name]; }; }\nconst o = { x: 7, getX: method(\"x\") };\nconsole.log(o.getX());\n```",
     "options": [
       "7",
       "\"x\"",
@@ -8622,7 +8124,7 @@ export const questions = [
   {
     "id": 476,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction make() { let n = 0; return { inc: () => ++n, value: () => n }; }\nconst a = make(), b = make();\na.inc();\nconsole.log([a.value(), b.value()].join(\"-\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction make() { let n = 0; return { inc: () => ++n, value: () => n }; }\nconst a = make(), b = make();\na.inc();\nconsole.log([a.value(), b.value()].join(\"-\"));\n```",
     "options": [
       "1-0",
       "1-1",
@@ -8641,7 +8143,7 @@ export const questions = [
   {
     "id": 477,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction A() {}\nconst a = new A();\nconsole.log(a.constructor === A);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction A() {}\nconst a = new A();\nconsole.log(a.constructor === A);\n```",
     "options": [
       "true",
       "false",
@@ -8659,7 +8161,7 @@ export const questions = [
   {
     "id": 478,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { get label() { return \"A\"; } }\nclass B extends A { get label() { return super.label + \"B\"; } }\nconsole.log(new B().label);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { get label() { return \"A\"; } }\nclass B extends A { get label() { return super.label + \"B\"; } }\nconsole.log(new B().label);\n```",
     "options": [
       "A",
       "AB",
@@ -8678,7 +8180,7 @@ export const questions = [
   {
     "id": 479,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction memoize(f) {\n  const cache = new Map();\n  return n => cache.has(n) ? cache.get(n) : (cache.set(n, f(n)), cache.get(n));\n}\nlet calls = 0;\nconst sq = memoize(n => { calls++; return n * n; });\nsq(4);\nsq(4);\nconsole.log(calls);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction memoize(f) {\n  const cache = new Map();\n  return n => cache.has(n) ? cache.get(n) : (cache.set(n, f(n)), cache.get(n));\n}\nlet calls = 0;\nconst sq = memoize(n => { calls++; return n * n; });\nsq(4);\nsq(4);\nconsole.log(calls);\n```",
     "options": [
       "0",
       "1",
@@ -8697,7 +8199,7 @@ export const questions = [
   {
     "id": 480,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction A(n) { this.n = n; }\nA.prototype.f = function () { return this.n * 2; };\nconst o = Object.create(A.prototype);\no.n = 5;\nconsole.log(o.f());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction A(n) { this.n = n; }\nA.prototype.f = function () { return this.n * 2; };\nconst o = Object.create(A.prototype);\no.n = 5;\nconsole.log(o.f());\n```",
     "options": [
       "5",
       "10",
@@ -8716,7 +8218,7 @@ export const questions = [
   {
     "id": 481,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\ntry {\n  throw new TypeError(\"bad\");\n} catch (e) {\n  console.log(e.name);\n} finally {\n  console.log(\"done\");\n}",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\ntry {\n  throw new TypeError(\"bad\");\n} catch (e) {\n  console.log(e.name);\n} finally {\n  console.log(\"done\");\n}\n```",
     "options": [
       "TypeError uniquement",
       "TypeError\ndone",
@@ -8733,7 +8235,7 @@ export const questions = [
   {
     "id": 482,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction f() {\n  try {\n    return 1;\n  } finally {\n    return 2;\n  }\n}\nconsole.log(f());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction f() {\n  try {\n    return 1;\n  } finally {\n    return 2;\n  }\n}\nconsole.log(f());\n```",
     "options": [
       "1",
       "2 puis 1",
@@ -8751,7 +8253,7 @@ export const questions = [
   {
     "id": 483,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\ntry {\n  try {\n    throw new Error(\"x\");\n  } catch {\n    throw new RangeError(\"y\");\n  }\n} catch (e) {\n  console.log(e instanceof RangeError, e.message);\n}",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\ntry {\n  try {\n    throw new Error(\"x\");\n  } catch {\n    throw new RangeError(\"y\");\n  }\n} catch (e) {\n  console.log(e instanceof RangeError, e.message);\n}\n```",
     "options": [
       "true y",
       "false y",
@@ -8768,7 +8270,7 @@ export const questions = [
   {
     "id": 484,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nclass HttpError extends Error {\n  constructor(status) {\n    super(\"HTTP \" + status);\n    this.name = \"HttpError\";\n  }\n}\ntry { throw new HttpError(404); } catch (e) { console.log(e.name + \":\" + e.message); }",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass HttpError extends Error {\n  constructor(status) {\n    super(\"HTTP \" + status);\n    this.name = \"HttpError\";\n  }\n}\ntry { throw new HttpError(404); } catch (e) { console.log(e.name + \":\" + e.message); }\n```",
     "options": [
       "Error:HTTP 404",
       "HttpError:404",
@@ -8787,7 +8289,7 @@ export const questions = [
   {
     "id": 485,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\ntry {\n  throw 0;\n} catch (e) {\n  console.log(e, typeof e);\n}",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\ntry {\n  throw 0;\n} catch (e) {\n  console.log(e, typeof e);\n}\n```",
     "options": [
       "0 object",
       "0 number",
@@ -8805,7 +8307,7 @@ export const questions = [
   {
     "id": 486,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst s = '{\"a\":1,\"b\":2}';\nconst o = JSON.parse(s, (k, v) => k === \"b\" ? v * 10 : v);\nconsole.log(o.b);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst s = '{\"a\":1,\"b\":2}';\nconst o = JSON.parse(s, (k, v) => k === \"b\" ? v * 10 : v);\nconsole.log(o.b);\n```",
     "options": [
       "1",
       "2",
@@ -8823,7 +8325,7 @@ export const questions = [
   {
     "id": 487,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify({\n  a: undefined,\n  b: () => 1,\n  c: null\n}));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify({\n  a: undefined,\n  b: () => 1,\n  c: null\n}));\n```",
     "options": [
       "{\"c\":null}",
       "{\"a\":null,\"b\":null,\"c\":null}",
@@ -8841,7 +8343,7 @@ export const questions = [
   {
     "id": 488,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify([\n  undefined,\n  function () {},\n  null,\n  NaN\n]));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify([\n  undefined,\n  function () {},\n  null,\n  NaN\n]));\n```",
     "options": [
       "[undefined,null,null,NaN]",
       "[null,null,null,NaN]",
@@ -8860,7 +8362,7 @@ export const questions = [
   {
     "id": 489,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\ntry {\n  JSON.parse('{bad}');\n} catch (e) {\n  console.log(e.name);\n}",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\ntry {\n  JSON.parse('{bad}');\n} catch (e) {\n  console.log(e.name);\n}\n```",
     "options": [
       "TypeError",
       "SyntaxError",
@@ -8879,7 +8381,7 @@ export const questions = [
   {
     "id": 490,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst o = { a: 1, b: 2, c: 3 };\nconsole.log(JSON.stringify(o, [\"b\", \"c\"]));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { a: 1, b: 2, c: 3 };\nconsole.log(JSON.stringify(o, [\"b\", \"c\"]));\n```",
     "options": [
       "{\"a\":1,\"b\":2,\"c\":3}",
       "{\"a\":1}",
@@ -8897,7 +8399,7 @@ export const questions = [
   {
     "id": 491,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst o = {\n  t: 1,\n  toJSON() { return { t: this.t + 1 }; }\n};\nconsole.log(JSON.stringify(o));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = {\n  t: 1,\n  toJSON() { return { t: this.t + 1 }; }\n};\nconsole.log(JSON.stringify(o));\n```",
     "options": [
       "{\"t\":2}",
       "{\"t\":1}",
@@ -8916,7 +8418,7 @@ export const questions = [
   {
     "id": 492,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(\n  parseInt(\"0x10\"),\n  parseInt(\"0x10\", 10),\n  parseInt(\"11\", 2)\n);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(\n  parseInt(\"0x10\"),\n  parseInt(\"0x10\", 10),\n  parseInt(\"11\", 2)\n);\n```",
     "options": [
       "16 16 3",
       "0 16 3",
@@ -8934,7 +8436,7 @@ export const questions = [
   {
     "id": 493,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(\n  Number(\"\"),\n  Number(\"   \"),\n  Number(\"12px\")\n);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(\n  Number(\"\"),\n  Number(\"   \"),\n  Number(\"12px\")\n);\n```",
     "options": [
       "NaN NaN NaN",
       "0 0 NaN",
@@ -8952,7 +8454,7 @@ export const questions = [
   {
     "id": 494,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(\n  Number(true),\n  Number(false),\n  Number(null),\n  Number([2])\n);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(\n  Number(true),\n  Number(false),\n  Number(null),\n  Number([2])\n);\n```",
     "options": [
       "1 0 undefined 2",
       "true false NaN 2",
@@ -8970,7 +8472,7 @@ export const questions = [
   {
     "id": 495,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(\"a-a-a\".replace(\"a\", \"x\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(\"a-a-a\".replace(\"a\", \"x\"));\n```",
     "options": [
       "x-a-a",
       "x-x-x",
@@ -8988,7 +8490,7 @@ export const questions = [
   {
     "id": 496,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(\"a-a-a\".replaceAll(\"a\", \"x\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(\"a-a-a\".replaceAll(\"a\", \"x\"));\n```",
     "options": [
       "x-a-a",
       "a-a-a",
@@ -9006,7 +8508,7 @@ export const questions = [
   {
     "id": 497,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(\"a,b,c,\".split(\",\").join(\"|\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(\"a,b,c,\".split(\",\").join(\"|\"));\n```",
     "options": [
       "a|b|c",
       "a|b|c|",
@@ -9025,7 +8527,7 @@ export const questions = [
   {
     "id": 498,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(\"abcdef\".slice(-3, -1));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(\"abcdef\".slice(-3, -1));\n```",
     "options": [
       "cde",
       "cd",
@@ -9043,7 +8545,7 @@ export const questions = [
   {
     "id": 499,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst s = \"abcabc\";\nconsole.log(s.indexOf(\"bc\", 2));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst s = \"abcabc\";\nconsole.log(s.indexOf(\"bc\", 2));\n```",
     "options": [
       "4",
       "2",
@@ -9061,7 +8563,7 @@ export const questions = [
   {
     "id": 500,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(\"abcabc\".includes(\"bc\", 3));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(\"abcabc\".includes(\"bc\", 3));\n```",
     "options": [
       "false",
       "undefined",
@@ -9079,7 +8581,7 @@ export const questions = [
   {
     "id": 501,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst s = \"Level\";\nconst r = s.split(\"\").reverse().join(\"\");\nconsole.log(s.toLowerCase() === r.toLowerCase());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst s = \"Level\";\nconst r = s.split(\"\").reverse().join(\"\");\nconsole.log(s.toLowerCase() === r.toLowerCase());\n```",
     "options": [
       "false",
       "true",
@@ -9098,7 +8600,7 @@ export const questions = [
   {
     "id": 502,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst a = [3, 1, 3, 2, 1];\nconsole.log([...new Set(a)].sort((x, y) => x - y).join(\"\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst a = [3, 1, 3, 2, 1];\nconsole.log([...new Set(a)].sort((x, y) => x - y).join(\"\"));\n```",
     "options": [
       "1323",
       "1123",
@@ -9117,7 +8619,7 @@ export const questions = [
   {
     "id": 503,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst a = [1, 2, 3, 4, 5];\nconsole.log(a.filter(n => n % 2 === 0).length);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst a = [1, 2, 3, 4, 5];\nconsole.log(a.filter(n => n % 2 === 0).length);\n```",
     "options": [
       "2",
       "3",
@@ -9135,7 +8637,7 @@ export const questions = [
   {
     "id": 504,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log([1, [2, [3]]].flat(2).join(\"-\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log([1, [2, [3]]].flat(2).join(\"-\"));\n```",
     "options": [
       "1-2",
       "1-2-3-4",
@@ -9153,7 +8655,7 @@ export const questions = [
   {
     "id": 505,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst users = [\n  { n: \"A\", active: false },\n  { n: \"B\", active: true }\n];\nconsole.log(users.find(u => u.active).n);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst users = [\n  { n: \"A\", active: false },\n  { n: \"B\", active: true }\n];\nconsole.log(users.find(u => u.active).n);\n```",
     "options": [
       "A",
       "B",
@@ -9172,7 +8674,7 @@ export const questions = [
   {
     "id": 506,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log([].every(Boolean), [].some(Boolean));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log([].every(Boolean), [].some(Boolean));\n```",
     "options": [
       "false false",
       "true true",
@@ -9190,7 +8692,7 @@ export const questions = [
   {
     "id": 507,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log([10, 2, 1].sort().join(\",\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log([10, 2, 1].sort().join(\",\"));\n```",
     "options": [
       "1,10,2",
       "1,2,10",
@@ -9208,7 +8710,7 @@ export const questions = [
   {
     "id": 508,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log([10, 2, 1].sort((a, b) => a - b).join(\",\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log([10, 2, 1].sort((a, b) => a - b).join(\",\"));\n```",
     "options": [
       "1,10,2",
       "10,2,1",
@@ -9226,7 +8728,7 @@ export const questions = [
   {
     "id": 509,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(Array.from(\"abc\", c => c.charCodeAt(0)).join(\"-\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(Array.from(\"abc\", c => c.charCodeAt(0)).join(\"-\"));\n```",
     "options": [
       "a-b-c",
       "97-98-99",
@@ -9245,7 +8747,7 @@ export const questions = [
   {
     "id": 510,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log([1, 2, 3, 4].reduce((a, b) => a + b, 0));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log([1, 2, 3, 4].reduce((a, b) => a + b, 0));\n```",
     "options": [
       "0",
       "9",
@@ -9263,7 +8765,7 @@ export const questions = [
   {
     "id": 511,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst counts = [\"a\", \"b\", \"a\"].reduce(\n  (acc, x) => (acc[x] = (acc[x] || 0) + 1, acc),\n  {}\n);\nconsole.log(counts.a, counts.b);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst counts = [\"a\", \"b\", \"a\"].reduce(\n  (acc, x) => (acc[x] = (acc[x] || 0) + 1, acc),\n  {}\n);\nconsole.log(counts.a, counts.b);\n```",
     "options": [
       "2 1",
       "1 2",
@@ -9281,7 +8783,7 @@ export const questions = [
   {
     "id": 512,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log([\"a\", \"b\", \"c\"].reduceRight((acc, x) => acc + x));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log([\"a\", \"b\", \"c\"].reduceRight((acc, x) => acc + x));\n```",
     "options": [
       "abc",
       "acb",
@@ -9299,7 +8801,7 @@ export const questions = [
   {
     "id": 513,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log([4, 9, 2].reduce(\n  (m, n) => n > m ? n : m,\n  -Infinity\n));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log([4, 9, 2].reduce(\n  (m, n) => n > m ? n : m,\n  -Infinity\n));\n```",
     "options": [
       "2",
       "9",
@@ -9317,7 +8819,7 @@ export const questions = [
   {
     "id": 514,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log([1, 2, 3].reduce((s, n) => s + \":\" + n, \"v\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log([1, 2, 3].reduce((s, n) => s + \":\" + n, \"v\"));\n```",
     "options": [
       "1:2:3",
       "v1:2:3",
@@ -9336,7 +8838,7 @@ export const questions = [
   {
     "id": 515,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction f(n) {\n  return n <= 1 ? 1 : n * f(n - 1);\n}\nconsole.log(f(5));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction f(n) {\n  return n <= 1 ? 1 : n * f(n - 1);\n}\nconsole.log(f(5));\n```",
     "options": [
       "120",
       "24",
@@ -9355,7 +8857,7 @@ export const questions = [
   {
     "id": 516,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction fib(n) {\n  return n < 2 ? n : fib(n - 1) + fib(n - 2);\n}\nconsole.log(fib(6));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction fib(n) {\n  return n < 2 ? n : fib(n - 1) + fib(n - 2);\n}\nconsole.log(fib(6));\n```",
     "options": [
       "5",
       "6",
@@ -9373,7 +8875,7 @@ export const questions = [
   {
     "id": 517,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction c(n) {\n  console.log(n);\n  return n === 0 ? \"end\" : c(n - 1);\n}\nconsole.log(c(2));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction c(n) {\n  console.log(n);\n  return n === 0 ? \"end\" : c(n - 1);\n}\nconsole.log(c(2));\n```",
     "options": [
       "2\n1\n0",
       "2\n1\n0\nend",
@@ -9391,7 +8893,7 @@ export const questions = [
   {
     "id": 518,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction sum(a, i = 0) {\n  return i === a.length ? 0 : a[i] + sum(a, i + 1);\n}\nconsole.log(sum([1, 2, 3]));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction sum(a, i = 0) {\n  return i === a.length ? 0 : a[i] + sum(a, i + 1);\n}\nconsole.log(sum([1, 2, 3]));\n```",
     "options": [
       "0",
       "3",
@@ -9410,7 +8912,7 @@ export const questions = [
   {
     "id": 519,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction rev(s) {\n  return s ? rev(s.slice(1)) + s[0] : \"\";\n}\nconsole.log(rev(\"abc\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction rev(s) {\n  return s ? rev(s.slice(1)) + s[0] : \"\";\n}\nconsole.log(rev(\"abc\"));\n```",
     "options": [
       "cba",
       "abc",
@@ -9429,7 +8931,7 @@ export const questions = [
   {
     "id": 520,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction once(fn) {\n  let done = false;\n  return (...args) => done ? undefined : (done = true, fn(...args));\n}\nconst f = once(x => x * 2);\nconsole.log(f(3), f(4));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction once(fn) {\n  let done = false;\n  return (...args) => done ? undefined : (done = true, fn(...args));\n}\nconst f = once(x => x * 2);\nconsole.log(f(3), f(4));\n```",
     "options": [
       "6 8",
       "6 6",
@@ -9447,7 +8949,7 @@ export const questions = [
   {
     "id": 521,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction throttle(fn) {\n  let last = 0;\n  return x => x - last >= 2 ? (last = x, fn(x)) : undefined;\n}\nconst f = throttle(x => x * 10);\nconsole.log(f(1), f(2), f(3));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction throttle(fn) {\n  let last = 0;\n  return x => x - last >= 2 ? (last = x, fn(x)) : undefined;\n}\nconst f = throttle(x => x * 10);\nconsole.log(f(1), f(2), f(3));\n```",
     "options": [
       "10 20 30",
       "undefined 20 undefined",
@@ -9466,7 +8968,7 @@ export const questions = [
   {
     "id": 522,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction debounce(fn) {\n  let timer, last;\n  return {\n    call(x) { last = x; clearTimeout(timer); timer = setTimeout(() => fn(last), 0); },\n    flush() { clearTimeout(timer); fn(last); }\n  };\n}\nlet out = \"\";\nconst d = debounce(x => out += x);\nd.call(\"a\"); d.call(\"b\"); d.flush(); console.log(out);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction debounce(fn) {\n  let timer, last;\n  return {\n    call(x) { last = x; clearTimeout(timer); timer = setTimeout(() => fn(last), 0); },\n    flush() { clearTimeout(timer); fn(last); }\n  };\n}\nlet out = \"\";\nconst d = debounce(x => out += x);\nd.call(\"a\"); d.call(\"b\"); d.flush(); console.log(out);\n```",
     "options": [
       "ab",
       "a",
@@ -9485,7 +8987,7 @@ export const questions = [
   {
     "id": 523,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction memo(fn) {\n  const cache = {};\n  return x => x in cache ? cache[x] : (cache[x] = fn(x));\n}\nconst f = memo(x => x * x);\nconsole.log(f(3), f(3));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction memo(fn) {\n  const cache = {};\n  return x => x in cache ? cache[x] : (cache[x] = fn(x));\n}\nconst f = memo(x => x * x);\nconsole.log(f(3), f(3));\n```",
     "options": [
       "9 9",
       "9 undefined",
@@ -9504,7 +9006,7 @@ export const questions = [
   {
     "id": 524,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst features = { structuredClone: undefined };\nconsole.log(\"structuredClone\" in features ? \"listed\" : \"missing\");",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst features = { structuredClone: undefined };\nconsole.log(\"structuredClone\" in features ? \"listed\" : \"missing\");\n```",
     "options": [
       "missing",
       "undefined",
@@ -9522,7 +9024,7 @@ export const questions = [
   {
     "id": 525,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\ndocument.querySelector(\"#btn\").addEventListener(\"click\", e => {\n  console.log(e.target.id, e.currentTarget.id);\n});\n// click #btn",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\ndocument.querySelector(\"#btn\").addEventListener(\"click\", e => {\n  console.log(e.target.id, e.currentTarget.id);\n});\n// click #btn\n```",
     "options": [
       "btn undefined",
       "btn btn",
@@ -9540,7 +9042,7 @@ export const questions = [
   {
     "id": 526,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\ndocument.querySelector(\"#child\").addEventListener(\"click\", () => console.log(\"child\"));\ndocument.querySelector(\"#parent\").addEventListener(\"click\", () => console.log(\"parent\"));\n// click #child",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\ndocument.querySelector(\"#child\").addEventListener(\"click\", () => console.log(\"child\"));\ndocument.querySelector(\"#parent\").addEventListener(\"click\", () => console.log(\"parent\"));\n// click #child\n```",
     "options": [
       "parent",
       "child",
@@ -9558,7 +9060,7 @@ export const questions = [
   {
     "id": 527,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nlocalStorage.setItem(\"count\", 2);\nconsole.log(localStorage.getItem(\"count\"), typeof localStorage.getItem(\"count\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlocalStorage.setItem(\"count\", 2);\nconsole.log(localStorage.getItem(\"count\"), typeof localStorage.getItem(\"count\"));\n```",
     "options": [
       "2 string",
       "2 number",
@@ -9576,7 +9078,7 @@ export const questions = [
   {
     "id": 528,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst response = {\n  ok: true,\n  json: () => Promise.resolve({ items: [1, 2] })\n};\nresponse.json().then(data => console.log(data.items.length));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst response = {\n  ok: true,\n  json: () => Promise.resolve({ items: [1, 2] })\n};\nresponse.json().then(data => console.log(data.items.length));\n```",
     "options": [
       "0",
       "undefined",
@@ -9595,7 +9097,7 @@ export const questions = [
   {
     "id": 529,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\n// lib.js\nexport const step = 2;\nexport default 10;\n// main.js\nimport base, { step as delta } from \"./lib.js\";\nconsole.log(base + delta);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\n// lib.js\nexport const step = 2;\nexport default 10;\n// main.js\nimport base, { step as delta } from \"./lib.js\";\nconsole.log(base + delta);\n```",
     "options": [
       "10",
       "12",
@@ -9612,7 +9114,7 @@ export const questions = [
   {
     "id": 530,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst a = { n: 1, nested: { ok: true } };\nconst b = structuredClone(a);\nb.nested.ok = false;\nconsole.log(a.nested.ok, b.nested.ok, a === b);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst a = { n: 1, nested: { ok: true } };\nconst b = structuredClone(a);\nb.nested.ok = false;\nconsole.log(a.nested.ok, b.nested.ok, a === b);\n```",
     "options": [
       "true true false",
       "false false true",
@@ -18379,7 +17881,7 @@ export const questions = [
   {
     "id": 1028,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nlet label = 42;\nlabel = \"ready\";\nconsole.log(label, typeof label);",
+    "question": "Qu'affiche ceci ?\n\n```\nlet label = 42;\nlabel = \"ready\";\nconsole.log(label, typeof label);\n```",
     "options": [
       "42 number",
       "ready string",
@@ -18397,7 +17899,7 @@ export const questions = [
   {
     "id": 1029,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconst settings = { retries: 1 };\nsettings.retries = 3;\nconsole.log(settings.retries, typeof settings);",
+    "question": "Qu'affiche ceci ?\n\n```\nconst settings = { retries: 1 };\nsettings.retries = 3;\nconsole.log(settings.retries, typeof settings);\n```",
     "options": [
       "1 object",
       "TypeError",
@@ -18415,7 +17917,7 @@ export const questions = [
   {
     "id": 1030,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconst limit = 3;\ntry {\n  limit = 4;\n} catch (e) {\n  console.log(e.name);\n}\nconsole.log(limit);",
+    "question": "Qu'affiche ceci ?\n\n```\nconst limit = 3;\ntry {\n  limit = 4;\n} catch (e) {\n  console.log(e.name);\n}\nconsole.log(limit);\n```",
     "options": [
       "TypeError puis 3",
       "TypeError puis 4",
@@ -18432,7 +17934,7 @@ export const questions = [
   {
     "id": 1031,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nvar count = 1;\nvar count = 2;\nconsole.log(count);",
+    "question": "Qu'affiche ceci ?\n\n```\nvar count = 1;\nvar count = 2;\nconsole.log(count);\n```",
     "options": [
       "1",
       "SyntaxError",
@@ -18449,7 +17951,7 @@ export const questions = [
   {
     "id": 1032,
     "type": "practical",
-    "question": "Que se passe-t-il lorsque ce script s'exécute ?\n\nlet score = 1;\nlet score = 2;\nconsole.log(score);",
+    "question": "Que se passe-t-il lorsque ce script s'exécute ?\n\n```\nlet score = 1;\nlet score = 2;\nconsole.log(score);\n```",
     "options": [
       "Il affiche 2",
       "Il lève une SyntaxError avant l'exécution de toute instruction",
@@ -18466,7 +17968,7 @@ export const questions = [
   {
     "id": 1033,
     "type": "practical",
-    "question": "Que se passe-t-il lorsque ce script s'exécute ?\n\nconsole.log(score);\nlet score = 10;",
+    "question": "Que se passe-t-il lorsque ce script s'exécute ?\n\n```\nconsole.log(score);\nlet score = 10;\n```",
     "options": [
       "Il affiche undefined, puis 10",
       "Il affiche 10 deux fois",
@@ -18483,7 +17985,7 @@ export const questions = [
   {
     "id": 1034,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nlet mode = \"outer\";\n{\n  let mode = \"inner\";\n  console.log(mode);\n}\nconsole.log(mode);",
+    "question": "Qu'affiche ceci ?\n\n```\nlet mode = \"outer\";\n{\n  let mode = \"inner\";\n  console.log(mode);\n}\nconsole.log(mode);\n```",
     "options": [
       "inner inner",
       "outer outer",
@@ -18500,7 +18002,7 @@ export const questions = [
   {
     "id": 1035,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nlet a = 1;\nlet b = 2;\n[a, b] = [b, a];\nconsole.log(a, b);",
+    "question": "Qu'affiche ceci ?\n\n```\nlet a = 1;\nlet b = 2;\n[a, b] = [b, a];\nconsole.log(a, b);\n```",
     "options": [
       "1 2",
       "2 2",
@@ -18517,7 +18019,7 @@ export const questions = [
   {
     "id": 1036,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nlet total = 5;\ntotal += 3;\ntotal *= 2;\nconsole.log(total);",
+    "question": "Qu'affiche ceci ?\n\n```\nlet total = 5;\ntotal += 3;\ntotal *= 2;\nconsole.log(total);\n```",
     "options": [
       "11",
       "13",
@@ -18535,7 +18037,7 @@ export const questions = [
   {
     "id": 1037,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nlet first = 2, second = first * 4, third = second + 1;\nconsole.log(first, second, third);",
+    "question": "Qu'affiche ceci ?\n\n```\nlet first = 2, second = first * 4, third = second + 1;\nconsole.log(first, second, third);\n```",
     "options": [
       "2 8 9",
       "2 undefined undefined",
@@ -18553,7 +18055,7 @@ export const questions = [
   {
     "id": 1038,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nlet message;\nconsole.log(message, typeof message);",
+    "question": "Qu'affiche ceci ?\n\n```\nlet message;\nconsole.log(message, typeof message);\n```",
     "options": [
       "null object",
       "\"\" string",
@@ -18571,7 +18073,7 @@ export const questions = [
   {
     "id": 1039,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nlet fruit = \"kiwi\";\nlet snack = fruit;\nsnack += \"s\";\nconsole.log(fruit, snack, fruit === snack);",
+    "question": "Qu'affiche ceci ?\n\n```\nlet fruit = \"kiwi\";\nlet snack = fruit;\nsnack += \"s\";\nconsole.log(fruit, snack, fruit === snack);\n```",
     "options": [
       "kiwis kiwis true",
       "kiwi kiwi false",
@@ -18590,7 +18092,7 @@ export const questions = [
   {
     "id": 1040,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconst left = { n: 1 };\nconst right = left;\nright.n = 9;\nconsole.log(left.n, left === right);",
+    "question": "Qu'affiche ceci ?\n\n```\nconst left = { n: 1 };\nconst right = left;\nright.n = 9;\nconsole.log(left.n, left === right);\n```",
     "options": [
       "1 false",
       "9 true",
@@ -18609,7 +18111,7 @@ export const questions = [
   {
     "id": 1041,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nlet x;\nlet y = (x = 7);\nconsole.log(x, y, x === y);",
+    "question": "Qu'affiche ceci ?\n\n```\nlet x;\nlet y = (x = 7);\nconsole.log(x, y, x === y);\n```",
     "options": [
       "7 7 true",
       "undefined 7 false",
@@ -18628,7 +18130,7 @@ export const questions = [
   {
     "id": 1042,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nlet label = \"\";\nconsole.log(label || \"untitled\", Boolean(label));",
+    "question": "Qu'affiche ceci ?\n\n```\nlet label = \"\";\nconsole.log(label || \"untitled\", Boolean(label));\n```",
     "options": [
       "\"\" false",
       "untitled true",
@@ -18646,7 +18148,7 @@ export const questions = [
   {
     "id": 1043,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nlet attempts = 0;\nconsole.log(attempts || \"none\", attempts ?? \"none\");",
+    "question": "Qu'affiche ceci ?\n\n```\nlet attempts = 0;\nconsole.log(attempts || \"none\", attempts ?? \"none\");\n```",
     "options": [
       "none none",
       "0 0",
@@ -18665,7 +18167,7 @@ export const questions = [
   {
     "id": 1044,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconsole.log(Boolean(\"0\"), Boolean(\"false\"), Boolean(\"\"), Boolean(0n));",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Boolean(\"0\"), Boolean(\"false\"), Boolean(\"\"), Boolean(0n));\n```",
     "options": [
       "true true false false",
       "false false false false",
@@ -18683,7 +18185,7 @@ export const questions = [
   {
     "id": 1045,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconsole.log(!\"ready\", !\"\", !!42, !!null);",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(!\"ready\", !\"\", !!42, !!null);\n```",
     "options": [
       "true false false true",
       "false true true false",
@@ -18701,7 +18203,7 @@ export const questions = [
   {
     "id": 1046,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconsole.log(Boolean([]), Boolean({}), Boolean(function () {}), Boolean(NaN));",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Boolean([]), Boolean({}), Boolean(function () {}), Boolean(NaN));\n```",
     "options": [
       "false false false false",
       "true true true false",
@@ -18719,7 +18221,7 @@ export const questions = [
   {
     "id": 1047,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nif (\"0\") { console.log(\"zero-string\"); } else { console.log(\"other\"); }\nif (\"\") { console.log(\"empty\"); } else { console.log(\"empty-case\"); }",
+    "question": "Qu'affiche ceci ?\n\n```\nif (\"0\") { console.log(\"zero-string\"); } else { console.log(\"other\"); }\nif (\"\") { console.log(\"empty\"); } else { console.log(\"empty-case\"); }\n```",
     "options": [
       "other empty",
       "zero-string empty",
@@ -18737,7 +18239,7 @@ export const questions = [
   {
     "id": 1048,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconsole.log(\"\" || \"empty\", \"ready\" && \"go\", null ?? \"fallback\", 0 ?? \"fallback\");",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(\"\" || \"empty\", \"ready\" && \"go\", null ?? \"fallback\", 0 ?? \"fallback\");\n```",
     "options": [
       "empty go fallback fallback",
       "\"\" ready fallback 0",
@@ -18755,7 +18257,7 @@ export const questions = [
   {
     "id": 1049,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconsole.log(Number(\" \"), Boolean(\" \"), Boolean(Number(\" \")));",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Number(\" \"), Boolean(\" \"), Boolean(Number(\" \")));\n```",
     "options": [
       "0 true false",
       "NaN false false",
@@ -18774,7 +18276,7 @@ export const questions = [
   {
     "id": 1050,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nlet user = null;\nconsole.log(user && user.name, user || \"guest\");",
+    "question": "Qu'affiche ceci ?\n\n```\nlet user = null;\nconsole.log(user && user.name, user || \"guest\");\n```",
     "options": [
       "TypeError",
       "undefined guest",
@@ -18792,7 +18294,7 @@ export const questions = [
   {
     "id": 1051,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconsole.log(Boolean(0n), Boolean(1n), Boolean(Symbol(\"x\")));",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Boolean(0n), Boolean(1n), Boolean(Symbol(\"x\")));\n```",
     "options": [
       "true true true",
       "false true true",
@@ -18811,7 +18313,7 @@ export const questions = [
   {
     "id": 1052,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconsole.log(1n == 1, 1n === 1, typeof 1n);",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(1n == 1, 1n === 1, typeof 1n);\n```",
     "options": [
       "true true number",
       "false false bigint",
@@ -18829,7 +18331,7 @@ export const questions = [
   {
     "id": 1053,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconsole.log([5] == 5, [] == \"\", [] == 0);",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log([5] == 5, [] == \"\", [] == 0);\n```",
     "options": [
       "true true true",
       "true false false",
@@ -18848,7 +18350,7 @@ export const questions = [
   {
     "id": 1054,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconsole.log(true == \"1\", true == \"true\", false == \"0\");",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(true == \"1\", true == \"true\", false == \"0\");\n```",
     "options": [
       "true true true",
       "false false false",
@@ -18866,7 +18368,7 @@ export const questions = [
   {
     "id": 1055,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconsole.log(Object.is(+0, -0), +0 === -0, Object.is(NaN, NaN));",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Object.is(+0, -0), +0 === -0, Object.is(NaN, NaN));\n```",
     "options": [
       "false true true",
       "true true false",
@@ -18884,7 +18386,7 @@ export const questions = [
   {
     "id": 1056,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconsole.log(\"10\" == 10, \"10\" === 10, \"10\" < 9);",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(\"10\" == 10, \"10\" === 10, \"10\" < 9);\n```",
     "options": [
       "true true false",
       "false true true",
@@ -18903,7 +18405,7 @@ export const questions = [
   {
     "id": 1057,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nlet mode = \"\";\nif (!mode) { mode = \"auto\"; }\nconsole.log(mode, mode === \"\", Boolean(mode));",
+    "question": "Qu'affiche ceci ?\n\n```\nlet mode = \"\";\nif (!mode) { mode = \"auto\"; }\nconsole.log(mode, mode === \"\", Boolean(mode));\n```",
     "options": [
       "\"\" true false",
       "auto false true",
@@ -18922,7 +18424,7 @@ export const questions = [
   {
     "id": 1058,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction f() {\n  if (true) { var msg = 'hi'; }\n  return msg;\n}\nconsole.log(f());",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction f() {\n  if (true) { var msg = 'hi'; }\n  return msg;\n}\nconsole.log(f());\n```",
     "options": [
       "ReferenceError",
       "undefined",
@@ -18940,7 +18442,7 @@ export const questions = [
   {
     "id": 1059,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction f() {\n  console.log(count);\n  var count = 7;\n  console.log(count);\n}\nf();",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction f() {\n  console.log(count);\n  var count = 7;\n  console.log(count);\n}\nf();\n```",
     "options": [
       "undefined\n7",
       "7\n7",
@@ -18958,7 +18460,7 @@ export const questions = [
   {
     "id": 1060,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction f() {\n  try {\n    console.log(x);\n    let x = 3;\n  } catch (e) {\n    console.log(e.name);\n  }\n}\nf();",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction f() {\n  try {\n    console.log(x);\n    let x = 3;\n  } catch (e) {\n    console.log(e.name);\n  }\n}\nf();\n```",
     "options": [
       "undefined",
       "3",
@@ -18976,7 +18478,7 @@ export const questions = [
   {
     "id": 1061,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction f() {\n  let x = 10;\n  if (true) {\n    let x = 20;\n    console.log(x);\n  }\n  console.log(x);\n}\nf();",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction f() {\n  let x = 10;\n  if (true) {\n    let x = 20;\n    console.log(x);\n  }\n  console.log(x);\n}\nf();\n```",
     "options": [
       "10\n20",
       "20\n20",
@@ -18994,7 +18496,7 @@ export const questions = [
   {
     "id": 1062,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction outer() {\n  const r = helper();\n  function helper() { return 42; }\n  return r;\n}\nconsole.log(outer());",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction outer() {\n  const r = helper();\n  function helper() { return 42; }\n  return r;\n}\nconsole.log(outer());\n```",
     "options": [
       "ReferenceError",
       "undefined",
@@ -19012,7 +18514,7 @@ export const questions = [
   {
     "id": 1063,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction f(show) {\n  if (show) { var note = 'yes'; }\n  return note;\n}\nconsole.log(f(false));",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction f(show) {\n  if (show) { var note = 'yes'; }\n  return note;\n}\nconsole.log(f(false));\n```",
     "options": [
       "yes",
       "undefined",
@@ -19030,7 +18532,7 @@ export const questions = [
   {
     "id": 1064,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\ntry {\n  console.log(z);\n  const z = 5;\n} catch (e) {\n  console.log(e.name);\n}",
+    "question": "Qu'affiche ceci ?\n\n```\ntry {\n  console.log(z);\n  const z = 5;\n} catch (e) {\n  console.log(e.name);\n}\n```",
     "options": [
       "undefined",
       "5",
@@ -19048,7 +18550,7 @@ export const questions = [
   {
     "id": 1065,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nlet label = 'outer';\nfunction f() {\n  try {\n    console.log(label);\n    let label = 'inner';\n  } catch (e) {\n    console.log(e.name);\n  }\n}\nf();\nconsole.log(label);",
+    "question": "Qu'affiche ceci ?\n\n```\nlet label = 'outer';\nfunction f() {\n  try {\n    console.log(label);\n    let label = 'inner';\n  } catch (e) {\n    console.log(e.name);\n  }\n}\nf();\nconsole.log(label);\n```",
     "options": [
       "inner\ninner",
       "ReferenceError\nouter",
@@ -19066,7 +18568,7 @@ export const questions = [
   {
     "id": 1066,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction outer() {\n  const get = () => n;\n  const before = get();\n  var n = 5;\n  return [before, get()];\n}\nconsole.log(outer());",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction outer() {\n  const get = () => n;\n  const before = get();\n  var n = 5;\n  return [before, get()];\n}\nconsole.log(outer());\n```",
     "options": [
       "[ 5, 5 ]",
       "[ undefined, undefined ]",
@@ -19084,7 +18586,7 @@ export const questions = [
   {
     "id": 1067,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction outer() {\n  const get = () => x;\n  try { get(); } catch (e) { console.log(e.name); }\n  let x = 9;\n  console.log(get());\n}\nouter();",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction outer() {\n  const get = () => x;\n  try { get(); } catch (e) { console.log(e.name); }\n  let x = 9;\n  console.log(get());\n}\nouter();\n```",
     "options": [
       "ReferenceError\n9",
       "undefined\n9",
@@ -19102,7 +18604,7 @@ export const questions = [
   {
     "id": 1068,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction outer() {\n  const run = () => helper();\n  const early = run();\n  function helper() { return 3; }\n  return [early, run()];\n}\nconsole.log(outer());",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction outer() {\n  const run = () => helper();\n  const early = run();\n  function helper() { return 3; }\n  return [early, run()];\n}\nconsole.log(outer());\n```",
     "options": [
       "ReferenceError",
       "[ 3, 3 ]",
@@ -19120,7 +18622,7 @@ export const questions = [
   {
     "id": 1069,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction outer() {\n  let seen;\n  const get = () => n;\n  var n = 1;\n  seen = get();\n  n = 99;\n  return [seen, get()];\n}\nconsole.log(outer());",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction outer() {\n  let seen;\n  const get = () => n;\n  var n = 1;\n  seen = get();\n  n = 99;\n  return [seen, get()];\n}\nconsole.log(outer());\n```",
     "options": [
       "[ 1, 1 ]",
       "[ 99, 99 ]",
@@ -19138,7 +18640,7 @@ export const questions = [
   {
     "id": 1070,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction make(v) { return () => v; }\nconst a = make('first');\nconst b = make('second');\nconsole.log(a(), b());",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction make(v) { return () => v; }\nconst a = make('first');\nconst b = make('second');\nconsole.log(a(), b());\n```",
     "options": [
       "second first",
       "second second",
@@ -19156,7 +18658,7 @@ export const questions = [
   {
     "id": 1071,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction make() {\n  let who = 'made';\n  return () => who;\n}\nconst get = make();\nfunction call(f) {\n  let who = 'called';\n  return f();\n}\nconsole.log(call(get));",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction make() {\n  let who = 'made';\n  return () => who;\n}\nconst get = make();\nfunction call(f) {\n  let who = 'called';\n  return f();\n}\nconsole.log(call(get));\n```",
     "options": [
       "called",
       "ReferenceError",
@@ -19174,7 +18676,7 @@ export const questions = [
   {
     "id": 1072,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction pick() { return 'early'; }\nfunction pick() { return 'late'; }\nconsole.log(pick());",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction pick() { return 'early'; }\nfunction pick() { return 'late'; }\nconsole.log(pick());\n```",
     "options": [
       "early",
       "late",
@@ -19191,7 +18693,7 @@ export const questions = [
   {
     "id": 1073,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\ntry {\n  console.log(typeof Widget);\n  class Widget {}\n} catch (e) {\n  console.log(e.name);\n}",
+    "question": "Qu'affiche ceci ?\n\n```\ntry {\n  console.log(typeof Widget);\n  class Widget {}\n} catch (e) {\n  console.log(e.name);\n}\n```",
     "options": [
       "ReferenceError",
       "undefined",
@@ -19208,7 +18710,7 @@ export const questions = [
   {
     "id": 1074,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction sumNested(items) {\n  let total = 0;\n  for (const item of items) {\n    total += Array.isArray(item) ? sumNested(item) : item;\n  }\n  return total;\n}\nconsole.log(sumNested([1, [2, [3]], 4]));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction sumNested(items) {\n  let total = 0;\n  for (const item of items) {\n    total += Array.isArray(item) ? sumNested(item) : item;\n  }\n  return total;\n}\nconsole.log(sumNested([1, [2, [3]], 4]));\n```",
     "options": [
       "6",
       "10",
@@ -19225,7 +18727,7 @@ export const questions = [
   {
     "id": 1075,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction gcd(a, b) {\n  return b === 0 ? a : gcd(b, a % b);\n}\nconsole.log(gcd(48, 18));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction gcd(a, b) {\n  return b === 0 ? a : gcd(b, a % b);\n}\nconsole.log(gcd(48, 18));\n```",
     "options": [
       "6",
       "3",
@@ -19242,7 +18744,7 @@ export const questions = [
   {
     "id": 1076,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction pow(base, exp) {\n  return exp === 0 ? 1 : base * pow(base, exp - 1);\n}\nconsole.log(pow(2, 4));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction pow(base, exp) {\n  return exp === 0 ? 1 : base * pow(base, exp - 1);\n}\nconsole.log(pow(2, 4));\n```",
     "options": [
       "8",
       "16",
@@ -19259,7 +18761,7 @@ export const questions = [
   {
     "id": 1077,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nfunction down(n) {\n  console.log(n);\n  if (n > 0) down(n - 1);\n}\ndown(3);",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nfunction down(n) {\n  console.log(n);\n  if (n > 0) down(n - 1);\n}\ndown(3);\n```",
     "options": [
       "0, 1, 2, 3",
       "3, 2, 1",
@@ -19276,7 +18778,7 @@ export const questions = [
   {
     "id": 1078,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction sumTo(n, acc = 0) {\n  return n === 0 ? acc : sumTo(n - 1, acc + n);\n}\nconsole.log(sumTo(4));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction sumTo(n, acc = 0) {\n  return n === 0 ? acc : sumTo(n - 1, acc + n);\n}\nconsole.log(sumTo(4));\n```",
     "options": [
       "4",
       "10",
@@ -19293,7 +18795,7 @@ export const questions = [
   {
     "id": 1079,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction repeat(ch, n) {\n  return n === 0 ? \"\" : ch + repeat(ch, n - 1);\n}\nconsole.log(repeat(\"*\", 3));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction repeat(ch, n) {\n  return n === 0 ? \"\" : ch + repeat(ch, n - 1);\n}\nconsole.log(repeat(\"*\", 3));\n```",
     "options": [
       "***",
       "**",
@@ -19310,7 +18812,7 @@ export const questions = [
   {
     "id": 1080,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction depth(value) {\n  if (!Array.isArray(value)) return 0;\n  return 1 + Math.max(0, ...value.map(depth));\n}\nconsole.log(depth([1, [2, [3]]]));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction depth(value) {\n  if (!Array.isArray(value)) return 0;\n  return 1 + Math.max(0, ...value.map(depth));\n}\nconsole.log(depth([1, [2, [3]]]));\n```",
     "options": [
       "2",
       "3",
@@ -19327,7 +18829,7 @@ export const questions = [
   {
     "id": 1081,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction isPal(s) {\n  if (s.length <= 1) return true;\n  if (s[0] !== s[s.length - 1]) return false;\n  return isPal(s.slice(1, -1));\n}\nconsole.log(isPal(\"level\"), isPal(\"abc\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction isPal(s) {\n  if (s.length <= 1) return true;\n  if (s[0] !== s[s.length - 1]) return false;\n  return isPal(s.slice(1, -1));\n}\nconsole.log(isPal(\"level\"), isPal(\"abc\"));\n```",
     "options": [
       "true true",
       "true false",
@@ -19344,7 +18846,7 @@ export const questions = [
   {
     "id": 1082,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction find(arr, target, lo = 0, hi = arr.length - 1) {\n  if (lo > hi) return -1;\n  const mid = Math.floor((lo + hi) / 2);\n  if (arr[mid] === target) return mid;\n  return target < arr[mid]\n    ? find(arr, target, lo, mid - 1)\n    : find(arr, target, mid + 1, hi);\n}\nconsole.log(find([1, 3, 5, 7, 9], 7));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction find(arr, target, lo = 0, hi = arr.length - 1) {\n  if (lo > hi) return -1;\n  const mid = Math.floor((lo + hi) / 2);\n  if (arr[mid] === target) return mid;\n  return target < arr[mid]\n    ? find(arr, target, lo, mid - 1)\n    : find(arr, target, mid + 1, hi);\n}\nconsole.log(find([1, 3, 5, 7, 9], 7));\n```",
     "options": [
       "2",
       "3",
@@ -19361,7 +18863,7 @@ export const questions = [
   {
     "id": 1083,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction isEven(n) { return n === 0 ? true : isOdd(n - 1); }\nfunction isOdd(n) { return n === 0 ? false : isEven(n - 1); }\nconsole.log(isEven(10));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction isEven(n) { return n === 0 ? true : isOdd(n - 1); }\nfunction isOdd(n) { return n === 0 ? false : isEven(n - 1); }\nconsole.log(isEven(10));\n```",
     "options": [
       "false",
       "true",
@@ -19378,7 +18880,7 @@ export const questions = [
   {
     "id": 1084,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst tree = {\n  value: 1,\n  children: [\n    { value: 2, children: [] },\n    { value: 3, children: [{ value: 4, children: [] }] },\n  ],\n};\nfunction sumTree(node) {\n  return node.value + node.children.reduce((sum, child) => sum + sumTree(child), 0);\n}\nconsole.log(sumTree(tree));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst tree = {\n  value: 1,\n  children: [\n    { value: 2, children: [] },\n    { value: 3, children: [{ value: 4, children: [] }] },\n  ],\n};\nfunction sumTree(node) {\n  return node.value + node.children.reduce((sum, child) => sum + sumTree(child), 0);\n}\nconsole.log(sumTree(tree));\n```",
     "options": [
       "10",
       "6",
@@ -19395,7 +18897,7 @@ export const questions = [
   {
     "id": 1085,
     "type": "practical",
-    "question": "Que se passe-t-il ?\n\n\"use strict\";\nconst count = function (n) {\n  return n === 0 ? 0 : arguments.callee(n - 1);\n};\nconsole.log(count(2));",
+    "question": "Que se passe-t-il ?\n\n```\n\"use strict\";\nconst count = function (n) {\n  return n === 0 ? 0 : arguments.callee(n - 1);\n};\nconsole.log(count(2));\n```",
     "options": [
       "Affiche 0",
       "Affiche 2",
@@ -19413,7 +18915,7 @@ export const questions = [
   {
     "id": 1086,
     "type": "practical",
-    "question": "Que se passe-t-il ?\n\n\"use strict\";\nfunction down(n) {\n  if (n === 0) return \"stop\";\n  total = n;\n  return down(n - 1);\n}\nconsole.log(down(1));",
+    "question": "Que se passe-t-il ?\n\n```\n\"use strict\";\nfunction down(n) {\n  if (n === 0) return \"stop\";\n  total = n;\n  return down(n - 1);\n}\nconsole.log(down(1));\n```",
     "options": [
       "Affiche \"stop\"",
       "Affiche 1",
@@ -19431,7 +18933,7 @@ export const questions = [
   {
     "id": 1087,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction measure() {\n  \"use strict\";\n  return typeof notDeclared;\n}\nconsole.log(measure());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction measure() {\n  \"use strict\";\n  return typeof notDeclared;\n}\nconsole.log(measure());\n```",
     "options": [
       "\"undefined\"",
       "\"function\"",
@@ -19448,7 +18950,7 @@ export const questions = [
   {
     "id": 1088,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\n\"use strict\";\nconst obj = { a: 1, b: 2 };\nconsole.log(delete obj.a, delete obj.b, obj);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\n\"use strict\";\nconst obj = { a: 1, b: 2 };\nconsole.log(delete obj.a, delete obj.b, obj);\n```",
     "options": [
       "true true { a: 1, b: 2 }",
       "true true {}",
@@ -19465,7 +18967,7 @@ export const questions = [
   {
     "id": 1089,
     "type": "practical",
-    "question": "Que se passe-t-il ?\n\n\"use strict\";\nconsole.log(0755);",
+    "question": "Que se passe-t-il ?\n\n```\n\"use strict\";\nconsole.log(0755);\n```",
     "options": [
       "Lève une SyntaxError pour le littéral octal hérité",
       "Affiche 755",
@@ -19482,7 +18984,7 @@ export const questions = [
   {
     "id": 1090,
     "type": "practical",
-    "question": "Que se passe-t-il ?\n\n\"use strict\";\nfunction pick(a, a) { return a; }\nconsole.log(pick(1, 2));",
+    "question": "Que se passe-t-il ?\n\n```\n\"use strict\";\nfunction pick(a, a) { return a; }\nconsole.log(pick(1, 2));\n```",
     "options": [
       "Affiche 2",
       "Affiche 1",
@@ -19499,7 +19001,7 @@ export const questions = [
   {
     "id": 1091,
     "type": "practical",
-    "question": "Que se passe-t-il ?\n\n\"use strict\";\nconst config = { retries: 3 };\nwith (config) { console.log(retries); }",
+    "question": "Que se passe-t-il ?\n\n```\n\"use strict\";\nconst config = { retries: 3 };\nwith (config) { console.log(retries); }\n```",
     "options": [
       "Affiche 3",
       "Affiche \"undefined\"",
@@ -19516,7 +19018,7 @@ export const questions = [
   {
     "id": 1092,
     "type": "practical",
-    "question": "Que se passe-t-il ?\n\n\"use strict\";\nlet implements = 5;\nconsole.log(implements);",
+    "question": "Que se passe-t-il ?\n\n```\n\"use strict\";\nlet implements = 5;\nconsole.log(implements);\n```",
     "options": [
       "Affiche 5",
       "Affiche undefined",
@@ -19533,7 +19035,7 @@ export const questions = [
   {
     "id": 1093,
     "type": "practical",
-    "question": "Que se passe-t-il ?\n\n\"use strict\";\nlet level = 1;\nconsole.log(delete level);",
+    "question": "Que se passe-t-il ?\n\n```\n\"use strict\";\nlet level = 1;\nconsole.log(delete level);\n```",
     "options": [
       "Affiche true",
       "Lève une SyntaxError parce que le delete d'un identifiant non qualifié est banni en mode strict",
@@ -19550,7 +19052,7 @@ export const questions = [
   {
     "id": 1094,
     "type": "practical",
-    "question": "Que se passe-t-il ?\n\n\"use strict\";\nNaN = 5;\nconsole.log(NaN);",
+    "question": "Que se passe-t-il ?\n\n```\n\"use strict\";\nNaN = 5;\nconsole.log(NaN);\n```",
     "options": [
       "Lève une TypeError parce que NaN est une propriété globale non inscriptible et que l'affectation stricte échoue bruyamment",
       "Affiche 5",
@@ -19567,7 +19069,7 @@ export const questions = [
   {
     "id": 1095,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\n\"use strict\";\neval(\"var hidden = 5;\");\nconsole.log(typeof hidden);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\n\"use strict\";\neval(\"var hidden = 5;\");\nconsole.log(typeof hidden);\n```",
     "options": [
       "\"number\"",
       "\"undefined\"",
@@ -19584,7 +19086,7 @@ export const questions = [
   {
     "id": 1096,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\n\"use strict\";\nfunction rewrite(n) {\n  arguments[0] = 99;\n  return n;\n}\nconsole.log(rewrite(1));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\n\"use strict\";\nfunction rewrite(n) {\n  arguments[0] = 99;\n  return n;\n}\nconsole.log(rewrite(1));\n```",
     "options": [
       "99",
       "1",
@@ -19601,7 +19103,7 @@ export const questions = [
   {
     "id": 1097,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction announce() {\n  console.log(\"start\");\n  \"use strict\";\n  ghost = 7;\n  return ghost;\n}\nconsole.log(announce());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction announce() {\n  console.log(\"start\");\n  \"use strict\";\n  ghost = 7;\n  return ghost;\n}\nconsole.log(announce());\n```",
     "options": [
       "Lève une ReferenceError sur ghost",
       "Affiche \"start\" puis 7, parce que la directive tardive est ignorée",
@@ -19618,7 +19120,7 @@ export const questions = [
   {
     "id": 1098,
     "type": "practical",
-    "question": "Que se passe-t-il ?\n\n\"use strict\";\nconst frozen = Object.freeze({ x: 1 });\nfrozen.x = 2;",
+    "question": "Que se passe-t-il ?\n\n```\n\"use strict\";\nconst frozen = Object.freeze({ x: 1 });\nfrozen.x = 2;\n```",
     "options": [
       "frozen.x devient 2",
       "Ne fait silencieusement rien",
@@ -19635,7 +19137,7 @@ export const questions = [
   {
     "id": 1099,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\n\"use strict\";\nfunction probe() { return this; }\nconsole.log(probe.call(null) === null);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\n\"use strict\";\nfunction probe() { return this; }\nconsole.log(probe.call(null) === null);\n```",
     "options": [
       "false",
       "true",
@@ -19653,7 +19155,7 @@ export const questions = [
   {
     "id": 1100,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\n\"use strict\";\nconst counter = {\n  n: 8,\n  make() { return () => this.n; },\n};\nconst read = counter.make();\nconsole.log(read());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\n\"use strict\";\nconst counter = {\n  n: 8,\n  make() { return () => this.n; },\n};\nconst read = counter.make();\nconsole.log(read());\n```",
     "options": [
       "8",
       "undefined",
@@ -19671,7 +19173,7 @@ export const questions = [
   {
     "id": 1101,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst grand = { kind: \"grand\", greet() { return \"G:\" + this.kind; } };\nconst parent = Object.create(grand);\nparent.kind = \"parent\";\nconst child = Object.create(parent);\nconsole.log([child.greet(), Object.getPrototypeOf(child) === parent, parent.hasOwnProperty(\"kind\")].join(\"|\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst grand = { kind: \"grand\", greet() { return \"G:\" + this.kind; } };\nconst parent = Object.create(grand);\nparent.kind = \"parent\";\nconst child = Object.create(parent);\nconsole.log([child.greet(), Object.getPrototypeOf(child) === parent, parent.hasOwnProperty(\"kind\")].join(\"|\"));\n```",
     "options": [
       "G:grand|true|false",
       "G:parent|true|true",
@@ -19689,7 +19191,7 @@ export const questions = [
   {
     "id": 1102,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst grand = { v: 1 };\nconst parent = Object.create(grand);\nparent.v = 2;\nconst child = Object.create(parent);\nchild.v = 3;\ndelete child.v;\nconsole.log(child.v);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst grand = { v: 1 };\nconst parent = Object.create(grand);\nparent.v = 2;\nconst child = Object.create(parent);\nchild.v = 3;\ndelete child.v;\nconsole.log(child.v);\n```",
     "options": [
       "3",
       "undefined",
@@ -19707,7 +19209,7 @@ export const questions = [
   {
     "id": 1103,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass Animal {}\nclass Dog extends Animal {}\nclass Puppy extends Dog {}\nconst p = new Puppy();\nconsole.log([p instanceof Dog, p instanceof Animal, p instanceof Puppy].join(\",\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass Animal {}\nclass Dog extends Animal {}\nclass Puppy extends Dog {}\nconst p = new Puppy();\nconsole.log([p instanceof Dog, p instanceof Animal, p instanceof Puppy].join(\",\"));\n```",
     "options": [
       "true,true,true",
       "false,true,true",
@@ -19726,7 +19228,7 @@ export const questions = [
   {
     "id": 1104,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { constructor() { this.x = 1; } }\nclass B extends A { constructor() { this.y = 2; super(); } }\ntry { new B(); } catch (e) { console.log(e.constructor.name); }",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { constructor() { this.x = 1; } }\nclass B extends A { constructor() { this.y = 2; super(); } }\ntry { new B(); } catch (e) { console.log(e.constructor.name); }\n```",
     "options": [
       "A",
       "TypeError",
@@ -19744,7 +19246,7 @@ export const questions = [
   {
     "id": 1105,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { greet() { return \"A\" + this.name; } }\nclass B extends A {\n  constructor(n) { super(); this.name = n; }\n  greet() { return super.greet() + \"-B\"; }\n}\nconsole.log(new B(\"rex\").greet());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { greet() { return \"A\" + this.name; } }\nclass B extends A {\n  constructor(n) { super(); this.name = n; }\n  greet() { return super.greet() + \"-B\"; }\n}\nconsole.log(new B(\"rex\").greet());\n```",
     "options": [
       "Arex",
       "Aundefined-B",
@@ -19762,7 +19264,7 @@ export const questions = [
   {
     "id": 1106,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { static who() { return \"A\"; } }\nclass B extends A {}\nconsole.log(B.hasOwnProperty(\"who\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { static who() { return \"A\"; } }\nclass B extends A {}\nconsole.log(B.hasOwnProperty(\"who\"));\n```",
     "options": [
       "false",
       "true",
@@ -19781,7 +19283,7 @@ export const questions = [
   {
     "id": 1107,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass Vault {\n  #code = 7;\n  reveal(other) { return this.#code + other.#code; }\n}\nconsole.log(new Vault().reveal(new Vault()));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass Vault {\n  #code = 7;\n  reveal(other) { return this.#code + other.#code; }\n}\nconsole.log(new Vault().reveal(new Vault()));\n```",
     "options": [
       "7",
       "TypeError",
@@ -19798,7 +19300,7 @@ export const questions = [
   {
     "id": 1108,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { constructor() { this.x = 1; } run() { return this.x; } }\nconsole.log(Object.keys(new A()).join(\",\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { constructor() { this.x = 1; } run() { return this.x; } }\nconsole.log(Object.keys(new A()).join(\",\"));\n```",
     "options": [
       "x,run",
       "run",
@@ -19816,7 +19318,7 @@ export const questions = [
   {
     "id": 1109,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = {};\nObject.defineProperty(o, \"id\", { value: 42 });\nconsole.log(JSON.stringify(Object.getOwnPropertyDescriptor(o, \"id\")));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = {};\nObject.defineProperty(o, \"id\", { value: 42 });\nconsole.log(JSON.stringify(Object.getOwnPropertyDescriptor(o, \"id\")));\n```",
     "options": [
       "{\"value\":42,\"writable\":true,\"enumerable\":true,\"configurable\":true}",
       "{\"value\":42,\"writable\":false,\"enumerable\":false,\"configurable\":false}",
@@ -19833,7 +19335,7 @@ export const questions = [
   {
     "id": 1110,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = { visible: 1 };\nObject.defineProperty(o, \"hidden\", { value: 2, enumerable: false });\nconsole.log([o.hidden, Object.keys(o).join(\",\")].join(\"|\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { visible: 1 };\nObject.defineProperty(o, \"hidden\", { value: 2, enumerable: false });\nconsole.log([o.hidden, Object.keys(o).join(\",\")].join(\"|\"));\n```",
     "options": [
       "2|visible",
       "undefined|visible,hidden",
@@ -19850,7 +19352,7 @@ export const questions = [
   {
     "id": 1111,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = {};\nObject.defineProperty(o, \"x\", { value: 5, configurable: false });\ntry { Object.defineProperty(o, \"x\", { value: 6 }); } catch (e) { console.log(e.constructor.name); }\nconsole.log(o.x);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = {};\nObject.defineProperty(o, \"x\", { value: 5, configurable: false });\ntry { Object.defineProperty(o, \"x\", { value: 6 }); } catch (e) { console.log(e.constructor.name); }\nconsole.log(o.x);\n```",
     "options": [
       "6",
       "TypeError puis 5",
@@ -19867,7 +19369,7 @@ export const questions = [
   {
     "id": 1112,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = { _n: 3 };\nObject.defineProperty(o, \"double\", { get() { return this._n * 2; }, enumerable: true, configurable: true });\no._n = 4;\nconsole.log(o.double + \"|\" + Object.keys(o).includes(\"double\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { _n: 3 };\nObject.defineProperty(o, \"double\", { get() { return this._n * 2; }, enumerable: true, configurable: true });\no._n = 4;\nconsole.log(o.double + \"|\" + Object.keys(o).includes(\"double\"));\n```",
     "options": [
       "6|false",
       "6|true",
@@ -19885,7 +19387,7 @@ export const questions = [
   {
     "id": 1113,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst t = {\n  _c: 0,\n  get c() { return this._c; },\n  set c(v) { this._c = v * 2; },\n  get f() { return this._c * 9 / 5 + 32; },\n};\nt.c = 10;\nconsole.log([t.c, t.f].join(\"|\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst t = {\n  _c: 0,\n  get c() { return this._c; },\n  set c(v) { this._c = v * 2; },\n  get f() { return this._c * 9 / 5 + 32; },\n};\nt.c = 10;\nconsole.log([t.c, t.f].join(\"|\"));\n```",
     "options": [
       "10|50",
       "20|50",
@@ -19902,7 +19404,7 @@ export const questions = [
   {
     "id": 1114,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst base = { set score(v) { this._score = v + 5; }, get score() { return this._score; } };\nconst child = Object.create(base);\nchild.score = 10;\nconsole.log(String(child._score), String(base._score), child.score);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst base = { set score(v) { this._score = v + 5; }, get score() { return this._score; } };\nconst child = Object.create(base);\nchild.score = 10;\nconsole.log(String(child._score), String(base._score), child.score);\n```",
     "options": [
       "15 15 15",
       "undefined 15 15",
@@ -19920,7 +19422,7 @@ export const questions = [
   {
     "id": 1115,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\"use strict\";\nconst o = { _v: 1 };\nObject.defineProperty(o, \"v\", { get() { return this._v; }, configurable: true });\ntry { o.v = 9; } catch (e) { console.log(e.constructor.name); }\nconsole.log(o.v);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\n\"use strict\";\nconst o = { _v: 1 };\nObject.defineProperty(o, \"v\", { get() { return this._v; }, configurable: true });\ntry { o.v = 9; } catch (e) { console.log(e.constructor.name); }\nconsole.log(o.v);\n```",
     "options": [
       "9",
       "TypeError puis 1",
@@ -19938,7 +19440,7 @@ export const questions = [
   {
     "id": 1116,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass Rect { get w() { return 4; } get area() { return this.w * 3; } }\nclass Sq extends Rect { get w() { return 10; } }\nconsole.log(new Sq().area);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass Rect { get w() { return 4; } get area() { return this.w * 3; } }\nclass Sq extends Rect { get w() { return 10; } }\nconsole.log(new Sq().area);\n```",
     "options": [
       "12",
       "30",
@@ -19957,7 +19459,7 @@ export const questions = [
   {
     "id": 1117,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { constructor(v) { this.v = v * 2; } }\nclass B extends A { constructor(v) { super(v + 1); } }\nconsole.log(new B(4).v);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { constructor(v) { this.v = v * 2; } }\nclass B extends A { constructor(v) { super(v + 1); } }\nconsole.log(new B(4).v);\n```",
     "options": [
       "4",
       "8",
@@ -19975,7 +19477,7 @@ export const questions = [
   {
     "id": 1118,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nfunction Animal(name) { this.name = name; }\nfunction Dog(name) { Animal.call(this, name); this.barks = true; }\nDog.prototype = Object.create(Animal.prototype);\nDog.prototype.constructor = Dog;\nconst d = new Dog(\"fido\");\nconsole.log([d.name, d instanceof Animal, d instanceof Dog, d.constructor === Dog].join(\"|\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction Animal(name) { this.name = name; }\nfunction Dog(name) { Animal.call(this, name); this.barks = true; }\nDog.prototype = Object.create(Animal.prototype);\nDog.prototype.constructor = Dog;\nconst d = new Dog(\"fido\");\nconsole.log([d.name, d instanceof Animal, d instanceof Dog, d.constructor === Dog].join(\"|\"));\n```",
     "options": [
       "fido|true|false|Animal",
       "fido|false|true|Dog",
@@ -19993,7 +19495,7 @@ export const questions = [
   {
     "id": 1119,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A {}\nclass B extends A {}\nconsole.log([Object.getPrototypeOf(B.prototype) === A.prototype, Object.getPrototypeOf(B) === A].join(\"|\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A {}\nclass B extends A {}\nconsole.log([Object.getPrototypeOf(B.prototype) === A.prototype, Object.getPrototypeOf(B) === A].join(\"|\"));\n```",
     "options": [
       "false|false",
       "true|false",
@@ -20012,7 +19514,7 @@ export const questions = [
   {
     "id": 1120,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { constructor() { this.kind = \"A-kind\"; } describe() { return \"A:\" + this.kind; } }\nclass B extends A { describe() { return \"B-only\"; } }\nconsole.log(new B().describe());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { constructor() { this.kind = \"A-kind\"; } describe() { return \"A:\" + this.kind; } }\nclass B extends A { describe() { return \"B-only\"; } }\nconsole.log(new B().describe());\n```",
     "options": [
       "B-only",
       "A:A-kind",
@@ -20030,7 +19532,7 @@ export const questions = [
   {
     "id": 1121,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { get val() { return 3; } }\nconst d = Object.getOwnPropertyDescriptor(A.prototype, \"val\");\nconsole.log([typeof d.get, d.enumerable, d.configurable].join(\"|\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { get val() { return 3; } }\nconst d = Object.getOwnPropertyDescriptor(A.prototype, \"val\");\nconsole.log([typeof d.get, d.enumerable, d.configurable].join(\"|\"));\n```",
     "options": [
       "function|false|true",
       "undefined|false|true",
@@ -20049,7 +19551,7 @@ export const questions = [
   {
     "id": 1122,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = {};\nObject.defineProperties(o, {\n  a: { value: 1, enumerable: true },\n  b: { value: 2, enumerable: false },\n  c: { value: 3, writable: false, enumerable: true, configurable: true },\n});\nconsole.log([o.a, o.b, o.c, Object.keys(o).join(\",\")].join(\"|\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = {};\nObject.defineProperties(o, {\n  a: { value: 1, enumerable: true },\n  b: { value: 2, enumerable: false },\n  c: { value: 3, writable: false, enumerable: true, configurable: true },\n});\nconsole.log([o.a, o.b, o.c, Object.keys(o).join(\",\")].join(\"|\"));\n```",
     "options": [
       "1|2|3|a,b,c",
       "1|2|3|a,c",
@@ -20066,7 +19568,7 @@ export const questions = [
   {
     "id": 1123,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nlet stored = 0;\nconst o = {};\nObject.defineProperty(o, \"v\", { set(x) { stored = x + 1; }, configurable: true });\no.v = 5;\nconsole.log(stored + \"|\" + String(o.v));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlet stored = 0;\nconst o = {};\nObject.defineProperty(o, \"v\", { set(x) { stored = x + 1; }, configurable: true });\no.v = 5;\nconsole.log(stored + \"|\" + String(o.v));\n```",
     "options": [
       "5|5",
       "5|undefined",
@@ -20084,7 +19586,7 @@ export const questions = [
   {
     "id": 1124,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = { n: 0, get next() { return ++this.n; }, get peek() { return this.n; } };\nconsole.log([o.next, o.next, o.peek].join(\",\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { n: 0, get next() { return ++this.n; }, get peek() { return this.n; } };\nconsole.log([o.next, o.next, o.peek].join(\",\"));\n```",
     "options": [
       "0,0,0",
       "1,1,1",
@@ -20101,7 +19603,7 @@ export const questions = [
   {
     "id": 1125,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { get msg() { return \"A \" + this.who; } }\nclass B extends A { get who() { return \"bee\"; } }\nconsole.log(new B().msg);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { get msg() { return \"A \" + this.who; } }\nclass B extends A { get who() { return \"bee\"; } }\nconsole.log(new B().msg);\n```",
     "options": [
       "A undefined",
       "A bee",
@@ -20120,7 +19622,7 @@ export const questions = [
   {
     "id": 1126,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = { a: 1 };\nObject.preventExtensions(o);\ntry { Object.defineProperty(o, \"b\", { value: 2 }); } catch (e) { console.log(e.constructor.name); }\nconsole.log([o.b === undefined, Object.isExtensible(o)].join(\"|\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { a: 1 };\nObject.preventExtensions(o);\ntry { Object.defineProperty(o, \"b\", { value: 2 }); } catch (e) { console.log(e.constructor.name); }\nconsole.log([o.b === undefined, Object.isExtensible(o)].join(\"|\"));\n```",
     "options": [
       "TypeError puis true|false",
       "rien puis false|true",
@@ -20137,7 +19639,7 @@ export const questions = [
   {
     "id": 1127,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = { _v: 1, get v() { return this._v; } };\ndelete o.v;\nObject.defineProperty(o, \"v\", { value: 9, configurable: true });\nconsole.log(o.v);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { _v: 1, get v() { return this._v; } };\ndelete o.v;\nObject.defineProperty(o, \"v\", { value: 9, configurable: true });\nconsole.log(o.v);\n```",
     "options": [
       "1",
       "undefined",
@@ -20155,7 +19657,7 @@ export const questions = [
   {
     "id": 1128,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = { get x() { return 1; } };\nconst d = Object.getOwnPropertyDescriptor(o, \"x\");\nconsole.log([typeof d.get, d.set === undefined, d.enumerable].join(\"|\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { get x() { return 1; } };\nconst d = Object.getOwnPropertyDescriptor(o, \"x\");\nconsole.log([typeof d.get, d.set === undefined, d.enumerable].join(\"|\"));\n```",
     "options": [
       "function|true|true",
       "function|true|false",
@@ -20173,7 +19675,7 @@ export const questions = [
   {
     "id": 1129,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { static get kind() { return \"A-kind\"; } }\nclass B extends A {}\nconsole.log(B.kind);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { static get kind() { return \"A-kind\"; } }\nclass B extends A {}\nconsole.log(B.kind);\n```",
     "options": [
       "undefined",
       "TypeError",
@@ -20192,7 +19694,7 @@ export const questions = [
   {
     "id": 1130,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst acct = {\n  _bal: 100,\n  get bal() { return this._bal; },\n  set bal(v) { if (v < 0) throw new RangeError(\"negative\"); this._bal = v; },\n};\ntry { acct.bal = -5; } catch (e) { console.log(e.message); }\nconsole.log(acct.bal);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst acct = {\n  _bal: 100,\n  get bal() { return this._bal; },\n  set bal(v) { if (v < 0) throw new RangeError(\"negative\"); this._bal = v; },\n};\ntry { acct.bal = -5; } catch (e) { console.log(e.message); }\nconsole.log(acct.bal);\n```",
     "options": [
       "-5",
       "negative puis 100",
@@ -20209,7 +19711,7 @@ export const questions = [
   {
     "id": 1131,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = {};\nObject.defineProperty(o, \"n\", { value: 1, writable: true, configurable: false, enumerable: true });\no.n = 2;\ntry { Object.defineProperty(o, \"n\", { configurable: true }); } catch (e) { console.log(e.constructor.name); }\nconsole.log(o.n);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = {};\nObject.defineProperty(o, \"n\", { value: 1, writable: true, configurable: false, enumerable: true });\no.n = 2;\ntry { Object.defineProperty(o, \"n\", { configurable: true }); } catch (e) { console.log(e.constructor.name); }\nconsole.log(o.n);\n```",
     "options": [
       "1",
       "TypeError puis 2",
@@ -20226,7 +19728,7 @@ export const questions = [
   {
     "id": 1132,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = { m: 5 };\nObject.defineProperty(o, \"m\", { get() { return 99; }, configurable: true, enumerable: true });\nconsole.log(o.m);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { m: 5 };\nObject.defineProperty(o, \"m\", { get() { return 99; }, configurable: true, enumerable: true });\nconsole.log(o.m);\n```",
     "options": [
       "5",
       "undefined",
@@ -20244,7 +19746,7 @@ export const questions = [
   {
     "id": 1133,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass Counter {\n  constructor() { this._n = 0; }\n  set step(x) { this._n += x; }\n  get total() { return this._n; }\n}\nconst c = new Counter();\nc.step = 4;\nc.step = 1;\nconsole.log(c.total);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass Counter {\n  constructor() { this._n = 0; }\n  set step(x) { this._n += x; }\n  get total() { return this._n; }\n}\nconst c = new Counter();\nc.step = 4;\nc.step = 1;\nconsole.log(c.total);\n```",
     "options": [
       "4",
       "1",
@@ -20262,7 +19764,7 @@ export const questions = [
   {
     "id": 1134,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst o = { p: 7 };\nconst d = Object.getOwnPropertyDescriptor(o, \"p\");\nconsole.log([d.value, d.writable, d.enumerable, d.configurable].join(\"|\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { p: 7 };\nconst d = Object.getOwnPropertyDescriptor(o, \"p\");\nconsole.log([d.value, d.writable, d.enumerable, d.configurable].join(\"|\"));\n```",
     "options": [
       "7|true|true|true",
       "7|false|false|false",
@@ -20279,7 +19781,7 @@ export const questions = [
   {
     "id": 1135,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nclass A { set label(v) { this._label = \"A:\" + v; } get label() { return this._label; } }\nclass B extends A { set label(v) { super.label = v + \"!\"; } get label() { return super.label; } }\nconst b = new B();\nb.label = \"x\";\nconsole.log(b.label);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nclass A { set label(v) { this._label = \"A:\" + v; } get label() { return this._label; } }\nclass B extends A { set label(v) { super.label = v + \"!\"; } get label() { return super.label; } }\nconst b = new B();\nb.label = \"x\";\nconsole.log(b.label);\n```",
     "options": [
       "x!",
       "A:x!",
@@ -20298,7 +19800,7 @@ export const questions = [
   {
     "id": 1136,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconst proto = { x: 1 };\nconst child = Object.create(proto);\nconsole.log(String(Object.getOwnPropertyDescriptor(child, \"x\")) + \"|\" + child.x);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst proto = { x: 1 };\nconst child = Object.create(proto);\nconsole.log(String(Object.getOwnPropertyDescriptor(child, \"x\")) + \"|\" + child.x);\n```",
     "options": [
       "[object Object]|1",
       "undefined|1",
@@ -20316,7 +19818,7 @@ export const questions = [
   {
     "id": 1137,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\n// lib.js\nexport let count = 0;\nexport function inc() { count++; }\n// main.js\nimport { count, inc } from \"./lib.js\";\ninc();\ninc();\nconsole.log(count);",
+    "question": "Qu'affiche ceci ?\n\n```\n// lib.js\nexport let count = 0;\nexport function inc() { count++; }\n// main.js\nimport { count, inc } from \"./lib.js\";\ninc();\ninc();\nconsole.log(count);\n```",
     "options": [
       "0",
       "2",
@@ -20333,7 +19835,7 @@ export const questions = [
   {
     "id": 1138,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\n// lib.js\nexport let step = 2;\n// main.js\nimport { step } from \"./lib.js\";\ntry { step = 99; } catch (e) { console.log(e.name); }\nconsole.log(step);",
+    "question": "Qu'affiche ceci ?\n\n```\n// lib.js\nexport let step = 2;\n// main.js\nimport { step } from \"./lib.js\";\ntry { step = 99; } catch (e) { console.log(e.name); }\nconsole.log(step);\n```",
     "options": [
       "TypeError puis 2",
       "99 puis 99",
@@ -20350,7 +19852,7 @@ export const questions = [
   {
     "id": 1139,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\n// lib.js\nexport function helper() { return \"h\"; }\nexport const other = 1;\n// barrel.js\nexport { helper as util } from \"./lib.js\";\n// main.js\nimport { util } from \"./barrel.js\";\nconsole.log(util());",
+    "question": "Qu'affiche ceci ?\n\n```\n// lib.js\nexport function helper() { return \"h\"; }\nexport const other = 1;\n// barrel.js\nexport { helper as util } from \"./lib.js\";\n// main.js\nimport { util } from \"./barrel.js\";\nconsole.log(util());\n```",
     "options": [
       "undefined",
       "1",
@@ -20367,7 +19869,7 @@ export const questions = [
   {
     "id": 1140,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\n// math.js\nexport const PI = 3;\nexport const add = (a, b) => a + b;\nexport default 9;\n// main.js\nimport * as math from \"./math.js\";\nconsole.log(Object.keys(math).join(\",\"));\nconsole.log(math.default, math.PI);",
+    "question": "Qu'affiche ceci ?\n\n```\n// math.js\nexport const PI = 3;\nexport const add = (a, b) => a + b;\nexport default 9;\n// main.js\nimport * as math from \"./math.js\";\nconsole.log(Object.keys(math).join(\",\"));\nconsole.log(math.default, math.PI);\n```",
     "options": [
       "add,PI,default puis 9 3",
       "PI,default,add puis 3 9",
@@ -20384,7 +19886,7 @@ export const questions = [
   {
     "id": 1141,
     "type": "practical",
-    "question": "Quel est l'ordre de sortie ?\n\n// lib.js\nconsole.log(\"lib eval\");\nexport const x = 5;\n// main.js\nconsole.log(\"main start\");\nimport { x } from \"./lib.js\";\nconsole.log(\"main\", x);",
+    "question": "Quel est l'ordre de sortie ?\n\n```\n// lib.js\nconsole.log(\"lib eval\");\nexport const x = 5;\n// main.js\nconsole.log(\"main start\");\nimport { x } from \"./lib.js\";\nconsole.log(\"main\", x);\n```",
     "options": [
       "main start, lib eval, main 5",
       "lib eval, main start, main 5",
@@ -20401,7 +19903,7 @@ export const questions = [
   {
     "id": 1142,
     "type": "practical",
-    "question": "Qu'affiche ceci ? (main.js importe seulement \"./a.js\")\n\n// a.js\nimport { b } from \"./b.js\";\nconsole.log(\"a eval\");\nexport function a() { return \"A\"; }\nconsole.log(\"a calls\", b());\n// b.js\nimport { a } from \"./a.js\";\nconsole.log(\"b eval\");\nexport function b() { return \"B+\" + a(); }",
+    "question": "Qu'affiche ceci ? (main.js importe seulement \"./a.js\")\n\n```\n// a.js\nimport { b } from \"./b.js\";\nconsole.log(\"a eval\");\nexport function a() { return \"A\"; }\nconsole.log(\"a calls\", b());\n// b.js\nimport { a } from \"./a.js\";\nconsole.log(\"b eval\");\nexport function b() { return \"B+\" + a(); }\n```",
     "options": [
       "a eval, b eval, a calls B+A",
       "b eval, a eval, a calls B+A",
@@ -20418,7 +19920,7 @@ export const questions = [
   {
     "id": 1143,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\n// lib.js\nexport default { v: 5 };\n// main.js\nimport cfg from \"./lib.js\";\ncfg.v++;\nconsole.log(cfg.v);",
+    "question": "Qu'affiche ceci ?\n\n```\n// lib.js\nexport default { v: 5 };\n// main.js\nimport cfg from \"./lib.js\";\ncfg.v++;\nconsole.log(cfg.v);\n```",
     "options": [
       "5",
       "6",
@@ -20435,7 +19937,7 @@ export const questions = [
   {
     "id": 1144,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\n// lib.js\nexport const a = 3;\nexport const b = 4;\n// main.js\nimport { a as x, b as y } from \"./lib.js\";\nconsole.log(x + y);",
+    "question": "Qu'affiche ceci ?\n\n```\n// lib.js\nexport const a = 3;\nexport const b = 4;\n// main.js\nimport { a as x, b as y } from \"./lib.js\";\nconsole.log(x + y);\n```",
     "options": [
       "34",
       "undefined",
@@ -20452,7 +19954,7 @@ export const questions = [
   {
     "id": 1145,
     "type": "practical",
-    "question": "Quel est l'ordre de sortie ?\n\n// lib.js\nexport const value = 7;\n// main.js\nconsole.log(\"sync\");\nimport(\"./lib.js\").then((m) => console.log(m.value));",
+    "question": "Quel est l'ordre de sortie ?\n\n```\n// lib.js\nexport const value = 7;\n// main.js\nconsole.log(\"sync\");\nimport(\"./lib.js\").then((m) => console.log(m.value));\n```",
     "options": [
       "7 puis sync",
       "rien ; l'import dynamique est seulement syntaxique",
@@ -20469,7 +19971,7 @@ export const questions = [
   {
     "id": 1146,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\n// lib.js\nexport const data = await Promise.resolve(42);\n// main.js\nimport { data } from \"./lib.js\";\nconsole.log(data);",
+    "question": "Qu'affiche ceci ?\n\n```\n// lib.js\nexport const data = await Promise.resolve(42);\n// main.js\nimport { data } from \"./lib.js\";\nconsole.log(data);\n```",
     "options": [
       "undefined",
       "un objet Promise",
@@ -20486,7 +19988,7 @@ export const questions = [
   {
     "id": 1147,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconsole.log(new URL(\"./x.js\", import.meta.url).pathname.endsWith(\"x.js\"), typeof import.meta.url);",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(new URL(\"./x.js\", import.meta.url).pathname.endsWith(\"x.js\"), typeof import.meta.url);\n```",
     "options": [
       "false string",
       "true string",
@@ -20503,7 +20005,7 @@ export const questions = [
   {
     "id": 1148,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\n// lib.js\nexport default 9;\nexport const n = 1;\n// barrel.js\nexport * from \"./lib.js\";\n// main.js\nimport * as ns from \"./barrel.js\";\nconsole.log(ns.default, ns.n);",
+    "question": "Qu'affiche ceci ?\n\n```\n// lib.js\nexport default 9;\nexport const n = 1;\n// barrel.js\nexport * from \"./lib.js\";\n// main.js\nimport * as ns from \"./barrel.js\";\nconsole.log(ns.default, ns.n);\n```",
     "options": [
       "9 1",
       "undefined 1",
@@ -20520,7 +20022,7 @@ export const questions = [
   {
     "id": 1149,
     "type": "practical",
-    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\n// lib.js\nexport const present = 1;\n// main.js\nconsole.log(\"before\");\nimport { missing } from \"./lib.js\";\nconsole.log(\"after\", missing);",
+    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\n```\n// lib.js\nexport const present = 1;\n// main.js\nconsole.log(\"before\");\nimport { missing } from \"./lib.js\";\nconsole.log(\"after\", missing);\n```",
     "options": [
       "affiche before, puis undefined",
       "affiche before, puis after undefined",
@@ -20537,7 +20039,7 @@ export const questions = [
   {
     "id": 1150,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\n// lib.js\nconsole.log(\"eval once\");\nexport const v = 1;\n// barrel.js\nexport * from \"./lib.js\";\n// main.js\nimport { v } from \"./lib.js\";\nimport { v as v2 } from \"./barrel.js\";\nconsole.log(v + v2);",
+    "question": "Qu'affiche ceci ?\n\n```\n// lib.js\nconsole.log(\"eval once\");\nexport const v = 1;\n// barrel.js\nexport * from \"./lib.js\";\n// main.js\nimport { v } from \"./lib.js\";\nimport { v as v2 } from \"./barrel.js\";\nconsole.log(v + v2);\n```",
     "options": [
       "eval once affiché deux fois, puis 2",
       "eval once affiché une fois, puis 2",
@@ -20554,7 +20056,7 @@ export const questions = [
   {
     "id": 1151,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\n// lib.js\nexport default function greet() { return \"hi\"; }\nexport const name = \"ignored-name\";\n// main.js\nimport greet from \"./lib.js\";\nconsole.log(greet());",
+    "question": "Qu'affiche ceci ?\n\n```\n// lib.js\nexport default function greet() { return \"hi\"; }\nexport const name = \"ignored-name\";\n// main.js\nimport greet from \"./lib.js\";\nconsole.log(greet());\n```",
     "options": [
       "ignored-name",
       "undefined",
@@ -20571,7 +20073,7 @@ export const questions = [
   {
     "id": 1152,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconst chars = [...\"a😀b\"];\nconsole.log(chars.length, chars.join(\"|\"));",
+    "question": "Qu'affiche ceci ?\n\n```\nconst chars = [...\"a😀b\"];\nconsole.log(chars.length, chars.join(\"|\"));\n```",
     "options": [
       "4 a|?|?|b",
       "3 a|d83d|b",
@@ -20588,7 +20090,7 @@ export const questions = [
   {
     "id": 1153,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconst custom = {\n  [Symbol.iterator]() {\n    const vals = [10, 20];\n    let i = 0;\n    return { next() { return i < vals.length ? { value: vals[i++], done: false } : { value: undefined, done: true }; } };\n  }\n};\nlet sum = 0;\nfor (const v of custom) sum += v;\nconsole.log(sum);",
+    "question": "Qu'affiche ceci ?\n\n```\nconst custom = {\n  [Symbol.iterator]() {\n    const vals = [10, 20];\n    let i = 0;\n    return { next() { return i < vals.length ? { value: vals[i++], done: false } : { value: undefined, done: true }; } };\n  }\n};\nlet sum = 0;\nfor (const v of custom) sum += v;\nconsole.log(sum);\n```",
     "options": [
       "10",
       "TypeError",
@@ -20605,7 +20107,7 @@ export const questions = [
   {
     "id": 1154,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconst it = [5, 6][Symbol.iterator]();\nconsole.log(JSON.stringify(it.next()));\nconsole.log(JSON.stringify(it.next()));\nconsole.log(JSON.stringify(it.next()).length > 0, it.next().done);",
+    "question": "Qu'affiche ceci ?\n\n```\nconst it = [5, 6][Symbol.iterator]();\nconsole.log(JSON.stringify(it.next()));\nconsole.log(JSON.stringify(it.next()));\nconsole.log(JSON.stringify(it.next()).length > 0, it.next().done);\n```",
     "options": [
       "{\"value\":5,\"done\":false}, {\"value\":6,\"done\":false}, true true",
       "{\"value\":6,\"done\":false}, {\"value\":5,\"done\":false}, true true",
@@ -20622,7 +20124,7 @@ export const questions = [
   {
     "id": 1155,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconst cleaned = {\n  [Symbol.iterator]() {\n    let i = 0;\n    return {\n      next() { return { value: ++i, done: false }; },\n      return() { console.log(\"cleanup called\"); return { done: true }; }\n    };\n  }\n};\nfor (const v of cleaned) { if (v === 2) break; }\nconsole.log(\"after loop\");",
+    "question": "Qu'affiche ceci ?\n\n```\nconst cleaned = {\n  [Symbol.iterator]() {\n    let i = 0;\n    return {\n      next() { return { value: ++i, done: false }; },\n      return() { console.log(\"cleanup called\"); return { done: true }; }\n    };\n  }\n};\nfor (const v of cleaned) { if (v === 2) break; }\nconsole.log(\"after loop\");\n```",
     "options": [
       "cleanup called, puis after loop",
       "after loop seulement",
@@ -20639,7 +20141,7 @@ export const questions = [
   {
     "id": 1156,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconsole.log(Array.from(new Set([1, 1, 2]), (x) => x * 10).join(\",\"));",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Array.from(new Set([1, 1, 2]), (x) => x * 10).join(\",\"));\n```",
     "options": [
       "10,10,20",
       "1,2,10",
@@ -20656,7 +20158,7 @@ export const questions = [
   {
     "id": 1157,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconsole.log(JSON.stringify([...new Map([[\"a\", 1]])]));",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(JSON.stringify([...new Map([[\"a\", 1]])]));\n```",
     "options": [
       "{\"a\":1}",
       "[[\"a\",1]]",
@@ -20673,7 +20175,7 @@ export const questions = [
   {
     "id": 1158,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\ntry {\n  for (const x of { a: 1 }) console.log(x);\n} catch (e) {\n  console.log(e.name);\n}",
+    "question": "Qu'affiche ceci ?\n\n```\ntry {\n  for (const x of { a: 1 }) console.log(x);\n} catch (e) {\n  console.log(e.name);\n}\n```",
     "options": [
       "a",
       "1",
@@ -20690,7 +20192,7 @@ export const questions = [
   {
     "id": 1159,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconst [a, b] = \"hi\";\nconsole.log(a + b);",
+    "question": "Qu'affiche ceci ?\n\n```\nconst [a, b] = \"hi\";\nconsole.log(a + b);\n```",
     "options": [
       "hi",
       "undefined",
@@ -20707,7 +20209,7 @@ export const questions = [
   {
     "id": 1160,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconst it = [9][Symbol.iterator]();\nconsole.log(it[Symbol.iterator]() === it);",
+    "question": "Qu'affiche ceci ?\n\n```\nconst it = [9][Symbol.iterator]();\nconsole.log(it[Symbol.iterator]() === it);\n```",
     "options": [
       "false",
       "true",
@@ -20724,7 +20226,7 @@ export const questions = [
   {
     "id": 1161,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconst sparse = [1, , 3];\nconsole.log([...sparse].join(\"-\"));",
+    "question": "Qu'affiche ceci ?\n\n```\nconst sparse = [1, , 3];\nconsole.log([...sparse].join(\"-\"));\n```",
     "options": [
       "1-3",
       "1--3",
@@ -20741,7 +20243,7 @@ export const questions = [
   {
     "id": 1162,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconst m = new Map([[\"x\", 1], [\"y\", 2]]);\nlet keys = \"\";\nfor (const k of m.keys()) keys += k;\nconsole.log(keys);",
+    "question": "Qu'affiche ceci ?\n\n```\nconst m = new Map([[\"x\", 1], [\"y\", 2]]);\nlet keys = \"\";\nfor (const k of m.keys()) keys += k;\nconsole.log(keys);\n```",
     "options": [
       "xy",
       "x1y2",
@@ -20758,7 +20260,7 @@ export const questions = [
   {
     "id": 1163,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconst reusable = {\n  values: [1, 2],\n  [Symbol.iterator]() {\n    let i = 0;\n    const v = this.values;\n    return { next() { return i < v.length ? { value: v[i++], done: false } : { done: true }; } };\n  }\n};\nconsole.log([...reusable].join(\"\"), [...reusable].join(\"\"));",
+    "question": "Qu'affiche ceci ?\n\n```\nconst reusable = {\n  values: [1, 2],\n  [Symbol.iterator]() {\n    let i = 0;\n    const v = this.values;\n    return { next() { return i < v.length ? { value: v[i++], done: false } : { done: true }; } };\n  }\n};\nconsole.log([...reusable].join(\"\"), [...reusable].join(\"\"));\n```",
     "options": [
       "12 (premier) puis rien",
       "12 12",
@@ -20775,7 +20277,7 @@ export const questions = [
   {
     "id": 1164,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconst bad = { [Symbol.iterator]() { return { next() { return 42; } }; } };\ntry {\n  for (const v of bad) console.log(v);\n} catch (e) {\n  console.log(e.name);\n}",
+    "question": "Qu'affiche ceci ?\n\n```\nconst bad = { [Symbol.iterator]() { return { next() { return 42; } }; } };\ntry {\n  for (const v of bad) console.log(v);\n} catch (e) {\n  console.log(e.name);\n}\n```",
     "options": [
       "42",
       "TypeError",
@@ -20792,7 +20294,7 @@ export const questions = [
   {
     "id": 1165,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconsole.log(Array.from({ length: 2, 0: \"a\", 1: \"b\" }).join(\",\"));",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log(Array.from({ length: 2, 0: \"a\", 1: \"b\" }).join(\",\"));\n```",
     "options": [
       "a,b",
       "undefined,undefined",
@@ -20809,7 +20311,7 @@ export const questions = [
   {
     "id": 1166,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nconsole.log([...new Set([\"b\", \"a\", \"b\"])].join(\",\"));",
+    "question": "Qu'affiche ceci ?\n\n```\nconsole.log([...new Set([\"b\", \"a\", \"b\"])].join(\",\"));\n```",
     "options": [
       "b,a,b",
       "a,b",
@@ -20826,7 +20328,7 @@ export const questions = [
   {
     "id": 1167,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction* count(n) {\n  for (let i = 1; i <= n; i++) yield i;\n}\nconsole.log([...count(3)].join(\",\"));",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction* count(n) {\n  for (let i = 1; i <= n; i++) yield i;\n}\nconsole.log([...count(3)].join(\",\"));\n```",
     "options": [
       "1,2,3",
       "3,2,1",
@@ -20844,7 +20346,7 @@ export const questions = [
   {
     "id": 1168,
     "type": "practical",
-    "question": "Quel est l'ordre de sortie ?\n\nfunction* lazy() {\n  console.log(\"start\");\n  yield 1;\n}\nconst gen = lazy();\nconsole.log(\"created\");\nconsole.log(gen.next().value);",
+    "question": "Quel est l'ordre de sortie ?\n\n```\nfunction* lazy() {\n  console.log(\"start\");\n  yield 1;\n}\nconst gen = lazy();\nconsole.log(\"created\");\nconsole.log(gen.next().value);\n```",
     "options": [
       "start, created, 1",
       "created, start, 1",
@@ -20861,7 +20363,7 @@ export const questions = [
   {
     "id": 1169,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction* recv() {\n  const x = yield \"ready\";\n  yield x + 1;\n}\nconst it = recv();\nit.next();\nconsole.log(it.next(41).value);",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction* recv() {\n  const x = yield \"ready\";\n  yield x + 1;\n}\nconst it = recv();\nit.next();\nconsole.log(it.next(41).value);\n```",
     "options": [
       "ready",
       "TypeError",
@@ -20878,7 +20380,7 @@ export const questions = [
   {
     "id": 1170,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction* ret() {\n  yield 1;\n  return 99;\n}\nconst it = ret();\nit.next();\nconst last = it.next();\nconsole.log(last.value, last.done);",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction* ret() {\n  yield 1;\n  return 99;\n}\nconst it = ret();\nit.next();\nconst last = it.next();\nconsole.log(last.value, last.done);\n```",
     "options": [
       "1 false",
       "undefined false",
@@ -20895,7 +20397,7 @@ export const questions = [
   {
     "id": 1171,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction* inner() { yield 1; yield 2; }\nfunction* outer() {\n  yield* inner();\n  yield 3;\n}\nconsole.log([...outer()].join(\",\"));",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction* inner() { yield 1; yield 2; }\nfunction* outer() {\n  yield* inner();\n  yield 3;\n}\nconsole.log([...outer()].join(\",\"));\n```",
     "options": [
       "1,2,3",
       "3,2,1",
@@ -20913,7 +20415,7 @@ export const questions = [
   {
     "id": 1172,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction* fin() {\n  try { yield 1; yield 2; yield 3; }\n  finally { console.log(\"cleanup\"); }\n}\nfor (const v of fin()) {\n  console.log(\"got\", v);\n  break;\n}",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction* fin() {\n  try { yield 1; yield 2; yield 3; }\n  finally { console.log(\"cleanup\"); }\n}\nfor (const v of fin()) {\n  console.log(\"got\", v);\n  break;\n}\n```",
     "options": [
       "got 1 seulement",
       "got 1, cleanup",
@@ -20931,7 +20433,7 @@ export const questions = [
   {
     "id": 1173,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction* catcher() {\n  try { yield 1; }\n  catch (e) { yield \"caught \" + e.message; }\n}\nconst it = catcher();\nit.next();\nconsole.log(it.throw(new Error(\"boom\")).value);",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction* catcher() {\n  try { yield 1; }\n  catch (e) { yield \"caught \" + e.message; }\n}\nconst it = catcher();\nit.next();\nconsole.log(it.throw(new Error(\"boom\")).value);\n```",
     "options": [
       "boom",
       "caught boom",
@@ -20948,7 +20450,7 @@ export const questions = [
   {
     "id": 1174,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction* early() {\n  try { yield 1; yield 2; }\n  finally { console.log(\"early finally\"); }\n}\nconst gen = early();\ngen.next();\nconst rv = gen.return(5);\nconsole.log(rv.value, rv.done, gen.next().done);",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction* early() {\n  try { yield 1; yield 2; }\n  finally { console.log(\"early finally\"); }\n}\nconst gen = early();\ngen.next();\nconst rv = gen.return(5);\nconsole.log(rv.value, rv.done, gen.next().done);\n```",
     "options": [
       "undefined false true",
       "5 true true",
@@ -20965,7 +20467,7 @@ export const questions = [
   {
     "id": 1175,
     "type": "practical",
-    "question": "Quel est l'ordre de sortie ?\n\nfunction* side() {\n  console.log(\"body runs\");\n  yield 1;\n}\nconst gen = side();\nconsole.log(\"after call\");\ngen.next();\nconsole.log(\"after next\");",
+    "question": "Quel est l'ordre de sortie ?\n\n```\nfunction* side() {\n  console.log(\"body runs\");\n  yield 1;\n}\nconst gen = side();\nconsole.log(\"after call\");\ngen.next();\nconsole.log(\"after next\");\n```",
     "options": [
       "body runs, after call, after next",
       "after call, body runs, after next",
@@ -20982,7 +20484,7 @@ export const questions = [
   {
     "id": 1176,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction* ids() {\n  let i = 0;\n  while (true) yield ++i;\n}\nlet sum = 0;\nfor (const v of ids()) {\n  if (v > 3) break;\n  sum += v;\n}\nconsole.log(sum);",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction* ids() {\n  let i = 0;\n  while (true) yield ++i;\n}\nlet sum = 0;\nfor (const v of ids()) {\n  if (v > 3) break;\n  sum += v;\n}\nconsole.log(sum);\n```",
     "options": [
       "6",
       "10",
@@ -21000,7 +20502,7 @@ export const questions = [
   {
     "id": 1177,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction* dbl() {\n  const v = yield;\n  yield v * 2;\n}\nconst it = dbl();\nit.next();\nconsole.log(it.next(21).value);",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction* dbl() {\n  const v = yield;\n  yield v * 2;\n}\nconst it = dbl();\nit.next();\nconsole.log(it.next(21).value);\n```",
     "options": [
       "21",
       "NaN",
@@ -21017,7 +20519,7 @@ export const questions = [
   {
     "id": 1178,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction* oneTwo() { yield 1; yield 2; }\nconsole.log(Array.from(oneTwo()).join(\",\"));",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction* oneTwo() { yield 1; yield 2; }\nconsole.log(Array.from(oneTwo()).join(\",\"));\n```",
     "options": [
       "1,2",
       "undefined,undefined",
@@ -21035,7 +20537,7 @@ export const questions = [
   {
     "id": 1179,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction* walk(a) {\n  for (const x of a) {\n    if (Array.isArray(x)) yield* walk(x);\n    else yield x;\n  }\n}\nconsole.log([...walk([1, [2, [3]], 4])].join(\",\"));",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction* walk(a) {\n  for (const x of a) {\n    if (Array.isArray(x)) yield* walk(x);\n    else yield x;\n  }\n}\nconsole.log([...walk([1, [2, [3]], 4])].join(\",\"));\n```",
     "options": [
       "1,2,[3],4",
       "1,[2,[3]],4",
@@ -21053,7 +20555,7 @@ export const questions = [
   {
     "id": 1180,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction* short() { yield 1; }\nconst it = short();\nit.next();\nconsole.log(it.next().done, it.next().done, it.next().value);",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction* short() { yield 1; }\nconst it = short();\nit.next();\nconsole.log(it.next().done, it.next().done, it.next().value);\n```",
     "options": [
       "true true undefined",
       "false false 1",
@@ -21070,7 +20572,7 @@ export const questions = [
   {
     "id": 1181,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction* uncaught() { yield 1; yield 2; }\nconst it = uncaught();\nit.next();\ntry { it.throw(new Error(\"x\")); }\ncatch (e) { console.log(\"propagated\", e.message); }\nconsole.log(\"done?\", it.next().done);",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction* uncaught() { yield 1; yield 2; }\nconst it = uncaught();\nit.next();\ntry { it.throw(new Error(\"x\")); }\ncatch (e) { console.log(\"propagated\", e.message); }\nconsole.log(\"done?\", it.next().done);\n```",
     "options": [
       "propagated x, done? false",
       "rien, done? true",
@@ -21087,7 +20589,7 @@ export const questions = [
   {
     "id": 1182,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\n// lib.js\nexport function* range(n) {\n  for (let i = 1; i <= n; i++) yield i;\n}\n// main.js\nimport { range } from \"./lib.js\";\nconsole.log([...range(3)].join(\",\"));",
+    "question": "Qu'affiche ceci ?\n\n```\n// lib.js\nexport function* range(n) {\n  for (let i = 1; i <= n; i++) yield i;\n}\n// main.js\nimport { range } from \"./lib.js\";\nconsole.log([...range(3)].join(\",\"));\n```",
     "options": [
       "0,1,2",
       "undefined",
@@ -21105,7 +20607,7 @@ export const questions = [
   {
     "id": 1183,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\n// lib.js\nexport function* counter(start) {\n  yield start;\n  yield start + 1;\n}\n// main.js\nimport { counter } from \"./lib.js\";\nconst a = counter(10);\nconst b = counter(100);\nconsole.log(a.next().value, b.next().value, a.next().value);",
+    "question": "Qu'affiche ceci ?\n\n```\n// lib.js\nexport function* counter(start) {\n  yield start;\n  yield start + 1;\n}\n// main.js\nimport { counter } from \"./lib.js\";\nconst a = counter(10);\nconst b = counter(100);\nconsole.log(a.next().value, b.next().value, a.next().value);\n```",
     "options": [
       "10 100 101",
       "10 11 100",
@@ -21123,7 +20625,7 @@ export const questions = [
   {
     "id": 1184,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\n// lib.js\nexport function* make() { yield \"x\"; yield \"y\"; }\n// barrel.js\nexport { make } from \"./lib.js\";\n// main.js\nimport { make } from \"./barrel.js\";\nconsole.log([...make()].join(\",\"));",
+    "question": "Qu'affiche ceci ?\n\n```\n// lib.js\nexport function* make() { yield \"x\"; yield \"y\"; }\n// barrel.js\nexport { make } from \"./lib.js\";\n// main.js\nimport { make } from \"./barrel.js\";\nconsole.log([...make()].join(\",\"));\n```",
     "options": [
       "xy comme une seule chaîne depuis un seul yield",
       "x,y",
@@ -21141,7 +20643,7 @@ export const questions = [
   {
     "id": 1185,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\n// lib.js\nexport const bag = {\n  [Symbol.iterator]() { return [7, 8][Symbol.iterator](); }\n};\n// main.js\nimport { bag } from \"./lib.js\";\nlet sum = 0;\nfor (const v of bag) sum += v;\nconsole.log(sum);",
+    "question": "Qu'affiche ceci ?\n\n```\n// lib.js\nexport const bag = {\n  [Symbol.iterator]() { return [7, 8][Symbol.iterator](); }\n};\n// main.js\nimport { bag } from \"./lib.js\";\nlet sum = 0;\nfor (const v of bag) sum += v;\nconsole.log(sum);\n```",
     "options": [
       "0",
       "undefined",
@@ -21159,7 +20661,7 @@ export const questions = [
   {
     "id": 1186,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\n// lib.js\nexport function* gen() { yield 5; yield 6; }\n// main.js\nimport * as lib from \"./lib.js\";\nconsole.log([...lib.gen()].join(\"-\"));",
+    "question": "Qu'affiche ceci ?\n\n```\n// lib.js\nexport function* gen() { yield 5; yield 6; }\n// main.js\nimport * as lib from \"./lib.js\";\nconsole.log([...lib.gen()].join(\"-\"));\n```",
     "options": [
       "5-6",
       "undefined-undefined",
@@ -21178,7 +20680,7 @@ export const questions = [
   {
     "id": 1187,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction* fib() {\n  let a = 0, b = 1;\n  for (let i = 0; i < 5; i++) {\n    yield a;\n    [a, b] = [b, a + b];\n  }\n}\nconsole.log([...fib()].join(\",\"));",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction* fib() {\n  let a = 0, b = 1;\n  for (let i = 0; i < 5; i++) {\n    yield a;\n    [a, b] = [b, a + b];\n  }\n}\nconsole.log([...fib()].join(\",\"));\n```",
     "options": [
       "0,1,1,2,3,5",
       "1,1,2,3,5",
@@ -21195,7 +20697,7 @@ export const questions = [
   {
     "id": 1188,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction* inter() { yield \"a\"; yield \"b\"; }\nconst gen = inter();\nconst parts = [gen.next().value];\nfor (const v of gen) parts.push(v);\nconsole.log(parts.join(\",\"));",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction* inter() { yield \"a\"; yield \"b\"; }\nconst gen = inter();\nconst parts = [gen.next().value];\nfor (const v of gen) parts.push(v);\nconsole.log(parts.join(\",\"));\n```",
     "options": [
       "a",
       "b",
@@ -21213,7 +20715,7 @@ export const questions = [
   {
     "id": 1189,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nlet out = \"\";\nfor (const [k, v] of new Map([[\"a\", 1], [\"b\", 2]])) out += k + v;\nconsole.log(out);",
+    "question": "Qu'affiche ceci ?\n\n```\nlet out = \"\";\nfor (const [k, v] of new Map([[\"a\", 1], [\"b\", 2]])) out += k + v;\nconsole.log(out);\n```",
     "options": [
       "ab12",
       "TypeError",
@@ -21230,7 +20732,7 @@ export const questions = [
   {
     "id": 1190,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\nfunction* inner() { yield 1; return 99; }\nfunction* outer() {\n  const r = yield* inner();\n  yield r;\n}\nconsole.log([...outer()].join(\",\"));",
+    "question": "Qu'affiche ceci ?\n\n```\nfunction* inner() { yield 1; return 99; }\nfunction* outer() {\n  const r = yield* inner();\n  yield r;\n}\nconsole.log([...outer()].join(\",\"));\n```",
     "options": [
       "99",
       "1,undefined",
@@ -21247,7 +20749,7 @@ export const questions = [
   {
     "id": 1191,
     "type": "practical",
-    "question": "Qu'affiche ceci ?\n\n// lib.js\nexport default function* gen() { yield 1; yield 2; }\n// main.js\nimport gen from \"./lib.js\";\nconst it = gen();\nit.next();\nconst r = it.return(\"stop\");\nconsole.log(r.value, r.done, it.next().done);",
+    "question": "Qu'affiche ceci ?\n\n```\n// lib.js\nexport default function* gen() { yield 1; yield 2; }\n// main.js\nimport gen from \"./lib.js\";\nconst it = gen();\nit.next();\nconst r = it.return(\"stop\");\nconsole.log(r.value, r.done, it.next().done);\n```",
     "options": [
       "undefined false false",
       "stop false true",
@@ -21265,7 +20767,7 @@ export const questions = [
   {
     "id": 1192,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nconsole.log(\"start\");\nsetTimeout(() => {\n  console.log(\"timeout\");\n  queueMicrotask(() => console.log(\"micro-in-timeout\"));\n}, 0);\nPromise.resolve().then(() => console.log(\"micro-1\"));\nconsole.log(\"end\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nconsole.log(\"start\");\nsetTimeout(() => {\n  console.log(\"timeout\");\n  queueMicrotask(() => console.log(\"micro-in-timeout\"));\n}, 0);\nPromise.resolve().then(() => console.log(\"micro-1\"));\nconsole.log(\"end\");\n```",
     "options": [
       "start, end, micro-1, timeout, micro-in-timeout",
       "start, micro-1, timeout, micro-in-timeout, end",
@@ -21283,7 +20785,7 @@ export const questions = [
   {
     "id": 1193,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nconsole.log(\"sync\");\nPromise.resolve(1)\n  .then(v => { console.log(v); return v + 1; })\n  .then(v => console.log(v));",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nconsole.log(\"sync\");\nPromise.resolve(1)\n  .then(v => { console.log(v); return v + 1; })\n  .then(v => console.log(v));\n```",
     "options": [
       "1, 3, sync",
       "1, 2, sync",
@@ -21301,7 +20803,7 @@ export const questions = [
   {
     "id": 1194,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nsetTimeout(() => console.log(\"t20\"), 20);\nsetTimeout(() => console.log(\"t0\"), 0);\nPromise.resolve().then(() => console.log(\"p\"));\nconsole.log(\"sync\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nsetTimeout(() => console.log(\"t20\"), 20);\nsetTimeout(() => console.log(\"t0\"), 0);\nPromise.resolve().then(() => console.log(\"p\"));\nconsole.log(\"sync\");\n```",
     "options": [
       "sync, t0, p, t20",
       "p, sync, t0, t20",
@@ -21319,7 +20821,7 @@ export const questions = [
   {
     "id": 1195,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nasync function f() {\n  console.log(\"f-start\");\n  return 7;\n}\nconsole.log(\"before\");\nf().then(v => console.log(\"f-value\", v));\nconsole.log(\"after\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nasync function f() {\n  console.log(\"f-start\");\n  return 7;\n}\nconsole.log(\"before\");\nf().then(v => console.log(\"f-value\", v));\nconsole.log(\"after\");\n```",
     "options": [
       "before, after, f-start, f-value 7",
       "before, f-start, after, f-value 7",
@@ -21338,7 +20840,7 @@ export const questions = [
   {
     "id": 1196,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n(async () => {\n  let total = 0;\n  for (const n of [1, 2, 3]) {\n    total += await n;\n    console.log(total);\n  }\n})();\nconsole.log(\"sync\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\n(async () => {\n  let total = 0;\n  for (const n of [1, 2, 3]) {\n    total += await n;\n    console.log(total);\n  }\n})();\nconsole.log(\"sync\");\n```",
     "options": [
       "1, 3, 6, sync",
       "sync, 1, 3, 6",
@@ -21357,7 +20859,7 @@ export const questions = [
   {
     "id": 1197,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nPromise.resolve().then(() => {\n  console.log(\"a\");\n  Promise.resolve().then(() => console.log(\"c\"));\n});\nPromise.resolve().then(() => console.log(\"b\"));\nsetTimeout(() => console.log(\"t\"), 0);",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nPromise.resolve().then(() => {\n  console.log(\"a\");\n  Promise.resolve().then(() => console.log(\"c\"));\n});\nPromise.resolve().then(() => console.log(\"b\"));\nsetTimeout(() => console.log(\"t\"), 0);\n```",
     "options": [
       "a, c, b, t",
       "a, b, c, t",
@@ -21375,7 +20877,7 @@ export const questions = [
   {
     "id": 1198,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nsetTimeout(() => console.log(\"timer\"), 0);\nPromise.resolve()\n  .then(() => console.log(\"then\"))\n  .finally(() => console.log(\"finally\"));\nconsole.log(\"sync\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nsetTimeout(() => console.log(\"timer\"), 0);\nPromise.resolve()\n  .then(() => console.log(\"then\"))\n  .finally(() => console.log(\"finally\"));\nconsole.log(\"sync\");\n```",
     "options": [
       "sync, then, finally, timer",
       "sync, finally, then, timer",
@@ -21393,7 +20895,7 @@ export const questions = [
   {
     "id": 1199,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nqueueMicrotask(() => console.log(\"q1\"));\nPromise.resolve().then(() => console.log(\"p1\"));\nqueueMicrotask(() => console.log(\"q2\"));\nconsole.log(\"sync\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nqueueMicrotask(() => console.log(\"q1\"));\nPromise.resolve().then(() => console.log(\"p1\"));\nqueueMicrotask(() => console.log(\"q2\"));\nconsole.log(\"sync\");\n```",
     "options": [
       "q1, p1, q2, sync",
       "sync, p1, q1, q2",
@@ -21411,7 +20913,7 @@ export const questions = [
   {
     "id": 1200,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nasync function f() {\n  try {\n    await new Promise((_, rej) => setTimeout(() => rej(\"late\"), 5));\n  } catch (e) {\n    console.log(\"caught\", e);\n  }\n  console.log(\"after-catch\");\n}\nf();\nconsole.log(\"sync\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nasync function f() {\n  try {\n    await new Promise((_, rej) => setTimeout(() => rej(\"late\"), 5));\n  } catch (e) {\n    console.log(\"caught\", e);\n  }\n  console.log(\"after-catch\");\n}\nf();\nconsole.log(\"sync\");\n```",
     "options": [
       "caught late, after-catch, sync",
       "sync, after-catch, caught late",
@@ -21430,7 +20932,7 @@ export const questions = [
   {
     "id": 1201,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nconst slow = new Promise(r => setTimeout(() => r(\"slow\"), 15));\nconst fast = Promise.resolve(\"fast\");\nPromise.all([slow, fast]).then(v => console.log(v.join(\",\")));\nconsole.log(\"sync\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nconst slow = new Promise(r => setTimeout(() => r(\"slow\"), 15));\nconst fast = Promise.resolve(\"fast\");\nPromise.all([slow, fast]).then(v => console.log(v.join(\",\")));\nconsole.log(\"sync\");\n```",
     "options": [
       "sync, slow,fast",
       "sync, fast,slow",
@@ -21448,7 +20950,7 @@ export const questions = [
   {
     "id": 1202,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nsetTimeout(() => {\n  console.log(\"outer-timer\");\n  Promise.resolve().then(() => console.log(\"outer-micro\"));\n  setTimeout(() => console.log(\"inner-timer\"), 0);\n}, 0);\nPromise.resolve().then(() => console.log(\"top-micro\"));\nconsole.log(\"sync\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nsetTimeout(() => {\n  console.log(\"outer-timer\");\n  Promise.resolve().then(() => console.log(\"outer-micro\"));\n  setTimeout(() => console.log(\"inner-timer\"), 0);\n}, 0);\nPromise.resolve().then(() => console.log(\"top-micro\"));\nconsole.log(\"sync\");\n```",
     "options": [
       "sync, outer-timer, top-micro, outer-micro, inner-timer",
       "outer-timer, outer-micro, inner-timer, sync, top-micro",
@@ -21466,7 +20968,7 @@ export const questions = [
   {
     "id": 1203,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nasync function f() {\n  console.log(\"1\");\n  const v = await new Promise(res => { console.log(\"2\"); res(9); });\n  console.log(\"3\", v);\n}\nf();\nconsole.log(\"4\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nasync function f() {\n  console.log(\"1\");\n  const v = await new Promise(res => { console.log(\"2\"); res(9); });\n  console.log(\"3\", v);\n}\nf();\nconsole.log(\"4\");\n```",
     "options": [
       "1, 2, 3 9, 4",
       "1, 2, 4, 3 9",
@@ -21485,7 +20987,7 @@ export const questions = [
   {
     "id": 1204,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nPromise.resolve({\n  then(res) { console.log(\"thenable-then\"); res(\"v\"); }\n}).then(v => console.log(\"got\", v));\nconsole.log(\"sync\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nPromise.resolve({\n  then(res) { console.log(\"thenable-then\"); res(\"v\"); }\n}).then(v => console.log(\"got\", v));\nconsole.log(\"sync\");\n```",
     "options": [
       "thenable-then, sync, got v",
       "sync, thenable-then, got v",
@@ -21503,7 +21005,7 @@ export const questions = [
   {
     "id": 1205,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nasync function f() {\n  console.log(\"f1\");\n  await null;\n  console.log(\"f2\");\n  await null;\n  console.log(\"f3\");\n}\nf();\nPromise.resolve().then(() => console.log(\"p1\")).then(() => console.log(\"p2\"));\nconsole.log(\"sync\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nasync function f() {\n  console.log(\"f1\");\n  await null;\n  console.log(\"f2\");\n  await null;\n  console.log(\"f3\");\n}\nf();\nPromise.resolve().then(() => console.log(\"p1\")).then(() => console.log(\"p2\"));\nconsole.log(\"sync\");\n```",
     "options": [
       "f1, sync, f2, f3, p1, p2",
       "f1, f2, f3, sync, p1, p2",
@@ -21522,7 +21024,7 @@ export const questions = [
   {
     "id": 1206,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nconst id = setTimeout(() => console.log(\"never\"), 0);\nclearTimeout(id);\nPromise.resolve().then(() => console.log(\"micro\"));\nconsole.log(\"sync\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nconst id = setTimeout(() => console.log(\"never\"), 0);\nclearTimeout(id);\nPromise.resolve().then(() => console.log(\"micro\"));\nconsole.log(\"sync\");\n```",
     "options": [
       "never, sync, micro",
       "sync, never, micro",
@@ -21540,7 +21042,7 @@ export const questions = [
   {
     "id": 1207,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nasync function g() { await Promise.reject(\"nope\"); }\nasync function h() {\n  try { await g(); } catch (e) { console.log(\"h-caught\", e); }\n}\nh();\nconsole.log(\"sync\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nasync function g() { await Promise.reject(\"nope\"); }\nasync function h() {\n  try { await g(); } catch (e) { console.log(\"h-caught\", e); }\n}\nh();\nconsole.log(\"sync\");\n```",
     "options": [
       "h-caught nope, sync",
       "sync, h-caught nope",
@@ -21559,7 +21061,7 @@ export const questions = [
   {
     "id": 1208,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nPromise.resolve().then(() => {\n  console.log(\"micro\");\n  setTimeout(() => console.log(\"timer-from-micro\"), 0);\n});\nsetTimeout(() => console.log(\"timer-sync\"), 0);\nconsole.log(\"sync\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nPromise.resolve().then(() => {\n  console.log(\"micro\");\n  setTimeout(() => console.log(\"timer-from-micro\"), 0);\n});\nsetTimeout(() => console.log(\"timer-sync\"), 0);\nconsole.log(\"sync\");\n```",
     "options": [
       "sync, micro, timer-from-micro, timer-sync",
       "micro, sync, timer-sync, timer-from-micro",
@@ -21577,7 +21079,7 @@ export const questions = [
   {
     "id": 1209,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé ?\n\nconst out = [];\n(async () => { out.push(\"a-start\"); await null; out.push(\"a-after\"); })();\nout.push(\"sync-push\");\nPromise.resolve().then(() => out.push(\"micro-push\"));\nsetTimeout(() => console.log(out.join(\",\")), 0);",
+    "question": "Qu'est-ce qui est journalisé ?\n\n```\nconst out = [];\n(async () => { out.push(\"a-start\"); await null; out.push(\"a-after\"); })();\nout.push(\"sync-push\");\nPromise.resolve().then(() => out.push(\"micro-push\"));\nsetTimeout(() => console.log(out.join(\",\")), 0);\n```",
     "options": [
       "a-start, a-after, sync-push, micro-push",
       "a-start,sync-push,a-after,micro-push",
@@ -21596,7 +21098,7 @@ export const questions = [
   {
     "id": 1210,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nconsole.log(\"s\");\nqueueMicrotask(() => {\n  console.log(\"m1\");\n  queueMicrotask(() => console.log(\"m2\"));\n});\nsetTimeout(() => console.log(\"t\"), 0);\nconsole.log(\"e\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nconsole.log(\"s\");\nqueueMicrotask(() => {\n  console.log(\"m1\");\n  queueMicrotask(() => console.log(\"m2\"));\n});\nsetTimeout(() => console.log(\"t\"), 0);\nconsole.log(\"e\");\n```",
     "options": [
       "s, m1, m2, e, t",
       "s, e, m1, m2, t",
@@ -21614,7 +21116,7 @@ export const questions = [
   {
     "id": 1211,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nasync function f() {\n  try {\n    await new Promise(r => setTimeout(r, 5));\n    console.log(\"tried\");\n  } finally {\n    console.log(\"fin\");\n  }\n}\nf();\nconsole.log(\"sync\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nasync function f() {\n  try {\n    await new Promise(r => setTimeout(r, 5));\n    console.log(\"tried\");\n  } finally {\n    console.log(\"fin\");\n  }\n}\nf();\nconsole.log(\"sync\");\n```",
     "options": [
       "tried, fin, sync",
       "sync, fin, tried",
@@ -21633,7 +21135,7 @@ export const questions = [
   {
     "id": 1212,
     "type": "practical",
-    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\nPromise.race([\n  new Promise(r => setTimeout(() => r(\"timer-val\"), 10)),\n  Promise.resolve().then(() => \"micro-val\")\n]).then(v => console.log(v));\nconsole.log(\"sync\");",
+    "question": "Qu'est-ce qui est journalisé, dans l'ordre ?\n\n```\nPromise.race([\n  new Promise(r => setTimeout(() => r(\"timer-val\"), 10)),\n  Promise.resolve().then(() => \"micro-val\")\n]).then(v => console.log(v));\nconsole.log(\"sync\");\n```",
     "options": [
       "timer-val, sync",
       "sync, timer-val",
@@ -21651,7 +21153,7 @@ export const questions = [
   {
     "id": 1213,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans l'ordre ?\n\nasync function run() {\n  console.log(\"begin\");\n  await new Promise(r => setTimeout(r, 10));\n  console.log(\"after-10\");\n  await new Promise(r => setTimeout(r, 0));\n  console.log(\"after-0\");\n}\nrun();\nconsole.log(\"caller\");",
+    "question": "Qu'est-ce qui est affiché, dans l'ordre ?\n\n```\nasync function run() {\n  console.log(\"begin\");\n  await new Promise(r => setTimeout(r, 10));\n  console.log(\"after-10\");\n  await new Promise(r => setTimeout(r, 0));\n  console.log(\"after-0\");\n}\nrun();\nconsole.log(\"caller\");\n```",
     "options": [
       "begin, after-0, after-10, caller",
       "begin, caller, after-10, after-0",
@@ -21670,7 +21172,7 @@ export const questions = [
   {
     "id": 1214,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans l'ordre ?\n\nsetTimeout(() => console.log(\"t1\"), 0);\nsetTimeout(() => console.log(\"t2\"), 0);\nPromise.resolve().then(() => console.log(\"m-after-sync\"));\nconsole.log(\"sync\");",
+    "question": "Qu'est-ce qui est affiché, dans l'ordre ?\n\n```\nsetTimeout(() => console.log(\"t1\"), 0);\nsetTimeout(() => console.log(\"t2\"), 0);\nPromise.resolve().then(() => console.log(\"m-after-sync\"));\nconsole.log(\"sync\");\n```",
     "options": [
       "sync, m-after-sync, t1, t2",
       "sync, t1, t2, m-after-sync",
@@ -21688,7 +21190,7 @@ export const questions = [
   {
     "id": 1215,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché, dans l'ordre ?\n\nasync function inner() { return \"inner-val\"; }\nasync function outer() {\n  const v = await inner();\n  console.log(\"outer\", v);\n  return v + \"!\";\n}\nouter().then(v => console.log(\"final\", v));\nconsole.log(\"sync\");",
+    "question": "Qu'est-ce qui est affiché, dans l'ordre ?\n\n```\nasync function inner() { return \"inner-val\"; }\nasync function outer() {\n  const v = await inner();\n  console.log(\"outer\", v);\n  return v + \"!\";\n}\nouter().then(v => console.log(\"final\", v));\nconsole.log(\"sync\");\n```",
     "options": [
       "sync, outer inner-val, final inner-val!",
       "outer inner-val, final inner-val!, sync",
@@ -22581,7 +22083,7 @@ export const questions = [
   {
     "id": 1266,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log('abcdef'.substring(4, 1));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log('abcdef'.substring(4, 1));\n```",
     "options": [
       "'ef'",
       "''",
@@ -22599,7 +22101,7 @@ export const questions = [
   {
     "id": 1267,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log('7'.padStart(3, 'ab'), 'abc'.padEnd(2, 'x'));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log('7'.padStart(3, 'ab'), 'abc'.padEnd(2, 'x'));\n```",
     "options": [
       "'ab7 abc'",
       "'7ab abcxx'",
@@ -22617,7 +22119,7 @@ export const questions = [
   {
     "id": 1268,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst s = '  hi \\n';\nconsole.log(s.trimStart().length, s.trimEnd().length, s.trim().length);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst s = '  hi \\n';\nconsole.log(s.trimStart().length, s.trimEnd().length, s.trim().length);\n```",
     "options": [
       "6 6 6",
       "2 4 4",
@@ -22635,7 +22137,7 @@ export const questions = [
   {
     "id": 1269,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify('abc'.at(-1)), JSON.stringify('abc'.charAt(-1)));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify('abc'.at(-1)), JSON.stringify('abc'.charAt(-1)));\n```",
     "options": [
       "\"c\" \"c\"",
       "\"\" \"c\"",
@@ -22653,7 +22155,7 @@ export const questions = [
   {
     "id": 1270,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log('banana'.lastIndexOf('na'), 'banana'.lastIndexOf('na', 3), 'banana'.indexOf('na', -5));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log('banana'.lastIndexOf('na'), 'banana'.lastIndexOf('na', 3), 'banana'.indexOf('na', -5));\n```",
     "options": [
       "4 2 2",
       "2 2 2",
@@ -22671,7 +22173,7 @@ export const questions = [
   {
     "id": 1271,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log('a1b2c'.split(/(\\d)/).join('-'));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log('a1b2c'.split(/(\\d)/).join('-'));\n```",
     "options": [
       "a-b-c",
       "a1b2c",
@@ -22689,7 +22191,7 @@ export const questions = [
   {
     "id": 1272,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log('John Smith'.replace(/(\\w+)\\s(\\w+)/, '$2 $1'));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log('John Smith'.replace(/(\\w+)\\s(\\w+)/, '$2 $1'));\n```",
     "options": [
       "John Smith",
       "Smith John",
@@ -22707,7 +22209,7 @@ export const questions = [
   {
     "id": 1273,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log('a-b-c'.replaceAll('-', '$$'));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log('a-b-c'.replaceAll('-', '$$'));\n```",
     "options": [
       "a$b$c",
       "a-b-c",
@@ -22725,7 +22227,7 @@ export const questions = [
   {
     "id": 1274,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify('a1 b22 c333'.match(/\\d+/g)));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify('a1 b22 c333'.match(/\\d+/g)));\n```",
     "options": [
       "[\"1,22,333\"]",
       "[\"a1 b22 c333\"]",
@@ -22743,7 +22245,7 @@ export const questions = [
   {
     "id": 1275,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log('😀'.length, '😀'.codePointAt(0));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log('😀'.length, '😀'.codePointAt(0));\n```",
     "options": [
       "1 128512",
       "2 55357",
@@ -22761,7 +22263,7 @@ export const questions = [
   {
     "id": 1276,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log('abcdef'.startsWith('cd', 2), 'abcdef'.endsWith('cd', 4), 'abcdef'.endsWith('cd', 2));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log('abcdef'.startsWith('cd', 2), 'abcdef'.endsWith('cd', 4), 'abcdef'.endsWith('cd', 2));\n```",
     "options": [
       "true true false",
       "true false false",
@@ -22779,7 +22281,7 @@ export const questions = [
   {
     "id": 1277,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst s = 'e\\u0301';\nconsole.log(s.length, s.normalize('NFC').length);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst s = 'e\\u0301';\nconsole.log(s.length, s.normalize('NFC').length);\n```",
     "options": [
       "1 1",
       "2 2",
@@ -22797,7 +22299,7 @@ export const questions = [
   {
     "id": 1278,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst m = new Map();\nm.set('a', 1);\nm.set('b', 2);\nm.set('a', 3);\nconsole.log([...m.keys()].join(','), m.size, m.get('a'));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst m = new Map();\nm.set('a', 1);\nm.set('b', 2);\nm.set('a', 3);\nconsole.log([...m.keys()].join(','), m.size, m.get('a'));\n```",
     "options": [
       "b,a 2 3",
       "a,b 3 3",
@@ -22814,7 +22316,7 @@ export const questions = [
   {
     "id": 1279,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst m = new Map([['a', 1], ['b', 2], ['c', 3]]);\nm.delete('a');\nm.set('a', 9);\nconsole.log([...m.keys()].join(','));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst m = new Map([['a', 1], ['b', 2], ['c', 3]]);\nm.delete('a');\nm.set('a', 9);\nconsole.log([...m.keys()].join(','));\n```",
     "options": [
       "a,b,c",
       "b,c,a",
@@ -22831,7 +22333,7 @@ export const questions = [
   {
     "id": 1280,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst m = new Map();\nm.set('x', undefined);\nconsole.log(m.has('x'), m.get('x'), m.has('missing'));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst m = new Map();\nm.set('x', undefined);\nconsole.log(m.has('x'), m.get('x'), m.has('missing'));\n```",
     "options": [
       "true undefined false",
       "false undefined false",
@@ -22848,7 +22350,7 @@ export const questions = [
   {
     "id": 1281,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst m = new Map();\nm.set(1, 'num');\nm.set('1', 'str');\nm.set(true, 'bool');\nconsole.log(m.size, m.get(1), m.get('1'), m.get(true));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst m = new Map();\nm.set(1, 'num');\nm.set('1', 'str');\nm.set(true, 'bool');\nconsole.log(m.size, m.get(1), m.get('1'), m.get(true));\n```",
     "options": [
       "1 num str bool",
       "2 num num bool",
@@ -22865,7 +22367,7 @@ export const questions = [
   {
     "id": 1282,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst m = new Map();\nm.set(-0, 'neg');\nm.set(0, 'pos');\nconsole.log(m.size, m.get(-0));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst m = new Map();\nm.set(-0, 'neg');\nm.set(0, 'pos');\nconsole.log(m.size, m.get(-0));\n```",
     "options": [
       "2 neg",
       "1 pos",
@@ -22882,7 +22384,7 @@ export const questions = [
   {
     "id": 1283,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst o = { id: 1 };\nconst s = new Set();\ns.add(o).add(o).add({ id: 1 });\nconsole.log(s.size, s.has(o), s.has({ id: 1 }));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { id: 1 };\nconst s = new Set();\ns.add(o).add(o).add({ id: 1 });\nconsole.log(s.size, s.has(o), s.has({ id: 1 }));\n```",
     "options": [
       "3 true true",
       "2 true false",
@@ -22899,7 +22401,7 @@ export const questions = [
   {
     "id": 1284,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst parts = [];\nnew Map([['a', 1], ['b', 2]]).forEach((v, k) => parts.push(k + '=' + v));\nconsole.log(parts.join(';'));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst parts = [];\nnew Map([['a', 1], ['b', 2]]).forEach((v, k) => parts.push(k + '=' + v));\nconsole.log(parts.join(';'));\n```",
     "options": [
       "1=a;2=b",
       "a=1;b=2",
@@ -22916,7 +22418,7 @@ export const questions = [
   {
     "id": 1285,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst m = new Map([['a', 1], ['b', 2], ['c', 3]]);\nconst it = m.entries();\nit.next();\nconsole.log(JSON.stringify([...it]));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst m = new Map([['a', 1], ['b', 2], ['c', 3]]);\nconst it = m.entries();\nit.next();\nconsole.log(JSON.stringify([...it]));\n```",
     "options": [
       "[[\"a\",1],[\"b\",2],[\"c\",3]]",
       "[[\"c\",3]]",
@@ -22933,7 +22435,7 @@ export const questions = [
   {
     "id": 1286,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst u = new Set([1, 2]).union(new Set([2, 3]));\nconsole.log([...u].join(','));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst u = new Set([1, 2]).union(new Set([2, 3]));\nconsole.log([...u].join(','));\n```",
     "options": [
       "1,2,3",
       "2",
@@ -22950,7 +22452,7 @@ export const questions = [
   {
     "id": 1287,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst wm = new WeakMap();\nconst o = {};\nwm.set(o, 'hit');\nlet caught = 'none';\ntry { wm.set('seed', 1); } catch (e) { caught = e.constructor.name; }\nconsole.log(wm.get(o), wm.get({}), caught);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst wm = new WeakMap();\nconst o = {};\nwm.set(o, 'hit');\nlet caught = 'none';\ntry { wm.set('seed', 1); } catch (e) { caught = e.constructor.name; }\nconsole.log(wm.get(o), wm.get({}), caught);\n```",
     "options": [
       "hit hit none",
       "undefined undefined TypeError",
@@ -22967,7 +22469,7 @@ export const questions = [
   {
     "id": 1288,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(JSON.stringify([...new Set(['x', 'y']).entries()]));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(JSON.stringify([...new Set(['x', 'y']).entries()]));\n```",
     "options": [
       "[[\"x\",\"y\"]]",
       "[[\"x\",\"x\"],[\"y\",\"y\"]]",
@@ -22984,7 +22486,7 @@ export const questions = [
   {
     "id": 1289,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(Object.is([...new Set([-0])][0], -0));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(Object.is([...new Set([-0])][0], -0));\n```",
     "options": [
       "true",
       "false",
@@ -23001,7 +22503,7 @@ export const questions = [
   {
     "id": 1290,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst { title: heading = 'Untitled', pages } = { pages: 12 };\nconsole.log(JSON.stringify({ heading, pages }));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst { title: heading = 'Untitled', pages } = { pages: 12 };\nconsole.log(JSON.stringify({ heading, pages }));\n```",
     "options": [
       "{\"heading\":\"Untitled\",\"pages\":12}",
       "{\"heading\":undefined,\"pages\":12}",
@@ -23018,7 +22520,7 @@ export const questions = [
   {
     "id": 1291,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst palette = ['red', 'green', 'blue'];\nconst [primary, , accent] = palette;\nconsole.log(JSON.stringify({ primary, accent }));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst palette = ['red', 'green', 'blue'];\nconst [primary, , accent] = palette;\nconsole.log(JSON.stringify({ primary, accent }));\n```",
     "options": [
       "{\"primary\":\"red\",\"accent\":\"green\"}",
       "{\"primary\":\"red\",\"accent\":\"blue\"}",
@@ -23035,7 +22537,7 @@ export const questions = [
   {
     "id": 1292,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst input = { settings: undefined };\nconst { settings: { theme = 'dark' } = {} } = input;\nconsole.log(theme);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst input = { settings: undefined };\nconst { settings: { theme = 'dark' } = {} } = input;\nconsole.log(theme);\n```",
     "options": [
       "light",
       "undefined",
@@ -23052,7 +22554,7 @@ export const questions = [
   {
     "id": 1293,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nfunction scores() { return [10, 20, 30]; }\nconst [start, , finish] = scores();\nconsole.log(start + finish);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nfunction scores() { return [10, 20, 30]; }\nconst [start, , finish] = scores();\nconsole.log(start + finish);\n```",
     "options": [
       "30",
       "50",
@@ -23069,7 +22571,7 @@ export const questions = [
   {
     "id": 1294,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst field = 'rating';\nconst { [field]: rating, count } = { rating: 9, count: 4 };\nconsole.log(rating * count);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst field = 'rating';\nconst { [field]: rating, count } = { rating: 9, count: 4 };\nconsole.log(rating * count);\n```",
     "options": [
       "36",
       "9",
@@ -23086,7 +22588,7 @@ export const questions = [
   {
     "id": 1295,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst [firstUnique, secondUnique] = new Set([7, 7, 8, 9]);\nconsole.log(JSON.stringify([firstUnique, secondUnique]));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst [firstUnique, secondUnique] = new Set([7, 7, 8, 9]);\nconsole.log(JSON.stringify([firstUnique, secondUnique]));\n```",
     "options": [
       "[7,7]",
       "[7,8]",
@@ -23103,7 +22605,7 @@ export const questions = [
   {
     "id": 1296,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst [aChar, bChar] = 'xy';\nconsole.log(aChar + ',' + bChar);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst [aChar, bChar] = 'xy';\nconsole.log(aChar + ',' + bChar);\n```",
     "options": [
       "xy",
       "undefined,y",
@@ -23120,7 +22622,7 @@ export const questions = [
   {
     "id": 1297,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nlet firstRunner = 'Ana';\nlet secondRunner = 'Ben';\n[firstRunner, secondRunner] = [secondRunner, firstRunner];\nconsole.log(firstRunner + ' and ' + secondRunner);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nlet firstRunner = 'Ana';\nlet secondRunner = 'Ben';\n[firstRunner, secondRunner] = [secondRunner, firstRunner];\nconsole.log(firstRunner + ' and ' + secondRunner);\n```",
     "options": [
       "Ana and Ben",
       "Ana and Ana",
@@ -23137,7 +22639,7 @@ export const questions = [
   {
     "id": 1298,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(Math.min(...[4, 2, 9, 2]));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(Math.min(...[4, 2, 9, 2]));\n```",
     "options": [
       "2",
       "4",
@@ -23154,7 +22656,7 @@ export const questions = [
   {
     "id": 1299,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst leftPart = [1, 2];\nconst rightPart = [2, 3];\nconsole.log(JSON.stringify([...leftPart, ...rightPart]));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst leftPart = [1, 2];\nconst rightPart = [2, 3];\nconsole.log(JSON.stringify([...leftPart, ...rightPart]));\n```",
     "options": [
       "[1,2,3]",
       "[1,2,2,3]",
@@ -23171,7 +22673,7 @@ export const questions = [
   {
     "id": 1300,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst mergedPrefs = { ...{ theme: 'light', volume: 5 }, volume: 9 };\nconsole.log(JSON.stringify(mergedPrefs));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst mergedPrefs = { ...{ theme: 'light', volume: 5 }, volume: 9 };\nconsole.log(JSON.stringify(mergedPrefs));\n```",
     "options": [
       "{\"theme\":\"light\",\"volume\":5}",
       "{\"volume\":9}",
@@ -23188,7 +22690,7 @@ export const questions = [
   {
     "id": 1301,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst shared = { count: 1 };\nconst holder = { shared };\nconst cloneHolder = { ...holder };\ncloneHolder.shared.count = 5;\nconsole.log(holder.shared.count);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst shared = { count: 1 };\nconst holder = { shared };\nconst cloneHolder = { ...holder };\ncloneHolder.shared.count = 5;\nconsole.log(holder.shared.count);\n```",
     "options": [
       "1",
       "undefined",
@@ -23205,7 +22707,7 @@ export const questions = [
   {
     "id": 1302,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(JSON.stringify([...new Set([3, 1, 3, 2, 1])]));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(JSON.stringify([...new Set([3, 1, 3, 2, 1])]));\n```",
     "options": [
       "[3,1,2]",
       "[3,1,3,2,1]",
@@ -23222,7 +22724,7 @@ export const questions = [
   {
     "id": 1303,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(JSON.stringify({ ...null, ...undefined, ready: true }));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(JSON.stringify({ ...null, ...undefined, ready: true }));\n```",
     "options": [
       "TypeError",
       "{\"ready\":true}",
@@ -23239,7 +22741,7 @@ export const questions = [
   {
     "id": 1304,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst queue = [1];\nqueue.push(...[2, 3]);\nconsole.log(JSON.stringify(queue));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst queue = [1];\nqueue.push(...[2, 3]);\nconsole.log(JSON.stringify(queue));\n```",
     "options": [
       "[1,[2,3]]",
       "[2,3]",
@@ -23256,7 +22758,7 @@ export const questions = [
   {
     "id": 1305,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nfunction totalWithFirst(first, ...rest) { return first + rest.length; }\nconsole.log(totalWithFirst(10, 1, 2, 3));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nfunction totalWithFirst(first, ...rest) { return first + rest.length; }\nconsole.log(totalWithFirst(10, 1, 2, 3));\n```",
     "options": [
       "10",
       "16",
@@ -23273,7 +22775,7 @@ export const questions = [
   {
     "id": 1306,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst library = { science: { title: 'Physics' } };\nconsole.log(library?.science?.title);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst library = { science: { title: 'Physics' } };\nconsole.log(library?.science?.title);\n```",
     "options": [
       "Physics",
       "undefined",
@@ -23290,7 +22792,7 @@ export const questions = [
   {
     "id": 1307,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst cart = { items: null };\nconsole.log(cart?.items?.[0]);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst cart = { items: null };\nconsole.log(cart?.items?.[0]);\n```",
     "options": [
       "null",
       "undefined",
@@ -23307,7 +22809,7 @@ export const questions = [
   {
     "id": 1308,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst sensor = { reading: 0 };\nconsole.log(sensor?.reading?.toFixed(1));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst sensor = { reading: 0 };\nconsole.log(sensor?.reading?.toFixed(1));\n```",
     "options": [
       "undefined",
       "0",
@@ -23324,7 +22826,7 @@ export const questions = [
   {
     "id": 1309,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nlet attempts = 0;\nconst service = {};\nconsole.log(service.send?.(++attempts), attempts);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nlet attempts = 0;\nconst service = {};\nconsole.log(service.send?.(++attempts), attempts);\n```",
     "options": [
       "undefined 1",
       "0 0",
@@ -23341,7 +22843,7 @@ export const questions = [
   {
     "id": 1310,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst drawer = { pens: 3 };\nconst slot = 'rulers';\nconsole.log(drawer?.[slot]?.length);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst drawer = { pens: 3 };\nconst slot = 'rulers';\nconsole.log(drawer?.[slot]?.length);\n```",
     "options": [
       "undefined",
       "3",
@@ -23358,7 +22860,7 @@ export const questions = [
   {
     "id": 1311,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst currentUser = null;\ntry {\n  console.log((currentUser?.profile).name);\n} catch (error) {\n  console.log(error.constructor.name);\n}",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst currentUser = null;\ntry {\n  console.log((currentUser?.profile).name);\n} catch (error) {\n  console.log(error.constructor.name);\n}\n```",
     "options": [
       "undefined",
       "TypeError",
@@ -23375,7 +22877,7 @@ export const questions = [
   {
     "id": 1312,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst counterBox = { value: 41, bump() { return this.value + 1; } };\nconsole.log(counterBox.bump?.());",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst counterBox = { value: 41, bump() { return this.value + 1; } };\nconsole.log(counterBox.bump?.());\n```",
     "options": [
       "undefined",
       "41",
@@ -23392,7 +22894,7 @@ export const questions = [
   {
     "id": 1313,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst rowsData = [[1], [2]];\nconsole.log(rowsData?.[5]?.[0]);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst rowsData = [[1], [2]];\nconsole.log(rowsData?.[5]?.[0]);\n```",
     "options": [
       "1",
       "null",
@@ -23409,7 +22911,7 @@ export const questions = [
   {
     "id": 1314,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst account = { owner: null };\nconsole.log(account?.owner?.email);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst account = { owner: null };\nconsole.log(account?.owner?.email);\n```",
     "options": [
       "undefined",
       "null",
@@ -23426,7 +22928,7 @@ export const questions = [
   {
     "id": 1315,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst viewer = { profile: null };\ntry {\n  console.log(viewer?.profile.name);\n} catch (error) {\n  console.log(error.constructor.name);\n}",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst viewer = { profile: null };\ntry {\n  console.log(viewer?.profile.name);\n} catch (error) {\n  console.log(error.constructor.name);\n}\n```",
     "options": [
       "undefined",
       "TypeError",
@@ -23443,7 +22945,7 @@ export const questions = [
   {
     "id": 1316,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(JSON.stringify([false ?? true, '' ?? 'filled', 0 ?? 9]));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(JSON.stringify([false ?? true, '' ?? 'filled', 0 ?? 9]));\n```",
     "options": [
       "[true,\"filled\",9]",
       "[false,\"filled\",0]",
@@ -23460,7 +22962,7 @@ export const questions = [
   {
     "id": 1317,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nlet increments = 0;\nconst chosen = 5 ?? (increments += 1);\nconsole.log(JSON.stringify([chosen, increments]));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nlet increments = 0;\nconst chosen = 5 ?? (increments += 1);\nconsole.log(JSON.stringify([chosen, increments]));\n```",
     "options": [
       "[5,1]",
       "[1,1]",
@@ -23477,7 +22979,7 @@ export const questions = [
   {
     "id": 1318,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(null ?? undefined ?? 'third' ?? 'fourth');",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(null ?? undefined ?? 'third' ?? 'fourth');\n```",
     "options": [
       "third",
       "fourth",
@@ -23494,7 +22996,7 @@ export const questions = [
   {
     "id": 1319,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nlet mode = null;\nmode ??= 'dark';\nlet volumeLevel = 0;\nvolumeLevel ??= 9;\nconsole.log(mode + '|' + volumeLevel);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nlet mode = null;\nmode ??= 'dark';\nlet volumeLevel = 0;\nvolumeLevel ??= 9;\nconsole.log(mode + '|' + volumeLevel);\n```",
     "options": [
       "dark|9",
       "dark|0",
@@ -23511,7 +23013,7 @@ export const questions = [
   {
     "id": 1320,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst labelText = '';\nconsole.log(JSON.stringify([labelText ?? 'fallback', labelText || 'fallback']));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst labelText = '';\nconsole.log(JSON.stringify([labelText ?? 'fallback', labelText || 'fallback']));\n```",
     "options": [
       "[\"fallback\",\"fallback\"]",
       "[\"\",\"\"]",
@@ -23528,7 +23030,7 @@ export const questions = [
   {
     "id": 1321,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(undefined ?? null ?? 0 ?? 7);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(undefined ?? null ?? 0 ?? 7);\n```",
     "options": [
       "7",
       "undefined",
@@ -23545,7 +23047,7 @@ export const questions = [
   {
     "id": 1322,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst settings = null;\nconsole.log(settings?.theme ?? 'light');",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst settings = null;\nconsole.log(settings?.theme ?? 'light');\n```",
     "options": [
       "light",
       "undefined",
@@ -23563,7 +23065,7 @@ export const questions = [
   {
     "id": 1323,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst userProfile = { name: '' };\nconsole.log(JSON.stringify(userProfile?.name ?? 'Guest'));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst userProfile = { name: '' };\nconsole.log(JSON.stringify(userProfile?.name ?? 'Guest'));\n```",
     "options": [
       "\"Guest\"",
       "\"\"",
@@ -23581,7 +23083,7 @@ export const questions = [
   {
     "id": 1324,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst shopCart = { total: 0 };\nconsole.log(shopCart?.total ?? 99);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst shopCart = { total: 0 };\nconsole.log(shopCart?.total ?? 99);\n```",
     "options": [
       "99",
       "undefined",
@@ -23599,7 +23101,7 @@ export const questions = [
   {
     "id": 1325,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst apiConfig = { host: 'example.test' };\nconsole.log(apiConfig?.timeout ?? 3000);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst apiConfig = { host: 'example.test' };\nconsole.log(apiConfig?.timeout ?? 3000);\n```",
     "options": [
       "undefined",
       "0",
@@ -23617,7 +23119,7 @@ export const questions = [
   {
     "id": 1326,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst recordBox = { entries: { alpha: 1 } };\nconst wantedKey = 'beta';\nconsole.log(recordBox?.entries?.[wantedKey] ?? 'missing');",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst recordBox = { entries: { alpha: 1 } };\nconst wantedKey = 'beta';\nconsole.log(recordBox?.entries?.[wantedKey] ?? 'missing');\n```",
     "options": [
       "missing",
       "1",
@@ -23635,7 +23137,7 @@ export const questions = [
   {
     "id": 1327,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst provider = { fetchScore() { return 0; } };\nconsole.log(provider?.fetchScore?.() ?? -1);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst provider = { fetchScore() { return 0; } };\nconsole.log(provider?.fetchScore?.() ?? -1);\n```",
     "options": [
       "-1",
       "0",
@@ -23653,7 +23155,7 @@ export const questions = [
   {
     "id": 1328,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nlet fallbackCalls = 0;\nconst configValue = { retries: 0 }?.retries ?? (fallbackCalls += 1);\nconsole.log(JSON.stringify([configValue, fallbackCalls]));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nlet fallbackCalls = 0;\nconst configValue = { retries: 0 }?.retries ?? (fallbackCalls += 1);\nconsole.log(JSON.stringify([configValue, fallbackCalls]));\n```",
     "options": [
       "[0,1]",
       "[1,1]",
@@ -23671,7 +23173,7 @@ export const questions = [
   {
     "id": 1329,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst dataSource = { user: { role: 'admin' } };\nconsole.log(dataSource?.user?.role ?? 'viewer');",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst dataSource = { user: { role: 'admin' } };\nconsole.log(dataSource?.user?.role ?? 'viewer');\n```",
     "options": [
       "viewer",
       "undefined",
@@ -23689,7 +23191,7 @@ export const questions = [
   {
     "id": 1330,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst [headItem, ...tailItems] = [8, 9, 10, 11];\nconsole.log(JSON.stringify({ headItem, tailItems }));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst [headItem, ...tailItems] = [8, 9, 10, 11];\nconsole.log(JSON.stringify({ headItem, tailItems }));\n```",
     "options": [
       "{\"headItem\":8,\"tailItems\":[9,10,11]}",
       "{\"headItem\":8,\"tailItems\":[8,9,10,11]}",
@@ -23707,7 +23209,7 @@ export const questions = [
   {
     "id": 1331,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst { id, ...publicInfo } = { id: 7, name: 'Ana', active: true };\nconsole.log(JSON.stringify(publicInfo));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst { id, ...publicInfo } = { id: 7, name: 'Ana', active: true };\nconsole.log(JSON.stringify(publicInfo));\n```",
     "options": [
       "{\"id\":7,\"name\":\"Ana\",\"active\":true}",
       "{\"name\":\"Ana\",\"active\":true}",
@@ -23725,7 +23227,7 @@ export const questions = [
   {
     "id": 1332,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nfunction joinAfterFirst(firstValue, ...restValues) { return firstValue + ':' + restValues.join('-'); }\nconsole.log(joinAfterFirst('start', 'x', 'y'));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nfunction joinAfterFirst(firstValue, ...restValues) { return firstValue + ':' + restValues.join('-'); }\nconsole.log(joinAfterFirst('start', 'x', 'y'));\n```",
     "options": [
       "start:x,y",
       "x-y",
@@ -23743,7 +23245,7 @@ export const questions = [
   {
     "id": 1333,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nfunction describeItem({ label, ...meta }) { return label + '=' + meta.color; }\nconsole.log(describeItem({ label: 'pen', color: 'blue', size: 2 }));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nfunction describeItem({ label, ...meta }) { return label + '=' + meta.color; }\nconsole.log(describeItem({ label: 'pen', color: 'blue', size: 2 }));\n```",
     "options": [
       "undefined=blue",
       "pen=undefined",
@@ -23761,7 +23263,7 @@ export const questions = [
   {
     "id": 1334,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst sourceList = [1, 2, 3];\nconst [listHead, ...listTail] = sourceList;\nlistTail.push(99);\nconsole.log(JSON.stringify({ sourceList, listTail }));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst sourceList = [1, 2, 3];\nconst [listHead, ...listTail] = sourceList;\nlistTail.push(99);\nconsole.log(JSON.stringify({ sourceList, listTail }));\n```",
     "options": [
       "{\"sourceList\":[1,2,3],\"listTail\":[2,3,99]}",
       "{\"sourceList\":[1,2,3,99],\"listTail\":[2,3,99]}",
@@ -23779,7 +23281,7 @@ export const questions = [
   {
     "id": 1335,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst originalNested = { nested: { x: 1 }, keep: 'yes' };\nconst { keep, ...restObject } = originalNested;\nrestObject.nested.x = 9;\nconsole.log(originalNested.nested.x);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst originalNested = { nested: { x: 1 }, keep: 'yes' };\nconst { keep, ...restObject } = originalNested;\nrestObject.nested.x = 9;\nconsole.log(originalNested.nested.x);\n```",
     "options": [
       "1",
       "9",
@@ -23797,7 +23299,7 @@ export const questions = [
   {
     "id": 1336,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst [[innerFirst, ...innerRest], outerSecond] = [[1, 2, 3], 4];\nconsole.log(JSON.stringify({ innerFirst, innerRest, outerSecond }));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst [[innerFirst, ...innerRest], outerSecond] = [[1, 2, 3], 4];\nconsole.log(JSON.stringify({ innerFirst, innerRest, outerSecond }));\n```",
     "options": [
       "{\"innerFirst\":[1,2,3]}",
       "{\"innerFirst\":1,\"innerRest\":[3],\"outerSecond\":4}",
@@ -23815,7 +23317,7 @@ export const questions = [
   {
     "id": 1337,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nfunction tag(parts, value) {\n  return parts[0] + '|' + value + '|' + parts[1];\n}\nconsole.log(tag`a${2 + 3}b`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nfunction tag(parts, value) {\n  return parts[0] + '|' + value + '|' + parts[1];\n}\nconsole.log(tag`a${2 + 3}b`);\n```",
     "options": [
       "a|5|b",
       "a|2 + 3|b",
@@ -23833,7 +23335,7 @@ export const questions = [
   {
     "id": 1338,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst s = `line1\nline2`;\nconsole.log(s.split('\\n').length);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst s = `line1\nline2`;\nconsole.log(s.split('\\n').length);\n```",
     "options": [
       "1",
       "3",
@@ -23851,7 +23353,7 @@ export const questions = [
   {
     "id": 1339,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst n = 3;\nconsole.log(`n=${n}${n + 1}`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst n = 3;\nconsole.log(`n=${n}${n + 1}`);\n```",
     "options": [
       "n=34",
       "n=${n}${n + 1}",
@@ -23869,7 +23371,7 @@ export const questions = [
   {
     "id": 1340,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(`outer ${`inner ${1 + 1}`} end`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(`outer ${`inner ${1 + 1}`} end`);\n```",
     "options": [
       "outer inner 2 end",
       "outer `inner 2` end",
@@ -23887,7 +23389,7 @@ export const questions = [
   {
     "id": 1341,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nfunction tag(parts) {\n  return parts.raw[0];\n}\nconsole.log(tag`a\\nb`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nfunction tag(parts) {\n  return parts.raw[0];\n}\nconsole.log(tag`a\\nb`);\n```",
     "options": [
       "a b (avec un vrai saut de ligne)",
       "ab",
@@ -23905,7 +23407,7 @@ export const questions = [
   {
     "id": 1342,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(`${undefined}-${null}`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(`${undefined}-${null}`);\n```",
     "options": [
       "-",
       "null-undefined",
@@ -23923,7 +23425,7 @@ export const questions = [
   {
     "id": 1343,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(`a\\`b`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(`a\\`b`);\n```",
     "options": [
       "a`b",
       "a\\`b",
@@ -23941,7 +23443,7 @@ export const questions = [
   {
     "id": 1344,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst o = { toString() { return 'OBJ'; } };\nconsole.log(`${o}`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst o = { toString() { return 'OBJ'; } };\nconsole.log(`${o}`);\n```",
     "options": [
       "OBJ",
       "[object Object]",
@@ -23959,7 +23461,7 @@ export const questions = [
   {
     "id": 1345,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(`${[1, 2, 3]}`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(`${[1, 2, 3]}`);\n```",
     "options": [
       "123",
       "1,2,3",
@@ -23977,7 +23479,7 @@ export const questions = [
   {
     "id": 1346,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nfunction tag(parts, ...values) {\n  return parts.length + ':' + values.length;\n}\nconsole.log(tag`a${1}b${2}c`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nfunction tag(parts, ...values) {\n  return parts.length + ':' + values.length;\n}\nconsole.log(tag`a${1}b${2}c`);\n```",
     "options": [
       "3:2",
       "2:3",
@@ -23995,7 +23497,7 @@ export const questions = [
   {
     "id": 1347,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nfunction tag(parts) {\n  return parts[0] + '!';\n}\nconsole.log(tag`plain`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nfunction tag(parts) {\n  return parts[0] + '!';\n}\nconsole.log(tag`plain`);\n```",
     "options": [
       "plain!",
       "!",
@@ -24013,7 +23515,7 @@ export const questions = [
   {
     "id": 1348,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(`price $5 and $ {x}`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(`price $5 and $ {x}`);\n```",
     "options": [
       "price ${x} and $ {x}",
       "price 5 and x",
@@ -24031,7 +23533,7 @@ export const questions = [
   {
     "id": 1349,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst x = 0;\nconsole.log(`v=${x ? 'yes' : 'no'}`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst x = 0;\nconsole.log(`v=${x ? 'yes' : 'no'}`);\n```",
     "options": [
       "v=undefined",
       "v=true",
@@ -24049,7 +23551,7 @@ export const questions = [
   {
     "id": 1350,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nfunction tag(parts) {\n  return parts.raw[0].length;\n}\nconsole.log(tag`a\\nb`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nfunction tag(parts) {\n  return parts.raw[0].length;\n}\nconsole.log(tag`a\\nb`);\n```",
     "options": [
       "3",
       "2",
@@ -24067,7 +23569,7 @@ export const questions = [
   {
     "id": 1351,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst log = [];\nfunction f(v) { log.push(v); return v; }\nconst s = `${f(1)}${f(2)}`;\nconsole.log(log.join(','));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst log = [];\nfunction f(v) { log.push(v); return v; }\nconst s = `${f(1)}${f(2)}`;\nconsole.log(log.join(','));\n```",
     "options": [
       "2,1",
       "2",
@@ -24085,7 +23587,7 @@ export const questions = [
   {
     "id": 1352,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(Symbol('x') === Symbol('x'));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(Symbol('x') === Symbol('x'));\n```",
     "options": [
       "true",
       "undefined",
@@ -24103,7 +23605,7 @@ export const questions = [
   {
     "id": 1353,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(Symbol.for('k') === Symbol.for('k'));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(Symbol.for('k') === Symbol.for('k'));\n```",
     "options": [
       "true",
       "false",
@@ -24120,7 +23622,7 @@ export const questions = [
   {
     "id": 1354,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(Symbol.keyFor(Symbol.for('uid')));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(Symbol.keyFor(Symbol.for('uid')));\n```",
     "options": [
       "undefined",
       "Symbol(uid)",
@@ -24137,7 +23639,7 @@ export const questions = [
   {
     "id": 1355,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(Symbol.keyFor(Symbol('uid')));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(Symbol.keyFor(Symbol('uid')));\n```",
     "options": [
       "uid",
       "undefined",
@@ -24154,7 +23656,7 @@ export const questions = [
   {
     "id": 1356,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(typeof Symbol('id'));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(typeof Symbol('id'));\n```",
     "options": [
       "string",
       "symbol",
@@ -24172,7 +23674,7 @@ export const questions = [
   {
     "id": 1357,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst s = Symbol('s');\nconst o = { [s]: 42 };\nconsole.log(o[s]);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst s = Symbol('s');\nconst o = { [s]: 42 };\nconsole.log(o[s]);\n```",
     "options": [
       "'s'",
       "undefined",
@@ -24190,7 +23692,7 @@ export const questions = [
   {
     "id": 1358,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst o = { [Symbol('s')]: 1, a: 2 };\nconsole.log(Object.keys(o).join(','));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst o = { [Symbol('s')]: 1, a: 2 };\nconsole.log(Object.keys(o).join(','));\n```",
     "options": [
       "a,s",
       "s,a",
@@ -24208,7 +23710,7 @@ export const questions = [
   {
     "id": 1359,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(Symbol('hello').description);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(Symbol('hello').description);\n```",
     "options": [
       "Symbol(hello)",
       "'hello'",
@@ -24226,7 +23728,7 @@ export const questions = [
   {
     "id": 1360,
     "type": "practical",
-    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\nconsole.log(`${Symbol('x')}`);",
+    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\n```\nconsole.log(`${Symbol('x')}`);\n```",
     "options": [
       "Lève une TypeError",
       "Affiche Symbol(x)",
@@ -24244,7 +23746,7 @@ export const questions = [
   {
     "id": 1361,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst s = Symbol('s');\nconsole.log(JSON.stringify({ [s]: 1, a: 2 }));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst s = Symbol('s');\nconsole.log(JSON.stringify({ [s]: 1, a: 2 }));\n```",
     "options": [
       "undefined",
       "{\"s\":1,\"a\":2}",
@@ -24262,7 +23764,7 @@ export const questions = [
   {
     "id": 1362,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(Object.getOwnPropertySymbols({ [Symbol('a')]: 1, [Symbol('b')]: 2 }).length);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(Object.getOwnPropertySymbols({ [Symbol('a')]: 1, [Symbol('b')]: 2 }).length);\n```",
     "options": [
       "0",
       "2",
@@ -24280,7 +23782,7 @@ export const questions = [
   {
     "id": 1363,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst o = {\n  [Symbol.iterator]: function* () { yield 1; yield 2; }\n};\nconsole.log([...o].join(','));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst o = {\n  [Symbol.iterator]: function* () { yield 1; yield 2; }\n};\nconsole.log([...o].join(','));\n```",
     "options": [
       "1,2,",
       "undefined,undefined",
@@ -24298,7 +23800,7 @@ export const questions = [
   {
     "id": 1364,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst o = { [Symbol.toPrimitive]() { return 7; } };\nconsole.log(o + 1);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst o = { [Symbol.toPrimitive]() { return 7; } };\nconsole.log(o + 1);\n```",
     "options": [
       "71",
       "[object Object]1",
@@ -24316,7 +23818,7 @@ export const questions = [
   {
     "id": 1365,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst s = Symbol('s');\nconst copy = Object.assign({}, { [s]: 9 });\nconsole.log(copy[s]);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst s = Symbol('s');\nconst copy = Object.assign({}, { [s]: 9 });\nconsole.log(copy[s]);\n```",
     "options": [
       "9",
       "undefined",
@@ -24334,7 +23836,7 @@ export const questions = [
   {
     "id": 1366,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(Object.prototype.toString.call({ [Symbol.toStringTag]: 'Widget' }));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(Object.prototype.toString.call({ [Symbol.toStringTag]: 'Widget' }));\n```",
     "options": [
       "[object Object]",
       "Widget",
@@ -24352,7 +23854,7 @@ export const questions = [
   {
     "id": 1367,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(typeof 10n);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(typeof 10n);\n```",
     "options": [
       "number",
       "string",
@@ -24370,7 +23872,7 @@ export const questions = [
   {
     "id": 1368,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(2n + 3n);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(2n + 3n);\n```",
     "options": [
       "5",
       "23n",
@@ -24388,7 +23890,7 @@ export const questions = [
   {
     "id": 1369,
     "type": "practical",
-    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\nconsole.log(1n + 1);",
+    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\n```\nconsole.log(1n + 1);\n```",
     "options": [
       "Affiche 2",
       "Affiche 11",
@@ -24406,7 +23908,7 @@ export const questions = [
   {
     "id": 1370,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(BigInt('123') + 1n);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(BigInt('123') + 1n);\n```",
     "options": [
       "1231",
       "124n",
@@ -24424,7 +23926,7 @@ export const questions = [
   {
     "id": 1371,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(10n == 10, 10n === 10);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(10n == 10, 10n === 10);\n```",
     "options": [
       "true false",
       "false false",
@@ -24442,7 +23944,7 @@ export const questions = [
   {
     "id": 1372,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(2n > 1);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(2n > 1);\n```",
     "options": [
       "false",
       "undefined",
@@ -24460,7 +23962,7 @@ export const questions = [
   {
     "id": 1373,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(7n / 2n);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(7n / 2n);\n```",
     "options": [
       "3",
       "4n",
@@ -24478,7 +23980,7 @@ export const questions = [
   {
     "id": 1374,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(-7n % 2n);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(-7n % 2n);\n```",
     "options": [
       "1n",
       "1n avec le reste perdu",
@@ -24496,7 +23998,7 @@ export const questions = [
   {
     "id": 1375,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(2n ** 10n);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(2n ** 10n);\n```",
     "options": [
       "100n",
       "20n",
@@ -24514,7 +24016,7 @@ export const questions = [
   {
     "id": 1376,
     "type": "practical",
-    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\nconsole.log(BigInt(1.5));",
+    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\n```\nconsole.log(BigInt(1.5));\n```",
     "options": [
       "Affiche 1n",
       "Lève une RangeError",
@@ -24532,7 +24034,7 @@ export const questions = [
   {
     "id": 1377,
     "type": "practical",
-    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\nconsole.log(BigInt('abc'));",
+    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\n```\nconsole.log(BigInt('abc'));\n```",
     "options": [
       "Affiche 0n",
       "Affiche NaN",
@@ -24550,7 +24052,7 @@ export const questions = [
   {
     "id": 1378,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(Boolean(0n));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(Boolean(0n));\n```",
     "options": [
       "true",
       "undefined",
@@ -24568,7 +24070,7 @@ export const questions = [
   {
     "id": 1379,
     "type": "practical",
-    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\nconsole.log(JSON.stringify({ x: 10n }));",
+    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\n```\nconsole.log(JSON.stringify({ x: 10n }));\n```",
     "options": [
       "Affiche {\"x\":10}",
       "Lève une TypeError",
@@ -24586,7 +24088,7 @@ export const questions = [
   {
     "id": 1380,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nlet x = 5n;\nx++;\nconsole.log(x);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nlet x = 5n;\nx++;\nconsole.log(x);\n```",
     "options": [
       "5n",
       "6n",
@@ -24604,7 +24106,7 @@ export const questions = [
   {
     "id": 1381,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(9007199254740993n > 9007199254740992n);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(9007199254740993n > 9007199254740992n);\n```",
     "options": [
       "Lève une TypeError",
       "false (les deux s'arrondissent au même Number)",
@@ -24622,7 +24124,7 @@ export const questions = [
   {
     "id": 1382,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(String.raw`a\\nb`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(String.raw`a\\nb`);\n```",
     "options": [
       "a\\nb (barre oblique inverse littérale)",
       "ab",
@@ -24640,7 +24142,7 @@ export const questions = [
   {
     "id": 1383,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(`\\${not}`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(`\\${not}`);\n```",
     "options": [
       "${not}",
       "not",
@@ -24658,7 +24160,7 @@ export const questions = [
   {
     "id": 1384,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst u = { name: 'Ana' };\nconsole.log(`Hi ${u.name}!`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst u = { name: 'Ana' };\nconsole.log(`Hi ${u.name}!`);\n```",
     "options": [
       "Hi Ana!",
       "Hi undefined!",
@@ -24676,7 +24178,7 @@ export const questions = [
   {
     "id": 1385,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(`${'ab'.toUpperCase()} ${[1, 2].length}`);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(`${'ab'.toUpperCase()} ${[1, 2].length}`);\n```",
     "options": [
       "ab 1,2",
       "AB 2",
@@ -24694,7 +24196,7 @@ export const questions = [
   {
     "id": 1386,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst s = `  a  `;\nconsole.log(s.length);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst s = `  a  `;\nconsole.log(s.length);\n```",
     "options": [
       "1",
       "5",
@@ -24712,7 +24214,7 @@ export const questions = [
   {
     "id": 1387,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(Symbol().description);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(Symbol().description);\n```",
     "options": [
       "'' (chaîne vide)",
       "undefined",
@@ -24729,7 +24231,7 @@ export const questions = [
   {
     "id": 1388,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst s = Symbol('s');\nconst m = new Map([[s, 'v']]);\nconsole.log(m.get(s));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst s = Symbol('s');\nconst m = new Map([[s, 'v']]);\nconsole.log(m.get(s));\n```",
     "options": [
       "'v'",
       "undefined",
@@ -24747,7 +24249,7 @@ export const questions = [
   {
     "id": 1389,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(Symbol('x').toString());",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(Symbol('x').toString());\n```",
     "options": [
       "undefined",
       "x",
@@ -24765,7 +24267,7 @@ export const questions = [
   {
     "id": 1390,
     "type": "practical",
-    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\nconsole.log(+10n);",
+    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\n```\nconsole.log(+10n);\n```",
     "options": [
       "Affiche 10",
       "Lève une TypeError",
@@ -24783,7 +24285,7 @@ export const questions = [
   {
     "id": 1391,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(0xffn);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(0xffn);\n```",
     "options": [
       "255n",
       "255",
@@ -24801,7 +24303,7 @@ export const questions = [
   {
     "id": 1392,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(BigInt(' 42 '));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(BigInt(' 42 '));\n```",
     "options": [
       "SyntaxError",
       "42n",
@@ -24819,7 +24321,7 @@ export const questions = [
   {
     "id": 1393,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(10n == '10');",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(10n == '10');\n```",
     "options": [
       "false",
       "true",
@@ -24837,7 +24339,7 @@ export const questions = [
   {
     "id": 1394,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(JSON.parse('{\"a\":1}').a);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(JSON.parse('{\"a\":1}').a);\n```",
     "options": [
       "\"1\"",
       "undefined",
@@ -24855,7 +24357,7 @@ export const questions = [
   {
     "id": 1395,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(JSON.stringify('a\"b'));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(JSON.stringify('a\"b'));\n```",
     "options": [
       "\"a\\\"b\"",
       "undefined",
@@ -24873,7 +24375,7 @@ export const questions = [
   {
     "id": 1396,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst out = JSON.parse('{\"n\":\"5\"}', (k, v) => k === 'n' ? Number(v) : v);\nconsole.log(out.n + 1);",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst out = JSON.parse('{\"n\":\"5\"}', (k, v) => k === 'n' ? Number(v) : v);\nconsole.log(out.n + 1);\n```",
     "options": [
       "51",
       "6n",
@@ -24891,7 +24393,7 @@ export const questions = [
   {
     "id": 1397,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(JSON.stringify({ a: 1, b: 2, c: 3 }, ['a', 'c']));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(JSON.stringify({ a: 1, b: 2, c: 3 }, ['a', 'c']));\n```",
     "options": [
       "{\"b\":2}",
       "{\"a\":1,\"b\":2,\"c\":3}",
@@ -24909,7 +24411,7 @@ export const questions = [
   {
     "id": 1398,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(JSON.stringify({ n: 1 }, (k, v) => k === 'n' ? v + 10 : v));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(JSON.stringify({ n: 1 }, (k, v) => k === 'n' ? v + 10 : v));\n```",
     "options": [
       "{\"n\":1}",
       "{\"n\":11}",
@@ -24927,7 +24429,7 @@ export const questions = [
   {
     "id": 1399,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconsole.log(JSON.stringify({ a: undefined, b: () => 1, c: 2 }));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconsole.log(JSON.stringify({ a: undefined, b: () => 1, c: 2 }));\n```",
     "options": [
       "{\"a\":null,\"c\":2}",
       "{\"a\":undefined,\"c\":2}",
@@ -24945,7 +24447,7 @@ export const questions = [
   {
     "id": 1400,
     "type": "practical",
-    "question": "Qu'est-ce qui est imprimé ?\n\nconst o = { x: 1, toJSON() { return 'custom'; } };\nconsole.log(JSON.stringify(o));",
+    "question": "Qu'est-ce qui est imprimé ?\n\n```\nconst o = { x: 1, toJSON() { return 'custom'; } };\nconsole.log(JSON.stringify(o));\n```",
     "options": [
       "{\"x\":1,\"toJSON\":\"custom\"}",
       "\"custom\"",
@@ -24963,7 +24465,7 @@ export const questions = [
   {
     "id": 1401,
     "type": "practical",
-    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\nconst o = {};\no.self = o;\nconsole.log(JSON.stringify(o));",
+    "question": "Que se passe-t-il lorsque ceci s'exécute ?\n\n```\nconst o = {};\no.self = o;\nconsole.log(JSON.stringify(o));\n```",
     "options": [
       "Boucle indéfiniment",
       "Affiche undefined",
@@ -24981,7 +24483,7 @@ export const questions = [
   {
     "id": 1402,
     "type": "practical",
-    "question": "HTML : <div id=\"parent\"><button id=\"child\">go</button></div>\nQu'est-ce qui est affiché lorsque #child est cliqué ?\nchild.addEventListener(\"click\", e => { console.log(\"child\"); e.stopPropagation(); });\nparent.addEventListener(\"click\", () => console.log(\"parent\"));",
+    "question": "```\nHTML : <div id=\"parent\"><button id=\"child\">go</button></div>\n```\n\nQu'est-ce qui est affiché lorsque #child est cliqué ?\n\n```\nchild.addEventListener(\"click\", e => { console.log(\"child\"); e.stopPropagation(); });\nparent.addEventListener(\"click\", () => console.log(\"parent\"));\n```",
     "options": [
       "child",
       "child\nparent",
@@ -24999,7 +24501,7 @@ export const questions = [
   {
     "id": 1403,
     "type": "practical",
-    "question": "HTML : <div id=\"parent\"><button id=\"child\">go</button></div>\nQu'est-ce qui est affiché lorsque #child est cliqué ?\nchild.addEventListener(\"click\", e => { console.log(\"one\"); e.stopImmediatePropagation(); });\nchild.addEventListener(\"click\", () => console.log(\"two\"));\nparent.addEventListener(\"click\", () => console.log(\"parent\"));",
+    "question": "```\nHTML : <div id=\"parent\"><button id=\"child\">go</button></div>\n```\n\nQu'est-ce qui est affiché lorsque #child est cliqué ?\n\n```\nchild.addEventListener(\"click\", e => { console.log(\"one\"); e.stopImmediatePropagation(); });\nchild.addEventListener(\"click\", () => console.log(\"two\"));\nparent.addEventListener(\"click\", () => console.log(\"parent\"));\n```",
     "options": [
       "one\ntwo",
       "one",
@@ -25017,7 +24519,7 @@ export const questions = [
   {
     "id": 1404,
     "type": "practical",
-    "question": "HTML : <button id=\"child\">go</button>\nQu'est-ce qui est affiché ?\nchild.addEventListener(\"click\", () => console.log(\"hit\"), { once: true });\nchild.click(); child.click();",
+    "question": "```\nHTML : <button id=\"child\">go</button>\n```\n\nQu'est-ce qui est affiché ?\n\n```\nchild.addEventListener(\"click\", () => console.log(\"hit\"), { once: true });\nchild.click(); child.click();\n```",
     "options": [
       "hit\nhit",
       "nothing",
@@ -25035,7 +24537,7 @@ export const questions = [
   {
     "id": 1405,
     "type": "practical",
-    "question": "HTML : <button id=\"child\">go</button>\nQu'est-ce qui est affiché ?\nconst h = () => console.log(\"hit\");\nchild.addEventListener(\"click\", h);\nchild.removeEventListener(\"click\", h);\nchild.click();",
+    "question": "```\nHTML : <button id=\"child\">go</button>\n```\n\nQu'est-ce qui est affiché ?\n\n```\nconst h = () => console.log(\"hit\");\nchild.addEventListener(\"click\", h);\nchild.removeEventListener(\"click\", h);\nchild.click();\n```",
     "options": [
       "hit",
       "hit\nhit",
@@ -25053,7 +24555,7 @@ export const questions = [
   {
     "id": 1406,
     "type": "practical",
-    "question": "HTML : <button id=\"child\">go</button>\nQu'est-ce qui est affiché ?\nchild.addEventListener(\"click\", () => console.log(\"hit\"));\nchild.removeEventListener(\"click\", () => console.log(\"hit\"));\nchild.click();",
+    "question": "```\nHTML : <button id=\"child\">go</button>\n```\n\nQu'est-ce qui est affiché ?\n\n```\nchild.addEventListener(\"click\", () => console.log(\"hit\"));\nchild.removeEventListener(\"click\", () => console.log(\"hit\"));\nchild.click();\n```",
     "options": [
       "hit",
       "nothing (sortie vide)",
@@ -25071,7 +24573,7 @@ export const questions = [
   {
     "id": 1407,
     "type": "practical",
-    "question": "HTML : <div id=\"parent\"><button id=\"child\">go</button></div>\nQu'est-ce qui est affiché lorsque #child est cliqué ?\nparent.addEventListener(\"click\", () => console.log(\"parent\"), { capture: true });\nchild.addEventListener(\"click\", () => console.log(\"child\"));",
+    "question": "```\nHTML : <div id=\"parent\"><button id=\"child\">go</button></div>\n```\n\nQu'est-ce qui est affiché lorsque #child est cliqué ?\n\n```\nparent.addEventListener(\"click\", () => console.log(\"parent\"), { capture: true });\nchild.addEventListener(\"click\", () => console.log(\"child\"));\n```",
     "options": [
       "child\nparent",
       "parent\nchild",
@@ -25089,7 +24591,7 @@ export const questions = [
   {
     "id": 1408,
     "type": "practical",
-    "question": "HTML : <ul id=\"list\"><li data-id=\"7\"><span>seven</span></li></ul>\nQu'est-ce qui est affiché lorsque le span est cliqué ?\nlist.addEventListener(\"click\", e => {\n  const item = e.target.closest(\"li\");\n  console.log(item ? item.dataset.id : \"none\");\n});",
+    "question": "```\nHTML : <ul id=\"list\"><li data-id=\"7\"><span>seven</span></li></ul>\n```\n\nQu'est-ce qui est affiché lorsque le span est cliqué ?\n\n```\nlist.addEventListener(\"click\", e => {\n  const item = e.target.closest(\"li\");\n  console.log(item ? item.dataset.id : \"none\");\n});\n```",
     "options": [
       "none",
       "undefined",
@@ -25107,7 +24609,7 @@ export const questions = [
   {
     "id": 1409,
     "type": "practical",
-    "question": "HTML : <div id=\"box\"><button id=\"child\">go</button></div>\nQu'est-ce qui est affiché ?\nbox.addEventListener(\"click\", e => {\n  console.log(e.target.closest(\".row\") ? \"row\" : \"none\");\n});\nchild.click();",
+    "question": "```\nHTML : <div id=\"box\"><button id=\"child\">go</button></div>\n```\n\nQu'est-ce qui est affiché ?\n\n```\nbox.addEventListener(\"click\", e => {\n  console.log(e.target.closest(\".row\") ? \"row\" : \"none\");\n});\nchild.click();\n```",
     "options": [
       "row",
       "box",
@@ -25125,7 +24627,7 @@ export const questions = [
   {
     "id": 1410,
     "type": "practical",
-    "question": "HTML : <ul id=\"list\"><li id=\"item\">x</li></ul>\nQu'est-ce qui est affiché lorsque le li est cliqué ?\nlist.addEventListener(\"click\", e => console.log(e.currentTarget.id, e.target.id));",
+    "question": "```\nHTML : <ul id=\"list\"><li id=\"item\">x</li></ul>\n```\n\nQu'est-ce qui est affiché lorsque le li est cliqué ?\n\n```\nlist.addEventListener(\"click\", e => console.log(e.currentTarget.id, e.target.id));\n```",
     "options": [
       "list item",
       "item list",
@@ -25143,7 +24645,7 @@ export const questions = [
   {
     "id": 1411,
     "type": "practical",
-    "question": "HTML : <form id=\"form\"><button>save</button></form>\nLa soumission est tentée. Que se passe-t-il avec ce code ?\nform.addEventListener(\"submit\", e => { e.preventDefault(); console.log(\"handled\"); });",
+    "question": "```\nHTML : <form id=\"form\"><button>save</button></form>\n```\n\nLa soumission est tentée. Que se passe-t-il avec ce code ?\n\n```\nform.addEventListener(\"submit\", e => { e.preventDefault(); console.log(\"handled\"); });\n```",
     "options": [
       "handled est affiché et le formulaire est soumis deux fois",
       "handled est affiché et l'action par défaut de soumission/navigation du formulaire est annulée",
@@ -25161,7 +24663,7 @@ export const questions = [
   {
     "id": 1412,
     "type": "practical",
-    "question": "HTML : <button id=\"child\" data-count=\"0\">go</button>\nQu'est-ce qui est affiché ?\nchild.addEventListener(\"click\", () => {\n  child.dataset.count = Number(child.dataset.count || 0) + 1;\n});\nchild.click(); child.click();\nconsole.log(child.dataset.count);",
+    "question": "```\nHTML : <button id=\"child\" data-count=\"0\">go</button>\n```\n\nQu'est-ce qui est affiché ?\n\n```\nchild.addEventListener(\"click\", () => {\n  child.dataset.count = Number(child.dataset.count || 0) + 1;\n});\nchild.click(); child.click();\nconsole.log(child.dataset.count);\n```",
     "options": [
       "1",
       "0",
@@ -25179,7 +24681,7 @@ export const questions = [
   {
     "id": 1413,
     "type": "practical",
-    "question": "HTML : <button id=\"child\">go</button>\nQu'est-ce qui est affiché ?\nchild.addEventListener(\"click\", () => child.classList.toggle(\"active\"));\nchild.click(); child.click();\nconsole.log(child.classList.contains(\"active\"));",
+    "question": "```\nHTML : <button id=\"child\">go</button>\n```\n\nQu'est-ce qui est affiché ?\n\n```\nchild.addEventListener(\"click\", () => child.classList.toggle(\"active\"));\nchild.click(); child.click();\nconsole.log(child.classList.contains(\"active\"));\n```",
     "options": [
       "true",
       "undefined",
@@ -25197,7 +24699,7 @@ export const questions = [
   {
     "id": 1414,
     "type": "practical",
-    "question": "HTML : <div id=\"box\"><b>old</b></div>\nQu'est-ce qui est affiché ?\nbox.textContent = \"new\";\nconsole.log(box.childNodes.length, box.textContent);",
+    "question": "```\nHTML : <div id=\"box\"><b>old</b></div>\n```\n\nQu'est-ce qui est affiché ?\n\n```\nbox.textContent = \"new\";\nconsole.log(box.childNodes.length, box.textContent);\n```",
     "options": [
       "1 new",
       "2 new",
@@ -25215,7 +24717,7 @@ export const questions = [
   {
     "id": 1415,
     "type": "practical",
-    "question": "HTML : <ul id=\"list\"></ul>\nQu'est-ce qui est affiché ?\nconst li = document.createElement(\"li\");\nli.textContent = \"Row\";\nlist.append(li);\nconsole.log(list.children.length, list.lastElementChild.textContent);",
+    "question": "```\nHTML : <ul id=\"list\"></ul>\n```\n\nQu'est-ce qui est affiché ?\n\n```\nconst li = document.createElement(\"li\");\nli.textContent = \"Row\";\nlist.append(li);\nconsole.log(list.children.length, list.lastElementChild.textContent);\n```",
     "options": [
       "0 Row",
       "1 Row",
@@ -25233,7 +24735,7 @@ export const questions = [
   {
     "id": 1416,
     "type": "practical",
-    "question": "HTML : <button id=\"child\">go</button>\nQu'est-ce qui est affiché ?\nchild.setAttribute(\"data-state\", \"on\");\nconsole.log(child.getAttribute(\"data-state\"), child.dataset.state);",
+    "question": "```\nHTML : <button id=\"child\">go</button>\n```\n\nQu'est-ce qui est affiché ?\n\n```\nchild.setAttribute(\"data-state\", \"on\");\nconsole.log(child.getAttribute(\"data-state\"), child.dataset.state);\n```",
     "options": [
       "on undefined",
       "undefined on",
@@ -25251,7 +24753,7 @@ export const questions = [
   {
     "id": 1417,
     "type": "practical",
-    "question": "HTML : deux éléments ont la classe \"item\", le premier avec l'id \"first\".\nQu'est-ce qui est affiché ?\nconst items = document.querySelectorAll(\".item\");\nitems.forEach(el => el.classList.add(\"ready\"));\nconsole.log(items[0].className);",
+    "question": "```\nHTML : deux éléments ont la classe \"item\", le premier avec l'id \"first\".\n```\n\nQu'est-ce qui est affiché ?\n\n```\nconst items = document.querySelectorAll(\".item\");\nitems.forEach(el => el.classList.add(\"ready\"));\nconsole.log(items[0].className);\n```",
     "options": [
       "item",
       "ready",
@@ -25269,7 +24771,7 @@ export const questions = [
   {
     "id": 1418,
     "type": "practical",
-    "question": "HTML : <input id=\"field\">\nQu'est-ce qui est affiché ?\nfield.addEventListener(\"keydown\", e => console.log(e.key));\nfield.dispatchEvent(new KeyboardEvent(\"keydown\", { key: \"Enter\", bubbles: true }));",
+    "question": "```\nHTML : <input id=\"field\">\n```\n\nQu'est-ce qui est affiché ?\n\n```\nfield.addEventListener(\"keydown\", e => console.log(e.key));\nfield.dispatchEvent(new KeyboardEvent(\"keydown\", { key: \"Enter\", bubbles: true }));\n```",
     "options": [
       "Enter",
       "keydown",
@@ -25287,7 +24789,7 @@ export const questions = [
   {
     "id": 1419,
     "type": "practical",
-    "question": "HTML : <button id=\"child\">go</button>\nQu'est-ce qui est affiché ?\nconst ac = new AbortController();\nchild.addEventListener(\"click\", () => console.log(\"hit\"), { signal: ac.signal });\nac.abort();\nchild.click();",
+    "question": "```\nHTML : <button id=\"child\">go</button>\n```\n\nQu'est-ce qui est affiché ?\n\n```\nconst ac = new AbortController();\nchild.addEventListener(\"click\", () => console.log(\"hit\"), { signal: ac.signal });\nac.abort();\nchild.click();\n```",
     "options": [
       "hit",
       "nothing (sortie vide)",
@@ -25305,7 +24807,7 @@ export const questions = [
   {
     "id": 1420,
     "type": "practical",
-    "question": "Sur https://app.example, le stockage contient déjà token = \"abc\". Un script injecté s'exécute dans la page (XSS). Qu'est-ce qu'il peut afficher ?\nconsole.log(localStorage.getItem(\"token\"));",
+    "question": "Sur https://app.example, le stockage contient déjà token = \"abc\". Un script injecté s'exécute dans la page (XSS). Qu'est-ce qu'il peut afficher ?\n\n```\nconsole.log(localStorage.getItem(\"token\"));\n```",
     "options": [
       "null",
       "Une chaîne vide",
@@ -25323,7 +24825,7 @@ export const questions = [
   {
     "id": 1421,
     "type": "practical",
-    "question": "Le nom stocké est la chaîne littérale <b>Ada</b>. Qu'est-ce qui est affiché ?\nconst el = document.createElement(\"div\");\nel.textContent = localStorage.getItem(\"name\");\nconsole.log(el.textContent, el.children.length);",
+    "question": "Le nom stocké est la chaîne littérale <b>Ada</b>. Qu'est-ce qui est affiché ?\n\n```\nconst el = document.createElement(\"div\");\nel.textContent = localStorage.getItem(\"name\");\nconsole.log(el.textContent, el.children.length);\n```",
     "options": [
       "Ada 1",
       "<b>Ada</b> 1",
@@ -25341,7 +24843,7 @@ export const questions = [
   {
     "id": 1422,
     "type": "practical",
-    "question": "Le nom stocké est <b>Ada</b>. Qu'est-ce qui est affiché si la valeur est rendue en HTML ?\nbox.innerHTML = localStorage.getItem(\"name\");\nconsole.log(box.children.length, box.textContent);",
+    "question": "Le nom stocké est <b>Ada</b>. Qu'est-ce qui est affiché si la valeur est rendue en HTML ?\n\n```\nbox.innerHTML = localStorage.getItem(\"name\");\nconsole.log(box.children.length, box.textContent);\n```",
     "options": [
       "1 Ada",
       "0 <b>Ada</b>",
@@ -25377,7 +24879,7 @@ export const questions = [
   {
     "id": 1424,
     "type": "practical",
-    "question": "https://app.example a défini localStorage token = \"abc\". Du code sur https://other.example s'exécute :\nconsole.log(localStorage.getItem(\"token\"));\nQu'est-ce qui est affiché ?",
+    "question": "https://app.example a défini localStorage token = \"abc\". Du code sur https://other.example s'exécute :\n\n```\nconsole.log(localStorage.getItem(\"token\"));\n```\n\nQu'est-ce qui est affiché ?",
     "options": [
       "abc",
       "\"\"",
@@ -25395,7 +24897,7 @@ export const questions = [
   {
     "id": 1425,
     "type": "practical",
-    "question": "Le stockage local contient une valeur de rôle côté client qu'un attaquant a falsifiée :\nlocalStorage.setItem(\"role\", \"admin\");\nconst role = localStorage.getItem(\"role\");\nconsole.log(role);\nQu'est-ce que cela illustre ?",
+    "question": "Le stockage local contient une valeur de rôle côté client qu'un attaquant a falsifiée :\n\n```\nlocalStorage.setItem(\"role\", \"admin\");\nconst role = localStorage.getItem(\"role\");\nconsole.log(role);\n```\n\nQu'est-ce que cela illustre ?",
     "options": [
       "user — le serveur réécrit le rôle avant que le script ne le lise",
       "null — la falsification est bloquée par le navigateur",
@@ -25413,7 +24915,7 @@ export const questions = [
   {
     "id": 1426,
     "type": "practical",
-    "question": "Que se passe-t-il après un rechargement, avec cette configuration dans le même onglet ?\nsessionStorage.setItem(\"token\", \"t\");\n// la page se recharge, l'onglet reste ouvert\nconsole.log(sessionStorage.getItem(\"token\"));",
+    "question": "Que se passe-t-il après un rechargement, avec cette configuration dans le même onglet ?\n\n```\nsessionStorage.setItem(\"token\", \"t\");\n// la page se recharge, l'onglet reste ouvert\nconsole.log(sessionStorage.getItem(\"token\"));\n```",
     "options": [
       "t — sessionStorage survit au rechargement dans la session de l'onglet, mais est effacé à la fin de la session de l'onglet",
       "null — sessionStorage est effacé à chaque rechargement",
@@ -25431,7 +24933,7 @@ export const questions = [
   {
     "id": 1427,
     "type": "practical",
-    "question": "La valeur stockée est la chaîne corrompue {bad. Qu'est-ce qui est affiché ?\ntry { JSON.parse(localStorage.getItem(\"prefs\")); console.log(\"ok\"); }\ncatch { console.log(\"guest\"); }",
+    "question": "La valeur stockée est la chaîne corrompue {bad. Qu'est-ce qui est affiché ?\n\n```\ntry { JSON.parse(localStorage.getItem(\"prefs\")); console.log(\"ok\"); }\ncatch { console.log(\"guest\"); }\n```",
     "options": [
       "ok",
       "guest",
@@ -25449,7 +24951,7 @@ export const questions = [
   {
     "id": 1428,
     "type": "practical",
-    "question": "L'onglet A exécute localStorage.setItem(\"theme\", \"dark\"). L'onglet B (même origine) a :\naddEventListener(\"storage\", e => console.log(e.key, e.newValue));\nQu'est-ce que l'onglet B affiche ?",
+    "question": "L'onglet A exécute localStorage.setItem(\"theme\", \"dark\"). L'onglet B (même origine) a :\n\n```\naddEventListener(\"storage\", e => console.log(e.key, e.newValue));\n```\n\nQu'est-ce que l'onglet B affiche ?",
     "options": [
       "rien — les événements storage ne se déclenchent que dans l'onglet qui a fait le changement",
       "token abc",
@@ -25467,7 +24969,7 @@ export const questions = [
   {
     "id": 1429,
     "type": "practical",
-    "question": "Du code de déconnexion s'exécute après le stockage d'un jeton. Qu'est-ce qui est affiché ?\nlocalStorage.setItem(\"token\", \"abc\");\nlocalStorage.removeItem(\"token\");\nconsole.log(localStorage.getItem(\"token\"));",
+    "question": "Du code de déconnexion s'exécute après le stockage d'un jeton. Qu'est-ce qui est affiché ?\n\n```\nlocalStorage.setItem(\"token\", \"abc\");\nlocalStorage.removeItem(\"token\");\nconsole.log(localStorage.getItem(\"token\"));\n```",
     "options": [
       "abc",
       "\"\"",
@@ -25485,7 +24987,7 @@ export const questions = [
   {
     "id": 1430,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nconsole.log(localStorage.getItem(\"never-set\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(localStorage.getItem(\"never-set\"));\n```",
     "options": [
       "null",
       "undefined",
@@ -25502,7 +25004,7 @@ export const questions = [
   {
     "id": 1431,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nlocalStorage.setItem(\"a\", \"1\");\nlocalStorage.setItem(\"a\", \"2\");\nconsole.log(localStorage.length, localStorage.getItem(\"a\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlocalStorage.setItem(\"a\", \"1\");\nlocalStorage.setItem(\"a\", \"2\");\nconsole.log(localStorage.length, localStorage.getItem(\"a\"));\n```",
     "options": [
       "2 2",
       "1 2",
@@ -25519,7 +25021,7 @@ export const questions = [
   {
     "id": 1432,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nlocalStorage.setItem(\"a\", \"1\");\nlocalStorage.setItem(\"b\", \"2\");\nlocalStorage.removeItem(\"a\");\nconsole.log(localStorage.getItem(\"a\"), localStorage.getItem(\"b\"), localStorage.length);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlocalStorage.setItem(\"a\", \"1\");\nlocalStorage.setItem(\"b\", \"2\");\nlocalStorage.removeItem(\"a\");\nconsole.log(localStorage.getItem(\"a\"), localStorage.getItem(\"b\"), localStorage.length);\n```",
     "options": [
       "null null 0",
       "undefined 2 1",
@@ -25536,7 +25038,7 @@ export const questions = [
   {
     "id": 1433,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nlocalStorage.setItem(\"a\", \"1\");\nlocalStorage.setItem(\"b\", \"2\");\nlocalStorage.clear();\nconsole.log(localStorage.length, localStorage.getItem(\"b\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlocalStorage.setItem(\"a\", \"1\");\nlocalStorage.setItem(\"b\", \"2\");\nlocalStorage.clear();\nconsole.log(localStorage.length, localStorage.getItem(\"b\"));\n```",
     "options": [
       "2 2",
       "0 undefined",
@@ -25553,7 +25055,7 @@ export const questions = [
   {
     "id": 1434,
     "type": "practical",
-    "question": "Les clés \"a\" et \"b\" sont stockées. Qu'est-ce qui est affiché ?\nconsole.log(typeof localStorage.key(0), localStorage.length);",
+    "question": "Les clés \"a\" et \"b\" sont stockées. Qu'est-ce qui est affiché ?\n\n```\nconsole.log(typeof localStorage.key(0), localStorage.length);\n```",
     "options": [
       "string 2",
       "undefined 2",
@@ -25570,7 +25072,7 @@ export const questions = [
   {
     "id": 1435,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nlocalStorage.setItem(\"prefs\", JSON.stringify({ theme: \"dark\" }));\nconsole.log(JSON.parse(localStorage.getItem(\"prefs\")).theme);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlocalStorage.setItem(\"prefs\", JSON.stringify({ theme: \"dark\" }));\nconsole.log(JSON.parse(localStorage.getItem(\"prefs\")).theme);\n```",
     "options": [
       "undefined",
       "dark",
@@ -25587,7 +25089,7 @@ export const questions = [
   {
     "id": 1436,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nlocalStorage.setItem(\"mode\", \"keep\");\nsessionStorage.setItem(\"mode\", \"tab\");\nconsole.log(localStorage.getItem(\"mode\"), sessionStorage.getItem(\"mode\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlocalStorage.setItem(\"mode\", \"keep\");\nsessionStorage.setItem(\"mode\", \"tab\");\nconsole.log(localStorage.getItem(\"mode\"), sessionStorage.getItem(\"mode\"));\n```",
     "options": [
       "tab tab",
       "keep keep",
@@ -25604,7 +25106,7 @@ export const questions = [
   {
     "id": 1437,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nlocalStorage.theme = \"dark\";\nconsole.log(localStorage.getItem(\"theme\"));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlocalStorage.theme = \"dark\";\nconsole.log(localStorage.getItem(\"theme\"));\n```",
     "options": [
       "null",
       "undefined",
@@ -25621,7 +25123,7 @@ export const questions = [
   {
     "id": 1438,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\nlocalStorage.setItem(\"count\", \"2\");\nconst n = Number(localStorage.getItem(\"count\")) + 1;\nconsole.log(n);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlocalStorage.setItem(\"count\", \"2\");\nconst n = Number(localStorage.getItem(\"count\")) + 1;\nconsole.log(n);\n```",
     "options": [
       "3",
       "\"21\"",
@@ -25728,7 +25230,7 @@ export const questions = [
   {
     "id": 1444,
     "type": "practical",
-    "question": "Une réponse inter-origines inclut l'en-tête X-Request-Id: r1 mais pas Access-Control-Expose-Headers. Qu'est-ce qui est affiché ?\nconsole.log(res.headers.get(\"X-Request-Id\"));",
+    "question": "Une réponse inter-origines inclut l'en-tête X-Request-Id: r1 mais pas Access-Control-Expose-Headers. Qu'est-ce qui est affiché ?\n\n```\nconsole.log(res.headers.get(\"X-Request-Id\"));\n```",
     "options": [
       "r1",
       "undefined",
@@ -25746,7 +25248,7 @@ export const questions = [
   {
     "id": 1445,
     "type": "practical",
-    "question": "La même réponse envoie maintenant Access-Control-Expose-Headers: X-Request-Id. Qu'est-ce qui est affiché ?\nconsole.log(res.headers.get(\"X-Request-Id\"));",
+    "question": "La même réponse envoie maintenant Access-Control-Expose-Headers: X-Request-Id. Qu'est-ce qui est affiché ?\n\n```\nconsole.log(res.headers.get(\"X-Request-Id\"));\n```",
     "options": [
       "null",
       "undefined",
@@ -25988,7 +25490,7 @@ export const questions = [
   {
     "id": 1459,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\ntry {\n  const o = null;\n  console.log(o.x);\n} catch (e) {\n  console.log(e.name);\n}",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\ntry {\n  const o = null;\n  console.log(o.x);\n} catch (e) {\n  console.log(e.name);\n}\n```",
     "options": [
       "TypeError",
       "ReferenceError",
@@ -26005,7 +25507,7 @@ export const questions = [
   {
     "id": 1460,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\ntry {\n  console.log(missingVariable);\n} catch (e) {\n  console.log(e.name);\n}",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\ntry {\n  console.log(missingVariable);\n} catch (e) {\n  console.log(e.name);\n}\n```",
     "options": [
       "TypeError",
       "ReferenceError",
@@ -26022,7 +25524,7 @@ export const questions = [
   {
     "id": 1461,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction inner() { console.log('inner'); }\nfunction outer() { console.log('start'); inner(); console.log('end'); }\nouter();",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction inner() { console.log('inner'); }\nfunction outer() { console.log('start'); inner(); console.log('end'); }\nouter();\n```",
     "options": [
       "inner, start, end",
       "start, end, inner",
@@ -26039,7 +25541,7 @@ export const questions = [
   {
     "id": 1462,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log('a');\nsetTimeout(() => console.log('c'), 0);\nconsole.log('b');",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log('a');\nsetTimeout(() => console.log('c'), 0);\nconsole.log('b');\n```",
     "options": [
       "a, c, b",
       "c, a, b",
@@ -26056,7 +25558,7 @@ export const questions = [
   {
     "id": 1463,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nPromise.reject(new Error('boom'))\n  .catch(e => console.log('caught ' + e.message));\nconsole.log('sync');",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nPromise.reject(new Error('boom'))\n  .catch(e => console.log('caught ' + e.message));\nconsole.log('sync');\n```",
     "options": [
       "sync, puis caught boom",
       "caught boom, puis sync",
@@ -26073,7 +25575,7 @@ export const questions = [
   {
     "id": 1464,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\ntry {\n  throw new RangeError('too big');\n} catch (e) {\n  console.log(e.name + ': ' + e.message);\n}",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\ntry {\n  throw new RangeError('too big');\n} catch (e) {\n  console.log(e.name + ': ' + e.message);\n}\n```",
     "options": [
       "Error: too big",
       "RangeError: too big",
@@ -26090,7 +25592,7 @@ export const questions = [
   {
     "id": 1465,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction make() {\n  let secret = 42;\n  return () => secret;\n}\nconsole.log(make()());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction make() {\n  let secret = 42;\n  return () => secret;\n}\nconsole.log(make()());\n```",
     "options": [
       "undefined",
       "ReferenceError",
@@ -26107,7 +25609,7 @@ export const questions = [
   {
     "id": 1466,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nlet hits = [];\nfor (let i = 0; i < 5; i++) {\n  if (i === 3) hits.push(i);\n}\nconsole.log(hits.join(','));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlet hits = [];\nfor (let i = 0; i < 5; i++) {\n  if (i === 3) hits.push(i);\n}\nconsole.log(hits.join(','));\n```",
     "options": [
       "0,1,2,3,4",
       "3,4",
@@ -26124,7 +25626,7 @@ export const questions = [
   {
     "id": 1467,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.count('check');\nconsole.count('check');\nconsole.count('check');",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.count('check');\nconsole.count('check');\nconsole.count('check');\n```",
     "options": [
       "check: 1, check: 2, check: 3",
       "check: 3 uniquement",
@@ -26141,7 +25643,7 @@ export const questions = [
   {
     "id": 1468,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\ntry {\n  eval('const = 3');\n} catch (e) {\n  console.log(e.name);\n}",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\ntry {\n  eval('const = 3');\n} catch (e) {\n  console.log(e.name);\n}\n```",
     "options": [
       "TypeError",
       "SyntaxError",
@@ -26158,7 +25660,7 @@ export const questions = [
   {
     "id": 1469,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nasync function load() {\n  try { throw new Error('net down'); }\n  catch (e) { console.log('failed: ' + e.message); }\n}\nload();",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nasync function load() {\n  try { throw new Error('net down'); }\n  catch (e) { console.log('failed: ' + e.message); }\n}\nload();\n```",
     "options": [
       "net down",
       "La promesse rejette et n'affiche rien",
@@ -26192,7 +25694,7 @@ export const questions = [
   {
     "id": 1471,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction caller() { probe(); }\nfunction probe() {\n  console.log(new Error().stack.includes('caller'));\n}\ncaller();",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction caller() { probe(); }\nfunction probe() {\n  console.log(new Error().stack.includes('caller'));\n}\ncaller();\n```",
     "options": [
       "true",
       "false",
@@ -26209,7 +25711,7 @@ export const questions = [
   {
     "id": 1472,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst cause = new Error('root cause');\nconst wrapped = new Error('wrapped', { cause });\nconsole.log(wrapped.cause.message);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst cause = new Error('root cause');\nconst wrapped = new Error('wrapped', { cause });\nconsole.log(wrapped.cause.message);\n```",
     "options": [
       "wrapped",
       "root cause",
@@ -26226,7 +25728,7 @@ export const questions = [
   {
     "id": 1473,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfor (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfor (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}\n```",
     "options": [
       "3, 3, 3",
       "0, 0, 0",
@@ -26243,7 +25745,7 @@ export const questions = [
   {
     "id": 1474,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nlet log = [];\nfunction step(n) { log.push(n); return n; }\nstep(step(step(1)) + 1);\nconsole.log(log.join(','));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlet log = [];\nfunction step(n) { log.push(n); return n; }\nstep(step(step(1)) + 1);\nconsole.log(log.join(','));\n```",
     "options": [
       "1,2,3",
       "2,1,1",
@@ -26277,7 +25779,7 @@ export const questions = [
   {
     "id": 1476,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconsole.log(typeof notDeclaredAnywhere);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconsole.log(typeof notDeclaredAnywhere);\n```",
     "options": [
       "ReferenceError",
       "undefined",
@@ -26294,7 +25796,7 @@ export const questions = [
   {
     "id": 1477,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\ntry {\n  JSON.parse('{\"a\":}');\n} catch (e) {\n  console.log(e.constructor.name);\n}",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\ntry {\n  JSON.parse('{\"a\":}');\n} catch (e) {\n  console.log(e.constructor.name);\n}\n```",
     "options": [
       "TypeError",
       "Error",
@@ -26311,7 +25813,7 @@ export const questions = [
   {
     "id": 1478,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nlet sum = 0;\nfor (let i = 1; i <= 4; i++) sum += i;\nconsole.log(sum);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlet sum = 0;\nfor (let i = 1; i <= 4; i++) sum += i;\nconsole.log(sum);\n```",
     "options": [
       "4",
       "24",
@@ -26328,7 +25830,7 @@ export const questions = [
   {
     "id": 1479,
     "type": "practical",
-    "question": "Combien de fois le corps de la boucle interne s'exécute-t-il ?\n\nlet count = 0;\nfor (let i = 0; i < 3; i++)\n  for (let j = 0; j < 3; j++) count++;\nconsole.log(count);",
+    "question": "Combien de fois le corps de la boucle interne s'exécute-t-il ?\n\n```\nlet count = 0;\nfor (let i = 0; i < 3; i++)\n  for (let j = 0; j < 3; j++) count++;\nconsole.log(count);\n```",
     "options": [
       "9",
       "6",
@@ -26396,7 +25898,7 @@ export const questions = [
   {
     "id": 1483,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nlet seen = 0;\nfor (const v of [5, 12, 7, 20]) {\n  seen++;\n  if (v > 10) break;\n}\nconsole.log(seen);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlet seen = 0;\nfor (const v of [5, 12, 7, 20]) {\n  seen++;\n  if (v > 10) break;\n}\nconsole.log(seen);\n```",
     "options": [
       "2",
       "4",
@@ -26413,7 +25915,7 @@ export const questions = [
   {
     "id": 1484,
     "type": "practical",
-    "question": "Combien de fois le callback est-il invoqué ?\n\nlet calls = 0;\n[1, 2, 3].map(x => { calls++; return x * 2; });\nconsole.log(calls);",
+    "question": "Combien de fois le callback est-il invoqué ?\n\n```\nlet calls = 0;\n[1, 2, 3].map(x => { calls++; return x * 2; });\nconsole.log(calls);\n```",
     "options": [
       "6",
       "3",
@@ -26430,7 +25932,7 @@ export const questions = [
   {
     "id": 1485,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst cache = new Map();\nfunction square(n) {\n  if (cache.has(n)) return cache.get(n);\n  const r = n * n;\n  cache.set(n, r);\n  return r;\n}\nsquare(4); square(4); square(5);\nconsole.log(cache.size);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst cache = new Map();\nfunction square(n) {\n  if (cache.has(n)) return cache.get(n);\n  const r = n * n;\n  cache.set(n, r);\n  return r;\n}\nsquare(4); square(4); square(5);\nconsole.log(cache.size);\n```",
     "options": [
       "3",
       "1",
@@ -26447,7 +25949,7 @@ export const questions = [
   {
     "id": 1486,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst s = new Set([1, 2, 2, 3, 3, 3]);\nconsole.log(s.size);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst s = new Set([1, 2, 2, 3, 3, 3]);\nconsole.log(s.size);\n```",
     "options": [
       "6",
       "2",
@@ -26465,7 +25967,7 @@ export const questions = [
   {
     "id": 1487,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nlet out = '';\nfor (let i = 0; i < 3; i++) out += i;\nconsole.log(out);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlet out = '';\nfor (let i = 0; i < 3; i++) out += i;\nconsole.log(out);\n```",
     "options": [
       "012",
       "0123",
@@ -26499,7 +26001,7 @@ export const questions = [
   {
     "id": 1489,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nlet runs = 0;\nfunction tick() { runs++; if (runs < 3) requestAnimationFrame(tick); }\nrequestAnimationFrame(tick);\nconsole.log(typeof tick);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlet runs = 0;\nfunction tick() { runs++; if (runs < 3) requestAnimationFrame(tick); }\nrequestAnimationFrame(tick);\nconsole.log(typeof tick);\n```",
     "options": [
       "number",
       "undefined",
@@ -26534,7 +26036,7 @@ export const questions = [
   {
     "id": 1491,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction memoSq(n) {\n  const c = memoSq.c ||= {};\n  return n in c ? c[n] : (c[n] = n * n);\n}\nmemoSq(3); memoSq(3);\nconsole.log(Object.keys(memoSq.c).length);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction memoSq(n) {\n  const c = memoSq.c ||= {};\n  return n in c ? c[n] : (c[n] = n * n);\n}\nmemoSq(3); memoSq(3);\nconsole.log(Object.keys(memoSq.c).length);\n```",
     "options": [
       "1",
       "2",
@@ -26637,7 +26139,7 @@ export const questions = [
   {
     "id": 1497,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nlet a = { n: 1 };\nlet b = a;\na = null;\nconsole.log(b.n);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlet a = { n: 1 };\nlet b = a;\na = null;\nconsole.log(b.n);\n```",
     "options": [
       "null",
       "undefined",
@@ -26654,7 +26156,7 @@ export const questions = [
   {
     "id": 1498,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nlet count = 0;\nfunction bump() { return ++count; }\nbump(); bump();\nconsole.log(bump());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nlet count = 0;\nfunction bump() { return ++count; }\nbump(); bump();\nconsole.log(bump());\n```",
     "options": [
       "2",
       "undefined",
@@ -26671,7 +26173,7 @@ export const questions = [
   {
     "id": 1499,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst handlers = [];\nfunction onClick() { handlers.push('clicked'); }\nconsole.log(typeof onClick);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst handlers = [];\nfunction onClick() { handlers.push('clicked'); }\nconsole.log(typeof onClick);\n```",
     "options": [
       "function",
       "object",
@@ -26688,7 +26190,7 @@ export const questions = [
   {
     "id": 1500,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst wm = new WeakMap();\nconst key = {};\nwm.set(key, 'meta');\nconsole.log(wm.get(key));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst wm = new WeakMap();\nconst key = {};\nwm.set(key, 'meta');\nconsole.log(wm.get(key));\n```",
     "options": [
       "undefined",
       "meta",
@@ -26705,7 +26207,7 @@ export const questions = [
   {
     "id": 1501,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst wm = new WeakMap();\ntry { wm.set('not an object', 1); }\ncatch (e) { console.log(e.name); }",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst wm = new WeakMap();\ntry { wm.set('not an object', 1); }\ncatch (e) { console.log(e.name); }\n```",
     "options": [
       "RangeError",
       "ReferenceError",
@@ -26722,7 +26224,7 @@ export const questions = [
   {
     "id": 1502,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst ws = new WeakSet();\nconst obj = {};\nws.add(obj);\nconsole.log(ws.has(obj));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst ws = new WeakSet();\nconst obj = {};\nws.add(obj);\nconsole.log(ws.has(obj));\n```",
     "options": [
       "false",
       "undefined",
@@ -26739,7 +26241,7 @@ export const questions = [
   {
     "id": 1503,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\ntry {\n  const ws = new WeakSet();\n  ws.add(42);\n} catch (e) { console.log(e.name); }",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\ntry {\n  const ws = new WeakSet();\n  ws.add(42);\n} catch (e) { console.log(e.name); }\n```",
     "options": [
       "TypeError",
       "SyntaxError",
@@ -26756,7 +26258,7 @@ export const questions = [
   {
     "id": 1504,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst cache = new Map();\ncache.set({}, 1);\ncache.set({}, 2);\ncache.set({}, 3);\nconsole.log(cache.size);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst cache = new Map();\ncache.set({}, 1);\ncache.set({}, 2);\ncache.set({}, 3);\nconsole.log(cache.size);\n```",
     "options": [
       "1",
       "3",
@@ -26773,7 +26275,7 @@ export const questions = [
   {
     "id": 1505,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst a = [1, 2, 3];\nconst b = a;\na.length = 0;\nconsole.log(b.length);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst a = [1, 2, 3];\nconst b = a;\na.length = 0;\nconsole.log(b.length);\n```",
     "options": [
       "3",
       "undefined",
@@ -26790,7 +26292,7 @@ export const questions = [
   {
     "id": 1506,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst m = new Map([['a', 1], ['b', 2]]);\nm.delete('a');\nconsole.log(m.size);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst m = new Map([['a', 1], ['b', 2]]);\nm.delete('a');\nconsole.log(m.size);\n```",
     "options": [
       "2",
       "0",
@@ -26807,7 +26309,7 @@ export const questions = [
   {
     "id": 1507,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst obj = { tag: 'DIV' };\nconst detached = obj;\nconsole.log(detached.tag);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst obj = { tag: 'DIV' };\nconst detached = obj;\nconsole.log(detached.tag);\n```",
     "options": [
       "DIV",
       "null",
@@ -26824,7 +26326,7 @@ export const questions = [
   {
     "id": 1508,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nfunction counter() {\n  let n = 10;\n  return () => ++n;\n}\nconst c = counter();\nc();\nconsole.log(c());",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nfunction counter() {\n  let n = 10;\n  return () => ++n;\n}\nconst c = counter();\nc();\nconsole.log(c());\n```",
     "options": [
       "11",
       "12",
@@ -26841,7 +26343,7 @@ export const questions = [
   {
     "id": 1509,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst fns = [];\nfor (let i = 0; i < 3; i++) fns.push(() => i);\nconsole.log(fns.map(f => f()).join(','));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst fns = [];\nfor (let i = 0; i < 3; i++) fns.push(() => i);\nconsole.log(fns.map(f => f()).join(','));\n```",
     "options": [
       "3,3,3",
       "0,0,0",
@@ -26858,7 +26360,7 @@ export const questions = [
   {
     "id": 1510,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst o = { name: 'x' };\no.self = o;\ntry { JSON.stringify(o); }\ncatch (e) { console.log(e.name); }",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst o = { name: 'x' };\no.self = o;\ntry { JSON.stringify(o); }\ncatch (e) { console.log(e.name); }\n```",
     "options": [
       "SyntaxError",
       "RangeError",
@@ -26875,7 +26377,7 @@ export const questions = [
   {
     "id": 1511,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst original = { nested: [1, 2] };\nconst copy = structuredClone(original);\ncopy.nested.push(3);\nconsole.log(original.nested.length);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst original = { nested: [1, 2] };\nconst copy = structuredClone(original);\ncopy.nested.push(3);\nconsole.log(original.nested.length);\n```",
     "options": [
       "2",
       "3",
@@ -26892,7 +26394,7 @@ export const questions = [
   {
     "id": 1512,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst target = { id: 7 };\nconst ref = new WeakRef(target);\nconsole.log(ref.deref() === target);",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst target = { id: 7 };\nconst ref = new WeakRef(target);\nconsole.log(ref.deref() === target);\n```",
     "options": [
       "false",
       "true",
@@ -26909,7 +26411,7 @@ export const questions = [
   {
     "id": 1513,
     "type": "practical",
-    "question": "Qu'est-ce qui est affiché ?\n\nconst reg = new FinalizationRegistry(() => {});\nconst held = {};\nconst token = {};\nreg.register(held, 'cleanup', token);\nconsole.log(reg.unregister(token));",
+    "question": "Qu'est-ce qui est affiché ?\n\n```\nconst reg = new FinalizationRegistry(() => {});\nconst held = {};\nconst token = {};\nreg.register(held, 'cleanup', token);\nconsole.log(reg.unregister(token));\n```",
     "options": [
       "false",
       "undefined",
@@ -27591,3 +27093,5 @@ export const questions = [
     ]
   }
 ];
+
+export const questions = [...CODED_QUESTIONS.map(expandCodedQuestion), ...INLINE_QUESTIONS];

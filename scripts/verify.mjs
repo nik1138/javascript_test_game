@@ -134,6 +134,36 @@ function checkQuestionBanks(banks) {
       if (!isNonEmptyString(question.explanation)) {
         report(`${where} (id ${question.id}): missing explanation`);
       }
+      // Markdown questions (trial: experiment/question-message-codes):
+      // snippets live in triple-backtick fences inside `question` — legacy
+      // code/after fields must not creep back.
+      if (question.code !== undefined || question.after !== undefined) {
+        report(
+          `${where} (id ${question.id}): legacy code/after field — put the snippet in a fenced block in question`,
+        );
+      }
+      if (typeof question.question === 'string') {
+        const fences = [...question.question.matchAll(/```[^\n]*\n([\s\S]*?)```/g)];
+        const fenceMarkers = (question.question.match(/```/g) ?? []).length;
+        if (fenceMarkers !== fences.length * 2) {
+          report(`${where} (id ${question.id}): unbalanced code fences in question`);
+        }
+        for (const fence of fences) {
+          if (!isNonEmptyString(fence[1])) {
+            report(`${where} (id ${question.id}): empty fenced code block in question`);
+          }
+        }
+        const outsideFences = question.question.replace(/```[^\n]*\n[\s\S]*?```/g, '');
+        if ((outsideFences.match(/`/g) ?? []).length % 2 !== 0) {
+          report(`${where} (id ${question.id}): unbalanced backticks in question`);
+        }
+      }
+      if (
+        typeof question.explanation === 'string' &&
+        (question.explanation.match(/`/g) ?? []).length % 2 !== 0
+      ) {
+        report(`${where} (id ${question.id}): unbalanced backticks in explanation`);
+      }
       if (!Array.isArray(question.options) || question.options.length !== 4) {
         report(`${where} (id ${question.id}): expected exactly 4 options`);
       } else if (!question.options.every(isNonEmptyString)) {
