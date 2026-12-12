@@ -25,12 +25,17 @@ A fast IT quiz game about JavaScript, built with React + Vite.
     after 3 other questions, mixed into the queue, and is mastered only after
     **3 correct answers in a row**; another mistake resets its streak. End the
     session from the pause menu to see the summary.
-- ⏱️ 15-second timer per question (a question may override it with its own
-  `timeLimit`)
+- ⏱️ Configurable base timer: 15s (default), 20s, 30s or 60s, chosen on
+  the start screen and remembered. Practical and code-fence questions get
+  1.5× the base (`timeMultiplierFor` in `src/game/engine.js`); a question
+  may override with its own `timeMultiplier`, or an absolute `timeLimit`
+  that beats the multiplier. Changing the base with a round pending
+  discards that round, like changing the game mode
 - 📊 Correct count, accuracy and a mistakes review with explanations
 - 💾 **No saved game:** a round lives in memory only. Returning to the menu
   keeps the current round, but reloading or starting a new round resets it.
-  Only preferences (`theme`, `language`, question type, topics) are stored in
+  Only preferences (`theme`, `language`, question type, topics, game mode,
+  timer) are stored in
   `localStorage`; there is no progress save, download or upload.
 - 🏆 **No scoring:** the game reports correct answers and accuracy, not points,
   streaks or a best score.
@@ -113,9 +118,12 @@ checks stay offline and fast.
   `mdnUrl`; for the game-only ids 1-30, `src/data/mdnLinks.js` builds it from
   `src/data/mdnTopics.js`. An id with neither throws instead of falling back to
   a generic page.
-- **Game rules** (seconds per question, lives, questions per round, retry gap,
-  mastery target): `GAME_CONFIG` in `src/data/questions.js`; the endless queue
-  lives in `src/game/engine.js`
+- **Game rules** (default seconds per question and the selectable
+  `TIMER_OPTIONS`, lives, questions per round, retry gap, mastery target):
+  `GAME_CONFIG` / `TIMER_OPTIONS` in `src/data/questions.js`; the endless queue,
+  the saved-timer validation (`normalizeTimerOption`) and the per-question
+  time scaling (`timeMultiplierFor`: practical/code ×1.5 by default) live in
+  `src/game/engine.js`
 - **Tests:** `npm test` (Node's built-in test runner; engine/queue tests in
   `src/game/engine.test.js`) and `npm run verify` (offline data checks)
 - **Preferences storage:** `src/storage.js` (`STORAGE_KEYS`, safe reads/writes)
@@ -130,7 +138,11 @@ checks stay offline and fast.
 Supported: `en` English, `fr` Français, `zh` 中文 (Simplified), `ru` Русский.
 The language is auto-detected from the browser on first visit, remembered in
 `localStorage`, and switchable from the header. Switching language mid-game
-returns to the start screen so a round never mixes languages.
+returns to the start screen so a round never mixes languages. If a language's
+question chunk fails to load (e.g. a stale tab after a redeploy), the start
+screen shows a load error with a Retry button (which reloads the page —
+browsers cache a failed module load until then) instead of the empty-filter
+message.
 
 ```
 src/i18n/

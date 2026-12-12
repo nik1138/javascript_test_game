@@ -26,6 +26,7 @@ export const en = {
   gameModeEndless: 'Endless',
   gameModeStandardHelp: '20 questions · 3 lives',
   gameModeEndlessHelp: 'No lives · missed questions return until 3 correct in a row',
+  timerLabel: 'Timer per question',
 
   startTitle: 'JavaScript Test Game',
   startLead:
@@ -54,6 +55,8 @@ export const en = {
     'Choose any topics. No topic checkboxes checked means all topics; combine topics with Mixed / Theoretical / Practical.',
   allTopics: 'All topics',
   noQuestionsForFilter: 'No questions match this type + topic combination. Try another filter.',
+  questionsLoadError: 'The questions could not be loaded. Check your connection, then try again.',
+  retryButton: '↻ Retry',
   loadingQuestions: 'Loading questions…',
   timerSeconds: '⏱️ {seconds}s',
   secondsShort: '{seconds}s',

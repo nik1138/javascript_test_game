@@ -29,6 +29,7 @@ export const zh = {
   gameModeEndless: '无尽',
   gameModeStandardHelp: '20 道题 · 3 条生命',
   gameModeEndlessHelp: '无生命限制 · 答错的题目会反复出现，直到连续答对 3 次',
+  timerLabel: '每题计时',
 
   startTitle: 'JavaScript 测试游戏',
   startLead:
@@ -55,6 +56,8 @@ export const zh = {
   topicFilterHelp: '选择任意主题。未勾选主题 = 全部主题；可与混合 / 理论 / 实战类型组合。',
   allTopics: '全部主题',
   noQuestionsForFilter: '没有符合“类型 + 主题”组合的题目。请尝试其他筛选条件。',
+  questionsLoadError: '题目加载失败。请检查网络连接，然后重试。',
+  retryButton: '↻ 重试',
   loadingQuestions: '正在加载题目…',
   timerSeconds: '⏱️ {seconds} 秒',
   secondsShort: '{seconds} 秒',

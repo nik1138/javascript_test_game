@@ -29,6 +29,7 @@ export const ru = {
   gameModeEndless: 'Бесконечный',
   gameModeStandardHelp: '20 вопросов · 3 жизни',
   gameModeEndlessHelp: 'Без жизней · пропущенные вопросы возвращаются до 3 верных ответов подряд',
+  timerLabel: 'Таймер на вопрос',
 
   startTitle: 'Игра-тест по JavaScript',
   startLead:
@@ -60,6 +61,8 @@ export const ru = {
     'Выберите любые темы. Если ничего не отмечено — все темы; комбинируйте с смешанным / теоретическим / практическим типом.',
   allTopics: 'Все темы',
   noQuestionsForFilter: 'Нет вопросов для этой комбинации типа и темы. Попробуйте другой фильтр.',
+  questionsLoadError: 'Не удалось загрузить вопросы. Проверьте соединение и попробуйте ещё раз.',
+  retryButton: '↻ Повторить',
   loadingQuestions: 'Загрузка вопросов…',
   timerSeconds: '⏱️ {seconds} с',
   secondsShort: '{seconds} с',

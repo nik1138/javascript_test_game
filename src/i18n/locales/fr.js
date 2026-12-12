@@ -30,6 +30,7 @@ export const fr = {
   gameModeStandardHelp: '20 questions · 3 vies',
   gameModeEndlessHelp:
     'Sans vies · les questions ratées reviennent jusqu’à 3 bonnes réponses d’affilée',
+  timerLabel: 'Minuteur par question',
 
   startTitle: 'Jeu-questionnaire JavaScript',
   startLead:
@@ -58,6 +59,8 @@ export const fr = {
     'Choisissez les sujets souhaités. Aucune case cochée = tous les sujets ; combinez avec Entretien mixte / Théorie / Pratique.',
   allTopics: 'Tous les sujets',
   noQuestionsForFilter: 'Aucune question ne correspond à cette combinaison type + sujet. Essayez un autre filtre.',
+  questionsLoadError: 'Les questions n’ont pas pu être chargées. Vérifiez votre connexion, puis réessayez.',
+  retryButton: '↻ Réessayer',
   loadingQuestions: 'Chargement des questions…',
   timerSeconds: '⏱️ {seconds} s',
   secondsShort: '{seconds} s',
