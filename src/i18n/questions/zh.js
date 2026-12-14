@@ -1,61 +1,559 @@
-// 中文 questions. Keep the same ids, options order and correctIndex
-// in every other language file - only the texts are translated.
-//
-// TRIAL (experiment/question-message-codes): the first 30 questions are
-// coded - their texts live in ../messages/zh.js under "q001"...
-// and this file only carries the skeleton (id, code, metadata). The rest stay
-// inline. To change a coded question's wording, edit the message catalog; to
-// change its metadata (correctIndex, topics, mdnUrl), edit the skeleton here.
-// Regenerate with: node scripts/extract-question-messages.mjs --limit=30
-import { messages as messageCatalog } from '../messages/zh.js';
-
-const CODED_QUESTIONS = [
-  {"id":1,"code":"q001","type":"theoretical","correctIndex":2,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/const","topics":["variables","scope"]},
-  {"id":2,"code":"q002","type":"practical","correctIndex":2,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/typeof","topics":["data-types","operators"]},
-  {"id":3,"code":"q003","type":"theoretical","correctIndex":2,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Strict_equality","topics":["coercion","equality"]},
-  {"id":4,"code":"q004","type":"practical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Addition","topics":["coercion","operators","strings"]},
-  {"id":5,"code":"q005","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/undefined","topics":["variables","data-types"]},
-  {"id":6,"code":"q006","type":"practical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/map","topics":["arrays","array-methods"]},
-  {"id":7,"code":"q007","type":"theoretical","correctIndex":2,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/Arrow_functions","topics":["scope","functions","this-binding"]},
-  {"id":8,"code":"q008","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function","topics":["functions","promises","async-await"]},
-  {"id":9,"code":"q009","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Closures","topics":["scope","closures","functions"]},
-  {"id":10,"code":"q010","type":"practical","correctIndex":3,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/let","topics":["variables","scope","hoisting"]},
-  {"id":11,"code":"q011","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/NaN","topics":["data-types","equality"]},
-  {"id":12,"code":"q012","type":"practical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring","topics":["variables","arrays","destructuring"]},
-  {"id":13,"code":"q013","type":"practical","correctIndex":2,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax","topics":["arrays","spread-rest"]},
-  {"id":14,"code":"q014","type":"practical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Event_loop","topics":["event-loop","timers"]},
-  {"id":15,"code":"q015","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/const","topics":["variables","objects"]},
-  {"id":16,"code":"q016","type":"theoretical","correctIndex":3,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Glossary/Falsy","topics":["data-types","truthiness"]},
-  {"id":17,"code":"q017","type":"practical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/parseInt","topics":["coercion","strings"]},
-  {"id":18,"code":"q018","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining","topics":["objects","optional-chaining"]},
-  {"id":19,"code":"q019","type":"practical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Subtraction","topics":["coercion","operators"]},
-  {"id":20,"code":"q020","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/filter","topics":["arrays","array-methods"]},
-  {"id":21,"code":"q021","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Strict_mode","topics":["strict-mode","error-handling"]},
-  {"id":22,"code":"q022","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/instanceof","topics":["operators","prototypes","classes"]},
-  {"id":23,"code":"q023","type":"practical","correctIndex":0,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce","topics":["arrays","array-methods"]},
-  {"id":24,"code":"q024","type":"theoretical","correctIndex":0,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals","topics":["strings","template-literals"]},
-  {"id":25,"code":"q025","type":"practical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Boolean","topics":["data-types","truthiness"]},
-  {"id":26,"code":"q026","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Glossary/IIFE","topics":["scope","closures","functions"]},
-  {"id":27,"code":"q027","type":"theoretical","correctIndex":0,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/await","topics":["promises","async-await"]},
-  {"id":28,"code":"q028","type":"theoretical","correctIndex":0,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/try...catch","topics":["error-handling","promises","async-await"]},
-  {"id":29,"code":"q029","type":"practical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Number","topics":["data-types","equality"]},
-  {"id":30,"code":"q030","type":"theoretical","correctIndex":1,"mdnUrl":"https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Strict_equality","topics":["equality","objects"]},
-];
-
-function expandCodedQuestion(entry) {
-  const messages = messageCatalog[entry.code];
-  if (!messages) {
-    throw new Error(`questions/zh.js: no message for code "${entry.code}" (id ${entry.id})`);
-  }
-  const { code, ...rest } = entry;
-  return { ...rest, question: messages.question, options: messages.options, explanation: messages.explanation };
-}
-
-const INLINE_QUESTIONS = [
+// Text sourced verbatim from javascript_test_game/src/i18n/questions/zh.js (game translations).
+// type, topics and mdnUrl metadata come from the standalone JavaScript question bank.
+export const questions = [
+  {
+    "id": 1,
+    "type": "theoretical",
+    "question": "哪个关键字声明的常量不能被重新赋值？",
+    "options": [
+      "var",
+      "let",
+      "const",
+      "static"
+    ],
+    "correctIndex": 2,
+    "explanation": "`const` 创建一个只读绑定。重新赋值会抛出 TypeError。注意：`const` 对象的属性仍可修改——只是绑定本身固定不变。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/const",
+    "topics": [
+      "variables",
+      "scope"
+    ]
+  },
+  {
+    "id": 2,
+    "type": "practical",
+    "question": "这段代码会输出什么？\n\nconsole.log(typeof null);",
+    "options": [
+      "\"null\"",
+      "\"undefined\"",
+      "\"object\"",
+      "\"string\""
+    ],
+    "correctIndex": 2,
+    "explanation": "这是第一个 JavaScript 引擎留下的著名历史 bug：`typeof null` 是 `\"object\"`。它从未被修复，因为修复会破坏旧代码。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/typeof",
+    "topics": [
+      "data-types",
+      "operators"
+    ]
+  },
+  {
+    "id": 3,
+    "type": "theoretical",
+    "question": "`==` 和 `===` 有什么区别？",
+    "options": [
+      "`===` 速度更快",
+      "`==` 仅适用于数字",
+      "=== 在不转换的情况下同时检查值和类型",
+      "没有区别"
+    ],
+    "correctIndex": 2,
+    "explanation": "`==` 在比较前会转换类型（“宽松”相等：`1 == \"1\"` 为 true）。`===`（严格相等）要求类型和值都相同，所以 `1 === \"1\"` 为 false。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Strict_equality",
+    "topics": [
+      "coercion",
+      "equality"
+    ]
+  },
+  {
+    "id": 4,
+    "type": "practical",
+    "question": "这段代码会输出什么？\n\nconsole.log(2 + \"2\");",
+    "options": [
+      "4",
+      "\"22\"",
+      "NaN",
+      "Error"
+    ],
+    "correctIndex": 1,
+    "explanation": "当 `+` 遇到字符串操作数时，JavaScript 会把另一个操作数转换成字符串并拼接：`2 + \"2\"` 变成 `\"22\"`。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Addition",
+    "topics": [
+      "coercion",
+      "operators",
+      "strings"
+    ]
+  },
+  {
+    "id": 5,
+    "type": "theoretical",
+    "question": "变量声明但未赋值时，JavaScript 自动赋给它的值是什么？",
+    "options": [
+      "null",
+      "undefined",
+      "NaN",
+      "false"
+    ],
+    "correctIndex": 1,
+    "explanation": "`let x;` 会让 `x` 等于 `undefined`。`null` 不同——它是程序员故意设置的、表示“这里没有对象”的值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/undefined",
+    "topics": [
+      "variables",
+      "data-types"
+    ]
+  },
+  {
+    "id": 6,
+    "type": "practical",
+    "question": "哪个数组方法会通过转换每个元素创建一个新数组？",
+    "options": [
+      "forEach",
+      "map",
+      "push",
+      "sort"
+    ],
+    "correctIndex": 1,
+    "explanation": "`map` 为每个元素调用你的函数，并把返回值收集到一个新数组中。`forEach` 只是遍历——它返回 `undefined`。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+    "topics": [
+      "arrays",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 7,
+    "type": "theoretical",
+    "question": "在箭头函数中，`this` 是……",
+    "options": [
+      "绑定到被点击的元素",
+      "总是全局对象",
+      "取自定义它所在周围作用域的 this（词法绑定）",
+      "Undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "箭头函数不会创建自己的 `this`——它使用函数定义所在作用域的 `this`。这就是为什么在类方法回调中使用箭头函数很方便。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/Arrow_functions",
+    "topics": [
+      "scope",
+      "functions",
+      "this-binding"
+    ]
+  },
+  {
+    "id": 8,
+    "type": "theoretical",
+    "question": "`async` 函数总是返回什么？",
+    "options": [
+      "直接返回该值",
+      "一个 Promise",
+      "undefined",
+      "一个生成器"
+    ],
+    "correctIndex": 1,
+    "explanation": "`async` 函数总是返回一个 Promise。在其中 `return 5` 会让该 Promise 解析为 `5`，抛出错误则会让它被拒绝。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "functions",
+      "promises",
+      "async-await"
+    ]
+  },
+  {
+    "id": 9,
+    "type": "theoretical",
+    "question": "什么是闭包（closure）？",
+    "options": [
+      "关闭文件的一种方式",
+      "一个函数，即使其创建作用域已结束，仍能访问该作用域中的变量",
+      "一个私有类字段",
+      "HTML 中的结束标签"
+    ],
+    "correctIndex": 1,
+    "explanation": "当一个函数在另一个函数内部创建时，它会“封闭”外层变量并使其保持存活。计数器、工厂函数和私有状态在 JS 中正是这样实现的。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Closures",
+    "topics": [
+      "scope",
+      "closures",
+      "functions"
+    ]
+  },
+  {
+    "id": 10,
+    "type": "practical",
+    "question": "这里会发生什么？\n\nconsole.log(x);\nlet x = 10;",
+    "options": [
+      "输出 10",
+      "输出 undefined",
+      "输出 null",
+      "抛出 ReferenceError"
+    ],
+    "correctIndex": 3,
+    "explanation": "`let` 和 `const` 声明会被提升，但执行到达它们之前处于“暂时性死区”。提前访问会抛出 ReferenceError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/let",
+    "topics": [
+      "variables",
+      "scope",
+      "hoisting"
+    ]
+  },
+  {
+    "id": 11,
+    "type": "theoretical",
+    "question": "`NaN === NaN` 的结果是什么？",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "Error"
+    ],
+    "correctIndex": 1,
+    "explanation": "`NaN` 与任何值都不相等——连它自己也不等。所以 `NaN === NaN` 是 `false`。请使用 `Number.isNaN(value)` 来检测它。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/NaN",
+    "topics": [
+      "data-types",
+      "equality"
+    ]
+  },
+  {
+    "id": 12,
+    "type": "practical",
+    "question": "这段代码会输出什么？\n\nconst [a, b] = [1, 2, 3];\nconsole.log(b);",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "数组解构按位置取元素：`a` 得到 `1`，`b` 得到 `2`。第三个元素（3）在这里没有被赋值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "variables",
+      "arrays",
+      "destructuring"
+    ]
+  },
+  {
+    "id": 13,
+    "type": "practical",
+    "question": "展开语法在 `[1, ...[2, 3], 4]` 中起什么作用？",
+    "options": [
+      "把数组 [2, 3] 作为单个元素添加",
+      "把元素相乘",
+      "把 [2, 3] 展开为单独的元素，结果为 [1, 2, 3, 4]",
+      "抛出错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "`...` 把可迭代对象展开为独立元素。`[1, ...[2, 3], 4]` 产生 `[1, 2, 3, 4]`。展开语法也常用于复制数组/对象而不修改原值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "arrays",
+      "spread-rest"
+    ]
+  },
+  {
+    "id": 14,
+    "type": "practical",
+    "question": "这些日志的输出顺序是什么？\n\nconsole.log(\"1\");\nsetTimeout(() => console.log(\"2\"), 0);\nconsole.log(\"3\");",
+    "options": [
+      "1, 2, 3",
+      "1, 3, 2",
+      "2, 1, 3",
+      "3, 1, 2"
+    ],
+    "correctIndex": 1,
+    "explanation": "`setTimeout` 回调要等当前调用栈清空后（事件循环）才会执行。所以同步日志先运行：1，然后 3，定时器回调最后运行：2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Event_loop",
+    "topics": [
+      "event-loop",
+      "timers"
+    ]
+  },
+  {
+    "id": 15,
+    "type": "theoretical",
+    "question": "运行后还能修改这个对象吗？\n\nconst user = { name: \"Sam\" };\nuser.name = \"Alex\";",
+    "options": [
+      "不能——const 对象是冻结的",
+      "可以——const 只防止重新赋值绑定，不防止修改属性",
+      "不能——会抛出错误",
+      "可以，但仅在严格模式下"
+    ],
+    "correctIndex": 1,
+    "explanation": "`const` 防止重新赋值绑定（`user = {...}` 会抛出错误），但对象本身仍可修改。使用 `Object.freeze(user)` 才能让它真正不可变。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/const",
+    "topics": [
+      "variables",
+      "objects"
+    ]
+  },
+  {
+    "id": 16,
+    "type": "theoretical",
+    "question": "下面哪个值在 JavaScript 中是假值（falsy）？",
+    "options": [
+      "\"0\"",
+      "[]",
+      "{}",
+      "\"\"（空字符串）"
+    ],
+    "correctIndex": 3,
+    "explanation": "假值只有少数几个：`false`、`0`、`\"\"`、`null`、`undefined` 和 `NaN`。令人意外的是，`[]` 和 `{}` 是真值——即使为空也是。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Falsy",
+    "topics": [
+      "data-types",
+      "truthiness"
+    ]
+  },
+  {
+    "id": 17,
+    "type": "practical",
+    "question": "`parseInt(\"42px\")` 返回什么？",
+    "options": [
+      "Error",
+      "42",
+      "NaN",
+      "420"
+    ],
+    "correctIndex": 1,
+    "explanation": "`parseInt` 读取开头的数字，遇到第一个非数字字符就停止，所以 `\"42px\"` 变成了 `42`。如果开头没有数字，它返回 `NaN`。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/parseInt",
+    "topics": [
+      "coercion",
+      "strings"
+    ]
+  },
+  {
+    "id": 18,
+    "type": "theoretical",
+    "question": "可选链（`?.`）有什么作用？\n\nuser?.address?.city",
+    "options": [
+      "任何部分缺失时抛出错误",
+      "当值是 null 或 undefined 时安全地返回 undefined，而不是抛出错误",
+      "删除缺失的属性",
+      "对对象的键排序"
+    ],
+    "correctIndex": 1,
+    "explanation": "如果 `?.` 前面的值是 `null` 或 `undefined`，整个表达式会变成 `undefined`，而不会抛出 TypeError。它让深层访问既安全又易读。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+    "topics": [
+      "objects",
+      "optional-chaining"
+    ]
+  },
+  {
+    "id": 19,
+    "type": "practical",
+    "question": "\"5\" - 1 的结果是什么？",
+    "options": [
+      "\"51\"",
+      "4",
+      "\"4\"",
+      "NaN"
+    ],
+    "correctIndex": 1,
+    "explanation": "与 `+` 不同，`-` 运算符总是把操作数转换成数字。`\"5\" - 1` 会把 `\"5\"` 转成 `5`，得到 `4`。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Subtraction",
+    "topics": [
+      "coercion",
+      "operators"
+    ]
+  },
+  {
+    "id": 20,
+    "type": "theoretical",
+    "question": "哪个方法返回一个只包含通过测试元素的新数组？",
+    "options": [
+      "slice",
+      "filter",
+      "find",
+      "splice"
+    ],
+    "correctIndex": 1,
+    "explanation": "`filter` 保留回调返回真值的元素。`find` 只返回第一个匹配项，`slice`/`splice` 则截取连续的区间。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+    "topics": [
+      "arrays",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 21,
+    "type": "theoretical",
+    "question": "在文件开头写 `\"use strict\"` 有什么作用？",
+    "options": [
+      "让代码运行得更快",
+      "启用严格模式：静默的错误（如使用未声明变量）会变成错误",
+      "强制所有字符串大写",
+      "禁用控制台"
+    ],
+    "correctIndex": 1,
+    "explanation": "严格模式会把常见的粗心错误变成抛出的错误——例如给未声明的变量赋值——并禁止某些过时语法。现代模块默认运行在严格模式下。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Strict_mode",
+    "topics": [
+      "strict-mode",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 22,
+    "type": "theoretical",
+    "question": "如何检查一个对象是否是某个类/构造函数的实例？",
+    "options": [
+      "typeof obj === MyClass",
+      "obj instanceof MyClass",
+      "obj is MyClass",
+      "MyClass.of(obj)"
+    ],
+    "correctIndex": 1,
+    "explanation": "`instanceof` 运算符沿原型链向上查找，报告构造函数的原型是否在其中。`[] instanceof Array` 为 `true`。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/instanceof",
+    "topics": [
+      "operators",
+      "prototypes",
+      "classes"
+    ]
+  },
+  {
+    "id": 23,
+    "type": "practical",
+    "question": "`[1, 2, 3].reduce((sum, n) => sum + n, 0)` 返回什么？",
+    "options": [
+      "6",
+      "3",
+      "0",
+      "[1, 2, 3]"
+    ],
+    "correctIndex": 0,
+    "explanation": "`reduce` 把数组折叠成单个值：从初始值 `0` 开始，把每个元素传入回调。0 + 1 + 2 + 3 = 6。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+    "topics": [
+      "arrays",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 24,
+    "type": "theoretical",
+    "question": "模板字符串（反引号）可以用来……",
+    "options": [
+      "编写多行字符串并嵌入 ${表达式}",
+      "运行 SQL 查询",
+      "定义类",
+      "只能包含 HTML"
+    ],
+    "correctIndex": 0,
+    "explanation": "反引号字符串可以跨行，并能用 `${...}` 嵌入值：`` `Hello, ${name}!` ``。它是用 `+` 拼接字符串的现代替代品。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
+    "topics": [
+      "strings",
+      "template-literals"
+    ]
+  },
+  {
+    "id": 25,
+    "type": "practical",
+    "question": "console.log(Boolean([])) 输出什么？",
+    "options": [
+      "false",
+      "true",
+      "undefined",
+      "Error"
+    ],
+    "correctIndex": 1,
+    "explanation": "数组是对象，而 JavaScript 中所有对象都是真值——空对象也不例外。所以 `Boolean([])` 是 `true`。只有前面列出的少数假值会转换为 `false`。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Boolean",
+    "topics": [
+      "data-types",
+      "truthiness"
+    ]
+  },
+  {
+    "id": 26,
+    "type": "theoretical",
+    "question": "这样定义的函数会立即运行一次：\n\n(function () { /* ... */ })();\n\n它叫什么？",
+    "options": [
+      "回调函数",
+      "IIFE（立即执行函数表达式）",
+      "闭包",
+      "工厂函数"
+    ],
+    "correctIndex": 1,
+    "explanation": "IIFE 是用括号包裹并立即调用的函数表达式。模块出现之前，它是创建私有作用域的标准做法。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/IIFE",
+    "topics": [
+      "scope",
+      "closures",
+      "functions"
+    ]
+  },
+  {
+    "id": 27,
+    "type": "theoretical",
+    "question": "`await` 在 `async` 函数里做什么？",
+    "options": [
+      "暂停当前函数，直到 Promise 敲定，然后用其值继续执行",
+      "阻塞整个浏览器",
+      "启动一个新线程",
+      "重复执行该函数"
+    ],
+    "correctIndex": 0,
+    "explanation": "`await` 只暂停当前 async 函数（不会暂停页面），直到 Promise 解析，然后用解析值继续。如果它被拒绝，就会进入 `catch`。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/await",
+    "topics": [
+      "promises",
+      "async-await"
+    ]
+  },
+  {
+    "id": 28,
+    "type": "theoretical",
+    "question": "用 async/await 时如何处理被拒绝的 Promise？",
+    "options": [
+      "在 await 外面包一层 try/catch",
+      "使用 `await.catch()`",
+      "无法处理——它会崩溃",
+      "使用 switch 语句"
+    ],
+    "correctIndex": 0,
+    "explanation": "在 `try` 中被 await 的已拒绝 Promise 会跳到 `catch`，就像抛出的错误一样。如果没有 catch，拒绝会一直传播到 async 函数的调用者。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/try...catch",
+    "topics": [
+      "error-handling",
+      "promises",
+      "async-await"
+    ]
+  },
+  {
+    "id": 29,
+    "type": "practical",
+    "question": "console.log(0.1 + 0.2 === 0.3) 输出什么？",
+    "options": [
+      "true",
+      "false",
+      "Error",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "JavaScript 中的数字是 IEEE-754 双精度浮点数，0.1 + 0.2 实际上等于 0.30000000000000004。因此浮点相等比较不可靠——应使用小容差来比较。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Number",
+    "topics": [
+      "data-types",
+      "equality"
+    ]
+  },
+  {
+    "id": 30,
+    "type": "theoretical",
+    "question": "关于用 `===` 比较对象，下面哪项正确？",
+    "options": [
+      "属性值相同的两个对象是 ===",
+      "只有引用相同（同一对象）的对象之间才是 ===",
+      "=== 把对象转换成字符串再比较",
+      "对于对象，=== 总是返回 false"
+    ],
+    "correctIndex": 1,
+    "explanation": "对于对象，`===` 比较的是引用而非内容：`const a = {}; a === {}` 为 `false`，但 `a === a` 为 `true`。深度相等需要辅助函数或用 JSON 比较。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Strict_equality",
+    "topics": [
+      "equality",
+      "objects"
+    ]
+  },
   {
     "id": 31,
     "type": "theoretical",
-    "question": "在 `let a = 10; let b = a; b = 20;` 中，`a` 的值是多少？",
+    "question": "在 let a = 10; let b = a; b = 20; 中，a 的值是多少？",
     "options": [
       "10",
       "20",
@@ -63,7 +561,7 @@ const INLINE_QUESTIONS = [
       "ReferenceError"
     ],
     "correctIndex": 0,
-    "explanation": "基本类型的值是按值复制的。`b` 被重新赋值不会影响 `a`，因此 `a` 仍然等于 10。",
+    "explanation": "基本类型的值是按值复制的。b 被重新赋值不会影响 a，因此 a 仍然等于 10。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Data_structures",
     "topics": [
       "variables",
@@ -73,7 +571,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 32,
     "type": "theoretical",
-    "question": "在 `const a = { n: 1 }; const b = a; b.n = 2;` 中，`a.n` 的值是多少？",
+    "question": "在 const a = { n: 1 }; const b = a; b.n = 2; 中，a.n 的值是多少？",
     "options": [
       "1",
       "undefined",
@@ -81,7 +579,7 @@ const INLINE_QUESTIONS = [
       "TypeError"
     ],
     "correctIndex": 2,
-    "explanation": "对象绑定持有对同一个对象的引用。通过 `b` 修改对象，会同时改变 `a` 所引用的同一个对象。",
+    "explanation": "对象绑定持有对同一个对象的引用。通过 b 修改对象，会同时改变 a 所引用的同一个对象。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Data_structures",
     "topics": [
       "data-types",
@@ -92,7 +590,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 33,
     "type": "theoretical",
-    "question": "关于 `const` 对象绑定的哪一项说法是正确的？",
+    "question": "关于 const 对象绑定的哪一项说法是正确的？",
     "options": [
       "对象不能被修改",
       "所有属性都变成只读",
@@ -100,7 +598,7 @@ const INLINE_QUESTIONS = [
       "绑定不能被重新赋值，但对象的属性可以被修改"
     ],
     "correctIndex": 3,
-    "explanation": "`const` 只阻止标识符被重新赋值，并不阻止它持有的对象被修改。除非属性被设为不可写，否则属性赋值仍然允许。",
+    "explanation": "const 只阻止标识符被重新赋值，并不阻止它持有的对象被修改。除非属性被设为不可写，否则属性赋值仍然允许。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/const",
     "topics": [
       "variables",
@@ -110,7 +608,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 34,
     "type": "theoretical",
-    "question": "字符串是基本类型，为什么 `\"abc\"`.toUpperCase() 也可以工作？",
+    "question": "字符串是基本类型，为什么 \"abc\".toUpperCase() 也可以工作？",
     "options": [
       "字符串基本类型实际上是可变对象",
       "JavaScript 会为属性访问创建一个临时的 String 包装对象",
@@ -128,7 +626,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 35,
     "type": "theoretical",
-    "question": "给 `obj.x = null` 赋值，最直接的含义是什么？",
+    "question": "给 obj.x = null 赋值，最直接的含义是什么？",
     "options": [
       "x 有意不设置对象值",
       "x 创建了一个新的对象",
@@ -136,7 +634,7 @@ const INLINE_QUESTIONS = [
       "x 被转换为数字 0"
     ],
     "correctIndex": 0,
-    "explanation": "`null` 是一种基本类型的值，常用来表示有意缺失的对象值。不过这个属性在对象上仍然存在。",
+    "explanation": "null 是一种基本类型的值，常用来表示有意缺失的对象值。不过这个属性在对象上仍然存在。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/null",
     "topics": [
       "data-types"
@@ -150,10 +648,10 @@ const INLINE_QUESTIONS = [
       "描述相同的两个 Symbol 是相等的",
       "Symbol 是围绕字符串的包装对象",
       "在字符串拼接中，Symbol 会被自动转换",
-      "每次调用 `Symbol()` 都会创建一个唯一的、可以作为对象键的基本值"
+      "每次调用 Symbol() 都会创建一个唯一的、可以作为对象键的基本值"
     ],
     "correctIndex": 3,
-    "explanation": "每次调用 `Symbol()` 都会生成一个唯一的基本值。Symbol 适合作为非字符串的对象属性键，但描述相同并不意味着两个 Symbol 相等。",
+    "explanation": "每次调用 Symbol() 都会生成一个唯一的基本值。Symbol 适合作为非字符串的对象属性键，但描述相同并不意味着两个 Symbol 相等。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol",
     "topics": [
       "symbols",
@@ -163,7 +661,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 37,
     "type": "theoretical",
-    "question": "在涉及 BigInt 和 Number 混合运算的算术中，例如 `1n + 2`，会发生什么？",
+    "question": "在涉及 BigInt 和 Number 混合运算的算术中，例如 1n + 2，会发生什么？",
     "options": [
       "3",
       "3n",
@@ -181,7 +679,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 38,
     "type": "theoretical",
-    "question": "对 `Number(\"   \")` 这样的字符串进行数值转换，结果是多少？",
+    "question": "对 Number(\"   \") 这样的字符串进行数值转换，结果是多少？",
     "options": [
       "NaN",
       "0",
@@ -207,7 +705,7 @@ const INLINE_QUESTIONS = [
       "value.toString()"
     ],
     "correctIndex": 0,
-    "explanation": "一元加号会对操作数执行数值转换。双重否定会转换为布尔值，`typeof` 返回字符串，`toString` 会转换为字符串。",
+    "explanation": "一元加号会对操作数执行数值转换。双重否定会转换为布尔值，typeof 返回字符串，toString 会转换为字符串。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Unary_plus",
     "topics": [
       "coercion",
@@ -235,7 +733,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 41,
     "type": "theoretical",
-    "question": "为什么条件为 `[]` 的 if 语句会执行它的分支？",
+    "question": "为什么条件为 [] 的 if 语句会执行它的分支？",
     "options": [
       "空数组是假值",
       "JavaScript 会把数组长度和 0 比较",
@@ -253,7 +751,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 42,
     "type": "theoretical",
-    "question": "在 `const x = 0 || \"fallback\";` 中，`x` 被赋值为什么？",
+    "question": "在 const x = 0 || \"fallback\"; 中，x 被赋值为什么？",
     "options": [
       "true",
       "false",
@@ -271,7 +769,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 43,
     "type": "theoretical",
-    "question": "当 `user` 为 null 时，`user && user.name` 返回什么？",
+    "question": "当 user 为 null 时，user && user.name 返回什么？",
     "options": [
       "TypeError",
       "undefined",
@@ -289,7 +787,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 44,
     "type": "theoretical",
-    "question": "`0 ?? 10` 的结果是多少？",
+    "question": "0 ?? 10 的结果是多少？",
     "options": [
       "0",
       "10",
@@ -315,7 +813,7 @@ const INLINE_QUESTIONS = [
       "constructor()"
     ],
     "correctIndex": 1,
-    "explanation": "对于普通对象且没有自定义转换方法，在进行字符串强制转换时，会先尝试 `toString`。如果存在自定义的 `Symbol.toPrimitive` 方法，它会优先被使用。",
+    "explanation": "对于普通对象且没有自定义转换方法，在进行字符串强制转换时，会先尝试 toString。如果存在自定义的 Symbol.toPrimitive 方法，它会优先被使用。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/toString",
     "topics": [
       "coercion",
@@ -325,7 +823,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 46,
     "type": "theoretical",
-    "question": "在函数内部，`var` 声明属于哪个作用域？",
+    "question": "在函数内部，var 声明属于哪个作用域？",
     "options": [
       "只有最近的块",
       "只有当前语句",
@@ -333,7 +831,7 @@ const INLINE_QUESTIONS = [
       "只有声明它的文件"
     ],
     "correctIndex": 2,
-    "explanation": "`var` 声明是函数作用域的，而不是块作用域的。if 和 for 这样的块不会创建独立的 `var` 作用域。",
+    "explanation": "var 声明是函数作用域的，而不是块作用域的。if 和 for 这样的块不会创建独立的 var 作用域。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/var",
     "topics": [
       "scope",
@@ -343,7 +841,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 47,
     "type": "theoretical",
-    "question": "在函数内部，`console.log(x); var x = 3;` 会打印什么？",
+    "question": "在函数内部，console.log(x); var x = 3; 会打印什么？",
     "options": [
       "undefined",
       "3",
@@ -351,7 +849,7 @@ const INLINE_QUESTIONS = [
       "null"
     ],
     "correctIndex": 0,
-    "explanation": "`var` 绑定会被提升到其所在函数作用域的顶部，并初始值为 undefined。3 的赋值发生在 log 之后。",
+    "explanation": "var 绑定会被提升到其所在函数作用域的顶部，并初始值为 undefined。3 的赋值发生在 log 之后。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/var",
     "topics": [
       "hoisting",
@@ -380,15 +878,15 @@ const INLINE_QUESTIONS = [
   {
     "id": 49,
     "type": "theoretical",
-    "question": "当把函数表达式赋值给 `const`，并在其定义行之前被调用时，通常会发生什么？",
+    "question": "当把函数表达式赋值给 const，并在其定义行之前被调用时，通常会发生什么？",
     "options": [
       "它总是可以工作，因为函数表达式会提升其值",
-      "在表达式被求值之前，`const` 绑定是未初始化的，因此访问时会抛出",
+      "在表达式被求值之前，const 绑定是未初始化的，因此访问时会抛出",
       "它返回 undefined，并且调用被忽略",
       "它总是会导致 SyntaxError"
     ],
     "correctIndex": 1,
-    "explanation": "函数表达式不会像函数声明那样被提升。由于使用了 `const`，绑定要等到初始化器执行完才初始化，因此提前访问会抛出错误。",
+    "explanation": "函数表达式不会像函数声明那样被提升。由于使用了 const，绑定要等到初始化器执行完才初始化，因此提前访问会抛出错误。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/function",
     "topics": [
       "hoisting",
@@ -399,7 +897,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 50,
     "type": "theoretical",
-    "question": "在 `const f = function g() { return g === f; }; f();` 这行代码中，返回什么？",
+    "question": "在 const f = function g() { return g === f; }; f(); 这行代码中，返回什么？",
     "options": [
       "SyntaxError",
       "false",
@@ -407,7 +905,7 @@ const INLINE_QUESTIONS = [
       "undefined"
     ],
     "correctIndex": 2,
-    "explanation": "命名函数表达式会为自己的名字创建一个内部绑定。`g` 和 `f` 都指向同一个函数对象。",
+    "explanation": "命名函数表达式会为自己的名字创建一个内部绑定。g 和 f 都指向同一个函数对象。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/function",
     "topics": [
       "functions",
@@ -418,7 +916,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 51,
     "type": "theoretical",
-    "question": "对于 `function sum(a, b = 0, ...rest) {}`，`sum.length` 的值是多少？",
+    "question": "对于 function sum(a, b = 0, ...rest) {}，sum.length 的值是多少？",
     "options": [
       "0",
       "2",
@@ -426,7 +924,7 @@ const INLINE_QUESTIONS = [
       "1"
     ],
     "correctIndex": 3,
-    "explanation": "函数的 `length` 属性统计的是第一个带有默认值的参数之前的参数个数。只有 `a` 符合条件，所以 `sum.length` 是 1。",
+    "explanation": "函数的 length 属性统计的是第一个带有默认值的参数之前的参数个数。只有 a 符合条件，所以 sum.length 是 1。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/length",
     "topics": [
       "functions",
@@ -474,7 +972,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 54,
     "type": "theoretical",
-    "question": "在 `for (var i = 0; i < 3; i++) { setTimeout(() => console.log(i)); }` 这个循环之后，会输出什么？",
+    "question": "在 for (var i = 0; i < 3; i++) { setTimeout(() => console.log(i)); } 这个循环之后，会输出什么？",
     "options": [
       "0, 1, 2",
       "0, 0, 0",
@@ -482,7 +980,7 @@ const INLINE_QUESTIONS = [
       "ReferenceError"
     ],
     "correctIndex": 2,
-    "explanation": "`var` 创建了一个在所有回调中共享的函数作用域绑定。计时器会在循环结束后执行，此时 `i` 的值是 3。",
+    "explanation": "var 创建了一个在所有回调中共享的函数作用域绑定。计时器会在循环结束后执行，此时 i 的值是 3。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
     "topics": [
       "closures",
@@ -493,7 +991,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 55,
     "type": "theoretical",
-    "question": "在 `for (let i = 0; i < 3; i++) { setTimeout(() => console.log(i)); }` 这个循环之后，会输出什么？",
+    "question": "在 for (let i = 0; i < 3; i++) { setTimeout(() => console.log(i)); } 这个循环之后，会输出什么？",
     "options": [
       "3, 3, 3",
       "循环后会报 ReferenceError",
@@ -501,7 +999,7 @@ const INLINE_QUESTIONS = [
       "0, 1, 2"
     ],
     "correctIndex": 3,
-    "explanation": "`let` 在 for 循环中声明会在每次迭代中创建一个新的绑定。每个回调都捕获了自己那一轮迭代的 `i` 值。",
+    "explanation": "let 在 for 循环中声明会在每次迭代中创建一个新的绑定。每个回调都捕获了自己那一轮迭代的 i 值。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/let",
     "topics": [
       "closures",
@@ -530,7 +1028,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 57,
     "type": "theoretical",
-    "question": "哪一个箭头函数返回了一个属性 `x` 等于 1 的对象字面量？",
+    "question": "哪一个箭头函数返回了一个属性 x 等于 1 的对象字面量？",
     "options": [
       "const f = () => { x: 1 };",
       "const f = () => ({ x: 1 });",
@@ -566,7 +1064,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 59,
     "type": "theoretical",
-    "question": "在箭头函数内部，`arguments` 这个名字指的是什么？",
+    "question": "在箭头函数内部，arguments 这个名字指的是什么？",
     "options": [
       "一个只包含箭头参数的数组",
       "一个空对象",
@@ -574,7 +1072,7 @@ const INLINE_QUESTIONS = [
       "最近的、不是箭头函数的外层函数的 arguments 对象"
     ],
     "correctIndex": 3,
-    "explanation": "箭头函数不会创建自己的 `arguments` 绑定。箭头函数内部对 `arguments` 的引用会解析到最近的、有 arguments 的那层非箭头函数。",
+    "explanation": "箭头函数不会创建自己的 arguments 绑定。箭头函数内部对 arguments 的引用会解析到最近的、有 arguments 的那层非箭头函数。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/Arrow_functions",
     "topics": [
       "functions",
@@ -584,7 +1082,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 60,
     "type": "theoretical",
-    "question": "像 `...nums` 这样的 rest 参数在函数体内部是如何表示的？",
+    "question": "像 ...nums 这样的 rest 参数在函数体内部是如何表示的？",
     "options": [
       "一个真正的 Array",
       "一个没有 length 的类数组对象",
@@ -603,7 +1101,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 61,
     "type": "theoretical",
-    "question": "对于 `function f(x = 5) { return x; }`，`f(null)` 返回什么？",
+    "question": "对于 function f(x = 5) { return x; }，f(null) 返回什么？",
     "options": [
       "5",
       "null",
@@ -611,7 +1109,7 @@ const INLINE_QUESTIONS = [
       "TypeError"
     ],
     "correctIndex": 1,
-    "explanation": "默认参数值只会在参数为 undefined 时生效，而不是为 null。传入 null 时，`x` 的值就是 null。",
+    "explanation": "默认参数值只会在参数为 undefined 时生效，而不是为 null。传入 null 时，x 的值就是 null。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/Default_parameters",
     "topics": [
       "functions"
@@ -620,7 +1118,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 62,
     "type": "theoretical",
-    "question": "对于 `let n = 1; function f(x = n) { return x; } n = 2; f();`，返回什么？",
+    "question": "对于 let n = 1; function f(x = n) { return x; } n = 2; f();，返回什么？",
     "options": [
       "1",
       "undefined",
@@ -628,7 +1126,7 @@ const INLINE_QUESTIONS = [
       "ReferenceError"
     ],
     "correctIndex": 2,
-    "explanation": "默认参数表达式会在函数被调用时进行求值。由于调用时 `n` 的值是 2，`x` 就变成了 2。",
+    "explanation": "默认参数表达式会在函数被调用时进行求值。由于调用时 n 的值是 2，x 就变成了 2。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/Default_parameters",
     "topics": [
       "functions",
@@ -655,7 +1153,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 64,
     "type": "theoretical",
-    "question": "对于 `function f({ x = 1 } = {}) { return x; }`，`f()` 返回什么？",
+    "question": "对于 function f({ x = 1 } = {}) { return x; }，f() 返回什么？",
     "options": [
       "1",
       "undefined",
@@ -663,7 +1161,7 @@ const INLINE_QUESTIONS = [
       "TypeError"
     ],
     "correctIndex": 0,
-    "explanation": "空对象作为默认值可以防止解构 undefined。属性默认值会在 `x` 缺失时提供 1。",
+    "explanation": "空对象作为默认值可以防止解构 undefined。属性默认值会在 x 缺失时提供 1。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment",
     "topics": [
       "destructuring",
@@ -673,7 +1171,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 65,
     "type": "theoretical",
-    "question": "哪一种操作可以直接作用于普通函数中的 `arguments` 对象？",
+    "question": "哪一种操作可以直接作用于普通函数中的 arguments 对象？",
     "options": [
       "arguments.map(callback)",
       "arguments.slice(1)",
@@ -681,7 +1179,7 @@ const INLINE_QUESTIONS = [
       "arguments.includes(value)"
     ],
     "correctIndex": 2,
-    "explanation": "`arguments` 是类数组：它有索引条目和 `length` 属性。它并不继承 Array 的方法，比如 `map`、`slice` 或 `includes`。",
+    "explanation": "arguments 是类数组：它有索引条目和 length 属性。它并不继承 Array 的方法，比如 map、slice 或 includes。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/arguments",
     "topics": [
       "functions",
@@ -691,7 +1189,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 66,
     "type": "theoretical",
-    "question": "在非严格模式且参数很简单的代码中，修改 `arguments[0]` 也可能改变第一个参数。哪一项特性可以防止这种映射行为？",
+    "question": "在非严格模式且参数很简单的代码中，修改 arguments[0] 也可能改变第一个参数。哪一项特性可以防止这种映射行为？",
     "options": [
       "使用两个参数",
       "添加一个默认参数或 rest 参数",
@@ -699,7 +1197,7 @@ const INLINE_QUESTIONS = [
       "提前返回"
     ],
     "correctIndex": 1,
-    "explanation": "简单参数列表可能会创建一个映射了 `arguments` 的对象。使用默认、rest 或解构参数可以让 `arguments` 对象不再映射。",
+    "explanation": "简单参数列表可能会创建一个映射了 arguments 的对象。使用默认、rest 或解构参数可以让 arguments 对象不再映射。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/arguments",
     "topics": [
       "functions",
@@ -710,7 +1208,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 67,
     "type": "theoretical",
-    "question": "`use strict` 指令可以放在哪里，从而为整个脚本或函数启用严格模式？",
+    "question": "use strict 指令可以放在哪里，从而为整个脚本或函数启用严格模式？",
     "options": [
       "在任何可执行语句之后",
       "只能在类构造函数内部",
@@ -746,7 +1244,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 69,
     "type": "theoretical",
-    "question": "在以 `f()` 方式调用的严格模式普通函数中，`this` 的值是多少？",
+    "question": "在以 f() 方式调用的严格模式普通函数中，this 的值是多少？",
     "options": [
       "全局对象",
       "undefined",
@@ -754,7 +1252,7 @@ const INLINE_QUESTIONS = [
       "null"
     ],
     "correctIndex": 1,
-    "explanation": "在严格模式下，`this` 不会因为未绑定调用而被包装或替换为全局对象，它仍然是 undefined。",
+    "explanation": "在严格模式下，this 不会因为未绑定调用而被包装或替换为全局对象，它仍然是 undefined。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/this",
     "topics": [
       "strict-mode",
@@ -764,7 +1262,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 70,
     "type": "theoretical",
-    "question": "对于 `obj.method()` 这个调用，`this` 在作为方法使用的普通函数中是什么？",
+    "question": "对于 obj.method() 这个调用，this 在作为方法使用的普通函数中是什么？",
     "options": [
       "方法函数对象本身",
       "全局对象",
@@ -772,7 +1270,7 @@ const INLINE_QUESTIONS = [
       "始终是 undefined"
     ],
     "correctIndex": 2,
-    "explanation": "方法调用会使用接收者对象作为 `this`。在 `obj.method()` 中，接收者是 `obj`。",
+    "explanation": "方法调用会使用接收者对象作为 this。在 obj.method() 中，接收者是 obj。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/this",
     "topics": [
       "this-binding",
@@ -786,11 +1284,11 @@ const INLINE_QUESTIONS = [
     "options": [
       "方法会永久保存原来的接收者",
       "访问对象属性时属性会被复制",
-      "普通函数中 `this` 会被忽略",
+      "普通函数中 this 会被忽略",
       "判断依据是调用位置，而不是函数被定义的位置"
     ],
     "correctIndex": 3,
-    "explanation": "对于普通函数，`this` 来自函数是如何被调用的。去掉了 `obj.method()` 的调用形式，就会不再有 `obj` 作为接收者。",
+    "explanation": "对于普通函数，this 来自函数是如何被调用的。去掉了 obj.method() 的调用形式，就会不再有 obj 作为接收者。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/this",
     "topics": [
       "this-binding",
@@ -800,7 +1298,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 72,
     "type": "theoretical",
-    "question": "哪一个调用会将 `this` 设置为 user，并把 1 和 2 作为单独的参数传给 fn？",
+    "question": "哪一个调用会将 this 设置为 user，并把 1 和 2 作为单独的参数传给 fn？",
     "options": [
       "fn.call(user, [1, 2])",
       "fn.apply(user, 1, 2)",
@@ -826,7 +1324,7 @@ const INLINE_QUESTIONS = [
       "valueOf"
     ],
     "correctIndex": 1,
-    "explanation": "`apply` 会使用数组或类数组对象来调用函数。call 接收单独的参数值，`bind` 返回一个新的函数。",
+    "explanation": "apply 会使用数组或类数组对象来调用函数。call 接收单独的参数值，bind 返回一个新的函数。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/apply",
     "topics": [
       "this-binding",
@@ -836,15 +1334,15 @@ const INLINE_QUESTIONS = [
   {
     "id": 74,
     "type": "theoretical",
-    "question": "`fn.bind(obj)` 返回什么？",
+    "question": "fn.bind(obj) 返回什么？",
     "options": [
       "fn 的立即返回值",
-      "一个新的、把 `this` 固定为 obj 的函数",
+      "一个新的、把 this 固定为 obj 的函数",
       "一个包装 fn 的普通对象",
       "undefined"
     ],
     "correctIndex": 1,
-    "explanation": "`bind` 不会立即调用函数。它返回一个新的函数，之后调用它的时候才会把 `this` 固定到指定的对象上。",
+    "explanation": "bind 不会立即调用函数。它返回一个新的函数，之后调用它的时候才会把 this 固定到指定的对象上。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/bind",
     "topics": [
       "this-binding",
@@ -854,7 +1352,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 75,
     "type": "theoretical",
-    "question": "当普通函数用 `new` 调用时，在构造过程中，`this` 指的是什么？",
+    "question": "当普通函数用 new 调用时，在构造过程中，this 指的是什么？",
     "options": [
       "新创建的实例",
       "全局对象",
@@ -862,7 +1360,7 @@ const INLINE_QUESTIONS = [
       "原型对象本身"
     ],
     "correctIndex": 0,
-    "explanation": "`new` 会创建一个新对象，并把这个对象作为 `this` 传给构造函数。通常通过 `this` 来添加实例字段。",
+    "explanation": "new 会创建一个新对象，并把这个对象作为 this 传给构造函数。通常通过 this 来添加实例字段。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/new",
     "topics": [
       "this-binding",
@@ -873,7 +1371,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 76,
     "type": "theoretical",
-    "question": "如果一个用 `new` 调用的构造函数显式地返回一个基本值，会怎么样？",
+    "question": "如果一个用 new 调用的构造函数显式地返回一个基本值，会怎么样？",
     "options": [
       "返回这个基本值",
       "返回新创建的那个对象",
@@ -895,7 +1393,7 @@ const INLINE_QUESTIONS = [
     "question": "递归函数为什么需要基本情况？",
     "options": [
       "让函数变得异步",
-      "把 `this` 绑定到调用方",
+      "把 this 绑定到调用方",
       "停止递归调用并防止调用栈无限增长",
       "启用 rest 参数"
     ],
@@ -915,7 +1413,7 @@ const INLINE_QUESTIONS = [
       "过多递归通常会导致 RangeError 或 InternalError",
       "无效递归会导致 SyntaxError",
       "调用函数会导致 TypeError",
-      "缺少 `this` 会导致 ReferenceError"
+      "缺少 this 会导致 ReferenceError"
     ],
     "correctIndex": 0,
     "explanation": "过度的递归调用会耗尽调用栈。根据引擎的不同，报告的错误是 RangeError 或 InternalError。",
@@ -4565,7 +5063,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 281,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(1 + 2 + \"3\" + 4 + 5);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(1 + 2 + \"3\" + 4 + 5);",
     "options": [
       "12",
       "15",
@@ -4583,7 +5081,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 282,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(\"5\" - 2 + \"3\");\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(\"5\" - 2 + \"3\");",
     "options": [
       "33",
       "5",
@@ -4601,7 +5099,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 283,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log([] + {});\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log([] + {});",
     "options": [
       "[object Object]0",
       "[object Object]",
@@ -4620,7 +5118,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 284,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(typeof [], typeof NaN, typeof /x/);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(typeof [], typeof NaN, typeof /x/);",
     "options": [
       "object function object",
       "object number function",
@@ -4638,7 +5136,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 285,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(NaN === NaN, Object.is(NaN, NaN));\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(NaN === NaN, Object.is(NaN, NaN));",
     "options": [
       "true true",
       "false false",
@@ -4656,7 +5154,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 286,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(\"0\" == false, \"\" == 0, \"0\" == 0);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(\"0\" == false, \"\" == 0, \"0\" == 0);",
     "options": [
       "true true true",
       "true false true",
@@ -4674,7 +5172,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 287,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(null == 0, null >= 0, null > 0);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(null == 0, null >= 0, null > 0);",
     "options": [
       "true true false",
       "false true false",
@@ -4693,7 +5191,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 288,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(undefined == null, undefined == 0, null == 0);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(undefined == null, undefined == 0, null == 0);",
     "options": [
       "false false true",
       "true true false",
@@ -4711,7 +5209,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 289,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(\"\" == false, [] == false, [0] == false);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(\"\" == false, [] == false, [0] == false);",
     "options": [
       "true false true",
       "false true true",
@@ -4729,7 +5227,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 290,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log([0] == false, [1] == true, [\"1\"] == 2);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log([0] == false, [1] == true, [\"1\"] == 2);",
     "options": [
       "true true false",
       "false true false",
@@ -4747,7 +5245,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 291,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(JSON.stringify(\" \" + null + undefined + NaN));\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(JSON.stringify(\" \" + null + undefined + NaN));",
     "options": [
       "\"nullundefinedNaN\"",
       "\" nullundefinedNaN\"",
@@ -4765,7 +5263,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 292,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(3 * \"2\" - 1, \"3\" / \"1\", \"2\" ** 3);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(3 * \"2\" - 1, \"3\" / \"1\", \"2\" ** 3);",
     "options": [
       "5 3 6",
       "3 3 8",
@@ -4783,7 +5281,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 293,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(5 % \"2\", -5 % 2, 5 % -2);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(5 % \"2\", -5 % 2, 5 % -2);",
     "options": [
       "1 1 -1",
       "1 -1 -1",
@@ -4801,7 +5299,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 294,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(+\"3\", +\"\", +\"abc\", -\"3\");\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(+\"3\", +\"\", +\"abc\", -\"3\");",
     "options": [
       "3 0 NaN -3",
       "3 NaN NaN -3",
@@ -4819,7 +5317,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 295,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log([] && {} ? \"truthy\" : \"falsy\");\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log([] && {} ? \"truthy\" : \"falsy\");",
     "options": [
       "falsy",
       "truthy",
@@ -4837,7 +5335,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 296,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(Boolean(\"false\"), Boolean(0), Boolean([]));\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(Boolean(\"false\"), Boolean(0), Boolean([]));",
     "options": [
       "false false true",
       "true true false",
@@ -4855,7 +5353,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 297,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nlet x = 0;\nconsole.log(x && 5, x || 7, x ?? 7);\n```",
+    "question": "这段代码会输出什么？\n\nlet x = 0;\nconsole.log(x && 5, x || 7, x ?? 7);",
     "options": [
       "5 7 7",
       "0 7 7",
@@ -4874,7 +5372,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 298,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(JSON.stringify([null ?? \"d\", undefined ?? \"d\", 0 ?? \"d\", \"\" ?? \"d\"]));\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(JSON.stringify([null ?? \"d\", undefined ?? \"d\", 0 ?? \"d\", \"\" ?? \"d\"]));",
     "options": [
       "[\"d\",\"d\",0,\"\"]",
       "[\"d\",\"d\",\"d\",\"d\"]",
@@ -4892,7 +5390,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 299,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(1 || 2, 0 || 2, null || 3, \"\" || 4);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(1 || 2, 0 || 2, null || 3, \"\" || 4);",
     "options": [
       "2 2 3 4",
       "1 2 3 4",
@@ -4910,7 +5408,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 300,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nlet x = 0;\nconsole.log(x || 10, x ?? 10);\n```",
+    "question": "这段代码会输出什么？\n\nlet x = 0;\nconsole.log(x || 10, x ?? 10);",
     "options": [
       "0 0",
       "10 10",
@@ -4928,7 +5426,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 301,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(a);\nvar a = 2;\nconsole.log(a);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(a);\nvar a = 2;\nconsole.log(a);",
     "options": [
       "undefined 2",
       "ReferenceError",
@@ -4947,7 +5445,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 302,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(f());\nfunction f() { return 3; }\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(f());\nfunction f() { return 3; }",
     "options": [
       "undefined",
       "ReferenceError",
@@ -4965,7 +5463,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 303,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(typeof g);\nvar g = function () {};\nconsole.log(typeof g);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(typeof g);\nvar g = function () {};\nconsole.log(typeof g);",
     "options": [
       "function function",
       "undefined function",
@@ -4984,7 +5482,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 304,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nfunction demo() {\n  console.log(typeof f);\n  var f = 1;\n  function f() {}\n  console.log(f);\n}\ndemo();\n```",
+    "question": "这段代码会输出什么？\n\nfunction demo() {\n  console.log(typeof f);\n  var f = 1;\n  function f() {}\n  console.log(f);\n}\ndemo();",
     "options": [
       "undefined 1",
       "function function",
@@ -5003,7 +5501,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 305,
     "type": "practical",
-    "question": "会报告什么错误？\n\n```\ntry {\n  console.log(x);\n  let x = 1;\n} catch (e) {\n  console.log(e.name);\n}\n```",
+    "question": "会报告什么错误？\n\ntry {\n  console.log(x);\n  let x = 1;\n} catch (e) {\n  console.log(e.name);\n}",
     "options": [
       "TypeError",
       "SyntaxError",
@@ -5022,7 +5520,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 306,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nlet x = 1;\ntry {\n  { console.log(x); let x = 2; }\n} catch (e) {\n  console.log(e.name, x);\n}\n```",
+    "question": "这段代码会输出什么？\n\nlet x = 1;\ntry {\n  { console.log(x); let x = 2; }\n} catch (e) {\n  console.log(e.name, x);\n}",
     "options": [
       "ReferenceError 1",
       "1 2",
@@ -5040,7 +5538,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 307,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nvar x = 1;\n{ let x = 2; console.log(x); }\nconsole.log(x);\n```",
+    "question": "这段代码会输出什么？\n\nvar x = 1;\n{ let x = 2; console.log(x); }\nconsole.log(x);",
     "options": [
       "1 2",
       "2 1",
@@ -5058,7 +5556,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 308,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconst fs = [];\nfor (var i = 0; i < 3; i++) fs.push(() => i);\nconsole.log(fs[0](), fs[1](), fs[2]());\n```",
+    "question": "这段代码会输出什么？\n\nconst fs = [];\nfor (var i = 0; i < 3; i++) fs.push(() => i);\nconsole.log(fs[0](), fs[1](), fs[2]());",
     "options": [
       "0 1 2",
       "1 2 3",
@@ -5077,7 +5575,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 309,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconst fs = [];\nfor (let i = 0; i < 3; i++) fs.push(() => i);\nconsole.log(JSON.stringify(fs.map(f => f())));\n```",
+    "question": "这段代码会输出什么？\n\nconst fs = [];\nfor (let i = 0; i < 3; i++) fs.push(() => i);\nconsole.log(JSON.stringify(fs.map(f => f())));",
     "options": [
       "[3,3,3]",
       "[0,0,0]",
@@ -5096,7 +5594,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 310,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconst obj = {\n  x: 1,\n  f: function () { \"use strict\"; return this && this.x; }\n};\nconst g = obj.f;\nconsole.log(obj.f(), g());\n```",
+    "question": "这段代码会输出什么？\n\nconst obj = {\n  x: 1,\n  f: function () { \"use strict\"; return this && this.x; }\n};\nconst g = obj.f;\nconsole.log(obj.f(), g());",
     "options": [
       "1 undefined",
       "1 1",
@@ -5115,7 +5613,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 311,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nfunction f() { \"use strict\"; return this === undefined; }\nconsole.log(f());\n```",
+    "question": "这段代码会输出什么？\n\nfunction f() { \"use strict\"; return this === undefined; }\nconsole.log(f());",
     "options": [
       "false",
       "true",
@@ -5133,7 +5631,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 312,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconst obj = { x: 2, f() { return this.x; } };\nconst nested = { x: 5, f: obj.f };\nconsole.log(nested.f(), obj.f.call({ x: 9 }));\n```",
+    "question": "这段代码会输出什么？\n\nconst obj = { x: 2, f() { return this.x; } };\nconst nested = { x: 5, f: obj.f };\nconsole.log(nested.f(), obj.f.call({ x: 9 }));",
     "options": [
       "2 9",
       "5 2",
@@ -5151,7 +5649,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 313,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nlet x = 1;\nswitch (x) {\n  case 1: console.log(\"a\");\n  case 2: console.log(\"b\"); break;\n  default: console.log(\"c\");\n}\n```",
+    "question": "这段代码会输出什么？\n\nlet x = 1;\nswitch (x) {\n  case 1: console.log(\"a\");\n  case 2: console.log(\"b\"); break;\n  default: console.log(\"c\");\n}",
     "options": [
       "a",
       "a b c",
@@ -5168,7 +5666,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 314,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nlet x = 3;\nswitch (x) {\n  case 1: console.log(\"a\"); break;\n  case 3: console.log(\"c\");\n  case 4: console.log(\"d\"); break;\n  default: console.log(\"z\");\n}\n```",
+    "question": "这段代码会输出什么？\n\nlet x = 3;\nswitch (x) {\n  case 1: console.log(\"a\"); break;\n  case 3: console.log(\"c\");\n  case 4: console.log(\"d\"); break;\n  default: console.log(\"z\");\n}",
     "options": [
       "c d",
       "c",
@@ -5185,7 +5683,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 315,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nswitch (\"1\") {\n  case 1: console.log(\"number\"); break;\n  default: console.log(\"other\");\n}\n```",
+    "question": "这段代码会输出什么？\n\nswitch (\"1\") {\n  case 1: console.log(\"number\"); break;\n  default: console.log(\"other\");\n}",
     "options": [
       "number",
       "other",
@@ -5203,7 +5701,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 316,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log((1, 2, 3));\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log((1, 2, 3));",
     "options": [
       "1",
       "2",
@@ -5220,7 +5718,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 317,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nlet x = 0;\nconsole.log((x++, x + 1, x));\n```",
+    "question": "这段代码会输出什么？\n\nlet x = 0;\nconsole.log((x++, x + 1, x));",
     "options": [
       "0",
       "2",
@@ -5237,7 +5735,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 318,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nfor (let i = 0, j = 5; i < j; i++, j--) console.log(i + j);\n```",
+    "question": "这段代码会输出什么？\n\nfor (let i = 0, j = 5; i < j; i++, j--) console.log(i + j);",
     "options": [
       "5 5 5",
       "5 5",
@@ -5254,7 +5752,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 319,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(2 + true, 2 + false, true + true);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(2 + true, 2 + false, true + true);",
     "options": [
       "2 2 2",
       "3 2 2",
@@ -5272,7 +5770,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 320,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(\"3\" * \"2\" + \"1\");\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(\"3\" * \"2\" + \"1\");",
     "options": [
       "6",
       "7",
@@ -5290,7 +5788,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 321,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(1 < 2 < 3, 3 < 2 < 1);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(1 < 2 < 3, 3 < 2 < 1);",
     "options": [
       "true false",
       "false true",
@@ -5308,7 +5806,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 322,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(\"b\" > \"a\", \"10\" > \"9\", \"10\" > 9);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(\"b\" > \"a\", \"10\" > \"9\", \"10\" > 9);",
     "options": [
       "true false true",
       "true true true",
@@ -5326,7 +5824,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 323,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log({} + 1, 1 + {});\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log({} + 1, 1 + {});",
     "options": [
       "1[object Object] [object Object]1",
       "[object Object]1 1[object Object]",
@@ -5345,7 +5843,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 324,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(typeof (function () {}), typeof (class C {}), typeof Symbol(\"x\"), typeof 1n);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(typeof (function () {}), typeof (class C {}), typeof Symbol(\"x\"), typeof 1n);",
     "options": [
       "function object symbol bigint",
       "function function symbol number",
@@ -5364,7 +5862,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 325,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(typeof NaN, typeof Infinity, typeof -Infinity);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(typeof NaN, typeof Infinity, typeof -Infinity);",
     "options": [
       "string number number",
       "number string number",
@@ -5381,7 +5879,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 326,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(void 0, void \"x\", typeof void 0);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(void 0, void \"x\", typeof void 0);",
     "options": [
       "undefined undefined undefined",
       "undefined x undefined",
@@ -5399,7 +5897,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 327,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(+[], +[1], +[1, 2], +\"\");\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(+[], +[1], +[1, 2], +\"\");",
     "options": [
       "0 1 0 NaN",
       "0 1 NaN 0",
@@ -5418,7 +5916,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 328,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(!\"\", !0, !1, ![], !!{});\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(!\"\", !0, !1, ![], !!{});",
     "options": [
       "false false true true false",
       "true true false true false",
@@ -5436,7 +5934,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 329,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log((null ?? 0) || 5, (0 ?? 1) || 2);\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log((null ?? 0) || 5, (0 ?? 1) || 2);",
     "options": [
       "0 2",
       "5 1",
@@ -5455,7 +5953,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 330,
     "type": "practical",
-    "question": "这段代码会输出什么？\n\n```\nconsole.log(typeof (0, function () {}), (0, 1, 2));\n```",
+    "question": "这段代码会输出什么？\n\nconsole.log(typeof (0, function () {}), (0, 1, 2));",
     "options": [
       "function 2",
       "function 0",
@@ -5473,7 +5971,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 331,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst a = [1, , 3];\nconst r = a.map(x => x * 2);\nconsole.log(JSON.stringify(r));\n```",
+    "question": "输出是什么？\n\nconst a = [1, , 3];\nconst r = a.map(x => x * 2);\nconsole.log(JSON.stringify(r));",
     "options": [
       "[2,NaN,6]",
       "[2,null,6]",
@@ -5492,7 +5990,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 332,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(JSON.stringify([NaN, 0, -1, 2].filter(Boolean)));\n```",
+    "question": "输出是什么？\n\nconsole.log(JSON.stringify([NaN, 0, -1, 2].filter(Boolean)));",
     "options": [
       "[NaN,-1,2]",
       "[0,-1,2]",
@@ -5511,7 +6009,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 333,
     "type": "practical",
-    "question": "输出或抛出什么？\n\n```\nconst r = [].reduce((a, b) => a + b);\nconsole.log(r);\n```",
+    "question": "输出或抛出什么？\n\nconst r = [].reduce((a, b) => a + b);\nconsole.log(r);",
     "options": [
       "TypeError",
       "undefined",
@@ -5529,7 +6027,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 334,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log([].reduce((a, b) => a + b, 5));\n```",
+    "question": "输出是什么？\n\nconsole.log([].reduce((a, b) => a + b, 5));",
     "options": [
       "undefined",
       "5",
@@ -5546,7 +6044,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 335,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(JSON.stringify({ every: [].every(Boolean), some: [].some(Boolean) }));\n```",
+    "question": "输出是什么？\n\nconsole.log(JSON.stringify({ every: [].every(Boolean), some: [].some(Boolean) }));",
     "options": [
       "{\"every\":false,\"some\":false}",
       "{\"every\":false,\"some\":true}",
@@ -5565,7 +6063,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 336,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log([NaN].find(x => x === NaN));\n```",
+    "question": "输出是什么？\n\nconsole.log([NaN].find(x => x === NaN));",
     "options": [
       "NaN",
       "0",
@@ -5583,7 +6081,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 337,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log([1, NaN, 3].findIndex(Number.isNaN));\n```",
+    "question": "输出是什么？\n\nconsole.log([1, NaN, 3].findIndex(Number.isNaN));",
     "options": [
       "1",
       "-1",
@@ -5601,7 +6099,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 338,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(JSON.stringify([1, [2, [3]]].flat()));\n```",
+    "question": "输出是什么？\n\nconsole.log(JSON.stringify([1, [2, [3]]].flat()));",
     "options": [
       "[1,2,3]",
       "[1,2,[3]]",
@@ -5619,7 +6117,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 339,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(JSON.stringify([1, [2, [3, [4]]]].flat(Infinity)));\n```",
+    "question": "输出是什么？\n\nconsole.log(JSON.stringify([1, [2, [3, [4]]]].flat(Infinity)));",
     "options": [
       "[1,2,[3,[4]]]",
       "[1,2,3,[4]]",
@@ -5637,7 +6135,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 340,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(JSON.stringify([10, 2, 1].sort()));\n```",
+    "question": "输出是什么？\n\nconsole.log(JSON.stringify([10, 2, 1].sort()));",
     "options": [
       "[1,2,10]",
       "[10,1,2]",
@@ -5656,7 +6154,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 341,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst a = [3, 1, 2];\nconst r = a.sort((x, y) => x - y);\nconsole.log(JSON.stringify({ same: a === r, a }));\n```",
+    "question": "输出是什么？\n\nconst a = [3, 1, 2];\nconst r = a.sort((x, y) => x - y);\nconsole.log(JSON.stringify({ same: a === r, a }));",
     "options": [
       "{\"same\":true,\"a\":[1,2,3]}",
       "{\"same\":false,\"a\":[1,2,3]}",
@@ -5674,7 +6172,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 342,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst a = [1, 2, 3];\nconst b = a.slice(1);\nb.push(9);\nconsole.log(JSON.stringify({ a, b }));\n```",
+    "question": "输出是什么？\n\nconst a = [1, 2, 3];\nconst b = a.slice(1);\nb.push(9);\nconsole.log(JSON.stringify({ a, b }));",
     "options": [
       "{\"a\":[1,2,3,9],\"b\":[2,3,9]}",
       "{\"a\":[1,2,3],\"b\":[2,3,9]}",
@@ -5692,7 +6190,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 343,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst a = [1, 2, 3, 4];\nconst r = a.splice(1, 2, 9);\nconsole.log(JSON.stringify({ a, r }));\n```",
+    "question": "输出是什么？\n\nconst a = [1, 2, 3, 4];\nconst r = a.splice(1, 2, 9);\nconsole.log(JSON.stringify({ a, r }));",
     "options": [
       "{\"a\":[1,9,4],\"r\":[1,2]}",
       "{\"a\":[1,2,9,4],\"r\":[2,3]}",
@@ -5710,7 +6208,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 344,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst a = [1, 2, 3];\nconst r = a.splice(-1, 1);\nconsole.log(JSON.stringify({ a, r }));\n```",
+    "question": "输出是什么？\n\nconst a = [1, 2, 3];\nconst r = a.splice(-1, 1);\nconsole.log(JSON.stringify({ a, r }));",
     "options": [
       "{\"a\":[1,2,3],\"r\":[3]}",
       "{\"a\":[1],\"r\":[2,3]}",
@@ -5728,7 +6226,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 345,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst a = [1, 2, 3];\nconst r = a.reverse();\nconsole.log(JSON.stringify({ same: a === r, first: a[0] }));\n```",
+    "question": "输出是什么？\n\nconst a = [1, 2, 3];\nconst r = a.reverse();\nconsole.log(JSON.stringify({ same: a === r, first: a[0] }));",
     "options": [
       "{\"same\":true,\"first\":3}",
       "{\"same\":false,\"first\":3}",
@@ -5746,7 +6244,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 346,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst a = [1];\nconst b = a.concat([2]);\nconsole.log(JSON.stringify({ a, b }));\n```",
+    "question": "输出是什么？\n\nconst a = [1];\nconst b = a.concat([2]);\nconsole.log(JSON.stringify({ a, b }));",
     "options": [
       "{\"a\":[1,2],\"b\":[1,2]}",
       "{\"a\":[1],\"b\":[1,2]}",
@@ -5764,7 +6262,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 347,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst obj = { x: 0 };\nconst a = Array(3).fill(obj);\na[0].x = 1;\nconsole.log(JSON.stringify(a));\n```",
+    "question": "输出是什么？\n\nconst obj = { x: 0 };\nconst a = Array(3).fill(obj);\na[0].x = 1;\nconsole.log(JSON.stringify(a));",
     "options": [
       "[{\"x\":1},{\"x\":0},{\"x\":0}]",
       "[{\"x\":1},{\"x\":1},{\"x\":0}]",
@@ -5783,7 +6281,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 348,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(JSON.stringify(Array.from({ length: 3 }, (_, i) => i * 2)));\n```",
+    "question": "输出是什么？\n\nconsole.log(JSON.stringify(Array.from({ length: 3 }, (_, i) => i * 2)));",
     "options": [
       "[0,1,2]",
       "[1,2,3]",
@@ -5801,7 +6299,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 349,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(JSON.stringify({ of: Array.of(3).length, ctor: Array(3).length }));\n```",
+    "question": "输出是什么？\n\nconsole.log(JSON.stringify({ of: Array.of(3).length, ctor: Array(3).length }));",
     "options": [
       "{\"of\":1,\"ctor\":3}",
       "{\"of\":3,\"ctor\":3}",
@@ -5819,7 +6317,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 350,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(JSON.stringify([1, 2, 3, 4, 5].copyWithin(0, 3)));\n```",
+    "question": "输出是什么？\n\nconsole.log(JSON.stringify([1, 2, 3, 4, 5].copyWithin(0, 3)));",
     "options": [
       "[1,2,3,4,5]",
       "[4,5,3,4,5]",
@@ -5837,7 +6335,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 351,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log([NaN].includes(NaN));\n```",
+    "question": "输出是什么？\n\nconsole.log([NaN].includes(NaN));",
     "options": [
       "false",
       "0",
@@ -5855,7 +6353,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 352,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log([NaN].indexOf(NaN));\n```",
+    "question": "输出是什么？\n\nconsole.log([NaN].indexOf(NaN));",
     "options": [
       "0",
       "1",
@@ -5873,7 +6371,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 353,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst a = [1];\nconst b = a;\nb.push(2);\nconsole.log(a.length);\n```",
+    "question": "输出是什么？\n\nconst a = [1];\nconst b = a;\nb.push(2);\nconsole.log(a.length);",
     "options": [
       "2",
       "1",
@@ -5892,7 +6390,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 354,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst a = [{ n: 1 }];\nconst b = [...a];\nb[0].n = 2;\nconsole.log(a[0].n);\n```",
+    "question": "输出是什么？\n\nconst a = [{ n: 1 }];\nconst b = [...a];\nb[0].n = 2;\nconsole.log(a[0].n);",
     "options": [
       "1",
       "2",
@@ -5911,7 +6409,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 355,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(JSON.stringify([...\"abc\"]));\n```",
+    "question": "输出是什么？\n\nconsole.log(JSON.stringify([...\"abc\"]));",
     "options": [
       "[\"abc\"]",
       "[\"a,b,c\"]",
@@ -5930,7 +6428,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 356,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst [first, ...rest] = [1, 2, 3];\nconsole.log(JSON.stringify({ first, rest }));\n```",
+    "question": "输出是什么？\n\nconst [first, ...rest] = [1, 2, 3];\nconsole.log(JSON.stringify({ first, rest }));",
     "options": [
       "{\"first\":1,\"rest\":[3]}",
       "{\"first\":[1],\"rest\":[2,3]}",
@@ -5949,7 +6447,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 357,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst { a = 1, b = 2 } = { a: undefined, b: null };\nconsole.log(JSON.stringify({ a, b }));\n```",
+    "question": "输出是什么？\n\nconst { a = 1, b = 2 } = { a: undefined, b: null };\nconsole.log(JSON.stringify({ a, b }));",
     "options": [
       "{\"a\":1,\"b\":null}",
       "{\"a\":1,\"b\":2}",
@@ -5967,7 +6465,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 358,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst { n: value } = { n: 7 };\nconsole.log(value);\n```",
+    "question": "输出是什么？\n\nconst { n: value } = { n: 7 };\nconsole.log(value);",
     "options": [
       "undefined",
       "7",
@@ -5985,7 +6483,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 359,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst { user: { name = \"guest\" } = {} } = {};\nconsole.log(name);\n```",
+    "question": "输出是什么？\n\nconst { user: { name = \"guest\" } = {} } = {};\nconsole.log(name);",
     "options": [
       "undefined",
       "null",
@@ -6003,7 +6501,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 360,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst k = \"id\";\nconst o = { [k]: 1, k: 2 };\nconsole.log(JSON.stringify(o));\n```",
+    "question": "输出是什么？\n\nconst k = \"id\";\nconst o = { [k]: 1, k: 2 };\nconsole.log(JSON.stringify(o));",
     "options": [
       "{\"k\":1,\"k\":2}",
       "{\"id\":1,\"id\":2}",
@@ -6021,7 +6519,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 361,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst o = { b: 1, 2: \"two\", 1: \"one\", a: 3 };\nconsole.log(Object.keys(o).join(\",\"));\n```",
+    "question": "输出是什么？\n\nconst o = { b: 1, 2: \"two\", 1: \"one\", a: 3 };\nconsole.log(Object.keys(o).join(\",\"));",
     "options": [
       "1,2,b,a",
       "b,2,1,a",
@@ -6039,7 +6537,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 362,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(Object.values({ a: 1, b: 2 }).reduce((s, n) => s + n, 0));\n```",
+    "question": "输出是什么？\n\nconsole.log(Object.values({ a: 1, b: 2 }).reduce((s, n) => s + n, 0));",
     "options": [
       "0",
       "3",
@@ -6058,7 +6556,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 363,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(JSON.stringify(Object.entries({ a: 1, b: 2 })));\n```",
+    "question": "输出是什么？\n\nconsole.log(JSON.stringify(Object.entries({ a: 1, b: 2 })));",
     "options": [
       "{\"a\":1,\"b\":2}",
       "[\"a\",\"b\"]",
@@ -6076,7 +6574,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 364,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(JSON.stringify(Object.fromEntries([[\"a\", 1], [\"b\", 2]])));\n```",
+    "question": "输出是什么？\n\nconsole.log(JSON.stringify(Object.fromEntries([[\"a\", 1], [\"b\", 2]])));",
     "options": [
       "[[\"a\",1],[\"b\",2]]",
       "[\"a\",\"b\"]",
@@ -6094,7 +6592,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 365,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst src = { n: 1 };\nconst dst = Object.assign({}, src);\ndst.n = 2;\nconsole.log(JSON.stringify({ src, dst }));\n```",
+    "question": "输出是什么？\n\nconst src = { n: 1 };\nconst dst = Object.assign({}, src);\ndst.n = 2;\nconsole.log(JSON.stringify({ src, dst }));",
     "options": [
       "{\"src\":{\"n\":1},\"dst\":{\"n\":2}}",
       "{\"src\":{\"n\":2},\"dst\":{\"n\":2}}",
@@ -6112,7 +6610,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 366,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst target = { a: 1 };\nconst r = Object.assign(target, { b: 2 });\nconsole.log(JSON.stringify({ same: r === target, target }));\n```",
+    "question": "输出是什么？\n\nconst target = { a: 1 };\nconst r = Object.assign(target, { b: 2 });\nconsole.log(JSON.stringify({ same: r === target, target }));",
     "options": [
       "{\"same\":false,\"target\":{\"a\":1,\"b\":2}}",
       "{\"same\":true,\"target\":{\"a\":1,\"b\":2}}",
@@ -6130,7 +6628,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 367,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst o = { a: { b: 1 } };\nconsole.log(o.x?.b);\n```",
+    "question": "输出是什么？\n\nconst o = { a: { b: 1 } };\nconsole.log(o.x?.b);",
     "options": [
       "null",
       "0",
@@ -6148,7 +6646,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 368,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst o = {};\nconsole.log(o.fn?.());\n```",
+    "question": "输出是什么？\n\nconst o = {};\nconsole.log(o.fn?.());",
     "options": [
       "null",
       "TypeError",
@@ -6166,7 +6664,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 369,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(JSON.stringify([0 ?? 5, 0 || 5]));\n```",
+    "question": "输出是什么？\n\nconsole.log(JSON.stringify([0 ?? 5, 0 || 5]));",
     "options": [
       "[0,5]",
       "[5,5]",
@@ -6185,7 +6683,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 370,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst n = NaN;\nconsole.log(n ?? 1);\n```",
+    "question": "输出是什么？\n\nconst n = NaN;\nconsole.log(n ?? 1);",
     "options": [
       "1",
       "NaN",
@@ -6203,7 +6701,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 371,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst o = { a: 1, b: undefined, c: function () {} };\nconsole.log(JSON.stringify(JSON.parse(JSON.stringify(o))));\n```",
+    "question": "输出是什么？\n\nconst o = { a: 1, b: undefined, c: function () {} };\nconsole.log(JSON.stringify(JSON.parse(JSON.stringify(o))));",
     "options": [
       "{\"a\":1,\"b\":null}",
       "{\"a\":1,\"c\":null}",
@@ -6221,7 +6719,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 372,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst o = { d: new Date(0) };\nconsole.log(JSON.stringify(JSON.parse(JSON.stringify(o))));\n```",
+    "question": "输出是什么？\n\nconst o = { d: new Date(0) };\nconsole.log(JSON.stringify(JSON.parse(JSON.stringify(o))));",
     "options": [
       "{\"d\":{}}",
       "{\"d\":0}",
@@ -6239,7 +6737,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 373,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst s = '{\"n\":2}';\nconsole.log(JSON.parse(s, (k, v) => k === \"n\" ? v * 2 : v).n);\n```",
+    "question": "输出是什么？\n\nconst s = '{\"n\":2}';\nconsole.log(JSON.parse(s, (k, v) => k === \"n\" ? v * 2 : v).n);",
     "options": [
       "4",
       "2",
@@ -6257,7 +6755,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 374,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst m = new Map();\nconst k = {};\nm.set(k, 1);\nconsole.log(m.get({}));\n```",
+    "question": "输出是什么？\n\nconst m = new Map();\nconst k = {};\nm.set(k, 1);\nconsole.log(m.get({}));",
     "options": [
       "1",
       "undefined",
@@ -6275,7 +6773,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 375,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst m = new Map([[1, \"a\"], [1, \"b\"]]);\nconsole.log(JSON.stringify({ size: m.size, value: m.get(1) }));\n```",
+    "question": "输出是什么？\n\nconst m = new Map([[1, \"a\"], [1, \"b\"]]);\nconsole.log(JSON.stringify({ size: m.size, value: m.get(1) }));",
     "options": [
       "{\"size\":2,\"value\":\"a\"}",
       "{\"size\":2,\"value\":\"b\"}",
@@ -6292,7 +6790,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 376,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(JSON.stringify([...new Map([[\"a\", 1], [\"b\", 2]])]));\n```",
+    "question": "输出是什么？\n\nconsole.log(JSON.stringify([...new Map([[\"a\", 1], [\"b\", 2]])]));",
     "options": [
       "[\"a\",\"b\"]",
       "[1,2]",
@@ -6310,7 +6808,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 377,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(new Set([1, 2, 2, NaN, NaN]).size);\n```",
+    "question": "输出是什么？\n\nconsole.log(new Set([1, 2, 2, NaN, NaN]).size);",
     "options": [
       "3",
       "2",
@@ -6328,7 +6826,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 378,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(new Set([NaN]).has(NaN));\n```",
+    "question": "输出是什么？\n\nconsole.log(new Set([NaN]).has(NaN));",
     "options": [
       "false",
       "true",
@@ -6346,7 +6844,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 379,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst a = new Set([1, 2]);\nconst b = new Set([2, 3]);\nconsole.log([...a].filter(x => !b.has(x)).join(\",\"));\n```",
+    "question": "输出是什么？\n\nconst a = new Set([1, 2]);\nconst b = new Set([2, 3]);\nconsole.log([...a].filter(x => !b.has(x)).join(\",\"));",
     "options": [
       "2",
       "1,2",
@@ -6365,7 +6863,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 380,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst groups = [1, 2, 3, 4].reduce((g, n) => (g[n % 2 ? \"odd\" : \"even\"].push(n), g), { odd: [], even: [] });\nconsole.log(JSON.stringify(groups));\n```",
+    "question": "输出是什么？\n\nconst groups = [1, 2, 3, 4].reduce((g, n) => (g[n % 2 ? \"odd\" : \"even\"].push(n), g), { odd: [], even: [] });\nconsole.log(JSON.stringify(groups));",
     "options": [
       "{\"odd\":[2,4],\"even\":[1,3]}",
       "{\"odd\":[1,2,3,4],\"even\":[]}",
@@ -6384,7 +6882,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 381,
     "type": "practical",
-    "question": "按顺序输出的是什么？\n\n```\nconsole.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");\n```",
+    "question": "按顺序输出的是什么？\n\nconsole.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");",
     "options": [
       "A B C D",
       "A D C B",
@@ -6403,7 +6901,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 382,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.resolve(2)\n  .then(v => v + 1)\n  .then(v => console.log(v));\n```",
+    "question": "输出的是什么？\n\nPromise.resolve(2)\n  .then(v => v + 1)\n  .then(v => console.log(v));",
     "options": [
       "2",
       "4",
@@ -6420,7 +6918,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 383,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.resolve(1)\n  .then(v => Promise.resolve(v + 4))\n  .then(v => console.log(v));\n```",
+    "question": "输出的是什么？\n\nPromise.resolve(1)\n  .then(v => Promise.resolve(v + 4))\n  .then(v => console.log(v));",
     "options": [
       "5",
       "1",
@@ -6437,7 +6935,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 384,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.resolve()\n  .then(() => { throw new Error(\"x\"); })\n  .catch(e => console.log(e.message));\n```",
+    "question": "输出的是什么？\n\nPromise.resolve()\n  .then(() => { throw new Error(\"x\"); })\n  .catch(e => console.log(e.message));",
     "options": [
       "nothing",
       "Error: x",
@@ -6455,7 +6953,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 385,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.reject(\"bad\")\n  .then(v => console.log(\"ok\", v))\n  .catch(e => console.log(\"caught\", e));\n```",
+    "question": "输出的是什么？\n\nPromise.reject(\"bad\")\n  .then(v => console.log(\"ok\", v))\n  .catch(e => console.log(\"caught\", e));",
     "options": [
       "ok bad",
       "caught bad",
@@ -6473,7 +6971,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 386,
     "type": "practical",
-    "question": "按顺序输出的是什么？\n\n```\nPromise.resolve(7)\n  .finally(() => console.log(\"cleanup\"))\n  .then(v => console.log(v));\n```",
+    "question": "按顺序输出的是什么？\n\nPromise.resolve(7)\n  .finally(() => console.log(\"cleanup\"))\n  .then(v => console.log(v));",
     "options": [
       "7",
       "cleanup",
@@ -6490,7 +6988,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 387,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.resolve(1)\n  .finally(() => 99)\n  .then(v => console.log(v));\n```",
+    "question": "输出的是什么？\n\nPromise.resolve(1)\n  .finally(() => 99)\n  .then(v => console.log(v));",
     "options": [
       "1",
       "99",
@@ -6507,7 +7005,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 388,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.resolve(1)\n  .finally(() => Promise.reject(\"oops\"))\n  .catch(e => console.log(e));\n```",
+    "question": "输出的是什么？\n\nPromise.resolve(1)\n  .finally(() => Promise.reject(\"oops\"))\n  .catch(e => console.log(e));",
     "options": [
       "1",
       "oops",
@@ -6525,7 +7023,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 389,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.all([Promise.resolve(1), 2, Promise.resolve(3)])\n  .then(v => console.log(v));\n```",
+    "question": "输出的是什么？\n\nPromise.all([Promise.resolve(1), 2, Promise.resolve(3)])\n  .then(v => console.log(v));",
     "options": [
       "[1,3]",
       "[1,2,3]",
@@ -6543,7 +7041,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 390,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.all([Promise.resolve(1), Promise.reject(\"x\"), Promise.resolve(3)])\n  .catch(e => console.log(e));\n```",
+    "question": "输出的是什么？\n\nPromise.all([Promise.resolve(1), Promise.reject(\"x\"), Promise.resolve(3)])\n  .catch(e => console.log(e));",
     "options": [
       "1",
       "undefined",
@@ -6561,7 +7059,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 391,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.race([\n  new Promise(r => setTimeout(() => r(\"timer\"), 0)),\n  Promise.resolve(\"now\")\n]).then(v => console.log(v));\n```",
+    "question": "输出的是什么？\n\nPromise.race([\n  new Promise(r => setTimeout(() => r(\"timer\"), 0)),\n  Promise.resolve(\"now\")\n]).then(v => console.log(v));",
     "options": [
       "now",
       "timer",
@@ -6580,7 +7078,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 392,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.race([\n  new Promise((_, rej) => setTimeout(() => rej(\"late\"), 50)),\n  Promise.reject(\"early\")\n]).catch(e => console.log(e));\n```",
+    "question": "输出的是什么？\n\nPromise.race([\n  new Promise((_, rej) => setTimeout(() => rej(\"late\"), 50)),\n  Promise.reject(\"early\")\n]).catch(e => console.log(e));",
     "options": [
       "late",
       "late early",
@@ -6599,7 +7097,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 393,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.allSettled([Promise.resolve(1), Promise.reject(\"x\")])\n  .then(r => console.log(r.map(x => x.status).join(\",\")));\n```",
+    "question": "输出的是什么？\n\nPromise.allSettled([Promise.resolve(1), Promise.reject(\"x\")])\n  .then(r => console.log(r.map(x => x.status).join(\",\")));",
     "options": [
       "fulfilled,fulfilled",
       "fulfilled,rejected",
@@ -6617,7 +7115,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 394,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.allSettled([Promise.reject(\"x\"), Promise.resolve(4)])\n  .then(r => console.log(r[0].reason, r[1].value));\n```",
+    "question": "输出的是什么？\n\nPromise.allSettled([Promise.reject(\"x\"), Promise.resolve(4)])\n  .then(r => console.log(r[0].reason, r[1].value));",
     "options": [
       "undefined 4",
       "x undefined",
@@ -6635,7 +7133,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 395,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.any([\n  Promise.reject(\"a\"),\n  Promise.resolve(\"b\"),\n  Promise.resolve(\"c\")\n]).then(v => console.log(v));\n```",
+    "question": "输出的是什么？\n\nPromise.any([\n  Promise.reject(\"a\"),\n  Promise.resolve(\"b\"),\n  Promise.resolve(\"c\")\n]).then(v => console.log(v));",
     "options": [
       "b",
       "c",
@@ -6652,7 +7150,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 396,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.any([Promise.reject(\"a\"), Promise.reject(\"b\")])\n  .catch(e => console.log(e.constructor.name));\n```",
+    "question": "输出的是什么？\n\nPromise.any([Promise.reject(\"a\"), Promise.reject(\"b\")])\n  .catch(e => console.log(e.constructor.name));",
     "options": [
       "a",
       "b",
@@ -6670,7 +7168,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 397,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nasync function f() {\n  const v = await Promise.resolve(3);\n  return v + 1;\n}\nf().then(console.log);\n```",
+    "question": "输出的是什么？\n\nasync function f() {\n  const v = await Promise.resolve(3);\n  return v + 1;\n}\nf().then(console.log);",
     "options": [
       "3",
       "4",
@@ -6688,7 +7186,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 398,
     "type": "practical",
-    "question": "按顺序输出的是什么？\n\n```\nconsole.log(\"A\");\nasync function f() {\n  console.log(\"B\");\n  await 0;\n  console.log(\"C\");\n}\nf();\nconsole.log(\"D\");\n```",
+    "question": "按顺序输出的是什么？\n\nconsole.log(\"A\");\nasync function f() {\n  console.log(\"B\");\n  await 0;\n  console.log(\"C\");\n}\nf();\nconsole.log(\"D\");",
     "options": [
       "A B C D",
       "A D B C",
@@ -6707,7 +7205,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 399,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nasync function f() {\n  throw new Error(\"boom\");\n}\nf().catch(e => console.log(e.message));\n```",
+    "question": "输出的是什么？\n\nasync function f() {\n  throw new Error(\"boom\");\n}\nf().catch(e => console.log(e.message));",
     "options": [
       "boom",
       "Error",
@@ -6725,7 +7223,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 400,
     "type": "practical",
-    "question": "按顺序输出的是什么？\n\n```\nasync function f() {\n  try { await Promise.reject(\"bad\"); }\n  catch (e) { console.log(\"caught\", e); }\n  return \"done\";\n}\nf().then(v => console.log(v));\n```",
+    "question": "按顺序输出的是什么？\n\nasync function f() {\n  try { await Promise.reject(\"bad\"); }\n  catch (e) { console.log(\"caught\", e); }\n  return \"done\";\n}\nf().then(v => console.log(v));",
     "options": [
       "done caught bad",
       "caught done bad",
@@ -6744,7 +7242,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 401,
     "type": "practical",
-    "question": "按顺序输出的是什么？\n\n```\nasync function f() {\n  try { await Promise.reject(\"bad\"); }\n  finally { console.log(\"finally\"); }\n}\nf().catch(e => console.log(e));\n```",
+    "question": "按顺序输出的是什么？\n\nasync function f() {\n  try { await Promise.reject(\"bad\"); }\n  finally { console.log(\"finally\"); }\n}\nf().catch(e => console.log(e));",
     "options": [
       "bad finally",
       "finally bad",
@@ -6763,7 +7261,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 402,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nasync function inner() { await null; return 1; }\nasync function outer() {\n  const v = await inner();\n  console.log(v + 1);\n}\nouter();\n```",
+    "question": "输出的是什么？\n\nasync function inner() { await null; return 1; }\nasync function outer() {\n  const v = await inner();\n  console.log(v + 1);\n}\nouter();",
     "options": [
       "1",
       "undefined",
@@ -6781,7 +7279,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 403,
     "type": "practical",
-    "question": "按顺序输出的是什么？\n\n```\nconst d = (v, ms) => new Promise(r => setTimeout(() => { console.log(v); r(v); }, ms));\nasync function f() {\n  const a = d(\"A\", 20);\n  const b = d(\"B\", 1);\n  await Promise.all([a, b]);\n}\nf();\n```",
+    "question": "按顺序输出的是什么？\n\nconst d = (v, ms) => new Promise(r => setTimeout(() => { console.log(v); r(v); }, ms));\nasync function f() {\n  const a = d(\"A\", 20);\n  const b = d(\"B\", 1);\n  await Promise.all([a, b]);\n}\nf();",
     "options": [
       "B A",
       "A B",
@@ -6800,7 +7298,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 404,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nconst d = v => new Promise(r => setTimeout(() => r(v), 10));\nasync function seq() {\n  const a = await d(\"A\");\n  const b = await d(\"B\");\n  return a + b;\n}\nseq().then(console.log);\n```",
+    "question": "输出的是什么？\n\nconst d = v => new Promise(r => setTimeout(() => r(v), 10));\nasync function seq() {\n  const a = await d(\"A\");\n  const b = await d(\"B\");\n  return a + b;\n}\nseq().then(console.log);",
     "options": [
       "BA",
       "A",
@@ -6819,7 +7317,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 405,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\n(async () => {\n  const v = await Promise.resolve(2);\n  console.log(v * 3);\n})();\n```",
+    "question": "输出的是什么？\n\n(async () => {\n  const v = await Promise.resolve(2);\n  console.log(v * 3);\n})();",
     "options": [
       "2",
       "6",
@@ -6837,7 +7335,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 406,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nconst thenable = { then(resolve) { resolve(\"thenable\"); } };\n(async () => {\n  console.log(await thenable);\n})();\n```",
+    "question": "输出的是什么？\n\nconst thenable = { then(resolve) { resolve(\"thenable\"); } };\n(async () => {\n  console.log(await thenable);\n})();",
     "options": [
       "undefined",
       "[object Object]",
@@ -6855,7 +7353,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 407,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nasync function f() { return 5; }\nPromise.resolve(1)\n  .then(() => f())\n  .then(v => console.log(v));\n```",
+    "question": "输出的是什么？\n\nasync function f() { return 5; }\nPromise.resolve(1)\n  .then(() => f())\n  .then(v => console.log(v));",
     "options": [
       "5",
       "1",
@@ -6873,7 +7371,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 408,
     "type": "practical",
-    "question": "按顺序输出的是什么？\n\n```\nPromise.resolve()\n  .then(() => { throw \"one\"; })\n  .catch(e => { console.log(e); return \"fallback\"; })\n  .then(v => console.log(v));\n```",
+    "question": "按顺序输出的是什么？\n\nPromise.resolve()\n  .then(() => { throw \"one\"; })\n  .catch(e => { console.log(e); return \"fallback\"; })\n  .then(v => console.log(v));",
     "options": [
       "fallback",
       "one",
@@ -6891,7 +7389,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 409,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nconst p = new Promise(() => { throw new Error(\"bad\"); });\np.catch(e => console.log(e.message));\n```",
+    "question": "输出的是什么？\n\nconst p = new Promise(() => { throw new Error(\"bad\"); });\np.catch(e => console.log(e.message));",
     "options": [
       "nothing",
       "bad",
@@ -6909,7 +7407,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 410,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.resolve(Promise.reject(\"x\"))\n  .catch(e => console.log(e));\n```",
+    "question": "输出的是什么？\n\nPromise.resolve(Promise.reject(\"x\"))\n  .catch(e => console.log(e));",
     "options": [
       "Promise { x }",
       "undefined",
@@ -6926,7 +7424,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 411,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.reject(\"x\")\n  .then(null, e => e + \"!\")\n  .then(v => console.log(v));\n```",
+    "question": "输出的是什么？\n\nPromise.reject(\"x\")\n  .then(null, e => e + \"!\")\n  .then(v => console.log(v));",
     "options": [
       "x!",
       "x",
@@ -6944,7 +7442,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 412,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.reject(\"x\")\n  .then(null, e => { throw e + \"1\"; })\n  .catch(e => console.log(e));\n```",
+    "question": "输出的是什么？\n\nPromise.reject(\"x\")\n  .then(null, e => { throw e + \"1\"; })\n  .catch(e => console.log(e));",
     "options": [
       "x",
       "x!",
@@ -6962,7 +7460,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 413,
     "type": "practical",
-    "question": "按顺序输出的是什么？\n\n```\nconsole.log(\"1\");\nPromise.resolve().then(() => console.log(\"2\"));\nasync function f() { await null; console.log(\"3\"); }\nf();\nconsole.log(\"4\");\n```",
+    "question": "按顺序输出的是什么？\n\nconsole.log(\"1\");\nPromise.resolve().then(() => console.log(\"2\"));\nasync function f() { await null; console.log(\"3\"); }\nf();\nconsole.log(\"4\");",
     "options": [
       "1 2 3 4",
       "1 4 2 3",
@@ -6981,7 +7479,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 414,
     "type": "practical",
-    "question": "按顺序输出的是什么？\n\n```\nsetTimeout(() => console.log(\"timer\"), 0);\nPromise.resolve()\n  .then(() => Promise.resolve())\n  .then(() => console.log(\"micro\"));\n```",
+    "question": "按顺序输出的是什么？\n\nsetTimeout(() => console.log(\"timer\"), 0);\nPromise.resolve()\n  .then(() => Promise.resolve())\n  .then(() => console.log(\"micro\"));",
     "options": [
       "timer micro",
       "timer",
@@ -7000,7 +7498,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 415,
     "type": "practical",
-    "question": "按顺序输出的是什么？\n\n```\nsetTimeout(() => {\n  console.log(\"timer\");\n  Promise.resolve().then(() => console.log(\"inner\"));\n}, 0);\nPromise.resolve().then(() => console.log(\"outer\"));\n```",
+    "question": "按顺序输出的是什么？\n\nsetTimeout(() => {\n  console.log(\"timer\");\n  Promise.resolve().then(() => console.log(\"inner\"));\n}, 0);\nPromise.resolve().then(() => console.log(\"outer\"));",
     "options": [
       "outer timer inner",
       "timer outer inner",
@@ -7019,7 +7517,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 416,
     "type": "practical",
-    "question": "按顺序输出的是什么？\n\n```\nconsole.log(\"A\");\nqueueMicrotask(() => console.log(\"B\"));\nPromise.resolve().then(() => console.log(\"C\"));\nsetTimeout(() => console.log(\"D\"), 0);\nconsole.log(\"E\");\n```",
+    "question": "按顺序输出的是什么？\n\nconsole.log(\"A\");\nqueueMicrotask(() => console.log(\"B\"));\nPromise.resolve().then(() => console.log(\"C\"));\nsetTimeout(() => console.log(\"D\"), 0);\nconsole.log(\"E\");",
     "options": [
       "A B C D E",
       "A E C B D",
@@ -7038,7 +7536,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 417,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nasync function a() { return Promise.reject(\"x\"); }\nasync function b() {\n  try { await a(); }\n  catch (e) { console.log(e); }\n}\nb();\n```",
+    "question": "输出的是什么？\n\nasync function a() { return Promise.reject(\"x\"); }\nasync function b() {\n  try { await a(); }\n  catch (e) { console.log(e); }\n}\nb();",
     "options": [
       "nothing",
       "x",
@@ -7057,7 +7555,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 418,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nasync function f() {\n  return { then(resolve) { resolve(42); } };\n}\nf().then(v => console.log(v));\n```",
+    "question": "输出的是什么？\n\nasync function f() {\n  return { then(resolve) { resolve(42); } };\n}\nf().then(v => console.log(v));",
     "options": [
       "undefined",
       "[object Object]",
@@ -7076,7 +7574,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 419,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nconst p = Promise.reject(\"x\");\nPromise.resolve().then(() => p.catch(e => console.log(e)));\n```",
+    "question": "输出的是什么？\n\nconst p = Promise.reject(\"x\");\nPromise.resolve().then(() => p.catch(e => console.log(e)));",
     "options": [
       "x",
       "nothing",
@@ -7095,7 +7593,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 420,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nconst d = (v, ms) => new Promise(r => setTimeout(() => r(v), ms));\nPromise.all([d(\"A\", 30), d(\"B\", 5)])\n  .then(v => console.log(v.join(\" \")));\n```",
+    "question": "输出的是什么？\n\nconst d = (v, ms) => new Promise(r => setTimeout(() => r(v), ms));\nPromise.all([d(\"A\", 30), d(\"B\", 5)])\n  .then(v => console.log(v.join(\" \")));",
     "options": [
       "B A",
       "A",
@@ -7114,7 +7612,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 421,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nconst d = (v, ms) => new Promise(r => setTimeout(() => r(v), ms));\nPromise.race([d(\"slow\", 50), d(\"fast\", 5)])\n  .then(v => console.log(v));\n```",
+    "question": "输出的是什么？\n\nconst d = (v, ms) => new Promise(r => setTimeout(() => r(v), ms));\nPromise.race([d(\"slow\", 50), d(\"fast\", 5)])\n  .then(v => console.log(v));",
     "options": [
       "slow",
       "fast",
@@ -7132,7 +7630,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 422,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.allSettled([\n  Promise.reject(\"x\"),\n  new Promise(r => setTimeout(() => r(9), 0))\n]).then(r => console.log(r[1].value));\n```",
+    "question": "输出的是什么？\n\nPromise.allSettled([\n  Promise.reject(\"x\"),\n  new Promise(r => setTimeout(() => r(9), 0))\n]).then(r => console.log(r[1].value));",
     "options": [
       "undefined",
       "x",
@@ -7151,7 +7649,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 423,
     "type": "practical",
-    "question": "按顺序输出的是什么？\n\n```\nasync function f() {\n  for (const n of [1, 2]) {\n    const v = await Promise.resolve(n);\n    console.log(v);\n  }\n}\nf();\n```",
+    "question": "按顺序输出的是什么？\n\nasync function f() {\n  for (const n of [1, 2]) {\n    const v = await Promise.resolve(n);\n    console.log(v);\n  }\n}\nf();",
     "options": [
       "1 2",
       "2 1",
@@ -7169,7 +7667,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 424,
     "type": "practical",
-    "question": "按顺序输出的是什么？\n\n```\nPromise.resolve(1)\n  .then(v => { console.log(v); })\n  .then(v => console.log(v));\n```",
+    "question": "按顺序输出的是什么？\n\nPromise.resolve(1)\n  .then(v => { console.log(v); })\n  .then(v => console.log(v));",
     "options": [
       "1 1",
       "undefined undefined",
@@ -7187,7 +7685,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 425,
     "type": "practical",
-    "question": "按顺序输出的是什么？\n\n```\nPromise.reject(\"x\")\n  .catch(e => \"recovered\")\n  .finally(() => console.log(\"done\"))\n  .then(v => console.log(v));\n```",
+    "question": "按顺序输出的是什么？\n\nPromise.reject(\"x\")\n  .catch(e => \"recovered\")\n  .finally(() => console.log(\"done\"))\n  .then(v => console.log(v));",
     "options": [
       "recovered",
       "done recovered",
@@ -7205,7 +7703,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 426,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nPromise.resolve(1)\n  .then(() => Promise.reject(\"x\"))\n  .then(() => console.log(\"success\"))\n  .catch(e => console.log(e));\n```",
+    "question": "输出的是什么？\n\nPromise.resolve(1)\n  .then(() => Promise.reject(\"x\"))\n  .then(() => console.log(\"success\"))\n  .catch(e => console.log(e));",
     "options": [
       "success",
       "success x",
@@ -7223,7 +7721,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 427,
     "type": "practical",
-    "question": "按顺序输出的是什么？\n\n```\nPromise.reject(\"a\")\n  .catch(e => { console.log(e); return Promise.reject(\"b\"); })\n  .catch(e => console.log(e));\n```",
+    "question": "按顺序输出的是什么？\n\nPromise.reject(\"a\")\n  .catch(e => { console.log(e); return Promise.reject(\"b\"); })\n  .catch(e => console.log(e));",
     "options": [
       "a b",
       "b a",
@@ -7241,7 +7739,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 428,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nasync function f() {\n  try {\n    const v = await Promise.reject(\"x\");\n    console.log(v);\n  } catch (e) { console.log(\"caught\", e); }\n}\nf();\n```",
+    "question": "输出的是什么？\n\nasync function f() {\n  try {\n    const v = await Promise.reject(\"x\");\n    console.log(v);\n  } catch (e) { console.log(\"caught\", e); }\n}\nf();",
     "options": [
       "x",
       "caught",
@@ -7259,7 +7757,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 429,
     "type": "practical",
-    "question": "按顺序输出的是什么？\n\n```\nsetTimeout(() => console.log(\"timer\"), 0);\nnew Promise((res, rej) => rej(\"x\"))\n  .catch(e => console.log(e));\n```",
+    "question": "按顺序输出的是什么？\n\nsetTimeout(() => console.log(\"timer\"), 0);\nnew Promise((res, rej) => rej(\"x\"))\n  .catch(e => console.log(e));",
     "options": [
       "timer x",
       "x timer",
@@ -7278,7 +7776,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 430,
     "type": "practical",
-    "question": "输出的是什么？\n\n```\nconst t = v => new Promise(r => setTimeout(() => r(v), 0));\n(async () => {\n  const [a, b] = await Promise.all([t(1), t(2)]);\n  console.log(a + b);\n})();\n```",
+    "question": "输出的是什么？\n\nconst t = v => new Promise(r => setTimeout(() => r(v), 0));\n(async () => {\n  const [a, b] = await Promise.all([t(1), t(2)]);\n  console.log(a + b);\n})();",
     "options": [
       "0",
       "1 2",
@@ -7297,7 +7795,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 431,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction make() {\n  let n = 1;\n  return { inc: () => ++n, value: () => n };\n}\nconst x = make();\nx.inc();\nconsole.log(x.value());\n```",
+    "question": "输出是什么？\nfunction make() {\n  let n = 1;\n  return { inc: () => ++n, value: () => n };\n}\nconst x = make();\nx.inc();\nconsole.log(x.value());",
     "options": [
       "0",
       "1",
@@ -7315,7 +7813,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 432,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst fns = [];\nfor (var i = 0; i < 3; i++) {\n  fns.push(() => i);\n}\nconsole.log(fns[1]());\n```",
+    "question": "输出是什么？\nconst fns = [];\nfor (var i = 0; i < 3; i++) {\n  fns.push(() => i);\n}\nconsole.log(fns[1]());",
     "options": [
       "0",
       "1",
@@ -7334,7 +7832,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 433,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst fns = [];\nfor (let i = 0; i < 3; i++) {\n  fns.push(() => i);\n}\nconsole.log(fns[1]());\n```",
+    "question": "输出是什么？\nconst fns = [];\nfor (let i = 0; i < 3; i++) {\n  fns.push(() => i);\n}\nconsole.log(fns[1]());",
     "options": [
       "0",
       "1",
@@ -7353,7 +7851,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 434,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst obj = { x: 2, f: function (a) { return this.x + a; } };\nconsole.log(obj.f.call({ x: 5 }, 3));\n```",
+    "question": "输出是什么？\nconst obj = { x: 2, f: function (a) { return this.x + a; } };\nconsole.log(obj.f.call({ x: 5 }, 3));",
     "options": [
       "5",
       "8",
@@ -7371,7 +7869,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 435,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst obj = { x: 10 };\nfunction f(a, b) { return this.x + a + b; }\nconsole.log(f.apply(obj, [1, 2]));\n```",
+    "question": "输出是什么？\nconst obj = { x: 10 };\nfunction f(a, b) { return this.x + a + b; }\nconsole.log(f.apply(obj, [1, 2]));",
     "options": [
       "3",
       "11",
@@ -7389,7 +7887,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 436,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction f() { return this.n; }\nconst g = f.bind({ n: 4 });\nconsole.log(g.call({ n: 9 }));\n```",
+    "question": "输出是什么？\nfunction f() { return this.n; }\nconst g = f.bind({ n: 4 });\nconsole.log(g.call({ n: 9 }));",
     "options": [
       "4",
       "9",
@@ -7407,7 +7905,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 437,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction F(n) { this.n = n; }\nconst B = F.bind(null, 7);\nconsole.log(new B().n);\n```",
+    "question": "输出是什么？\nfunction F(n) { this.n = n; }\nconst B = F.bind(null, 7);\nconsole.log(new B().n);",
     "options": [
       "7",
       "null",
@@ -7426,7 +7924,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 438,
     "type": "practical",
-    "question": "输出是什么，还是会抛出异常？\n\n```\n\"use strict\";\nfunction run(cb) { return cb(); }\nconst o = { v: 4, f() { return this.v; } };\nconsole.log(run(o.f));\n```",
+    "question": "输出是什么，还是会抛出异常？\n\"use strict\";\nfunction run(cb) { return cb(); }\nconst o = { v: 4, f() { return this.v; } };\nconsole.log(run(o.f));",
     "options": [
       "4",
       "undefined",
@@ -7444,7 +7942,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 439,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst o = { v: 5, f() { return [1].map(() => this.v); } };\nconsole.log(o.f()[0]);\n```",
+    "question": "输出是什么？\nconst o = { v: 5, f() { return [1].map(() => this.v); } };\nconsole.log(o.f()[0]);",
     "options": [
       "0",
       "1",
@@ -7463,7 +7961,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 440,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst o = { v: 5, f() { return [1].map(function () { return this.v; }, this); } };\nconsole.log(o.f()[0]);\n```",
+    "question": "输出是什么？\nconst o = { v: 5, f() { return [1].map(function () { return this.v; }, this); } };\nconsole.log(o.f()[0]);",
     "options": [
       "undefined",
       "1",
@@ -7482,7 +7980,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 441,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction P(n) { this.n = n; return { n: 9 }; }\nconsole.log(new P(2).n);\n```",
+    "question": "输出是什么？\nfunction P(n) { this.n = n; return { n: 9 }; }\nconsole.log(new P(2).n);",
     "options": [
       "2",
       "9",
@@ -7500,7 +7998,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 442,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction P(n) { this.n = n; return 7; }\nconsole.log(new P(2).n);\n```",
+    "question": "输出是什么？\nfunction P(n) { this.n = n; return 7; }\nconsole.log(new P(2).n);",
     "options": [
       "2",
       "7",
@@ -7518,7 +8016,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 443,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction A() {}\nA.prototype.x = 1;\nconst a = new A();\nA.prototype.x = 2;\nconsole.log(a.x);\n```",
+    "question": "输出是什么？\nfunction A() {}\nA.prototype.x = 1;\nconst a = new A();\nA.prototype.x = 2;\nconsole.log(a.x);",
     "options": [
       "1",
       "2",
@@ -7536,7 +8034,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 444,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction A() {}\nA.prototype.x = 1;\nconst a = new A();\na.x = 3;\ndelete a.x;\nconsole.log(a.x);\n```",
+    "question": "输出是什么？\nfunction A() {}\nA.prototype.x = 1;\nconst a = new A();\na.x = 3;\ndelete a.x;\nconsole.log(a.x);",
     "options": [
       "1",
       "3",
@@ -7554,7 +8052,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 445,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst proto = { x: 1 };\nconst o = Object.create(proto);\no.x = 2;\nconsole.log([proto.x, o.x].join(\"-\"));\n```",
+    "question": "输出是什么？\nconst proto = { x: 1 };\nconst o = Object.create(proto);\no.x = 2;\nconsole.log([proto.x, o.x].join(\"-\"));",
     "options": [
       "1-1",
       "1-2",
@@ -7572,7 +8070,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 446,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst o = Object.create(null);\nconsole.log(o.toString);\n```",
+    "question": "输出是什么？\nconst o = Object.create(null);\nconsole.log(o.toString);",
     "options": [
       "Object",
       "[object Object]",
@@ -7590,7 +8088,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 447,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction A() {}\nconst a = new A();\nA.prototype = {};\nconsole.log(a instanceof A);\n```",
+    "question": "输出是什么？\nfunction A() {}\nconst a = new A();\nA.prototype = {};\nconsole.log(a instanceof A);",
     "options": [
       "true",
       "false",
@@ -7608,7 +8106,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 448,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nclass A { f() { return 1; } }\nconst a = new A();\nconsole.log(a.hasOwnProperty(\"f\"));\n```",
+    "question": "输出是什么？\nclass A { f() { return 1; } }\nconst a = new A();\nconsole.log(a.hasOwnProperty(\"f\"));",
     "options": [
       "true",
       "false",
@@ -7627,7 +8125,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 449,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nclass A { static f() { return this.n; } }\nA.n = 3;\nconst B = class extends A {};\nB.n = 4;\nconsole.log(B.f());\n```",
+    "question": "输出是什么？\nclass A { static f() { return this.n; } }\nA.n = 3;\nconst B = class extends A {};\nB.n = 4;\nconsole.log(B.f());",
     "options": [
       "3",
       "4",
@@ -7646,7 +8144,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 450,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nclass A { static n = 2; static f() { return this.n; } }\nclass B extends A {}\nB.n = 6;\nconsole.log(B.f());\n```",
+    "question": "输出是什么？\nclass A { static n = 2; static f() { return this.n; } }\nclass B extends A {}\nB.n = 6;\nconsole.log(B.f());",
     "options": [
       "2",
       "4",
@@ -7665,7 +8163,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 451,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nclass A {\n  #x = 1;\n  get x() { return this.#x; }\n  inc() { return ++this.#x; }\n}\nconst a = new A();\na.inc();\nconsole.log(a.x);\n```",
+    "question": "输出是什么？\nclass A {\n  #x = 1;\n  get x() { return this.#x; }\n  inc() { return ++this.#x; }\n}\nconst a = new A();\na.inc();\nconsole.log(a.x);",
     "options": [
       "0",
       "1",
@@ -7683,7 +8181,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 452,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nclass A {\n  #x = 1;\n  has(o) { return #x in o; }\n}\nconst a = new A();\nconsole.log(a.has(a));\n```",
+    "question": "输出是什么？\nclass A {\n  #x = 1;\n  has(o) { return #x in o; }\n}\nconst a = new A();\nconsole.log(a.has(a));",
     "options": [
       "true",
       "false",
@@ -7700,7 +8198,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 453,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst o = { _v: 1, get v() { return this._v * 2; }, set v(x) { this._v = x + 1; } };\no.v = 4;\nconsole.log(o.v);\n```",
+    "question": "输出是什么？\nconst o = { _v: 1, get v() { return this._v * 2; }, set v(x) { this._v = x + 1; } };\no.v = 4;\nconsole.log(o.v);",
     "options": [
       "4",
       "5",
@@ -7719,7 +8217,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 454,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst p = { set v(x) { this._v = x; }, get v() { return this._v + 1; } };\nconst o = Object.create(p);\no.v = 4;\nconsole.log(o.v);\n```",
+    "question": "输出是什么？\nconst p = { set v(x) { this._v = x; }, get v() { return this._v + 1; } };\nconst o = Object.create(p);\no.v = 4;\nconsole.log(o.v);",
     "options": [
       "4",
       "5",
@@ -7738,7 +8236,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 455,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nclass A { f() { return 1; } }\nclass B extends A { f() { return super.f() + 2; } }\nconsole.log(new B().f());\n```",
+    "question": "输出是什么？\nclass A { f() { return 1; } }\nclass B extends A { f() { return super.f() + 2; } }\nconsole.log(new B().f());",
     "options": [
       "1",
       "2",
@@ -7756,7 +8254,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 456,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nclass A { constructor() { this.x = 1; } }\nclass B extends A { constructor() { super(); this.y = 2; } }\nconsole.log(Object.keys(new B()).join(\"-\"));\n```",
+    "question": "输出是什么？\nclass A { constructor() { this.x = 1; } }\nclass B extends A { constructor() { super(); this.y = 2; } }\nconsole.log(Object.keys(new B()).join(\"-\"));",
     "options": [
       "x-y",
       "y-x",
@@ -7774,7 +8272,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 457,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nclass A { x = 1; f() { return this.x; } }\nclass B extends A { x = 2; }\nconsole.log(new B().f());\n```",
+    "question": "输出是什么？\nclass A { x = 1; f() { return this.x; } }\nclass B extends A { x = 2; }\nconsole.log(new B().f());",
     "options": [
       "1",
       "2",
@@ -7792,7 +8290,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 458,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nclass A { f() { return \"A\"; } }\nclass B extends A { f() { return super.f() + \"B\"; } }\nclass C extends B { f() { return super.f() + \"C\"; } }\nconsole.log(new C().f());\n```",
+    "question": "输出是什么？\nclass A { f() { return \"A\"; } }\nclass B extends A { f() { return super.f() + \"B\"; } }\nclass C extends B { f() { return super.f() + \"C\"; } }\nconsole.log(new C().f());",
     "options": [
       "A",
       "ABC",
@@ -7810,7 +8308,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 459,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction once(fn) {\n  let done = false, value;\n  return () => {\n    if (!done) { done = true; value = fn(); }\n    return value;\n  };\n}\nlet n = 0;\nconst f = once(() => ++n);\nf(); f();\nconsole.log(n);\n```",
+    "question": "输出是什么？\nfunction once(fn) {\n  let done = false, value;\n  return () => {\n    if (!done) { done = true; value = fn(); }\n    return value;\n  };\n}\nlet n = 0;\nconst f = once(() => ++n);\nf(); f();\nconsole.log(n);",
     "options": [
       "0",
       "1",
@@ -7828,7 +8326,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 460,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst memo = new Map();\nfunction fib(n) {\n  if (n < 2) return n;\n  if (memo.has(n)) return memo.get(n);\n  const v = fib(n - 1) + fib(n - 2);\n  memo.set(n, v);\n  return v;\n}\nconsole.log(fib(5));\n```",
+    "question": "输出是什么？\nconst memo = new Map();\nfunction fib(n) {\n  if (n < 2) return n;\n  if (memo.has(n)) return memo.get(n);\n  const v = fib(n - 1) + fib(n - 2);\n  memo.set(n, v);\n  return v;\n}\nconsole.log(fib(5));",
     "options": [
       "3",
       "5",
@@ -7847,7 +8345,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 461,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst f = function g(n) { return n === 0 ? 1 : n * g(n - 1); };\nconst alias = f;\nconsole.log(alias(3));\n```",
+    "question": "输出是什么？\nconst f = function g(n) { return n === 0 ? 1 : n * g(n - 1); };\nconst alias = f;\nconsole.log(alias(3));",
     "options": [
       "1",
       "3",
@@ -7865,7 +8363,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 462,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst o = (function () {\n  let n = 0;\n  return { inc() { return ++n; }, dec() { return --n; } };\n})();\no.inc();\nconsole.log(o.dec());\n```",
+    "question": "输出是什么？\nconst o = (function () {\n  let n = 0;\n  return { inc() { return ++n; }, dec() { return --n; } };\n})();\no.inc();\nconsole.log(o.dec());",
     "options": [
       "0",
       "1",
@@ -7884,7 +8382,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 463,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction add(a, b, c) { return a + b + c; }\nconst add5 = add.bind(null, 5);\nconsole.log(add5(2, 3));\n```",
+    "question": "输出是什么？\nfunction add(a, b, c) { return a + b + c; }\nconst add5 = add.bind(null, 5);\nconsole.log(add5(2, 3));",
     "options": [
       "5",
       "7",
@@ -7902,7 +8400,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 464,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction sum() { return Array.prototype.reduce.call(arguments, (a, b) => a + b, 0); }\nconsole.log(sum(1, 2, 3));\n```",
+    "question": "输出是什么？\nfunction sum() { return Array.prototype.reduce.call(arguments, (a, b) => a + b, 0); }\nconsole.log(sum(1, 2, 3));",
     "options": [
       "0",
       "3",
@@ -7921,7 +8419,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 465,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nclass A { constructor() { this.n = 2; this.f = () => this.n; } }\nconst g = new A().f;\nconsole.log(g());\n```",
+    "question": "输出是什么？\nclass A { constructor() { this.n = 2; this.f = () => this.n; } }\nconst g = new A().f;\nconsole.log(g());",
     "options": [
       "0",
       "2",
@@ -7940,7 +8438,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 466,
     "type": "practical",
-    "question": "输出是什么，还是会抛出异常？\n\n```\nclass A { constructor() { this.n = 2; } f() { return this.n; } }\nconst g = new A().f;\nconsole.log(g());\n```",
+    "question": "输出是什么，还是会抛出异常？\nclass A { constructor() { this.n = 2; } f() { return this.n; } }\nconst g = new A().f;\nconsole.log(g());",
     "options": [
       "0",
       "2",
@@ -7959,7 +8457,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 467,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction A(n) { this.n = n; }\nA.prototype.f = function () { return this.n; };\nconst o = { n: 9 };\nconsole.log(A.prototype.f.call(o));\n```",
+    "question": "输出是什么？\nfunction A(n) { this.n = n; }\nA.prototype.f = function () { return this.n; };\nconst o = { n: 9 };\nconsole.log(A.prototype.f.call(o));",
     "options": [
       "0",
       "2",
@@ -7978,7 +8476,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 468,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction A() {}\nA.prototype.arr = [];\nconst a = new A(), b = new A();\na.arr.push(1);\nconsole.log(b.arr.length);\n```",
+    "question": "输出是什么？\nfunction A() {}\nA.prototype.arr = [];\nconst a = new A(), b = new A();\na.arr.push(1);\nconsole.log(b.arr.length);",
     "options": [
       "0",
       "1",
@@ -7997,7 +8495,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 469,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nclass A {\n  static [Symbol.hasInstance](x) { return x && x.tag === \"A\"; }\n}\nconsole.log({ tag: \"A\" } instanceof A);\n```",
+    "question": "输出是什么？\nclass A {\n  static [Symbol.hasInstance](x) { return x && x.tag === \"A\"; }\n}\nconsole.log({ tag: \"A\" } instanceof A);",
     "options": [
       "true",
       "false",
@@ -8015,7 +8513,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 470,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst o = Object.create(null);\nconsole.log(o instanceof Object);\n```",
+    "question": "输出是什么？\nconst o = Object.create(null);\nconsole.log(o instanceof Object);",
     "options": [
       "true",
       "false",
@@ -8033,7 +8531,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 471,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst o = { get x() { throw new Error(\"boom\"); } };\ntry { o.x; } catch (e) { console.log(e.message); }\n```",
+    "question": "输出是什么？\nconst o = { get x() { throw new Error(\"boom\"); } };\ntry { o.x; } catch (e) { console.log(e.message); }",
     "options": [
       "boom",
       "Error",
@@ -8052,7 +8550,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 472,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst o = { set x(v) { this.y = v + 1; } };\no.x = 4;\nconsole.log(o.x);\n```",
+    "question": "输出是什么？\nconst o = { set x(v) { this.y = v + 1; } };\no.x = 4;\nconsole.log(o.x);",
     "options": [
       "4",
       "5",
@@ -8070,7 +8568,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 473,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nclass A {\n  #double(x) { return x * 2; }\n  value(x) { return this.#double(x); }\n}\nconsole.log(new A().value(3));\n```",
+    "question": "输出是什么？\nclass A {\n  #double(x) { return x * 2; }\n  value(x) { return this.#double(x); }\n}\nconsole.log(new A().value(3));",
     "options": [
       "3",
       "6",
@@ -8087,7 +8585,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 474,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nclass A {\n  static #n = 1;\n  static get n() { return this.#n; }\n  static inc() { return ++this.#n; }\n}\nA.inc();\nconsole.log(A.n);\n```",
+    "question": "输出是什么？\nclass A {\n  static #n = 1;\n  static get n() { return this.#n; }\n  static inc() { return ++this.#n; }\n}\nA.inc();\nconsole.log(A.n);",
     "options": [
       "1",
       "2",
@@ -8105,7 +8603,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 475,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction method(name) { return function () { return this[name]; }; }\nconst o = { x: 7, getX: method(\"x\") };\nconsole.log(o.getX());\n```",
+    "question": "输出是什么？\nfunction method(name) { return function () { return this[name]; }; }\nconst o = { x: 7, getX: method(\"x\") };\nconsole.log(o.getX());",
     "options": [
       "7",
       "\"x\"",
@@ -8124,7 +8622,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 476,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction make() { let n = 0; return { inc: () => ++n, value: () => n }; }\nconst a = make(), b = make();\na.inc();\nconsole.log([a.value(), b.value()].join(\"-\"));\n```",
+    "question": "输出是什么？\nfunction make() { let n = 0; return { inc: () => ++n, value: () => n }; }\nconst a = make(), b = make();\na.inc();\nconsole.log([a.value(), b.value()].join(\"-\"));",
     "options": [
       "1-0",
       "1-1",
@@ -8143,7 +8641,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 477,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction A() {}\nconst a = new A();\nconsole.log(a.constructor === A);\n```",
+    "question": "输出是什么？\nfunction A() {}\nconst a = new A();\nconsole.log(a.constructor === A);",
     "options": [
       "true",
       "false",
@@ -8161,7 +8659,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 478,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nclass A { get label() { return \"A\"; } }\nclass B extends A { get label() { return super.label + \"B\"; } }\nconsole.log(new B().label);\n```",
+    "question": "输出是什么？\nclass A { get label() { return \"A\"; } }\nclass B extends A { get label() { return super.label + \"B\"; } }\nconsole.log(new B().label);",
     "options": [
       "A",
       "AB",
@@ -8180,7 +8678,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 479,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction memoize(f) {\n  const cache = new Map();\n  return n => cache.has(n) ? cache.get(n) : (cache.set(n, f(n)), cache.get(n));\n}\nlet calls = 0;\nconst sq = memoize(n => { calls++; return n * n; });\nsq(4);\nsq(4);\nconsole.log(calls);\n```",
+    "question": "输出是什么？\nfunction memoize(f) {\n  const cache = new Map();\n  return n => cache.has(n) ? cache.get(n) : (cache.set(n, f(n)), cache.get(n));\n}\nlet calls = 0;\nconst sq = memoize(n => { calls++; return n * n; });\nsq(4);\nsq(4);\nconsole.log(calls);",
     "options": [
       "0",
       "1",
@@ -8199,7 +8697,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 480,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction A(n) { this.n = n; }\nA.prototype.f = function () { return this.n * 2; };\nconst o = Object.create(A.prototype);\no.n = 5;\nconsole.log(o.f());\n```",
+    "question": "输出是什么？\nfunction A(n) { this.n = n; }\nA.prototype.f = function () { return this.n * 2; };\nconst o = Object.create(A.prototype);\no.n = 5;\nconsole.log(o.f());",
     "options": [
       "5",
       "10",
@@ -8218,7 +8716,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 481,
     "type": "practical",
-    "question": "输出是什么？\n\n```\ntry {\n  throw new TypeError(\"bad\");\n} catch (e) {\n  console.log(e.name);\n} finally {\n  console.log(\"done\");\n}\n```",
+    "question": "输出是什么？\n\ntry {\n  throw new TypeError(\"bad\");\n} catch (e) {\n  console.log(e.name);\n} finally {\n  console.log(\"done\");\n}",
     "options": [
       "仅 TypeError",
       "TypeError\ndone",
@@ -8235,7 +8733,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 482,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction f() {\n  try {\n    return 1;\n  } finally {\n    return 2;\n  }\n}\nconsole.log(f());\n```",
+    "question": "输出是什么？\n\nfunction f() {\n  try {\n    return 1;\n  } finally {\n    return 2;\n  }\n}\nconsole.log(f());",
     "options": [
       "1",
       "2 然后 1",
@@ -8253,7 +8751,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 483,
     "type": "practical",
-    "question": "输出是什么？\n\n```\ntry {\n  try {\n    throw new Error(\"x\");\n  } catch {\n    throw new RangeError(\"y\");\n  }\n} catch (e) {\n  console.log(e instanceof RangeError, e.message);\n}\n```",
+    "question": "输出是什么？\n\ntry {\n  try {\n    throw new Error(\"x\");\n  } catch {\n    throw new RangeError(\"y\");\n  }\n} catch (e) {\n  console.log(e instanceof RangeError, e.message);\n}",
     "options": [
       "true y",
       "false y",
@@ -8270,7 +8768,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 484,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nclass HttpError extends Error {\n  constructor(status) {\n    super(\"HTTP \" + status);\n    this.name = \"HttpError\";\n  }\n}\ntry { throw new HttpError(404); } catch (e) { console.log(e.name + \":\" + e.message); }\n```",
+    "question": "输出是什么？\n\nclass HttpError extends Error {\n  constructor(status) {\n    super(\"HTTP \" + status);\n    this.name = \"HttpError\";\n  }\n}\ntry { throw new HttpError(404); } catch (e) { console.log(e.name + \":\" + e.message); }",
     "options": [
       "Error:HTTP 404",
       "HttpError:404",
@@ -8289,7 +8787,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 485,
     "type": "practical",
-    "question": "输出是什么？\n\n```\ntry {\n  throw 0;\n} catch (e) {\n  console.log(e, typeof e);\n}\n```",
+    "question": "输出是什么？\n\ntry {\n  throw 0;\n} catch (e) {\n  console.log(e, typeof e);\n}",
     "options": [
       "0 object",
       "0 number",
@@ -8307,7 +8805,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 486,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst s = '{\"a\":1,\"b\":2}';\nconst o = JSON.parse(s, (k, v) => k === \"b\" ? v * 10 : v);\nconsole.log(o.b);\n```",
+    "question": "输出是什么？\n\nconst s = '{\"a\":1,\"b\":2}';\nconst o = JSON.parse(s, (k, v) => k === \"b\" ? v * 10 : v);\nconsole.log(o.b);",
     "options": [
       "1",
       "2",
@@ -8325,7 +8823,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 487,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(JSON.stringify({\n  a: undefined,\n  b: () => 1,\n  c: null\n}));\n```",
+    "question": "输出是什么？\n\nconsole.log(JSON.stringify({\n  a: undefined,\n  b: () => 1,\n  c: null\n}));",
     "options": [
       "{\"c\":null}",
       "{\"a\":null,\"b\":null,\"c\":null}",
@@ -8343,7 +8841,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 488,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(JSON.stringify([\n  undefined,\n  function () {},\n  null,\n  NaN\n]));\n```",
+    "question": "输出是什么？\n\nconsole.log(JSON.stringify([\n  undefined,\n  function () {},\n  null,\n  NaN\n]));",
     "options": [
       "[undefined,null,null,NaN]",
       "[null,null,null,NaN]",
@@ -8362,7 +8860,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 489,
     "type": "practical",
-    "question": "输出是什么？\n\n```\ntry {\n  JSON.parse('{bad}');\n} catch (e) {\n  console.log(e.name);\n}\n```",
+    "question": "输出是什么？\n\ntry {\n  JSON.parse('{bad}');\n} catch (e) {\n  console.log(e.name);\n}",
     "options": [
       "TypeError",
       "SyntaxError",
@@ -8381,7 +8879,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 490,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst o = { a: 1, b: 2, c: 3 };\nconsole.log(JSON.stringify(o, [\"b\", \"c\"]));\n```",
+    "question": "输出是什么？\n\nconst o = { a: 1, b: 2, c: 3 };\nconsole.log(JSON.stringify(o, [\"b\", \"c\"]));",
     "options": [
       "{\"a\":1,\"b\":2,\"c\":3}",
       "{\"a\":1}",
@@ -8399,7 +8897,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 491,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst o = {\n  t: 1,\n  toJSON() { return { t: this.t + 1 }; }\n};\nconsole.log(JSON.stringify(o));\n```",
+    "question": "输出是什么？\n\nconst o = {\n  t: 1,\n  toJSON() { return { t: this.t + 1 }; }\n};\nconsole.log(JSON.stringify(o));",
     "options": [
       "{\"t\":2}",
       "{\"t\":1}",
@@ -8418,7 +8916,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 492,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(\n  parseInt(\"0x10\"),\n  parseInt(\"0x10\", 10),\n  parseInt(\"11\", 2)\n);\n```",
+    "question": "输出是什么？\n\nconsole.log(\n  parseInt(\"0x10\"),\n  parseInt(\"0x10\", 10),\n  parseInt(\"11\", 2)\n);",
     "options": [
       "16 16 3",
       "0 16 3",
@@ -8436,7 +8934,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 493,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(\n  Number(\"\"),\n  Number(\"   \"),\n  Number(\"12px\")\n);\n```",
+    "question": "输出是什么？\n\nconsole.log(\n  Number(\"\"),\n  Number(\"   \"),\n  Number(\"12px\")\n);",
     "options": [
       "NaN NaN NaN",
       "0 0 NaN",
@@ -8454,7 +8952,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 494,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(\n  Number(true),\n  Number(false),\n  Number(null),\n  Number([2])\n);\n```",
+    "question": "输出是什么？\n\nconsole.log(\n  Number(true),\n  Number(false),\n  Number(null),\n  Number([2])\n);",
     "options": [
       "1 0 undefined 2",
       "true false NaN 2",
@@ -8472,7 +8970,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 495,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(\"a-a-a\".replace(\"a\", \"x\"));\n```",
+    "question": "输出是什么？\n\nconsole.log(\"a-a-a\".replace(\"a\", \"x\"));",
     "options": [
       "x-a-a",
       "x-x-x",
@@ -8490,7 +8988,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 496,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(\"a-a-a\".replaceAll(\"a\", \"x\"));\n```",
+    "question": "输出是什么？\n\nconsole.log(\"a-a-a\".replaceAll(\"a\", \"x\"));",
     "options": [
       "x-a-a",
       "a-a-a",
@@ -8508,7 +9006,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 497,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(\"a,b,c,\".split(\",\").join(\"|\"));\n```",
+    "question": "输出是什么？\n\nconsole.log(\"a,b,c,\".split(\",\").join(\"|\"));",
     "options": [
       "a|b|c",
       "a|b|c|",
@@ -8527,7 +9025,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 498,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(\"abcdef\".slice(-3, -1));\n```",
+    "question": "输出是什么？\n\nconsole.log(\"abcdef\".slice(-3, -1));",
     "options": [
       "cde",
       "cd",
@@ -8545,7 +9043,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 499,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst s = \"abcabc\";\nconsole.log(s.indexOf(\"bc\", 2));\n```",
+    "question": "输出是什么？\n\nconst s = \"abcabc\";\nconsole.log(s.indexOf(\"bc\", 2));",
     "options": [
       "4",
       "2",
@@ -8563,7 +9061,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 500,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(\"abcabc\".includes(\"bc\", 3));\n```",
+    "question": "输出是什么？\n\nconsole.log(\"abcabc\".includes(\"bc\", 3));",
     "options": [
       "false",
       "undefined",
@@ -8581,7 +9079,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 501,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst s = \"Level\";\nconst r = s.split(\"\").reverse().join(\"\");\nconsole.log(s.toLowerCase() === r.toLowerCase());\n```",
+    "question": "输出是什么？\n\nconst s = \"Level\";\nconst r = s.split(\"\").reverse().join(\"\");\nconsole.log(s.toLowerCase() === r.toLowerCase());",
     "options": [
       "false",
       "true",
@@ -8600,7 +9098,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 502,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst a = [3, 1, 3, 2, 1];\nconsole.log([...new Set(a)].sort((x, y) => x - y).join(\"\"));\n```",
+    "question": "输出是什么？\n\nconst a = [3, 1, 3, 2, 1];\nconsole.log([...new Set(a)].sort((x, y) => x - y).join(\"\"));",
     "options": [
       "1323",
       "1123",
@@ -8619,7 +9117,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 503,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst a = [1, 2, 3, 4, 5];\nconsole.log(a.filter(n => n % 2 === 0).length);\n```",
+    "question": "输出是什么？\n\nconst a = [1, 2, 3, 4, 5];\nconsole.log(a.filter(n => n % 2 === 0).length);",
     "options": [
       "2",
       "3",
@@ -8637,7 +9135,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 504,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log([1, [2, [3]]].flat(2).join(\"-\"));\n```",
+    "question": "输出是什么？\n\nconsole.log([1, [2, [3]]].flat(2).join(\"-\"));",
     "options": [
       "1-2",
       "1-2-3-4",
@@ -8655,7 +9153,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 505,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst users = [\n  { n: \"A\", active: false },\n  { n: \"B\", active: true }\n];\nconsole.log(users.find(u => u.active).n);\n```",
+    "question": "输出是什么？\n\nconst users = [\n  { n: \"A\", active: false },\n  { n: \"B\", active: true }\n];\nconsole.log(users.find(u => u.active).n);",
     "options": [
       "A",
       "B",
@@ -8674,7 +9172,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 506,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log([].every(Boolean), [].some(Boolean));\n```",
+    "question": "输出是什么？\n\nconsole.log([].every(Boolean), [].some(Boolean));",
     "options": [
       "false false",
       "true true",
@@ -8692,7 +9190,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 507,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log([10, 2, 1].sort().join(\",\"));\n```",
+    "question": "输出是什么？\n\nconsole.log([10, 2, 1].sort().join(\",\"));",
     "options": [
       "1,10,2",
       "1,2,10",
@@ -8710,7 +9208,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 508,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log([10, 2, 1].sort((a, b) => a - b).join(\",\"));\n```",
+    "question": "输出是什么？\n\nconsole.log([10, 2, 1].sort((a, b) => a - b).join(\",\"));",
     "options": [
       "1,10,2",
       "10,2,1",
@@ -8728,7 +9226,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 509,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log(Array.from(\"abc\", c => c.charCodeAt(0)).join(\"-\"));\n```",
+    "question": "输出是什么？\n\nconsole.log(Array.from(\"abc\", c => c.charCodeAt(0)).join(\"-\"));",
     "options": [
       "a-b-c",
       "97-98-99",
@@ -8747,7 +9245,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 510,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log([1, 2, 3, 4].reduce((a, b) => a + b, 0));\n```",
+    "question": "输出是什么？\n\nconsole.log([1, 2, 3, 4].reduce((a, b) => a + b, 0));",
     "options": [
       "0",
       "9",
@@ -8765,7 +9263,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 511,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst counts = [\"a\", \"b\", \"a\"].reduce(\n  (acc, x) => (acc[x] = (acc[x] || 0) + 1, acc),\n  {}\n);\nconsole.log(counts.a, counts.b);\n```",
+    "question": "输出是什么？\n\nconst counts = [\"a\", \"b\", \"a\"].reduce(\n  (acc, x) => (acc[x] = (acc[x] || 0) + 1, acc),\n  {}\n);\nconsole.log(counts.a, counts.b);",
     "options": [
       "2 1",
       "1 2",
@@ -8783,7 +9281,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 512,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log([\"a\", \"b\", \"c\"].reduceRight((acc, x) => acc + x));\n```",
+    "question": "输出是什么？\n\nconsole.log([\"a\", \"b\", \"c\"].reduceRight((acc, x) => acc + x));",
     "options": [
       "abc",
       "acb",
@@ -8801,7 +9299,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 513,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log([4, 9, 2].reduce(\n  (m, n) => n > m ? n : m,\n  -Infinity\n));\n```",
+    "question": "输出是什么？\n\nconsole.log([4, 9, 2].reduce(\n  (m, n) => n > m ? n : m,\n  -Infinity\n));",
     "options": [
       "2",
       "9",
@@ -8819,7 +9317,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 514,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconsole.log([1, 2, 3].reduce((s, n) => s + \":\" + n, \"v\"));\n```",
+    "question": "输出是什么？\n\nconsole.log([1, 2, 3].reduce((s, n) => s + \":\" + n, \"v\"));",
     "options": [
       "1:2:3",
       "v1:2:3",
@@ -8838,7 +9336,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 515,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction f(n) {\n  return n <= 1 ? 1 : n * f(n - 1);\n}\nconsole.log(f(5));\n```",
+    "question": "输出是什么？\n\nfunction f(n) {\n  return n <= 1 ? 1 : n * f(n - 1);\n}\nconsole.log(f(5));",
     "options": [
       "120",
       "24",
@@ -8857,7 +9355,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 516,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction fib(n) {\n  return n < 2 ? n : fib(n - 1) + fib(n - 2);\n}\nconsole.log(fib(6));\n```",
+    "question": "输出是什么？\n\nfunction fib(n) {\n  return n < 2 ? n : fib(n - 1) + fib(n - 2);\n}\nconsole.log(fib(6));",
     "options": [
       "5",
       "6",
@@ -8875,7 +9373,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 517,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction c(n) {\n  console.log(n);\n  return n === 0 ? \"end\" : c(n - 1);\n}\nconsole.log(c(2));\n```",
+    "question": "输出是什么？\n\nfunction c(n) {\n  console.log(n);\n  return n === 0 ? \"end\" : c(n - 1);\n}\nconsole.log(c(2));",
     "options": [
       "2\n1\n0",
       "2\n1\n0\nend",
@@ -8893,7 +9391,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 518,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction sum(a, i = 0) {\n  return i === a.length ? 0 : a[i] + sum(a, i + 1);\n}\nconsole.log(sum([1, 2, 3]));\n```",
+    "question": "输出是什么？\n\nfunction sum(a, i = 0) {\n  return i === a.length ? 0 : a[i] + sum(a, i + 1);\n}\nconsole.log(sum([1, 2, 3]));",
     "options": [
       "0",
       "3",
@@ -8912,7 +9410,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 519,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction rev(s) {\n  return s ? rev(s.slice(1)) + s[0] : \"\";\n}\nconsole.log(rev(\"abc\"));\n```",
+    "question": "输出是什么？\n\nfunction rev(s) {\n  return s ? rev(s.slice(1)) + s[0] : \"\";\n}\nconsole.log(rev(\"abc\"));",
     "options": [
       "cba",
       "abc",
@@ -8931,7 +9429,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 520,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction once(fn) {\n  let done = false;\n  return (...args) => done ? undefined : (done = true, fn(...args));\n}\nconst f = once(x => x * 2);\nconsole.log(f(3), f(4));\n```",
+    "question": "输出是什么？\n\nfunction once(fn) {\n  let done = false;\n  return (...args) => done ? undefined : (done = true, fn(...args));\n}\nconst f = once(x => x * 2);\nconsole.log(f(3), f(4));",
     "options": [
       "6 8",
       "6 6",
@@ -8949,7 +9447,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 521,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction throttle(fn) {\n  let last = 0;\n  return x => x - last >= 2 ? (last = x, fn(x)) : undefined;\n}\nconst f = throttle(x => x * 10);\nconsole.log(f(1), f(2), f(3));\n```",
+    "question": "输出是什么？\n\nfunction throttle(fn) {\n  let last = 0;\n  return x => x - last >= 2 ? (last = x, fn(x)) : undefined;\n}\nconst f = throttle(x => x * 10);\nconsole.log(f(1), f(2), f(3));",
     "options": [
       "10 20 30",
       "undefined 20 undefined",
@@ -8968,7 +9466,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 522,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction debounce(fn) {\n  let timer, last;\n  return {\n    call(x) { last = x; clearTimeout(timer); timer = setTimeout(() => fn(last), 0); },\n    flush() { clearTimeout(timer); fn(last); }\n  };\n}\nlet out = \"\";\nconst d = debounce(x => out += x);\nd.call(\"a\"); d.call(\"b\"); d.flush(); console.log(out);\n```",
+    "question": "输出是什么？\n\nfunction debounce(fn) {\n  let timer, last;\n  return {\n    call(x) { last = x; clearTimeout(timer); timer = setTimeout(() => fn(last), 0); },\n    flush() { clearTimeout(timer); fn(last); }\n  };\n}\nlet out = \"\";\nconst d = debounce(x => out += x);\nd.call(\"a\"); d.call(\"b\"); d.flush(); console.log(out);",
     "options": [
       "ab",
       "a",
@@ -8987,7 +9485,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 523,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nfunction memo(fn) {\n  const cache = {};\n  return x => x in cache ? cache[x] : (cache[x] = fn(x));\n}\nconst f = memo(x => x * x);\nconsole.log(f(3), f(3));\n```",
+    "question": "输出是什么？\n\nfunction memo(fn) {\n  const cache = {};\n  return x => x in cache ? cache[x] : (cache[x] = fn(x));\n}\nconst f = memo(x => x * x);\nconsole.log(f(3), f(3));",
     "options": [
       "9 9",
       "9 undefined",
@@ -9006,7 +9504,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 524,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst features = { structuredClone: undefined };\nconsole.log(\"structuredClone\" in features ? \"listed\" : \"missing\");\n```",
+    "question": "输出是什么？\n\nconst features = { structuredClone: undefined };\nconsole.log(\"structuredClone\" in features ? \"listed\" : \"missing\");",
     "options": [
       "missing",
       "undefined",
@@ -9024,7 +9522,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 525,
     "type": "practical",
-    "question": "输出是什么？\n\n```\ndocument.querySelector(\"#btn\").addEventListener(\"click\", e => {\n  console.log(e.target.id, e.currentTarget.id);\n});\n// click #btn\n```",
+    "question": "输出是什么？\n\ndocument.querySelector(\"#btn\").addEventListener(\"click\", e => {\n  console.log(e.target.id, e.currentTarget.id);\n});\n// click #btn",
     "options": [
       "btn undefined",
       "btn btn",
@@ -9042,7 +9540,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 526,
     "type": "practical",
-    "question": "输出是什么？\n\n```\ndocument.querySelector(\"#child\").addEventListener(\"click\", () => console.log(\"child\"));\ndocument.querySelector(\"#parent\").addEventListener(\"click\", () => console.log(\"parent\"));\n// click #child\n```",
+    "question": "输出是什么？\n\ndocument.querySelector(\"#child\").addEventListener(\"click\", () => console.log(\"child\"));\ndocument.querySelector(\"#parent\").addEventListener(\"click\", () => console.log(\"parent\"));\n// click #child",
     "options": [
       "parent",
       "child",
@@ -9060,7 +9558,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 527,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nlocalStorage.setItem(\"count\", 2);\nconsole.log(localStorage.getItem(\"count\"), typeof localStorage.getItem(\"count\"));\n```",
+    "question": "输出是什么？\n\nlocalStorage.setItem(\"count\", 2);\nconsole.log(localStorage.getItem(\"count\"), typeof localStorage.getItem(\"count\"));",
     "options": [
       "2 string",
       "2 number",
@@ -9078,7 +9576,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 528,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst response = {\n  ok: true,\n  json: () => Promise.resolve({ items: [1, 2] })\n};\nresponse.json().then(data => console.log(data.items.length));\n```",
+    "question": "输出是什么？\n\nconst response = {\n  ok: true,\n  json: () => Promise.resolve({ items: [1, 2] })\n};\nresponse.json().then(data => console.log(data.items.length));",
     "options": [
       "0",
       "undefined",
@@ -9097,7 +9595,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 529,
     "type": "practical",
-    "question": "输出是什么？\n\n```\n// lib.js\nexport const step = 2;\nexport default 10;\n// main.js\nimport base, { step as delta } from \"./lib.js\";\nconsole.log(base + delta);\n```",
+    "question": "输出是什么？\n\n// lib.js\nexport const step = 2;\nexport default 10;\n// main.js\nimport base, { step as delta } from \"./lib.js\";\nconsole.log(base + delta);",
     "options": [
       "10",
       "12",
@@ -9114,7 +9612,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 530,
     "type": "practical",
-    "question": "输出是什么？\n\n```\nconst a = { n: 1, nested: { ok: true } };\nconst b = structuredClone(a);\nb.nested.ok = false;\nconsole.log(a.nested.ok, b.nested.ok, a === b);\n```",
+    "question": "输出是什么？\n\nconst a = { n: 1, nested: { ok: true } };\nconst b = structuredClone(a);\nb.nested.ok = false;\nconsole.log(a.nested.ok, b.nested.ok, a === b);",
     "options": [
       "true true false",
       "false false true",
@@ -15192,13 +15690,13 @@ const INLINE_QUESTIONS = [
     "type": "theoretical",
     "question": "模板字符串可以嵌套在另一个模板字符串的插值表达式中吗？",
     "options": [
-      "不能，`${}` 表达式中不能出现反引号",
+      "不能，${} 表达式中不能出现反引号",
       "语法只允许嵌套一层",
       "可以，嵌套的模板字符串是一个完整表达式，本身也可以包含插值",
       "嵌套要求外层字面量是标签模板"
     ],
     "correctIndex": 2,
-    "explanation": "任何表达式都可以出现在 `${}` 中，包括另一个模板字符串，因此嵌套可以自然地组合，无需额外引用。",
+    "explanation": "任何表达式都可以出现在 ${} 中，包括另一个模板字符串，因此嵌套可以自然地组合，无需额外引用。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
     "topics": [
       "template-literals"
@@ -15207,12 +15705,12 @@ const INLINE_QUESTIONS = [
   {
     "id": 875,
     "type": "theoretical",
-    "question": "在构建字符串时，用 `+` 拼接与模板字符串插值在实际效果上有什么区别？",
+    "question": "在构建字符串时，用 + 拼接与模板字符串插值在实际效果上有什么区别？",
     "options": [
       "拼接从不转换值，插值遇到对象时总是抛出错误",
       "模板字符串用逗号连接各个值",
-      "`+` 已被弃用，应改用模板字符串",
-      "当操作数中包含字符串时，插值会像 `+` 一样通过 ToString 转换被替换的值，但模板形式对于嵌入表达式通常更易读"
+      "+ 已被弃用，应改用模板字符串",
+      "当操作数中包含字符串时，插值会像 + 一样通过 ToString 转换被替换的值，但模板形式对于嵌入表达式通常更易读"
     ],
     "correctIndex": 3,
     "explanation": "两种方式在涉及字符串时都会进行字符串转换；模板字符串的主要优势是让多部分字符串更易读。",
@@ -15344,7 +15842,7 @@ const INLINE_QUESTIONS = [
       "将 Symbol 注册到全局注册表中"
     ],
     "correctIndex": 2,
-    "explanation": "对象通过公开返回迭代器的 `[Symbol.iterator]()` 方法变得可迭代；引擎查找的正是这个众所周知的 Symbol。",
+    "explanation": "对象通过公开返回迭代器的 [Symbol.iterator]() 方法变得可迭代；引擎查找的正是这个众所周知的 Symbol。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator",
     "topics": [
       "symbols",
@@ -15359,10 +15857,10 @@ const INLINE_QUESTIONS = [
       "Symbol 的描述",
       "对象是否可迭代",
       "JSON.stringify 使用的键",
-      "Object.prototype.toString 为对象报告的 `[object X]` 标签"
+      "Object.prototype.toString 为对象报告的 [object X] 标签"
     ],
     "correctIndex": 3,
-    "explanation": "如果对象定义了 Symbol.toStringTag，Object.prototype.toString 会使用该字符串，内置对象正是靠此呈现如 `[object Array]` 这样的标签。",
+    "explanation": "如果对象定义了 Symbol.toStringTag，Object.prototype.toString 会使用该字符串，内置对象正是靠此呈现如 [object Array] 这样的标签。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toStringTag",
     "topics": [
       "symbols",
@@ -15380,7 +15878,7 @@ const INLINE_QUESTIONS = [
       "Symbols 会使属性不可写"
     ],
     "correctIndex": 0,
-    "explanation": "新建的 `Symbol()` 是唯一的，用它作键可避免与用户属性冲突，且不会出现在 Object.keys 和 JSON 输出中。",
+    "explanation": "新建的 Symbol() 是唯一的，用它作键可避免与用户属性冲突，且不会出现在 Object.keys 和 JSON 输出中。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol",
     "topics": [
       "symbols",
@@ -15409,7 +15907,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 886,
     "type": "theoretical",
-    "question": "哪个众所周知的 Symbol 让对象能自定义 `+` 运算符以及其他带提示的 ToPrimitive 转换的行为？",
+    "question": "哪个众所周知的 Symbol 让对象能自定义 + 运算符以及其他带提示的 ToPrimitive 转换的行为？",
     "options": [
       "Symbol.toStringTag",
       "Symbol.hasInstance",
@@ -15516,7 +16014,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 892,
     "type": "theoretical",
-    "question": "操作数是 BigInt 时，`%` 余数运算符如何表现？",
+    "question": "操作数是 BigInt 时，% 余数运算符如何表现？",
     "options": [
       "结果取被除数的符号，与向零截断的除法一致",
       "它总是返回正数",
@@ -17881,7 +18379,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1028,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nlet label = 42;\nlabel = \"ready\";\nconsole.log(label, typeof label);\n```",
+    "question": "以下代码打印什么？\n\nlet label = 42;\nlabel = \"ready\";\nconsole.log(label, typeof label);",
     "options": [
       "42 number",
       "ready string",
@@ -17889,7 +18387,7 @@ const INLINE_QUESTIONS = [
       "42 string"
     ],
     "correctIndex": 1,
-    "explanation": "`let` 允许重新赋值为不同类型的值。最终值是字符串 \"ready\"，所以 typeof 报告 \"string\"。",
+    "explanation": "let 允许重新赋值为不同类型的值。最终值是字符串 \"ready\"，所以 typeof 报告 \"string\"。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/let",
     "topics": [
       "variables",
@@ -17899,7 +18397,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1029,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst settings = { retries: 1 };\nsettings.retries = 3;\nconsole.log(settings.retries, typeof settings);\n```",
+    "question": "以下代码打印什么？\n\nconst settings = { retries: 1 };\nsettings.retries = 3;\nconsole.log(settings.retries, typeof settings);",
     "options": [
       "1 object",
       "TypeError",
@@ -17907,7 +18405,7 @@ const INLINE_QUESTIONS = [
       "3 undefined"
     ],
     "correctIndex": 2,
-    "explanation": "`const` 阻止重绑定 settings，而不是改变它引用的对象。retries 属性变成 3，对象类型仍为 \"object\"。",
+    "explanation": "const 阻止重绑定 settings，而不是改变它引用的对象。retries 属性变成 3，对象类型仍为 \"object\"。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/const",
     "topics": [
       "variables",
@@ -17917,7 +18415,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1030,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst limit = 3;\ntry {\n  limit = 4;\n} catch (e) {\n  console.log(e.name);\n}\nconsole.log(limit);\n```",
+    "question": "以下代码打印什么？\n\nconst limit = 3;\ntry {\n  limit = 4;\n} catch (e) {\n  console.log(e.name);\n}\nconsole.log(limit);",
     "options": [
       "TypeError then 3",
       "TypeError then 4",
@@ -17934,7 +18432,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1031,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nvar count = 1;\nvar count = 2;\nconsole.log(count);\n```",
+    "question": "以下代码打印什么？\n\nvar count = 1;\nvar count = 2;\nconsole.log(count);",
     "options": [
       "1",
       "SyntaxError",
@@ -17951,7 +18449,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1032,
     "type": "practical",
-    "question": "运行此脚本会发生什么？\n\n```\nlet score = 1;\nlet score = 2;\nconsole.log(score);\n```",
+    "question": "运行此脚本会发生什么？\n\nlet score = 1;\nlet score = 2;\nconsole.log(score);",
     "options": [
       "打印 2",
       "在任何语句执行前抛出 SyntaxError",
@@ -17968,7 +18466,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1033,
     "type": "practical",
-    "question": "运行此脚本会发生什么？\n\n```\nconsole.log(score);\nlet score = 10;\n```",
+    "question": "运行此脚本会发生什么？\n\nconsole.log(score);\nlet score = 10;",
     "options": [
       "打印 undefined，再打印 10",
       "两次打印 10",
@@ -17985,7 +18483,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1034,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nlet mode = \"outer\";\n{\n  let mode = \"inner\";\n  console.log(mode);\n}\nconsole.log(mode);\n```",
+    "question": "以下代码打印什么？\n\nlet mode = \"outer\";\n{\n  let mode = \"inner\";\n  console.log(mode);\n}\nconsole.log(mode);",
     "options": [
       "inner inner",
       "outer outer",
@@ -18002,7 +18500,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1035,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nlet a = 1;\nlet b = 2;\n[a, b] = [b, a];\nconsole.log(a, b);\n```",
+    "question": "以下代码打印什么？\n\nlet a = 1;\nlet b = 2;\n[a, b] = [b, a];\nconsole.log(a, b);",
     "options": [
       "1 2",
       "2 2",
@@ -18019,7 +18517,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1036,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nlet total = 5;\ntotal += 3;\ntotal *= 2;\nconsole.log(total);\n```",
+    "question": "以下代码打印什么？\n\nlet total = 5;\ntotal += 3;\ntotal *= 2;\nconsole.log(total);",
     "options": [
       "11",
       "13",
@@ -18037,7 +18535,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1037,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nlet first = 2, second = first * 4, third = second + 1;\nconsole.log(first, second, third);\n```",
+    "question": "以下代码打印什么？\n\nlet first = 2, second = first * 4, third = second + 1;\nconsole.log(first, second, third);",
     "options": [
       "2 8 9",
       "2 undefined undefined",
@@ -18055,7 +18553,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1038,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nlet message;\nconsole.log(message, typeof message);\n```",
+    "question": "以下代码打印什么？\n\nlet message;\nconsole.log(message, typeof message);",
     "options": [
       "null object",
       "\"\" string",
@@ -18073,7 +18571,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1039,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nlet fruit = \"kiwi\";\nlet snack = fruit;\nsnack += \"s\";\nconsole.log(fruit, snack, fruit === snack);\n```",
+    "question": "以下代码打印什么？\n\nlet fruit = \"kiwi\";\nlet snack = fruit;\nsnack += \"s\";\nconsole.log(fruit, snack, fruit === snack);",
     "options": [
       "kiwis kiwis true",
       "kiwi kiwi false",
@@ -18092,7 +18590,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1040,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst left = { n: 1 };\nconst right = left;\nright.n = 9;\nconsole.log(left.n, left === right);\n```",
+    "question": "以下代码打印什么？\n\nconst left = { n: 1 };\nconst right = left;\nright.n = 9;\nconsole.log(left.n, left === right);",
     "options": [
       "1 false",
       "9 true",
@@ -18111,7 +18609,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1041,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nlet x;\nlet y = (x = 7);\nconsole.log(x, y, x === y);\n```",
+    "question": "以下代码打印什么？\n\nlet x;\nlet y = (x = 7);\nconsole.log(x, y, x === y);",
     "options": [
       "7 7 true",
       "undefined 7 false",
@@ -18130,7 +18628,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1042,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nlet label = \"\";\nconsole.log(label || \"untitled\", Boolean(label));\n```",
+    "question": "以下代码打印什么？\n\nlet label = \"\";\nconsole.log(label || \"untitled\", Boolean(label));",
     "options": [
       "\"\" false",
       "untitled true",
@@ -18148,7 +18646,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1043,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nlet attempts = 0;\nconsole.log(attempts || \"none\", attempts ?? \"none\");\n```",
+    "question": "以下代码打印什么？\n\nlet attempts = 0;\nconsole.log(attempts || \"none\", attempts ?? \"none\");",
     "options": [
       "none none",
       "0 0",
@@ -18167,7 +18665,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1044,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconsole.log(Boolean(\"0\"), Boolean(\"false\"), Boolean(\"\"), Boolean(0n));\n```",
+    "question": "以下代码打印什么？\n\nconsole.log(Boolean(\"0\"), Boolean(\"false\"), Boolean(\"\"), Boolean(0n));",
     "options": [
       "true true false false",
       "false false false false",
@@ -18185,7 +18683,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1045,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconsole.log(!\"ready\", !\"\", !!42, !!null);\n```",
+    "question": "以下代码打印什么？\n\nconsole.log(!\"ready\", !\"\", !!42, !!null);",
     "options": [
       "true false false true",
       "false true true false",
@@ -18203,7 +18701,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1046,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconsole.log(Boolean([]), Boolean({}), Boolean(function () {}), Boolean(NaN));\n```",
+    "question": "以下代码打印什么？\n\nconsole.log(Boolean([]), Boolean({}), Boolean(function () {}), Boolean(NaN));",
     "options": [
       "false false false false",
       "true true true false",
@@ -18221,7 +18719,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1047,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nif (\"0\") { console.log(\"zero-string\"); } else { console.log(\"other\"); }\nif (\"\") { console.log(\"empty\"); } else { console.log(\"empty-case\"); }\n```",
+    "question": "以下代码打印什么？\n\nif (\"0\") { console.log(\"zero-string\"); } else { console.log(\"other\"); }\nif (\"\") { console.log(\"empty\"); } else { console.log(\"empty-case\"); }",
     "options": [
       "other empty",
       "zero-string empty",
@@ -18239,7 +18737,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1048,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconsole.log(\"\" || \"empty\", \"ready\" && \"go\", null ?? \"fallback\", 0 ?? \"fallback\");\n```",
+    "question": "以下代码打印什么？\n\nconsole.log(\"\" || \"empty\", \"ready\" && \"go\", null ?? \"fallback\", 0 ?? \"fallback\");",
     "options": [
       "empty go fallback fallback",
       "\"\" ready fallback 0",
@@ -18257,7 +18755,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1049,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconsole.log(Number(\" \"), Boolean(\" \"), Boolean(Number(\" \")));\n```",
+    "question": "以下代码打印什么？\n\nconsole.log(Number(\" \"), Boolean(\" \"), Boolean(Number(\" \")));",
     "options": [
       "0 true false",
       "NaN false false",
@@ -18276,7 +18774,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1050,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nlet user = null;\nconsole.log(user && user.name, user || \"guest\");\n```",
+    "question": "以下代码打印什么？\n\nlet user = null;\nconsole.log(user && user.name, user || \"guest\");",
     "options": [
       "TypeError",
       "undefined guest",
@@ -18294,7 +18792,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1051,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconsole.log(Boolean(0n), Boolean(1n), Boolean(Symbol(\"x\")));\n```",
+    "question": "以下代码打印什么？\n\nconsole.log(Boolean(0n), Boolean(1n), Boolean(Symbol(\"x\")));",
     "options": [
       "true true true",
       "false true true",
@@ -18313,7 +18811,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1052,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconsole.log(1n == 1, 1n === 1, typeof 1n);\n```",
+    "question": "以下代码打印什么？\n\nconsole.log(1n == 1, 1n === 1, typeof 1n);",
     "options": [
       "true true number",
       "false false bigint",
@@ -18331,7 +18829,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1053,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconsole.log([5] == 5, [] == \"\", [] == 0);\n```",
+    "question": "以下代码打印什么？\n\nconsole.log([5] == 5, [] == \"\", [] == 0);",
     "options": [
       "true true true",
       "true false false",
@@ -18350,7 +18848,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1054,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconsole.log(true == \"1\", true == \"true\", false == \"0\");\n```",
+    "question": "以下代码打印什么？\n\nconsole.log(true == \"1\", true == \"true\", false == \"0\");",
     "options": [
       "true true true",
       "false false false",
@@ -18368,7 +18866,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1055,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconsole.log(Object.is(+0, -0), +0 === -0, Object.is(NaN, NaN));\n```",
+    "question": "以下代码打印什么？\n\nconsole.log(Object.is(+0, -0), +0 === -0, Object.is(NaN, NaN));",
     "options": [
       "false true true",
       "true true false",
@@ -18386,7 +18884,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1056,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconsole.log(\"10\" == 10, \"10\" === 10, \"10\" < 9);\n```",
+    "question": "以下代码打印什么？\n\nconsole.log(\"10\" == 10, \"10\" === 10, \"10\" < 9);",
     "options": [
       "true true false",
       "false true true",
@@ -18405,7 +18903,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1057,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nlet mode = \"\";\nif (!mode) { mode = \"auto\"; }\nconsole.log(mode, mode === \"\", Boolean(mode));\n```",
+    "question": "以下代码打印什么？\n\nlet mode = \"\";\nif (!mode) { mode = \"auto\"; }\nconsole.log(mode, mode === \"\", Boolean(mode));",
     "options": [
       "\"\" true false",
       "auto false true",
@@ -18424,7 +18922,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1058,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction f() {\n  if (true) { var msg = 'hi'; }\n  return msg;\n}\nconsole.log(f());\n```",
+    "question": "以下代码打印什么？\n\nfunction f() {\n  if (true) { var msg = 'hi'; }\n  return msg;\n}\nconsole.log(f());",
     "options": [
       "ReferenceError",
       "undefined",
@@ -18432,7 +18930,7 @@ const INLINE_QUESTIONS = [
       "false"
     ],
     "correctIndex": 2,
-    "explanation": "`var` 不是块作用域：声明被提升到外层函数，块内赋值，所以块后返回 msg 得到 \"hi\"。",
+    "explanation": "var 不是块作用域：声明被提升到外层函数，块内赋值，所以块后返回 msg 得到 \"hi\"。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/var",
     "topics": [
       "hoisting",
@@ -18442,7 +18940,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1059,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction f() {\n  console.log(count);\n  var count = 7;\n  console.log(count);\n}\nf();\n```",
+    "question": "以下代码打印什么？\n\nfunction f() {\n  console.log(count);\n  var count = 7;\n  console.log(count);\n}\nf();",
     "options": [
       "undefined\n7",
       "7\n7",
@@ -18460,7 +18958,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1060,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction f() {\n  try {\n    console.log(x);\n    let x = 3;\n  } catch (e) {\n    console.log(e.name);\n  }\n}\nf();\n```",
+    "question": "以下代码打印什么？\n\nfunction f() {\n  try {\n    console.log(x);\n    let x = 3;\n  } catch (e) {\n    console.log(e.name);\n  }\n}\nf();",
     "options": [
       "undefined",
       "3",
@@ -18478,7 +18976,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1061,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction f() {\n  let x = 10;\n  if (true) {\n    let x = 20;\n    console.log(x);\n  }\n  console.log(x);\n}\nf();\n```",
+    "question": "以下代码打印什么？\n\nfunction f() {\n  let x = 10;\n  if (true) {\n    let x = 20;\n    console.log(x);\n  }\n  console.log(x);\n}\nf();",
     "options": [
       "10\n20",
       "20\n20",
@@ -18496,7 +18994,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1062,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction outer() {\n  const r = helper();\n  function helper() { return 42; }\n  return r;\n}\nconsole.log(outer());\n```",
+    "question": "以下代码打印什么？\n\nfunction outer() {\n  const r = helper();\n  function helper() { return 42; }\n  return r;\n}\nconsole.log(outer());",
     "options": [
       "ReferenceError",
       "undefined",
@@ -18504,7 +19002,7 @@ const INLINE_QUESTIONS = [
       "TypeError"
     ],
     "correctIndex": 2,
-    "explanation": "函数声明在外层作用域实例化时初始化，在任何语句运行之前。因此 `helper` 可在其文本行上方被调用。",
+    "explanation": "函数声明在外层作用域实例化时初始化，在任何语句运行之前。因此 helper 可在其文本行上方被调用。",
     "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function",
     "topics": [
       "hoisting",
@@ -18514,7 +19012,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1063,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction f(show) {\n  if (show) { var note = 'yes'; }\n  return note;\n}\nconsole.log(f(false));\n```",
+    "question": "以下代码打印什么？\n\nfunction f(show) {\n  if (show) { var note = 'yes'; }\n  return note;\n}\nconsole.log(f(false));",
     "options": [
       "yes",
       "undefined",
@@ -18532,7 +19030,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1064,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\ntry {\n  console.log(z);\n  const z = 5;\n} catch (e) {\n  console.log(e.name);\n}\n```",
+    "question": "以下代码打印什么？\n\ntry {\n  console.log(z);\n  const z = 5;\n} catch (e) {\n  console.log(e.name);\n}",
     "options": [
       "undefined",
       "5",
@@ -18550,7 +19048,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1065,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nlet label = 'outer';\nfunction f() {\n  try {\n    console.log(label);\n    let label = 'inner';\n  } catch (e) {\n    console.log(e.name);\n  }\n}\nf();\nconsole.log(label);\n```",
+    "question": "以下代码打印什么？\n\nlet label = 'outer';\nfunction f() {\n  try {\n    console.log(label);\n    let label = 'inner';\n  } catch (e) {\n    console.log(e.name);\n  }\n}\nf();\nconsole.log(label);",
     "options": [
       "inner\ninner",
       "ReferenceError\nouter",
@@ -18568,7 +19066,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1066,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction outer() {\n  const get = () => n;\n  const before = get();\n  var n = 5;\n  return [before, get()];\n}\nconsole.log(outer());\n```",
+    "question": "以下代码打印什么？\n\nfunction outer() {\n  const get = () => n;\n  const before = get();\n  var n = 5;\n  return [before, get()];\n}\nconsole.log(outer());",
     "options": [
       "[ 5, 5 ]",
       "[ undefined, undefined ]",
@@ -18586,7 +19084,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1067,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction outer() {\n  const get = () => x;\n  try { get(); } catch (e) { console.log(e.name); }\n  let x = 9;\n  console.log(get());\n}\nouter();\n```",
+    "question": "以下代码打印什么？\n\nfunction outer() {\n  const get = () => x;\n  try { get(); } catch (e) { console.log(e.name); }\n  let x = 9;\n  console.log(get());\n}\nouter();",
     "options": [
       "ReferenceError\n9",
       "undefined\n9",
@@ -18604,7 +19102,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1068,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction outer() {\n  const run = () => helper();\n  const early = run();\n  function helper() { return 3; }\n  return [early, run()];\n}\nconsole.log(outer());\n```",
+    "question": "以下代码打印什么？\n\nfunction outer() {\n  const run = () => helper();\n  const early = run();\n  function helper() { return 3; }\n  return [early, run()];\n}\nconsole.log(outer());",
     "options": [
       "ReferenceError",
       "[ 3, 3 ]",
@@ -18622,7 +19120,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1069,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction outer() {\n  let seen;\n  const get = () => n;\n  var n = 1;\n  seen = get();\n  n = 99;\n  return [seen, get()];\n}\nconsole.log(outer());\n```",
+    "question": "以下代码打印什么？\n\nfunction outer() {\n  let seen;\n  const get = () => n;\n  var n = 1;\n  seen = get();\n  n = 99;\n  return [seen, get()];\n}\nconsole.log(outer());",
     "options": [
       "[ 1, 1 ]",
       "[ 99, 99 ]",
@@ -18640,7 +19138,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1070,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction make(v) { return () => v; }\nconst a = make('first');\nconst b = make('second');\nconsole.log(a(), b());\n```",
+    "question": "以下代码打印什么？\n\nfunction make(v) { return () => v; }\nconst a = make('first');\nconst b = make('second');\nconsole.log(a(), b());",
     "options": [
       "second first",
       "second second",
@@ -18658,7 +19156,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1071,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction make() {\n  let who = 'made';\n  return () => who;\n}\nconst get = make();\nfunction call(f) {\n  let who = 'called';\n  return f();\n}\nconsole.log(call(get));\n```",
+    "question": "以下代码打印什么？\n\nfunction make() {\n  let who = 'made';\n  return () => who;\n}\nconst get = make();\nfunction call(f) {\n  let who = 'called';\n  return f();\n}\nconsole.log(call(get));",
     "options": [
       "called",
       "ReferenceError",
@@ -18676,7 +19174,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1072,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction pick() { return 'early'; }\nfunction pick() { return 'late'; }\nconsole.log(pick());\n```",
+    "question": "以下代码打印什么？\n\nfunction pick() { return 'early'; }\nfunction pick() { return 'late'; }\nconsole.log(pick());",
     "options": [
       "early",
       "late",
@@ -18693,7 +19191,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1073,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\ntry {\n  console.log(typeof Widget);\n  class Widget {}\n} catch (e) {\n  console.log(e.name);\n}\n```",
+    "question": "以下代码打印什么？\n\ntry {\n  console.log(typeof Widget);\n  class Widget {}\n} catch (e) {\n  console.log(e.name);\n}",
     "options": [
       "ReferenceError",
       "undefined",
@@ -18710,7 +19208,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1074,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction sumNested(items) {\n  let total = 0;\n  for (const item of items) {\n    total += Array.isArray(item) ? sumNested(item) : item;\n  }\n  return total;\n}\nconsole.log(sumNested([1, [2, [3]], 4]));\n```",
+    "question": "以下代码打印什么？\n\nfunction sumNested(items) {\n  let total = 0;\n  for (const item of items) {\n    total += Array.isArray(item) ? sumNested(item) : item;\n  }\n  return total;\n}\nconsole.log(sumNested([1, [2, [3]], 4]));",
     "options": [
       "6",
       "10",
@@ -18727,7 +19225,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1075,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction gcd(a, b) {\n  return b === 0 ? a : gcd(b, a % b);\n}\nconsole.log(gcd(48, 18));\n```",
+    "question": "以下代码打印什么？\n\nfunction gcd(a, b) {\n  return b === 0 ? a : gcd(b, a % b);\n}\nconsole.log(gcd(48, 18));",
     "options": [
       "6",
       "3",
@@ -18744,7 +19242,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1076,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction pow(base, exp) {\n  return exp === 0 ? 1 : base * pow(base, exp - 1);\n}\nconsole.log(pow(2, 4));\n```",
+    "question": "以下代码打印什么？\n\nfunction pow(base, exp) {\n  return exp === 0 ? 1 : base * pow(base, exp - 1);\n}\nconsole.log(pow(2, 4));",
     "options": [
       "8",
       "16",
@@ -18761,7 +19259,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1077,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nfunction down(n) {\n  console.log(n);\n  if (n > 0) down(n - 1);\n}\ndown(3);\n```",
+    "question": "按顺序记录了什么？\n\nfunction down(n) {\n  console.log(n);\n  if (n > 0) down(n - 1);\n}\ndown(3);",
     "options": [
       "0, 1, 2, 3",
       "3, 2, 1",
@@ -18778,7 +19276,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1078,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction sumTo(n, acc = 0) {\n  return n === 0 ? acc : sumTo(n - 1, acc + n);\n}\nconsole.log(sumTo(4));\n```",
+    "question": "以下代码打印什么？\n\nfunction sumTo(n, acc = 0) {\n  return n === 0 ? acc : sumTo(n - 1, acc + n);\n}\nconsole.log(sumTo(4));",
     "options": [
       "4",
       "10",
@@ -18795,7 +19293,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1079,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction repeat(ch, n) {\n  return n === 0 ? \"\" : ch + repeat(ch, n - 1);\n}\nconsole.log(repeat(\"*\", 3));\n```",
+    "question": "以下代码打印什么？\n\nfunction repeat(ch, n) {\n  return n === 0 ? \"\" : ch + repeat(ch, n - 1);\n}\nconsole.log(repeat(\"*\", 3));",
     "options": [
       "***",
       "**",
@@ -18812,7 +19310,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1080,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction depth(value) {\n  if (!Array.isArray(value)) return 0;\n  return 1 + Math.max(0, ...value.map(depth));\n}\nconsole.log(depth([1, [2, [3]]]));\n```",
+    "question": "以下代码打印什么？\n\nfunction depth(value) {\n  if (!Array.isArray(value)) return 0;\n  return 1 + Math.max(0, ...value.map(depth));\n}\nconsole.log(depth([1, [2, [3]]]));",
     "options": [
       "2",
       "3",
@@ -18829,7 +19327,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1081,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction isPal(s) {\n  if (s.length <= 1) return true;\n  if (s[0] !== s[s.length - 1]) return false;\n  return isPal(s.slice(1, -1));\n}\nconsole.log(isPal(\"level\"), isPal(\"abc\"));\n```",
+    "question": "以下代码打印什么？\n\nfunction isPal(s) {\n  if (s.length <= 1) return true;\n  if (s[0] !== s[s.length - 1]) return false;\n  return isPal(s.slice(1, -1));\n}\nconsole.log(isPal(\"level\"), isPal(\"abc\"));",
     "options": [
       "true true",
       "true false",
@@ -18846,7 +19344,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1082,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction find(arr, target, lo = 0, hi = arr.length - 1) {\n  if (lo > hi) return -1;\n  const mid = Math.floor((lo + hi) / 2);\n  if (arr[mid] === target) return mid;\n  return target < arr[mid]\n    ? find(arr, target, lo, mid - 1)\n    : find(arr, target, mid + 1, hi);\n}\nconsole.log(find([1, 3, 5, 7, 9], 7));\n```",
+    "question": "以下代码打印什么？\n\nfunction find(arr, target, lo = 0, hi = arr.length - 1) {\n  if (lo > hi) return -1;\n  const mid = Math.floor((lo + hi) / 2);\n  if (arr[mid] === target) return mid;\n  return target < arr[mid]\n    ? find(arr, target, lo, mid - 1)\n    : find(arr, target, mid + 1, hi);\n}\nconsole.log(find([1, 3, 5, 7, 9], 7));",
     "options": [
       "2",
       "3",
@@ -18863,7 +19361,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1083,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction isEven(n) { return n === 0 ? true : isOdd(n - 1); }\nfunction isOdd(n) { return n === 0 ? false : isEven(n - 1); }\nconsole.log(isEven(10));\n```",
+    "question": "以下代码打印什么？\n\nfunction isEven(n) { return n === 0 ? true : isOdd(n - 1); }\nfunction isOdd(n) { return n === 0 ? false : isEven(n - 1); }\nconsole.log(isEven(10));",
     "options": [
       "false",
       "true",
@@ -18880,7 +19378,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1084,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst tree = {\n  value: 1,\n  children: [\n    { value: 2, children: [] },\n    { value: 3, children: [{ value: 4, children: [] }] },\n  ],\n};\nfunction sumTree(node) {\n  return node.value + node.children.reduce((sum, child) => sum + sumTree(child), 0);\n}\nconsole.log(sumTree(tree));\n```",
+    "question": "以下代码打印什么？\n\nconst tree = {\n  value: 1,\n  children: [\n    { value: 2, children: [] },\n    { value: 3, children: [{ value: 4, children: [] }] },\n  ],\n};\nfunction sumTree(node) {\n  return node.value + node.children.reduce((sum, child) => sum + sumTree(child), 0);\n}\nconsole.log(sumTree(tree));",
     "options": [
       "10",
       "6",
@@ -18897,7 +19395,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1085,
     "type": "practical",
-    "question": "会发生什么？\n\n```\n\"use strict\";\nconst count = function (n) {\n  return n === 0 ? 0 : arguments.callee(n - 1);\n};\nconsole.log(count(2));\n```",
+    "question": "会发生什么？\n\n\"use strict\";\nconst count = function (n) {\n  return n === 0 ? 0 : arguments.callee(n - 1);\n};\nconsole.log(count(2));",
     "options": [
       "打印 0",
       "打印 2",
@@ -18915,7 +19413,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1086,
     "type": "practical",
-    "question": "会发生什么？\n\n```\n\"use strict\";\nfunction down(n) {\n  if (n === 0) return \"stop\";\n  total = n;\n  return down(n - 1);\n}\nconsole.log(down(1));\n```",
+    "question": "会发生什么？\n\n\"use strict\";\nfunction down(n) {\n  if (n === 0) return \"stop\";\n  total = n;\n  return down(n - 1);\n}\nconsole.log(down(1));",
     "options": [
       "打印 \"stop\"",
       "打印 1",
@@ -18933,7 +19431,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1087,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction measure() {\n  \"use strict\";\n  return typeof notDeclared;\n}\nconsole.log(measure());\n```",
+    "question": "以下代码打印什么？\n\nfunction measure() {\n  \"use strict\";\n  return typeof notDeclared;\n}\nconsole.log(measure());",
     "options": [
       "\"undefined\"",
       "\"function\"",
@@ -18950,7 +19448,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1088,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n\"use strict\";\nconst obj = { a: 1, b: 2 };\nconsole.log(delete obj.a, delete obj.b, obj);\n```",
+    "question": "以下代码打印什么？\n\n\"use strict\";\nconst obj = { a: 1, b: 2 };\nconsole.log(delete obj.a, delete obj.b, obj);",
     "options": [
       "true true { a: 1, b: 2 }",
       "true true {}",
@@ -18967,7 +19465,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1089,
     "type": "practical",
-    "question": "会发生什么？\n\n```\n\"use strict\";\nconsole.log(0755);\n```",
+    "question": "会发生什么？\n\n\"use strict\";\nconsole.log(0755);",
     "options": [
       "因旧八进制字面量抛出 SyntaxError",
       "打印 755",
@@ -18984,7 +19482,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1090,
     "type": "practical",
-    "question": "会发生什么？\n\n```\n\"use strict\";\nfunction pick(a, a) { return a; }\nconsole.log(pick(1, 2));\n```",
+    "question": "会发生什么？\n\n\"use strict\";\nfunction pick(a, a) { return a; }\nconsole.log(pick(1, 2));",
     "options": [
       "打印 2",
       "打印 1",
@@ -19001,7 +19499,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1091,
     "type": "practical",
-    "question": "会发生什么？\n\n```\n\"use strict\";\nconst config = { retries: 3 };\nwith (config) { console.log(retries); }\n```",
+    "question": "会发生什么？\n\n\"use strict\";\nconst config = { retries: 3 };\nwith (config) { console.log(retries); }",
     "options": [
       "打印 3",
       "打印 \"undefined\"",
@@ -19018,7 +19516,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1092,
     "type": "practical",
-    "question": "会发生什么？\n\n```\n\"use strict\";\nlet implements = 5;\nconsole.log(implements);\n```",
+    "question": "会发生什么？\n\n\"use strict\";\nlet implements = 5;\nconsole.log(implements);",
     "options": [
       "打印 5",
       "打印 undefined",
@@ -19035,7 +19533,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1093,
     "type": "practical",
-    "question": "会发生什么？\n\n```\n\"use strict\";\nlet level = 1;\nconsole.log(delete level);\n```",
+    "question": "会发生什么？\n\n\"use strict\";\nlet level = 1;\nconsole.log(delete level);",
     "options": [
       "打印 true",
       "因严格模式禁止删除未限定的标识符而抛出 SyntaxError",
@@ -19052,7 +19550,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1094,
     "type": "practical",
-    "question": "会发生什么？\n\n```\n\"use strict\";\nNaN = 5;\nconsole.log(NaN);\n```",
+    "question": "会发生什么？\n\n\"use strict\";\nNaN = 5;\nconsole.log(NaN);",
     "options": [
       "因 NaN 是不可写全局属性在严格模式下赋值大声失败而抛出 TypeError",
       "打印 5",
@@ -19069,7 +19567,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1095,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n\"use strict\";\neval(\"var hidden = 5;\");\nconsole.log(typeof hidden);\n```",
+    "question": "以下代码打印什么？\n\n\"use strict\";\neval(\"var hidden = 5;\");\nconsole.log(typeof hidden);",
     "options": [
       "\"number\"",
       "\"undefined\"",
@@ -19086,7 +19584,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1096,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n\"use strict\";\nfunction rewrite(n) {\n  arguments[0] = 99;\n  return n;\n}\nconsole.log(rewrite(1));\n```",
+    "question": "以下代码打印什么？\n\n\"use strict\";\nfunction rewrite(n) {\n  arguments[0] = 99;\n  return n;\n}\nconsole.log(rewrite(1));",
     "options": [
       "99",
       "1",
@@ -19103,7 +19601,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1097,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction announce() {\n  console.log(\"start\");\n  \"use strict\";\n  ghost = 7;\n  return ghost;\n}\nconsole.log(announce());\n```",
+    "question": "以下代码打印什么？\n\nfunction announce() {\n  console.log(\"start\");\n  \"use strict\";\n  ghost = 7;\n  return ghost;\n}\nconsole.log(announce());",
     "options": [
       "对 ghost 抛出 ReferenceError",
       "打印 \"start\" 再打印 7，因为迟到的指令被忽略",
@@ -19120,7 +19618,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1098,
     "type": "practical",
-    "question": "会发生什么？\n\n```\n\"use strict\";\nconst frozen = Object.freeze({ x: 1 });\nfrozen.x = 2;\n```",
+    "question": "会发生什么？\n\n\"use strict\";\nconst frozen = Object.freeze({ x: 1 });\nfrozen.x = 2;",
     "options": [
       "frozen.x 变为 2",
       "静默无事",
@@ -19137,7 +19635,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1099,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n\"use strict\";\nfunction probe() { return this; }\nconsole.log(probe.call(null) === null);\n```",
+    "question": "以下代码打印什么？\n\n\"use strict\";\nfunction probe() { return this; }\nconsole.log(probe.call(null) === null);",
     "options": [
       "false",
       "true",
@@ -19155,7 +19653,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1100,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n\"use strict\";\nconst counter = {\n  n: 8,\n  make() { return () => this.n; },\n};\nconst read = counter.make();\nconsole.log(read());\n```",
+    "question": "以下代码打印什么？\n\n\"use strict\";\nconst counter = {\n  n: 8,\n  make() { return () => this.n; },\n};\nconst read = counter.make();\nconsole.log(read());",
     "options": [
       "8",
       "undefined",
@@ -19173,7 +19671,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1101,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst grand = { kind: \"grand\", greet() { return \"G:\" + this.kind; } };\nconst parent = Object.create(grand);\nparent.kind = \"parent\";\nconst child = Object.create(parent);\nconsole.log([child.greet(), Object.getPrototypeOf(child) === parent, parent.hasOwnProperty(\"kind\")].join(\"|\"));\n```",
+    "question": "以下代码打印什么？\nconst grand = { kind: \"grand\", greet() { return \"G:\" + this.kind; } };\nconst parent = Object.create(grand);\nparent.kind = \"parent\";\nconst child = Object.create(parent);\nconsole.log([child.greet(), Object.getPrototypeOf(child) === parent, parent.hasOwnProperty(\"kind\")].join(\"|\"));",
     "options": [
       "G:grand|true|false",
       "G:parent|true|true",
@@ -19191,7 +19689,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1102,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst grand = { v: 1 };\nconst parent = Object.create(grand);\nparent.v = 2;\nconst child = Object.create(parent);\nchild.v = 3;\ndelete child.v;\nconsole.log(child.v);\n```",
+    "question": "以下代码打印什么？\nconst grand = { v: 1 };\nconst parent = Object.create(grand);\nparent.v = 2;\nconst child = Object.create(parent);\nchild.v = 3;\ndelete child.v;\nconsole.log(child.v);",
     "options": [
       "3",
       "undefined",
@@ -19209,7 +19707,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1103,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nclass Animal {}\nclass Dog extends Animal {}\nclass Puppy extends Dog {}\nconst p = new Puppy();\nconsole.log([p instanceof Dog, p instanceof Animal, p instanceof Puppy].join(\",\"));\n```",
+    "question": "以下代码打印什么？\nclass Animal {}\nclass Dog extends Animal {}\nclass Puppy extends Dog {}\nconst p = new Puppy();\nconsole.log([p instanceof Dog, p instanceof Animal, p instanceof Puppy].join(\",\"));",
     "options": [
       "true,true,true",
       "false,true,true",
@@ -19228,7 +19726,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1104,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nclass A { constructor() { this.x = 1; } }\nclass B extends A { constructor() { this.y = 2; super(); } }\ntry { new B(); } catch (e) { console.log(e.constructor.name); }\n```",
+    "question": "以下代码打印什么？\nclass A { constructor() { this.x = 1; } }\nclass B extends A { constructor() { this.y = 2; super(); } }\ntry { new B(); } catch (e) { console.log(e.constructor.name); }",
     "options": [
       "A",
       "TypeError",
@@ -19246,7 +19744,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1105,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nclass A { greet() { return \"A\" + this.name; } }\nclass B extends A {\n  constructor(n) { super(); this.name = n; }\n  greet() { return super.greet() + \"-B\"; }\n}\nconsole.log(new B(\"rex\").greet());\n```",
+    "question": "以下代码打印什么？\nclass A { greet() { return \"A\" + this.name; } }\nclass B extends A {\n  constructor(n) { super(); this.name = n; }\n  greet() { return super.greet() + \"-B\"; }\n}\nconsole.log(new B(\"rex\").greet());",
     "options": [
       "Arex",
       "Aundefined-B",
@@ -19264,7 +19762,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1106,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nclass A { static who() { return \"A\"; } }\nclass B extends A {}\nconsole.log(B.hasOwnProperty(\"who\"));\n```",
+    "question": "以下代码打印什么？\nclass A { static who() { return \"A\"; } }\nclass B extends A {}\nconsole.log(B.hasOwnProperty(\"who\"));",
     "options": [
       "false",
       "true",
@@ -19283,7 +19781,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1107,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nclass Vault {\n  #code = 7;\n  reveal(other) { return this.#code + other.#code; }\n}\nconsole.log(new Vault().reveal(new Vault()));\n```",
+    "question": "以下代码打印什么？\nclass Vault {\n  #code = 7;\n  reveal(other) { return this.#code + other.#code; }\n}\nconsole.log(new Vault().reveal(new Vault()));",
     "options": [
       "7",
       "TypeError",
@@ -19300,7 +19798,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1108,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nclass A { constructor() { this.x = 1; } run() { return this.x; } }\nconsole.log(Object.keys(new A()).join(\",\"));\n```",
+    "question": "以下代码打印什么？\nclass A { constructor() { this.x = 1; } run() { return this.x; } }\nconsole.log(Object.keys(new A()).join(\",\"));",
     "options": [
       "x,run",
       "run",
@@ -19318,7 +19816,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1109,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst o = {};\nObject.defineProperty(o, \"id\", { value: 42 });\nconsole.log(JSON.stringify(Object.getOwnPropertyDescriptor(o, \"id\")));\n```",
+    "question": "以下代码打印什么？\nconst o = {};\nObject.defineProperty(o, \"id\", { value: 42 });\nconsole.log(JSON.stringify(Object.getOwnPropertyDescriptor(o, \"id\")));",
     "options": [
       "{\"value\":42,\"writable\":true,\"enumerable\":true,\"configurable\":true}",
       "{\"value\":42,\"writable\":false,\"enumerable\":false,\"configurable\":false}",
@@ -19335,7 +19833,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1110,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst o = { visible: 1 };\nObject.defineProperty(o, \"hidden\", { value: 2, enumerable: false });\nconsole.log([o.hidden, Object.keys(o).join(\",\")].join(\"|\"));\n```",
+    "question": "以下代码打印什么？\nconst o = { visible: 1 };\nObject.defineProperty(o, \"hidden\", { value: 2, enumerable: false });\nconsole.log([o.hidden, Object.keys(o).join(\",\")].join(\"|\"));",
     "options": [
       "2|visible",
       "undefined|visible,hidden",
@@ -19352,7 +19850,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1111,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst o = {};\nObject.defineProperty(o, \"x\", { value: 5, configurable: false });\ntry { Object.defineProperty(o, \"x\", { value: 6 }); } catch (e) { console.log(e.constructor.name); }\nconsole.log(o.x);\n```",
+    "question": "以下代码打印什么？\nconst o = {};\nObject.defineProperty(o, \"x\", { value: 5, configurable: false });\ntry { Object.defineProperty(o, \"x\", { value: 6 }); } catch (e) { console.log(e.constructor.name); }\nconsole.log(o.x);",
     "options": [
       "6",
       "TypeError then 5",
@@ -19369,7 +19867,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1112,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst o = { _n: 3 };\nObject.defineProperty(o, \"double\", { get() { return this._n * 2; }, enumerable: true, configurable: true });\no._n = 4;\nconsole.log(o.double + \"|\" + Object.keys(o).includes(\"double\"));\n```",
+    "question": "以下代码打印什么？\nconst o = { _n: 3 };\nObject.defineProperty(o, \"double\", { get() { return this._n * 2; }, enumerable: true, configurable: true });\no._n = 4;\nconsole.log(o.double + \"|\" + Object.keys(o).includes(\"double\"));",
     "options": [
       "6|false",
       "6|true",
@@ -19387,7 +19885,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1113,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst t = {\n  _c: 0,\n  get c() { return this._c; },\n  set c(v) { this._c = v * 2; },\n  get f() { return this._c * 9 / 5 + 32; },\n};\nt.c = 10;\nconsole.log([t.c, t.f].join(\"|\"));\n```",
+    "question": "以下代码打印什么？\nconst t = {\n  _c: 0,\n  get c() { return this._c; },\n  set c(v) { this._c = v * 2; },\n  get f() { return this._c * 9 / 5 + 32; },\n};\nt.c = 10;\nconsole.log([t.c, t.f].join(\"|\"));",
     "options": [
       "10|50",
       "20|50",
@@ -19404,7 +19902,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1114,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst base = { set score(v) { this._score = v + 5; }, get score() { return this._score; } };\nconst child = Object.create(base);\nchild.score = 10;\nconsole.log(String(child._score), String(base._score), child.score);\n```",
+    "question": "以下代码打印什么？\nconst base = { set score(v) { this._score = v + 5; }, get score() { return this._score; } };\nconst child = Object.create(base);\nchild.score = 10;\nconsole.log(String(child._score), String(base._score), child.score);",
     "options": [
       "15 15 15",
       "undefined 15 15",
@@ -19422,7 +19920,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1115,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n\"use strict\";\nconst o = { _v: 1 };\nObject.defineProperty(o, \"v\", { get() { return this._v; }, configurable: true });\ntry { o.v = 9; } catch (e) { console.log(e.constructor.name); }\nconsole.log(o.v);\n```",
+    "question": "以下代码打印什么？\n\"use strict\";\nconst o = { _v: 1 };\nObject.defineProperty(o, \"v\", { get() { return this._v; }, configurable: true });\ntry { o.v = 9; } catch (e) { console.log(e.constructor.name); }\nconsole.log(o.v);",
     "options": [
       "9",
       "TypeError then 1",
@@ -19440,7 +19938,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1116,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nclass Rect { get w() { return 4; } get area() { return this.w * 3; } }\nclass Sq extends Rect { get w() { return 10; } }\nconsole.log(new Sq().area);\n```",
+    "question": "以下代码打印什么？\nclass Rect { get w() { return 4; } get area() { return this.w * 3; } }\nclass Sq extends Rect { get w() { return 10; } }\nconsole.log(new Sq().area);",
     "options": [
       "12",
       "30",
@@ -19459,7 +19957,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1117,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nclass A { constructor(v) { this.v = v * 2; } }\nclass B extends A { constructor(v) { super(v + 1); } }\nconsole.log(new B(4).v);\n```",
+    "question": "以下代码打印什么？\nclass A { constructor(v) { this.v = v * 2; } }\nclass B extends A { constructor(v) { super(v + 1); } }\nconsole.log(new B(4).v);",
     "options": [
       "4",
       "8",
@@ -19477,7 +19975,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1118,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction Animal(name) { this.name = name; }\nfunction Dog(name) { Animal.call(this, name); this.barks = true; }\nDog.prototype = Object.create(Animal.prototype);\nDog.prototype.constructor = Dog;\nconst d = new Dog(\"fido\");\nconsole.log([d.name, d instanceof Animal, d instanceof Dog, d.constructor === Dog].join(\"|\"));\n```",
+    "question": "以下代码打印什么？\nfunction Animal(name) { this.name = name; }\nfunction Dog(name) { Animal.call(this, name); this.barks = true; }\nDog.prototype = Object.create(Animal.prototype);\nDog.prototype.constructor = Dog;\nconst d = new Dog(\"fido\");\nconsole.log([d.name, d instanceof Animal, d instanceof Dog, d.constructor === Dog].join(\"|\"));",
     "options": [
       "fido|true|false|Animal",
       "fido|false|true|Dog",
@@ -19495,7 +19993,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1119,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nclass A {}\nclass B extends A {}\nconsole.log([Object.getPrototypeOf(B.prototype) === A.prototype, Object.getPrototypeOf(B) === A].join(\"|\"));\n```",
+    "question": "以下代码打印什么？\nclass A {}\nclass B extends A {}\nconsole.log([Object.getPrototypeOf(B.prototype) === A.prototype, Object.getPrototypeOf(B) === A].join(\"|\"));",
     "options": [
       "false|false",
       "true|false",
@@ -19514,7 +20012,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1120,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nclass A { constructor() { this.kind = \"A-kind\"; } describe() { return \"A:\" + this.kind; } }\nclass B extends A { describe() { return \"B-only\"; } }\nconsole.log(new B().describe());\n```",
+    "question": "以下代码打印什么？\nclass A { constructor() { this.kind = \"A-kind\"; } describe() { return \"A:\" + this.kind; } }\nclass B extends A { describe() { return \"B-only\"; } }\nconsole.log(new B().describe());",
     "options": [
       "B-only",
       "A:A-kind",
@@ -19532,7 +20030,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1121,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nclass A { get val() { return 3; } }\nconst d = Object.getOwnPropertyDescriptor(A.prototype, \"val\");\nconsole.log([typeof d.get, d.enumerable, d.configurable].join(\"|\"));\n```",
+    "question": "以下代码打印什么？\nclass A { get val() { return 3; } }\nconst d = Object.getOwnPropertyDescriptor(A.prototype, \"val\");\nconsole.log([typeof d.get, d.enumerable, d.configurable].join(\"|\"));",
     "options": [
       "function|false|true",
       "undefined|false|true",
@@ -19551,7 +20049,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1122,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst o = {};\nObject.defineProperties(o, {\n  a: { value: 1, enumerable: true },\n  b: { value: 2, enumerable: false },\n  c: { value: 3, writable: false, enumerable: true, configurable: true },\n});\nconsole.log([o.a, o.b, o.c, Object.keys(o).join(\",\")].join(\"|\"));\n```",
+    "question": "以下代码打印什么？\nconst o = {};\nObject.defineProperties(o, {\n  a: { value: 1, enumerable: true },\n  b: { value: 2, enumerable: false },\n  c: { value: 3, writable: false, enumerable: true, configurable: true },\n});\nconsole.log([o.a, o.b, o.c, Object.keys(o).join(\",\")].join(\"|\"));",
     "options": [
       "1|2|3|a,b,c",
       "1|2|3|a,c",
@@ -19568,7 +20066,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1123,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nlet stored = 0;\nconst o = {};\nObject.defineProperty(o, \"v\", { set(x) { stored = x + 1; }, configurable: true });\no.v = 5;\nconsole.log(stored + \"|\" + String(o.v));\n```",
+    "question": "以下代码打印什么？\nlet stored = 0;\nconst o = {};\nObject.defineProperty(o, \"v\", { set(x) { stored = x + 1; }, configurable: true });\no.v = 5;\nconsole.log(stored + \"|\" + String(o.v));",
     "options": [
       "5|5",
       "5|undefined",
@@ -19586,7 +20084,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1124,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst o = { n: 0, get next() { return ++this.n; }, get peek() { return this.n; } };\nconsole.log([o.next, o.next, o.peek].join(\",\"));\n```",
+    "question": "以下代码打印什么？\nconst o = { n: 0, get next() { return ++this.n; }, get peek() { return this.n; } };\nconsole.log([o.next, o.next, o.peek].join(\",\"));",
     "options": [
       "0,0,0",
       "1,1,1",
@@ -19603,7 +20101,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1125,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nclass A { get msg() { return \"A \" + this.who; } }\nclass B extends A { get who() { return \"bee\"; } }\nconsole.log(new B().msg);\n```",
+    "question": "以下代码打印什么？\nclass A { get msg() { return \"A \" + this.who; } }\nclass B extends A { get who() { return \"bee\"; } }\nconsole.log(new B().msg);",
     "options": [
       "A undefined",
       "A bee",
@@ -19622,7 +20120,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1126,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst o = { a: 1 };\nObject.preventExtensions(o);\ntry { Object.defineProperty(o, \"b\", { value: 2 }); } catch (e) { console.log(e.constructor.name); }\nconsole.log([o.b === undefined, Object.isExtensible(o)].join(\"|\"));\n```",
+    "question": "以下代码打印什么？\nconst o = { a: 1 };\nObject.preventExtensions(o);\ntry { Object.defineProperty(o, \"b\", { value: 2 }); } catch (e) { console.log(e.constructor.name); }\nconsole.log([o.b === undefined, Object.isExtensible(o)].join(\"|\"));",
     "options": [
       "TypeError then true|false",
       "nothing then false|true",
@@ -19639,7 +20137,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1127,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst o = { _v: 1, get v() { return this._v; } };\ndelete o.v;\nObject.defineProperty(o, \"v\", { value: 9, configurable: true });\nconsole.log(o.v);\n```",
+    "question": "以下代码打印什么？\nconst o = { _v: 1, get v() { return this._v; } };\ndelete o.v;\nObject.defineProperty(o, \"v\", { value: 9, configurable: true });\nconsole.log(o.v);",
     "options": [
       "1",
       "undefined",
@@ -19657,7 +20155,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1128,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst o = { get x() { return 1; } };\nconst d = Object.getOwnPropertyDescriptor(o, \"x\");\nconsole.log([typeof d.get, d.set === undefined, d.enumerable].join(\"|\"));\n```",
+    "question": "以下代码打印什么？\nconst o = { get x() { return 1; } };\nconst d = Object.getOwnPropertyDescriptor(o, \"x\");\nconsole.log([typeof d.get, d.set === undefined, d.enumerable].join(\"|\"));",
     "options": [
       "function|true|true",
       "function|true|false",
@@ -19675,7 +20173,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1129,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nclass A { static get kind() { return \"A-kind\"; } }\nclass B extends A {}\nconsole.log(B.kind);\n```",
+    "question": "以下代码打印什么？\nclass A { static get kind() { return \"A-kind\"; } }\nclass B extends A {}\nconsole.log(B.kind);",
     "options": [
       "undefined",
       "TypeError",
@@ -19694,7 +20192,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1130,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst acct = {\n  _bal: 100,\n  get bal() { return this._bal; },\n  set bal(v) { if (v < 0) throw new RangeError(\"negative\"); this._bal = v; },\n};\ntry { acct.bal = -5; } catch (e) { console.log(e.message); }\nconsole.log(acct.bal);\n```",
+    "question": "以下代码打印什么？\nconst acct = {\n  _bal: 100,\n  get bal() { return this._bal; },\n  set bal(v) { if (v < 0) throw new RangeError(\"negative\"); this._bal = v; },\n};\ntry { acct.bal = -5; } catch (e) { console.log(e.message); }\nconsole.log(acct.bal);",
     "options": [
       "-5",
       "negative then 100",
@@ -19711,7 +20209,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1131,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst o = {};\nObject.defineProperty(o, \"n\", { value: 1, writable: true, configurable: false, enumerable: true });\no.n = 2;\ntry { Object.defineProperty(o, \"n\", { configurable: true }); } catch (e) { console.log(e.constructor.name); }\nconsole.log(o.n);\n```",
+    "question": "以下代码打印什么？\nconst o = {};\nObject.defineProperty(o, \"n\", { value: 1, writable: true, configurable: false, enumerable: true });\no.n = 2;\ntry { Object.defineProperty(o, \"n\", { configurable: true }); } catch (e) { console.log(e.constructor.name); }\nconsole.log(o.n);",
     "options": [
       "1",
       "TypeError then 2",
@@ -19728,7 +20226,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1132,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst o = { m: 5 };\nObject.defineProperty(o, \"m\", { get() { return 99; }, configurable: true, enumerable: true });\nconsole.log(o.m);\n```",
+    "question": "以下代码打印什么？\nconst o = { m: 5 };\nObject.defineProperty(o, \"m\", { get() { return 99; }, configurable: true, enumerable: true });\nconsole.log(o.m);",
     "options": [
       "5",
       "undefined",
@@ -19746,7 +20244,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1133,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nclass Counter {\n  constructor() { this._n = 0; }\n  set step(x) { this._n += x; }\n  get total() { return this._n; }\n}\nconst c = new Counter();\nc.step = 4;\nc.step = 1;\nconsole.log(c.total);\n```",
+    "question": "以下代码打印什么？\nclass Counter {\n  constructor() { this._n = 0; }\n  set step(x) { this._n += x; }\n  get total() { return this._n; }\n}\nconst c = new Counter();\nc.step = 4;\nc.step = 1;\nconsole.log(c.total);",
     "options": [
       "4",
       "1",
@@ -19764,7 +20262,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1134,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst o = { p: 7 };\nconst d = Object.getOwnPropertyDescriptor(o, \"p\");\nconsole.log([d.value, d.writable, d.enumerable, d.configurable].join(\"|\"));\n```",
+    "question": "以下代码打印什么？\nconst o = { p: 7 };\nconst d = Object.getOwnPropertyDescriptor(o, \"p\");\nconsole.log([d.value, d.writable, d.enumerable, d.configurable].join(\"|\"));",
     "options": [
       "7|true|true|true",
       "7|false|false|false",
@@ -19781,7 +20279,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1135,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nclass A { set label(v) { this._label = \"A:\" + v; } get label() { return this._label; } }\nclass B extends A { set label(v) { super.label = v + \"!\"; } get label() { return super.label; } }\nconst b = new B();\nb.label = \"x\";\nconsole.log(b.label);\n```",
+    "question": "以下代码打印什么？\nclass A { set label(v) { this._label = \"A:\" + v; } get label() { return this._label; } }\nclass B extends A { set label(v) { super.label = v + \"!\"; } get label() { return super.label; } }\nconst b = new B();\nb.label = \"x\";\nconsole.log(b.label);",
     "options": [
       "x!",
       "A:x!",
@@ -19800,7 +20298,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1136,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst proto = { x: 1 };\nconst child = Object.create(proto);\nconsole.log(String(Object.getOwnPropertyDescriptor(child, \"x\")) + \"|\" + child.x);\n```",
+    "question": "以下代码打印什么？\nconst proto = { x: 1 };\nconst child = Object.create(proto);\nconsole.log(String(Object.getOwnPropertyDescriptor(child, \"x\")) + \"|\" + child.x);",
     "options": [
       "[object Object]|1",
       "undefined|1",
@@ -19818,7 +20316,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1137,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n// lib.js\nexport let count = 0;\nexport function inc() { count++; }\n// main.js\nimport { count, inc } from \"./lib.js\";\ninc();\ninc();\nconsole.log(count);\n```",
+    "question": "以下代码打印什么？\n\n// lib.js\nexport let count = 0;\nexport function inc() { count++; }\n// main.js\nimport { count, inc } from \"./lib.js\";\ninc();\ninc();\nconsole.log(count);",
     "options": [
       "0",
       "2",
@@ -19835,7 +20333,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1138,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n// lib.js\nexport let step = 2;\n// main.js\nimport { step } from \"./lib.js\";\ntry { step = 99; } catch (e) { console.log(e.name); }\nconsole.log(step);\n```",
+    "question": "以下代码打印什么？\n\n// lib.js\nexport let step = 2;\n// main.js\nimport { step } from \"./lib.js\";\ntry { step = 99; } catch (e) { console.log(e.name); }\nconsole.log(step);",
     "options": [
       "TypeError then 2",
       "99 then 99",
@@ -19852,7 +20350,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1139,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n// lib.js\nexport function helper() { return \"h\"; }\nexport const other = 1;\n// barrel.js\nexport { helper as util } from \"./lib.js\";\n// main.js\nimport { util } from \"./barrel.js\";\nconsole.log(util());\n```",
+    "question": "以下代码打印什么？\n\n// lib.js\nexport function helper() { return \"h\"; }\nexport const other = 1;\n// barrel.js\nexport { helper as util } from \"./lib.js\";\n// main.js\nimport { util } from \"./barrel.js\";\nconsole.log(util());",
     "options": [
       "undefined",
       "1",
@@ -19869,7 +20367,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1140,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n// math.js\nexport const PI = 3;\nexport const add = (a, b) => a + b;\nexport default 9;\n// main.js\nimport * as math from \"./math.js\";\nconsole.log(Object.keys(math).join(\",\"));\nconsole.log(math.default, math.PI);\n```",
+    "question": "以下代码打印什么？\n\n// math.js\nexport const PI = 3;\nexport const add = (a, b) => a + b;\nexport default 9;\n// main.js\nimport * as math from \"./math.js\";\nconsole.log(Object.keys(math).join(\",\"));\nconsole.log(math.default, math.PI);",
     "options": [
       "add,PI,default then 9 3",
       "PI,default,add then 3 9",
@@ -19886,7 +20384,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1141,
     "type": "practical",
-    "question": "输出顺序是什么？\n\n```\n// lib.js\nconsole.log(\"lib eval\");\nexport const x = 5;\n// main.js\nconsole.log(\"main start\");\nimport { x } from \"./lib.js\";\nconsole.log(\"main\", x);\n```",
+    "question": "输出顺序是什么？\n\n// lib.js\nconsole.log(\"lib eval\");\nexport const x = 5;\n// main.js\nconsole.log(\"main start\");\nimport { x } from \"./lib.js\";\nconsole.log(\"main\", x);",
     "options": [
       "main start, lib eval, main 5",
       "lib eval, main start, main 5",
@@ -19903,7 +20401,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1142,
     "type": "practical",
-    "question": "以下代码打印什么？（main.js 只 import \"./a.js\"）\n\n```\n// a.js\nimport { b } from \"./b.js\";\nconsole.log(\"a eval\");\nexport function a() { return \"A\"; }\nconsole.log(\"a calls\", b());\n// b.js\nimport { a } from \"./a.js\";\nconsole.log(\"b eval\");\nexport function b() { return \"B+\" + a(); }\n```",
+    "question": "以下代码打印什么？（main.js 只 import \"./a.js\"）\n\n// a.js\nimport { b } from \"./b.js\";\nconsole.log(\"a eval\");\nexport function a() { return \"A\"; }\nconsole.log(\"a calls\", b());\n// b.js\nimport { a } from \"./a.js\";\nconsole.log(\"b eval\");\nexport function b() { return \"B+\" + a(); }",
     "options": [
       "a eval, b eval, a calls B+A",
       "b eval, a eval, a calls B+A",
@@ -19920,7 +20418,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1143,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n// lib.js\nexport default { v: 5 };\n// main.js\nimport cfg from \"./lib.js\";\ncfg.v++;\nconsole.log(cfg.v);\n```",
+    "question": "以下代码打印什么？\n\n// lib.js\nexport default { v: 5 };\n// main.js\nimport cfg from \"./lib.js\";\ncfg.v++;\nconsole.log(cfg.v);",
     "options": [
       "5",
       "6",
@@ -19937,7 +20435,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1144,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n// lib.js\nexport const a = 3;\nexport const b = 4;\n// main.js\nimport { a as x, b as y } from \"./lib.js\";\nconsole.log(x + y);\n```",
+    "question": "以下代码打印什么？\n\n// lib.js\nexport const a = 3;\nexport const b = 4;\n// main.js\nimport { a as x, b as y } from \"./lib.js\";\nconsole.log(x + y);",
     "options": [
       "34",
       "undefined",
@@ -19954,7 +20452,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1145,
     "type": "practical",
-    "question": "输出顺序是什么？\n\n```\n// lib.js\nexport const value = 7;\n// main.js\nconsole.log(\"sync\");\nimport(\"./lib.js\").then((m) => console.log(m.value));\n```",
+    "question": "输出顺序是什么？\n\n// lib.js\nexport const value = 7;\n// main.js\nconsole.log(\"sync\");\nimport(\"./lib.js\").then((m) => console.log(m.value));",
     "options": [
       "7 then sync",
       "无输出；动态 import 仅是语法形式",
@@ -19971,7 +20469,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1146,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n// lib.js\nexport const data = await Promise.resolve(42);\n// main.js\nimport { data } from \"./lib.js\";\nconsole.log(data);\n```",
+    "question": "以下代码打印什么？\n\n// lib.js\nexport const data = await Promise.resolve(42);\n// main.js\nimport { data } from \"./lib.js\";\nconsole.log(data);",
     "options": [
       "undefined",
       "Promise 对象",
@@ -19988,7 +20486,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1147,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconsole.log(new URL(\"./x.js\", import.meta.url).pathname.endsWith(\"x.js\"), typeof import.meta.url);\n```",
+    "question": "以下代码打印什么？\n\nconsole.log(new URL(\"./x.js\", import.meta.url).pathname.endsWith(\"x.js\"), typeof import.meta.url);",
     "options": [
       "false string",
       "true string",
@@ -20005,7 +20503,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1148,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n// lib.js\nexport default 9;\nexport const n = 1;\n// barrel.js\nexport * from \"./lib.js\";\n// main.js\nimport * as ns from \"./barrel.js\";\nconsole.log(ns.default, ns.n);\n```",
+    "question": "以下代码打印什么？\n\n// lib.js\nexport default 9;\nexport const n = 1;\n// barrel.js\nexport * from \"./lib.js\";\n// main.js\nimport * as ns from \"./barrel.js\";\nconsole.log(ns.default, ns.n);",
     "options": [
       "9 1",
       "undefined 1",
@@ -20022,7 +20520,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1149,
     "type": "practical",
-    "question": "运行此代码会发生什么？\n\n```\n// lib.js\nexport const present = 1;\n// main.js\nconsole.log(\"before\");\nimport { missing } from \"./lib.js\";\nconsole.log(\"after\", missing);\n```",
+    "question": "运行此代码会发生什么？\n\n// lib.js\nexport const present = 1;\n// main.js\nconsole.log(\"before\");\nimport { missing } from \"./lib.js\";\nconsole.log(\"after\", missing);",
     "options": [
       "打印 before，再打印 undefined",
       "打印 before，再打印 after undefined",
@@ -20039,7 +20537,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1150,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n// lib.js\nconsole.log(\"eval once\");\nexport const v = 1;\n// barrel.js\nexport * from \"./lib.js\";\n// main.js\nimport { v } from \"./lib.js\";\nimport { v as v2 } from \"./barrel.js\";\nconsole.log(v + v2);\n```",
+    "question": "以下代码打印什么？\n\n// lib.js\nconsole.log(\"eval once\");\nexport const v = 1;\n// barrel.js\nexport * from \"./lib.js\";\n// main.js\nimport { v } from \"./lib.js\";\nimport { v as v2 } from \"./barrel.js\";\nconsole.log(v + v2);",
     "options": [
       "eval once 打印两次，然后 2",
       "eval once 打印一次，然后 2",
@@ -20056,7 +20554,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1151,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n// lib.js\nexport default function greet() { return \"hi\"; }\nexport const name = \"ignored-name\";\n// main.js\nimport greet from \"./lib.js\";\nconsole.log(greet());\n```",
+    "question": "以下代码打印什么？\n\n// lib.js\nexport default function greet() { return \"hi\"; }\nexport const name = \"ignored-name\";\n// main.js\nimport greet from \"./lib.js\";\nconsole.log(greet());",
     "options": [
       "ignored-name",
       "undefined",
@@ -20073,7 +20571,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1152,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst chars = [...\"a😀b\"];\nconsole.log(chars.length, chars.join(\"|\"));\n```",
+    "question": "以下代码打印什么？\n\nconst chars = [...\"a😀b\"];\nconsole.log(chars.length, chars.join(\"|\"));",
     "options": [
       "4 a|?|?|b",
       "3 a|d83d|b",
@@ -20090,7 +20588,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1153,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst custom = {\n  [Symbol.iterator]() {\n    const vals = [10, 20];\n    let i = 0;\n    return { next() { return i < vals.length ? { value: vals[i++], done: false } : { value: undefined, done: true }; } };\n  }\n};\nlet sum = 0;\nfor (const v of custom) sum += v;\nconsole.log(sum);\n```",
+    "question": "以下代码打印什么？\n\nconst custom = {\n  [Symbol.iterator]() {\n    const vals = [10, 20];\n    let i = 0;\n    return { next() { return i < vals.length ? { value: vals[i++], done: false } : { value: undefined, done: true }; } };\n  }\n};\nlet sum = 0;\nfor (const v of custom) sum += v;\nconsole.log(sum);",
     "options": [
       "10",
       "TypeError",
@@ -20107,7 +20605,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1154,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst it = [5, 6][Symbol.iterator]();\nconsole.log(JSON.stringify(it.next()));\nconsole.log(JSON.stringify(it.next()));\nconsole.log(JSON.stringify(it.next()).length > 0, it.next().done);\n```",
+    "question": "以下代码打印什么？\n\nconst it = [5, 6][Symbol.iterator]();\nconsole.log(JSON.stringify(it.next()));\nconsole.log(JSON.stringify(it.next()));\nconsole.log(JSON.stringify(it.next()).length > 0, it.next().done);",
     "options": [
       "{\"value\":5,\"done\":false}, {\"value\":6,\"done\":false}, true true",
       "{\"value\":6,\"done\":false}, {\"value\":5,\"done\":false}, true true",
@@ -20124,7 +20622,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1155,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst cleaned = {\n  [Symbol.iterator]() {\n    let i = 0;\n    return {\n      next() { return { value: ++i, done: false }; },\n      return() { console.log(\"cleanup called\"); return { done: true }; }\n    };\n  }\n};\nfor (const v of cleaned) { if (v === 2) break; }\nconsole.log(\"after loop\");\n```",
+    "question": "以下代码打印什么？\n\nconst cleaned = {\n  [Symbol.iterator]() {\n    let i = 0;\n    return {\n      next() { return { value: ++i, done: false }; },\n      return() { console.log(\"cleanup called\"); return { done: true }; }\n    };\n  }\n};\nfor (const v of cleaned) { if (v === 2) break; }\nconsole.log(\"after loop\");",
     "options": [
       "先 cleanup called，再 after loop",
       "仅 after loop",
@@ -20141,7 +20639,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1156,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconsole.log(Array.from(new Set([1, 1, 2]), (x) => x * 10).join(\",\"));\n```",
+    "question": "以下代码打印什么？\n\nconsole.log(Array.from(new Set([1, 1, 2]), (x) => x * 10).join(\",\"));",
     "options": [
       "10,10,20",
       "1,2,10",
@@ -20158,7 +20656,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1157,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconsole.log(JSON.stringify([...new Map([[\"a\", 1]])]));\n```",
+    "question": "以下代码打印什么？\n\nconsole.log(JSON.stringify([...new Map([[\"a\", 1]])]));",
     "options": [
       "{\"a\":1}",
       "[[\"a\",1]]",
@@ -20175,7 +20673,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1158,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\ntry {\n  for (const x of { a: 1 }) console.log(x);\n} catch (e) {\n  console.log(e.name);\n}\n```",
+    "question": "以下代码打印什么？\n\ntry {\n  for (const x of { a: 1 }) console.log(x);\n} catch (e) {\n  console.log(e.name);\n}",
     "options": [
       "a",
       "1",
@@ -20192,7 +20690,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1159,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst [a, b] = \"hi\";\nconsole.log(a + b);\n```",
+    "question": "以下代码打印什么？\n\nconst [a, b] = \"hi\";\nconsole.log(a + b);",
     "options": [
       "hi",
       "undefined",
@@ -20209,7 +20707,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1160,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst it = [9][Symbol.iterator]();\nconsole.log(it[Symbol.iterator]() === it);\n```",
+    "question": "以下代码打印什么？\n\nconst it = [9][Symbol.iterator]();\nconsole.log(it[Symbol.iterator]() === it);",
     "options": [
       "false",
       "true",
@@ -20226,7 +20724,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1161,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst sparse = [1, , 3];\nconsole.log([...sparse].join(\"-\"));\n```",
+    "question": "以下代码打印什么？\n\nconst sparse = [1, , 3];\nconsole.log([...sparse].join(\"-\"));",
     "options": [
       "1-3",
       "1--3",
@@ -20243,7 +20741,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1162,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst m = new Map([[\"x\", 1], [\"y\", 2]]);\nlet keys = \"\";\nfor (const k of m.keys()) keys += k;\nconsole.log(keys);\n```",
+    "question": "以下代码打印什么？\n\nconst m = new Map([[\"x\", 1], [\"y\", 2]]);\nlet keys = \"\";\nfor (const k of m.keys()) keys += k;\nconsole.log(keys);",
     "options": [
       "xy",
       "x1y2",
@@ -20260,7 +20758,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1163,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst reusable = {\n  values: [1, 2],\n  [Symbol.iterator]() {\n    let i = 0;\n    const v = this.values;\n    return { next() { return i < v.length ? { value: v[i++], done: false } : { done: true }; } };\n  }\n};\nconsole.log([...reusable].join(\"\"), [...reusable].join(\"\"));\n```",
+    "question": "以下代码打印什么？\n\nconst reusable = {\n  values: [1, 2],\n  [Symbol.iterator]() {\n    let i = 0;\n    const v = this.values;\n    return { next() { return i < v.length ? { value: v[i++], done: false } : { done: true }; } };\n  }\n};\nconsole.log([...reusable].join(\"\"), [...reusable].join(\"\"));",
     "options": [
       "12（第一次）然后无",
       "12 12",
@@ -20277,7 +20775,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1164,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconst bad = { [Symbol.iterator]() { return { next() { return 42; } }; } };\ntry {\n  for (const v of bad) console.log(v);\n} catch (e) {\n  console.log(e.name);\n}\n```",
+    "question": "以下代码打印什么？\n\nconst bad = { [Symbol.iterator]() { return { next() { return 42; } }; } };\ntry {\n  for (const v of bad) console.log(v);\n} catch (e) {\n  console.log(e.name);\n}",
     "options": [
       "42",
       "TypeError",
@@ -20294,7 +20792,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1165,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconsole.log(Array.from({ length: 2, 0: \"a\", 1: \"b\" }).join(\",\"));\n```",
+    "question": "以下代码打印什么？\n\nconsole.log(Array.from({ length: 2, 0: \"a\", 1: \"b\" }).join(\",\"));",
     "options": [
       "a,b",
       "undefined,undefined",
@@ -20311,7 +20809,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1166,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nconsole.log([...new Set([\"b\", \"a\", \"b\"])].join(\",\"));\n```",
+    "question": "以下代码打印什么？\n\nconsole.log([...new Set([\"b\", \"a\", \"b\"])].join(\",\"));",
     "options": [
       "b,a,b",
       "a,b",
@@ -20328,7 +20826,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1167,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction* count(n) {\n  for (let i = 1; i <= n; i++) yield i;\n}\nconsole.log([...count(3)].join(\",\"));\n```",
+    "question": "以下代码打印什么？\n\nfunction* count(n) {\n  for (let i = 1; i <= n; i++) yield i;\n}\nconsole.log([...count(3)].join(\",\"));",
     "options": [
       "1,2,3",
       "3,2,1",
@@ -20346,7 +20844,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1168,
     "type": "practical",
-    "question": "输出顺序是什么？\n\n```\nfunction* lazy() {\n  console.log(\"start\");\n  yield 1;\n}\nconst gen = lazy();\nconsole.log(\"created\");\nconsole.log(gen.next().value);\n```",
+    "question": "输出顺序是什么？\n\nfunction* lazy() {\n  console.log(\"start\");\n  yield 1;\n}\nconst gen = lazy();\nconsole.log(\"created\");\nconsole.log(gen.next().value);",
     "options": [
       "start, created, 1",
       "created, start, 1",
@@ -20363,7 +20861,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1169,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction* recv() {\n  const x = yield \"ready\";\n  yield x + 1;\n}\nconst it = recv();\nit.next();\nconsole.log(it.next(41).value);\n```",
+    "question": "以下代码打印什么？\n\nfunction* recv() {\n  const x = yield \"ready\";\n  yield x + 1;\n}\nconst it = recv();\nit.next();\nconsole.log(it.next(41).value);",
     "options": [
       "ready",
       "TypeError",
@@ -20380,7 +20878,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1170,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction* ret() {\n  yield 1;\n  return 99;\n}\nconst it = ret();\nit.next();\nconst last = it.next();\nconsole.log(last.value, last.done);\n```",
+    "question": "以下代码打印什么？\n\nfunction* ret() {\n  yield 1;\n  return 99;\n}\nconst it = ret();\nit.next();\nconst last = it.next();\nconsole.log(last.value, last.done);",
     "options": [
       "1 false",
       "undefined false",
@@ -20397,7 +20895,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1171,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction* inner() { yield 1; yield 2; }\nfunction* outer() {\n  yield* inner();\n  yield 3;\n}\nconsole.log([...outer()].join(\",\"));\n```",
+    "question": "以下代码打印什么？\n\nfunction* inner() { yield 1; yield 2; }\nfunction* outer() {\n  yield* inner();\n  yield 3;\n}\nconsole.log([...outer()].join(\",\"));",
     "options": [
       "1,2,3",
       "3,2,1",
@@ -20415,7 +20913,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1172,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction* fin() {\n  try { yield 1; yield 2; yield 3; }\n  finally { console.log(\"cleanup\"); }\n}\nfor (const v of fin()) {\n  console.log(\"got\", v);\n  break;\n}\n```",
+    "question": "以下代码打印什么？\n\nfunction* fin() {\n  try { yield 1; yield 2; yield 3; }\n  finally { console.log(\"cleanup\"); }\n}\nfor (const v of fin()) {\n  console.log(\"got\", v);\n  break;\n}",
     "options": [
       "仅 got 1",
       "got 1, cleanup",
@@ -20433,7 +20931,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1173,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction* catcher() {\n  try { yield 1; }\n  catch (e) { yield \"caught \" + e.message; }\n}\nconst it = catcher();\nit.next();\nconsole.log(it.throw(new Error(\"boom\")).value);\n```",
+    "question": "以下代码打印什么？\n\nfunction* catcher() {\n  try { yield 1; }\n  catch (e) { yield \"caught \" + e.message; }\n}\nconst it = catcher();\nit.next();\nconsole.log(it.throw(new Error(\"boom\")).value);",
     "options": [
       "boom",
       "caught boom",
@@ -20450,7 +20948,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1174,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction* early() {\n  try { yield 1; yield 2; }\n  finally { console.log(\"early finally\"); }\n}\nconst gen = early();\ngen.next();\nconst rv = gen.return(5);\nconsole.log(rv.value, rv.done, gen.next().done);\n```",
+    "question": "以下代码打印什么？\n\nfunction* early() {\n  try { yield 1; yield 2; }\n  finally { console.log(\"early finally\"); }\n}\nconst gen = early();\ngen.next();\nconst rv = gen.return(5);\nconsole.log(rv.value, rv.done, gen.next().done);",
     "options": [
       "undefined false true",
       "5 true true",
@@ -20467,7 +20965,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1175,
     "type": "practical",
-    "question": "输出顺序是什么？\n\n```\nfunction* side() {\n  console.log(\"body runs\");\n  yield 1;\n}\nconst gen = side();\nconsole.log(\"after call\");\ngen.next();\nconsole.log(\"after next\");\n```",
+    "question": "输出顺序是什么？\n\nfunction* side() {\n  console.log(\"body runs\");\n  yield 1;\n}\nconst gen = side();\nconsole.log(\"after call\");\ngen.next();\nconsole.log(\"after next\");",
     "options": [
       "body runs, after call, after next",
       "after call, body runs, after next",
@@ -20484,7 +20982,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1176,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction* ids() {\n  let i = 0;\n  while (true) yield ++i;\n}\nlet sum = 0;\nfor (const v of ids()) {\n  if (v > 3) break;\n  sum += v;\n}\nconsole.log(sum);\n```",
+    "question": "以下代码打印什么？\n\nfunction* ids() {\n  let i = 0;\n  while (true) yield ++i;\n}\nlet sum = 0;\nfor (const v of ids()) {\n  if (v > 3) break;\n  sum += v;\n}\nconsole.log(sum);",
     "options": [
       "6",
       "10",
@@ -20502,7 +21000,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1177,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction* dbl() {\n  const v = yield;\n  yield v * 2;\n}\nconst it = dbl();\nit.next();\nconsole.log(it.next(21).value);\n```",
+    "question": "以下代码打印什么？\n\nfunction* dbl() {\n  const v = yield;\n  yield v * 2;\n}\nconst it = dbl();\nit.next();\nconsole.log(it.next(21).value);",
     "options": [
       "21",
       "NaN",
@@ -20519,7 +21017,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1178,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction* oneTwo() { yield 1; yield 2; }\nconsole.log(Array.from(oneTwo()).join(\",\"));\n```",
+    "question": "以下代码打印什么？\n\nfunction* oneTwo() { yield 1; yield 2; }\nconsole.log(Array.from(oneTwo()).join(\",\"));",
     "options": [
       "1,2",
       "undefined,undefined",
@@ -20537,7 +21035,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1179,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction* walk(a) {\n  for (const x of a) {\n    if (Array.isArray(x)) yield* walk(x);\n    else yield x;\n  }\n}\nconsole.log([...walk([1, [2, [3]], 4])].join(\",\"));\n```",
+    "question": "以下代码打印什么？\n\nfunction* walk(a) {\n  for (const x of a) {\n    if (Array.isArray(x)) yield* walk(x);\n    else yield x;\n  }\n}\nconsole.log([...walk([1, [2, [3]], 4])].join(\",\"));",
     "options": [
       "1,2,[3],4",
       "1,[2,[3]],4",
@@ -20555,7 +21053,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1180,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction* short() { yield 1; }\nconst it = short();\nit.next();\nconsole.log(it.next().done, it.next().done, it.next().value);\n```",
+    "question": "以下代码打印什么？\n\nfunction* short() { yield 1; }\nconst it = short();\nit.next();\nconsole.log(it.next().done, it.next().done, it.next().value);",
     "options": [
       "true true undefined",
       "false false 1",
@@ -20572,7 +21070,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1181,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction* uncaught() { yield 1; yield 2; }\nconst it = uncaught();\nit.next();\ntry { it.throw(new Error(\"x\")); }\ncatch (e) { console.log(\"propagated\", e.message); }\nconsole.log(\"done?\", it.next().done);\n```",
+    "question": "以下代码打印什么？\n\nfunction* uncaught() { yield 1; yield 2; }\nconst it = uncaught();\nit.next();\ntry { it.throw(new Error(\"x\")); }\ncatch (e) { console.log(\"propagated\", e.message); }\nconsole.log(\"done?\", it.next().done);",
     "options": [
       "propagated x, done? false",
       "nothing, done? true",
@@ -20589,7 +21087,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1182,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n// lib.js\nexport function* range(n) {\n  for (let i = 1; i <= n; i++) yield i;\n}\n// main.js\nimport { range } from \"./lib.js\";\nconsole.log([...range(3)].join(\",\"));\n```",
+    "question": "以下代码打印什么？\n\n// lib.js\nexport function* range(n) {\n  for (let i = 1; i <= n; i++) yield i;\n}\n// main.js\nimport { range } from \"./lib.js\";\nconsole.log([...range(3)].join(\",\"));",
     "options": [
       "0,1,2",
       "undefined",
@@ -20607,7 +21105,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1183,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n// lib.js\nexport function* counter(start) {\n  yield start;\n  yield start + 1;\n}\n// main.js\nimport { counter } from \"./lib.js\";\nconst a = counter(10);\nconst b = counter(100);\nconsole.log(a.next().value, b.next().value, a.next().value);\n```",
+    "question": "以下代码打印什么？\n\n// lib.js\nexport function* counter(start) {\n  yield start;\n  yield start + 1;\n}\n// main.js\nimport { counter } from \"./lib.js\";\nconst a = counter(10);\nconst b = counter(100);\nconsole.log(a.next().value, b.next().value, a.next().value);",
     "options": [
       "10 100 101",
       "10 11 100",
@@ -20625,7 +21123,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1184,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n// lib.js\nexport function* make() { yield \"x\"; yield \"y\"; }\n// barrel.js\nexport { make } from \"./lib.js\";\n// main.js\nimport { make } from \"./barrel.js\";\nconsole.log([...make()].join(\",\"));\n```",
+    "question": "以下代码打印什么？\n\n// lib.js\nexport function* make() { yield \"x\"; yield \"y\"; }\n// barrel.js\nexport { make } from \"./lib.js\";\n// main.js\nimport { make } from \"./barrel.js\";\nconsole.log([...make()].join(\",\"));",
     "options": [
       "单次 yield 得 xy 一字符串",
       "x,y",
@@ -20643,7 +21141,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1185,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n// lib.js\nexport const bag = {\n  [Symbol.iterator]() { return [7, 8][Symbol.iterator](); }\n};\n// main.js\nimport { bag } from \"./lib.js\";\nlet sum = 0;\nfor (const v of bag) sum += v;\nconsole.log(sum);\n```",
+    "question": "以下代码打印什么？\n\n// lib.js\nexport const bag = {\n  [Symbol.iterator]() { return [7, 8][Symbol.iterator](); }\n};\n// main.js\nimport { bag } from \"./lib.js\";\nlet sum = 0;\nfor (const v of bag) sum += v;\nconsole.log(sum);",
     "options": [
       "0",
       "undefined",
@@ -20661,7 +21159,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1186,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n// lib.js\nexport function* gen() { yield 5; yield 6; }\n// main.js\nimport * as lib from \"./lib.js\";\nconsole.log([...lib.gen()].join(\"-\"));\n```",
+    "question": "以下代码打印什么？\n\n// lib.js\nexport function* gen() { yield 5; yield 6; }\n// main.js\nimport * as lib from \"./lib.js\";\nconsole.log([...lib.gen()].join(\"-\"));",
     "options": [
       "5-6",
       "undefined-undefined",
@@ -20680,7 +21178,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1187,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction* fib() {\n  let a = 0, b = 1;\n  for (let i = 0; i < 5; i++) {\n    yield a;\n    [a, b] = [b, a + b];\n  }\n}\nconsole.log([...fib()].join(\",\"));\n```",
+    "question": "以下代码打印什么？\n\nfunction* fib() {\n  let a = 0, b = 1;\n  for (let i = 0; i < 5; i++) {\n    yield a;\n    [a, b] = [b, a + b];\n  }\n}\nconsole.log([...fib()].join(\",\"));",
     "options": [
       "0,1,1,2,3,5",
       "1,1,2,3,5",
@@ -20697,7 +21195,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1188,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction* inter() { yield \"a\"; yield \"b\"; }\nconst gen = inter();\nconst parts = [gen.next().value];\nfor (const v of gen) parts.push(v);\nconsole.log(parts.join(\",\"));\n```",
+    "question": "以下代码打印什么？\n\nfunction* inter() { yield \"a\"; yield \"b\"; }\nconst gen = inter();\nconst parts = [gen.next().value];\nfor (const v of gen) parts.push(v);\nconsole.log(parts.join(\",\"));",
     "options": [
       "a",
       "b",
@@ -20715,7 +21213,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1189,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nlet out = \"\";\nfor (const [k, v] of new Map([[\"a\", 1], [\"b\", 2]])) out += k + v;\nconsole.log(out);\n```",
+    "question": "以下代码打印什么？\n\nlet out = \"\";\nfor (const [k, v] of new Map([[\"a\", 1], [\"b\", 2]])) out += k + v;\nconsole.log(out);",
     "options": [
       "ab12",
       "TypeError",
@@ -20732,7 +21230,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1190,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\nfunction* inner() { yield 1; return 99; }\nfunction* outer() {\n  const r = yield* inner();\n  yield r;\n}\nconsole.log([...outer()].join(\",\"));\n```",
+    "question": "以下代码打印什么？\n\nfunction* inner() { yield 1; return 99; }\nfunction* outer() {\n  const r = yield* inner();\n  yield r;\n}\nconsole.log([...outer()].join(\",\"));",
     "options": [
       "99",
       "1,undefined",
@@ -20749,7 +21247,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1191,
     "type": "practical",
-    "question": "以下代码打印什么？\n\n```\n// lib.js\nexport default function* gen() { yield 1; yield 2; }\n// main.js\nimport gen from \"./lib.js\";\nconst it = gen();\nit.next();\nconst r = it.return(\"stop\");\nconsole.log(r.value, r.done, it.next().done);\n```",
+    "question": "以下代码打印什么？\n\n// lib.js\nexport default function* gen() { yield 1; yield 2; }\n// main.js\nimport gen from \"./lib.js\";\nconst it = gen();\nit.next();\nconst r = it.return(\"stop\");\nconsole.log(r.value, r.done, it.next().done);",
     "options": [
       "undefined false false",
       "stop false true",
@@ -20767,7 +21265,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1192,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nconsole.log(\"start\");\nsetTimeout(() => {\n  console.log(\"timeout\");\n  queueMicrotask(() => console.log(\"micro-in-timeout\"));\n}, 0);\nPromise.resolve().then(() => console.log(\"micro-1\"));\nconsole.log(\"end\");\n```",
+    "question": "按顺序记录了什么？\n\nconsole.log(\"start\");\nsetTimeout(() => {\n  console.log(\"timeout\");\n  queueMicrotask(() => console.log(\"micro-in-timeout\"));\n}, 0);\nPromise.resolve().then(() => console.log(\"micro-1\"));\nconsole.log(\"end\");",
     "options": [
       "start, end, micro-1, timeout, micro-in-timeout",
       "start, micro-1, timeout, micro-in-timeout, end",
@@ -20785,7 +21283,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1193,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nconsole.log(\"sync\");\nPromise.resolve(1)\n  .then(v => { console.log(v); return v + 1; })\n  .then(v => console.log(v));\n```",
+    "question": "按顺序记录了什么？\n\nconsole.log(\"sync\");\nPromise.resolve(1)\n  .then(v => { console.log(v); return v + 1; })\n  .then(v => console.log(v));",
     "options": [
       "1, 3, sync",
       "1, 2, sync",
@@ -20803,7 +21301,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1194,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nsetTimeout(() => console.log(\"t20\"), 20);\nsetTimeout(() => console.log(\"t0\"), 0);\nPromise.resolve().then(() => console.log(\"p\"));\nconsole.log(\"sync\");\n```",
+    "question": "按顺序记录了什么？\n\nsetTimeout(() => console.log(\"t20\"), 20);\nsetTimeout(() => console.log(\"t0\"), 0);\nPromise.resolve().then(() => console.log(\"p\"));\nconsole.log(\"sync\");",
     "options": [
       "sync, t0, p, t20",
       "p, sync, t0, t20",
@@ -20821,7 +21319,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1195,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nasync function f() {\n  console.log(\"f-start\");\n  return 7;\n}\nconsole.log(\"before\");\nf().then(v => console.log(\"f-value\", v));\nconsole.log(\"after\");\n```",
+    "question": "按顺序记录了什么？\n\nasync function f() {\n  console.log(\"f-start\");\n  return 7;\n}\nconsole.log(\"before\");\nf().then(v => console.log(\"f-value\", v));\nconsole.log(\"after\");",
     "options": [
       "before, after, f-start, f-value 7",
       "before, f-start, after, f-value 7",
@@ -20840,7 +21338,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1196,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\n(async () => {\n  let total = 0;\n  for (const n of [1, 2, 3]) {\n    total += await n;\n    console.log(total);\n  }\n})();\nconsole.log(\"sync\");\n```",
+    "question": "按顺序记录了什么？\n\n(async () => {\n  let total = 0;\n  for (const n of [1, 2, 3]) {\n    total += await n;\n    console.log(total);\n  }\n})();\nconsole.log(\"sync\");",
     "options": [
       "1, 3, 6, sync",
       "sync, 1, 3, 6",
@@ -20859,7 +21357,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1197,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nPromise.resolve().then(() => {\n  console.log(\"a\");\n  Promise.resolve().then(() => console.log(\"c\"));\n});\nPromise.resolve().then(() => console.log(\"b\"));\nsetTimeout(() => console.log(\"t\"), 0);\n```",
+    "question": "按顺序记录了什么？\n\nPromise.resolve().then(() => {\n  console.log(\"a\");\n  Promise.resolve().then(() => console.log(\"c\"));\n});\nPromise.resolve().then(() => console.log(\"b\"));\nsetTimeout(() => console.log(\"t\"), 0);",
     "options": [
       "a, c, b, t",
       "a, b, c, t",
@@ -20877,7 +21375,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1198,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nsetTimeout(() => console.log(\"timer\"), 0);\nPromise.resolve()\n  .then(() => console.log(\"then\"))\n  .finally(() => console.log(\"finally\"));\nconsole.log(\"sync\");\n```",
+    "question": "按顺序记录了什么？\n\nsetTimeout(() => console.log(\"timer\"), 0);\nPromise.resolve()\n  .then(() => console.log(\"then\"))\n  .finally(() => console.log(\"finally\"));\nconsole.log(\"sync\");",
     "options": [
       "sync, then, finally, timer",
       "sync, finally, then, timer",
@@ -20895,7 +21393,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1199,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nqueueMicrotask(() => console.log(\"q1\"));\nPromise.resolve().then(() => console.log(\"p1\"));\nqueueMicrotask(() => console.log(\"q2\"));\nconsole.log(\"sync\");\n```",
+    "question": "按顺序记录了什么？\n\nqueueMicrotask(() => console.log(\"q1\"));\nPromise.resolve().then(() => console.log(\"p1\"));\nqueueMicrotask(() => console.log(\"q2\"));\nconsole.log(\"sync\");",
     "options": [
       "q1, p1, q2, sync",
       "sync, p1, q1, q2",
@@ -20913,7 +21411,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1200,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nasync function f() {\n  try {\n    await new Promise((_, rej) => setTimeout(() => rej(\"late\"), 5));\n  } catch (e) {\n    console.log(\"caught\", e);\n  }\n  console.log(\"after-catch\");\n}\nf();\nconsole.log(\"sync\");\n```",
+    "question": "按顺序记录了什么？\n\nasync function f() {\n  try {\n    await new Promise((_, rej) => setTimeout(() => rej(\"late\"), 5));\n  } catch (e) {\n    console.log(\"caught\", e);\n  }\n  console.log(\"after-catch\");\n}\nf();\nconsole.log(\"sync\");",
     "options": [
       "caught late, after-catch, sync",
       "sync, after-catch, caught late",
@@ -20932,7 +21430,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1201,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nconst slow = new Promise(r => setTimeout(() => r(\"slow\"), 15));\nconst fast = Promise.resolve(\"fast\");\nPromise.all([slow, fast]).then(v => console.log(v.join(\",\")));\nconsole.log(\"sync\");\n```",
+    "question": "按顺序记录了什么？\n\nconst slow = new Promise(r => setTimeout(() => r(\"slow\"), 15));\nconst fast = Promise.resolve(\"fast\");\nPromise.all([slow, fast]).then(v => console.log(v.join(\",\")));\nconsole.log(\"sync\");",
     "options": [
       "sync, slow,fast",
       "sync, fast,slow",
@@ -20950,7 +21448,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1202,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nsetTimeout(() => {\n  console.log(\"outer-timer\");\n  Promise.resolve().then(() => console.log(\"outer-micro\"));\n  setTimeout(() => console.log(\"inner-timer\"), 0);\n}, 0);\nPromise.resolve().then(() => console.log(\"top-micro\"));\nconsole.log(\"sync\");\n```",
+    "question": "按顺序记录了什么？\n\nsetTimeout(() => {\n  console.log(\"outer-timer\");\n  Promise.resolve().then(() => console.log(\"outer-micro\"));\n  setTimeout(() => console.log(\"inner-timer\"), 0);\n}, 0);\nPromise.resolve().then(() => console.log(\"top-micro\"));\nconsole.log(\"sync\");",
     "options": [
       "sync, outer-timer, top-micro, outer-micro, inner-timer",
       "outer-timer, outer-micro, inner-timer, sync, top-micro",
@@ -20968,7 +21466,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1203,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nasync function f() {\n  console.log(\"1\");\n  const v = await new Promise(res => { console.log(\"2\"); res(9); });\n  console.log(\"3\", v);\n}\nf();\nconsole.log(\"4\");\n```",
+    "question": "按顺序记录了什么？\n\nasync function f() {\n  console.log(\"1\");\n  const v = await new Promise(res => { console.log(\"2\"); res(9); });\n  console.log(\"3\", v);\n}\nf();\nconsole.log(\"4\");",
     "options": [
       "1, 2, 3 9, 4",
       "1, 2, 4, 3 9",
@@ -20987,7 +21485,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1204,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nPromise.resolve({\n  then(res) { console.log(\"thenable-then\"); res(\"v\"); }\n}).then(v => console.log(\"got\", v));\nconsole.log(\"sync\");\n```",
+    "question": "按顺序记录了什么？\n\nPromise.resolve({\n  then(res) { console.log(\"thenable-then\"); res(\"v\"); }\n}).then(v => console.log(\"got\", v));\nconsole.log(\"sync\");",
     "options": [
       "thenable-then, sync, got v",
       "sync, thenable-then, got v",
@@ -21005,7 +21503,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1205,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nasync function f() {\n  console.log(\"f1\");\n  await null;\n  console.log(\"f2\");\n  await null;\n  console.log(\"f3\");\n}\nf();\nPromise.resolve().then(() => console.log(\"p1\")).then(() => console.log(\"p2\"));\nconsole.log(\"sync\");\n```",
+    "question": "按顺序记录了什么？\n\nasync function f() {\n  console.log(\"f1\");\n  await null;\n  console.log(\"f2\");\n  await null;\n  console.log(\"f3\");\n}\nf();\nPromise.resolve().then(() => console.log(\"p1\")).then(() => console.log(\"p2\"));\nconsole.log(\"sync\");",
     "options": [
       "f1, sync, f2, f3, p1, p2",
       "f1, f2, f3, sync, p1, p2",
@@ -21024,7 +21522,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1206,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nconst id = setTimeout(() => console.log(\"never\"), 0);\nclearTimeout(id);\nPromise.resolve().then(() => console.log(\"micro\"));\nconsole.log(\"sync\");\n```",
+    "question": "按顺序记录了什么？\n\nconst id = setTimeout(() => console.log(\"never\"), 0);\nclearTimeout(id);\nPromise.resolve().then(() => console.log(\"micro\"));\nconsole.log(\"sync\");",
     "options": [
       "never, sync, micro",
       "sync, never, micro",
@@ -21042,7 +21540,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1207,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nasync function g() { await Promise.reject(\"nope\"); }\nasync function h() {\n  try { await g(); } catch (e) { console.log(\"h-caught\", e); }\n}\nh();\nconsole.log(\"sync\");\n```",
+    "question": "按顺序记录了什么？\n\nasync function g() { await Promise.reject(\"nope\"); }\nasync function h() {\n  try { await g(); } catch (e) { console.log(\"h-caught\", e); }\n}\nh();\nconsole.log(\"sync\");",
     "options": [
       "h-caught nope, sync",
       "sync, h-caught nope",
@@ -21061,7 +21559,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1208,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nPromise.resolve().then(() => {\n  console.log(\"micro\");\n  setTimeout(() => console.log(\"timer-from-micro\"), 0);\n});\nsetTimeout(() => console.log(\"timer-sync\"), 0);\nconsole.log(\"sync\");\n```",
+    "question": "按顺序记录了什么？\n\nPromise.resolve().then(() => {\n  console.log(\"micro\");\n  setTimeout(() => console.log(\"timer-from-micro\"), 0);\n});\nsetTimeout(() => console.log(\"timer-sync\"), 0);\nconsole.log(\"sync\");",
     "options": [
       "sync, micro, timer-from-micro, timer-sync",
       "micro, sync, timer-sync, timer-from-micro",
@@ -21079,7 +21577,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1209,
     "type": "practical",
-    "question": "记录了什么？\n\n```\nconst out = [];\n(async () => { out.push(\"a-start\"); await null; out.push(\"a-after\"); })();\nout.push(\"sync-push\");\nPromise.resolve().then(() => out.push(\"micro-push\"));\nsetTimeout(() => console.log(out.join(\",\")), 0);\n```",
+    "question": "记录了什么？\n\nconst out = [];\n(async () => { out.push(\"a-start\"); await null; out.push(\"a-after\"); })();\nout.push(\"sync-push\");\nPromise.resolve().then(() => out.push(\"micro-push\"));\nsetTimeout(() => console.log(out.join(\",\")), 0);",
     "options": [
       "a-start, a-after, sync-push, micro-push",
       "a-start,sync-push,a-after,micro-push",
@@ -21098,7 +21596,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1210,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nconsole.log(\"s\");\nqueueMicrotask(() => {\n  console.log(\"m1\");\n  queueMicrotask(() => console.log(\"m2\"));\n});\nsetTimeout(() => console.log(\"t\"), 0);\nconsole.log(\"e\");\n```",
+    "question": "按顺序记录了什么？\n\nconsole.log(\"s\");\nqueueMicrotask(() => {\n  console.log(\"m1\");\n  queueMicrotask(() => console.log(\"m2\"));\n});\nsetTimeout(() => console.log(\"t\"), 0);\nconsole.log(\"e\");",
     "options": [
       "s, m1, m2, e, t",
       "s, e, m1, m2, t",
@@ -21116,7 +21614,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1211,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nasync function f() {\n  try {\n    await new Promise(r => setTimeout(r, 5));\n    console.log(\"tried\");\n  } finally {\n    console.log(\"fin\");\n  }\n}\nf();\nconsole.log(\"sync\");\n```",
+    "question": "按顺序记录了什么？\n\nasync function f() {\n  try {\n    await new Promise(r => setTimeout(r, 5));\n    console.log(\"tried\");\n  } finally {\n    console.log(\"fin\");\n  }\n}\nf();\nconsole.log(\"sync\");",
     "options": [
       "tried, fin, sync",
       "sync, fin, tried",
@@ -21135,7 +21633,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1212,
     "type": "practical",
-    "question": "按顺序记录了什么？\n\n```\nPromise.race([\n  new Promise(r => setTimeout(() => r(\"timer-val\"), 10)),\n  Promise.resolve().then(() => \"micro-val\")\n]).then(v => console.log(v));\nconsole.log(\"sync\");\n```",
+    "question": "按顺序记录了什么？\n\nPromise.race([\n  new Promise(r => setTimeout(() => r(\"timer-val\"), 10)),\n  Promise.resolve().then(() => \"micro-val\")\n]).then(v => console.log(v));\nconsole.log(\"sync\");",
     "options": [
       "timer-val, sync",
       "sync, timer-val",
@@ -21153,7 +21651,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1213,
     "type": "practical",
-    "question": "按顺序会输出什么？\n\n```\nasync function run() {\n  console.log(\"begin\");\n  await new Promise(r => setTimeout(r, 10));\n  console.log(\"after-10\");\n  await new Promise(r => setTimeout(r, 0));\n  console.log(\"after-0\");\n}\nrun();\nconsole.log(\"caller\");\n```",
+    "question": "按顺序会输出什么？\n\nasync function run() {\n  console.log(\"begin\");\n  await new Promise(r => setTimeout(r, 10));\n  console.log(\"after-10\");\n  await new Promise(r => setTimeout(r, 0));\n  console.log(\"after-0\");\n}\nrun();\nconsole.log(\"caller\");",
     "options": [
       "begin, after-0, after-10, caller",
       "begin, caller, after-10, after-0",
@@ -21172,7 +21670,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1214,
     "type": "practical",
-    "question": "按顺序会输出什么？\n\n```\nsetTimeout(() => console.log(\"t1\"), 0);\nsetTimeout(() => console.log(\"t2\"), 0);\nPromise.resolve().then(() => console.log(\"m-after-sync\"));\nconsole.log(\"sync\");\n```",
+    "question": "按顺序会输出什么？\n\nsetTimeout(() => console.log(\"t1\"), 0);\nsetTimeout(() => console.log(\"t2\"), 0);\nPromise.resolve().then(() => console.log(\"m-after-sync\"));\nconsole.log(\"sync\");",
     "options": [
       "sync, m-after-sync, t1, t2",
       "sync, t1, t2, m-after-sync",
@@ -21190,7 +21688,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1215,
     "type": "practical",
-    "question": "按顺序会输出什么？\n\n```\nasync function inner() { return \"inner-val\"; }\nasync function outer() {\n  const v = await inner();\n  console.log(\"outer\", v);\n  return v + \"!\";\n}\nouter().then(v => console.log(\"final\", v));\nconsole.log(\"sync\");\n```",
+    "question": "按顺序会输出什么？\n\nasync function inner() { return \"inner-val\"; }\nasync function outer() {\n  const v = await inner();\n  console.log(\"outer\", v);\n  return v + \"!\";\n}\nouter().then(v => console.log(\"final\", v));\nconsole.log(\"sync\");",
     "options": [
       "sync, outer inner-val, final inner-val!",
       "outer inner-val, final inner-val!, sync",
@@ -22083,7 +22581,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1266,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconsole.log('abcdef'.substring(4, 1));\n```",
+    "question": "会输出什么？\n\nconsole.log('abcdef'.substring(4, 1));",
     "options": [
       "'ef'",
       "''",
@@ -22101,7 +22599,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1267,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconsole.log('7'.padStart(3, 'ab'), 'abc'.padEnd(2, 'x'));\n```",
+    "question": "会输出什么？\n\nconsole.log('7'.padStart(3, 'ab'), 'abc'.padEnd(2, 'x'));",
     "options": [
       "'ab7 abc'",
       "'7ab abcxx'",
@@ -22119,7 +22617,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1268,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst s = '  hi \\n';\nconsole.log(s.trimStart().length, s.trimEnd().length, s.trim().length);\n```",
+    "question": "会输出什么？\n\nconst s = '  hi \\n';\nconsole.log(s.trimStart().length, s.trimEnd().length, s.trim().length);",
     "options": [
       "6 6 6",
       "2 4 4",
@@ -22137,7 +22635,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1269,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconsole.log(JSON.stringify('abc'.at(-1)), JSON.stringify('abc'.charAt(-1)));\n```",
+    "question": "会输出什么？\n\nconsole.log(JSON.stringify('abc'.at(-1)), JSON.stringify('abc'.charAt(-1)));",
     "options": [
       "\"c\" \"c\"",
       "\"\" \"c\"",
@@ -22155,7 +22653,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1270,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconsole.log('banana'.lastIndexOf('na'), 'banana'.lastIndexOf('na', 3), 'banana'.indexOf('na', -5));\n```",
+    "question": "会输出什么？\n\nconsole.log('banana'.lastIndexOf('na'), 'banana'.lastIndexOf('na', 3), 'banana'.indexOf('na', -5));",
     "options": [
       "4 2 2",
       "2 2 2",
@@ -22173,7 +22671,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1271,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconsole.log('a1b2c'.split(/(\\d)/).join('-'));\n```",
+    "question": "会输出什么？\n\nconsole.log('a1b2c'.split(/(\\d)/).join('-'));",
     "options": [
       "a-b-c",
       "a1b2c",
@@ -22191,7 +22689,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1272,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconsole.log('John Smith'.replace(/(\\w+)\\s(\\w+)/, '$2 $1'));\n```",
+    "question": "会输出什么？\n\nconsole.log('John Smith'.replace(/(\\w+)\\s(\\w+)/, '$2 $1'));",
     "options": [
       "John Smith",
       "Smith John",
@@ -22209,7 +22707,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1273,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconsole.log('a-b-c'.replaceAll('-', '$$'));\n```",
+    "question": "会输出什么？\n\nconsole.log('a-b-c'.replaceAll('-', '$$'));",
     "options": [
       "a$b$c",
       "a-b-c",
@@ -22227,7 +22725,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1274,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconsole.log(JSON.stringify('a1 b22 c333'.match(/\\d+/g)));\n```",
+    "question": "会输出什么？\n\nconsole.log(JSON.stringify('a1 b22 c333'.match(/\\d+/g)));",
     "options": [
       "[\"1,22,333\"]",
       "[\"a1 b22 c333\"]",
@@ -22245,7 +22743,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1275,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconsole.log('😀'.length, '😀'.codePointAt(0));\n```",
+    "question": "会输出什么？\n\nconsole.log('😀'.length, '😀'.codePointAt(0));",
     "options": [
       "1 128512",
       "2 55357",
@@ -22263,7 +22761,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1276,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconsole.log('abcdef'.startsWith('cd', 2), 'abcdef'.endsWith('cd', 4), 'abcdef'.endsWith('cd', 2));\n```",
+    "question": "会输出什么？\n\nconsole.log('abcdef'.startsWith('cd', 2), 'abcdef'.endsWith('cd', 4), 'abcdef'.endsWith('cd', 2));",
     "options": [
       "true true false",
       "true false false",
@@ -22281,7 +22779,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1277,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst s = 'e\\u0301';\nconsole.log(s.length, s.normalize('NFC').length);\n```",
+    "question": "会输出什么？\n\nconst s = 'e\\u0301';\nconsole.log(s.length, s.normalize('NFC').length);",
     "options": [
       "1 1",
       "2 2",
@@ -22299,7 +22797,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1278,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst m = new Map();\nm.set('a', 1);\nm.set('b', 2);\nm.set('a', 3);\nconsole.log([...m.keys()].join(','), m.size, m.get('a'));\n```",
+    "question": "会输出什么？\n\nconst m = new Map();\nm.set('a', 1);\nm.set('b', 2);\nm.set('a', 3);\nconsole.log([...m.keys()].join(','), m.size, m.get('a'));",
     "options": [
       "b,a 2 3",
       "a,b 3 3",
@@ -22316,7 +22814,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1279,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst m = new Map([['a', 1], ['b', 2], ['c', 3]]);\nm.delete('a');\nm.set('a', 9);\nconsole.log([...m.keys()].join(','));\n```",
+    "question": "会输出什么？\n\nconst m = new Map([['a', 1], ['b', 2], ['c', 3]]);\nm.delete('a');\nm.set('a', 9);\nconsole.log([...m.keys()].join(','));",
     "options": [
       "a,b,c",
       "b,c,a",
@@ -22333,7 +22831,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1280,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst m = new Map();\nm.set('x', undefined);\nconsole.log(m.has('x'), m.get('x'), m.has('missing'));\n```",
+    "question": "会输出什么？\n\nconst m = new Map();\nm.set('x', undefined);\nconsole.log(m.has('x'), m.get('x'), m.has('missing'));",
     "options": [
       "true undefined false",
       "false undefined false",
@@ -22350,7 +22848,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1281,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst m = new Map();\nm.set(1, 'num');\nm.set('1', 'str');\nm.set(true, 'bool');\nconsole.log(m.size, m.get(1), m.get('1'), m.get(true));\n```",
+    "question": "会输出什么？\n\nconst m = new Map();\nm.set(1, 'num');\nm.set('1', 'str');\nm.set(true, 'bool');\nconsole.log(m.size, m.get(1), m.get('1'), m.get(true));",
     "options": [
       "1 num str bool",
       "2 num num bool",
@@ -22367,7 +22865,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1282,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst m = new Map();\nm.set(-0, 'neg');\nm.set(0, 'pos');\nconsole.log(m.size, m.get(-0));\n```",
+    "question": "会输出什么？\n\nconst m = new Map();\nm.set(-0, 'neg');\nm.set(0, 'pos');\nconsole.log(m.size, m.get(-0));",
     "options": [
       "2 neg",
       "1 pos",
@@ -22384,7 +22882,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1283,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst o = { id: 1 };\nconst s = new Set();\ns.add(o).add(o).add({ id: 1 });\nconsole.log(s.size, s.has(o), s.has({ id: 1 }));\n```",
+    "question": "会输出什么？\n\nconst o = { id: 1 };\nconst s = new Set();\ns.add(o).add(o).add({ id: 1 });\nconsole.log(s.size, s.has(o), s.has({ id: 1 }));",
     "options": [
       "3 true true",
       "2 true false",
@@ -22401,7 +22899,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1284,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst parts = [];\nnew Map([['a', 1], ['b', 2]]).forEach((v, k) => parts.push(k + '=' + v));\nconsole.log(parts.join(';'));\n```",
+    "question": "会输出什么？\n\nconst parts = [];\nnew Map([['a', 1], ['b', 2]]).forEach((v, k) => parts.push(k + '=' + v));\nconsole.log(parts.join(';'));",
     "options": [
       "1=a;2=b",
       "a=1;b=2",
@@ -22418,7 +22916,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1285,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst m = new Map([['a', 1], ['b', 2], ['c', 3]]);\nconst it = m.entries();\nit.next();\nconsole.log(JSON.stringify([...it]));\n```",
+    "question": "会输出什么？\n\nconst m = new Map([['a', 1], ['b', 2], ['c', 3]]);\nconst it = m.entries();\nit.next();\nconsole.log(JSON.stringify([...it]));",
     "options": [
       "[[\"a\",1],[\"b\",2],[\"c\",3]]",
       "[[\"c\",3]]",
@@ -22435,7 +22933,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1286,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst u = new Set([1, 2]).union(new Set([2, 3]));\nconsole.log([...u].join(','));\n```",
+    "question": "会输出什么？\n\nconst u = new Set([1, 2]).union(new Set([2, 3]));\nconsole.log([...u].join(','));",
     "options": [
       "1,2,3",
       "2",
@@ -22452,7 +22950,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1287,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst wm = new WeakMap();\nconst o = {};\nwm.set(o, 'hit');\nlet caught = 'none';\ntry { wm.set('seed', 1); } catch (e) { caught = e.constructor.name; }\nconsole.log(wm.get(o), wm.get({}), caught);\n```",
+    "question": "会输出什么？\n\nconst wm = new WeakMap();\nconst o = {};\nwm.set(o, 'hit');\nlet caught = 'none';\ntry { wm.set('seed', 1); } catch (e) { caught = e.constructor.name; }\nconsole.log(wm.get(o), wm.get({}), caught);",
     "options": [
       "hit hit none",
       "undefined undefined TypeError",
@@ -22469,7 +22967,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1288,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconsole.log(JSON.stringify([...new Set(['x', 'y']).entries()]));\n```",
+    "question": "会输出什么？\n\nconsole.log(JSON.stringify([...new Set(['x', 'y']).entries()]));",
     "options": [
       "[[\"x\",\"y\"]]",
       "[[\"x\",\"x\"],[\"y\",\"y\"]]",
@@ -22486,7 +22984,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1289,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconsole.log(Object.is([...new Set([-0])][0], -0));\n```",
+    "question": "会输出什么？\n\nconsole.log(Object.is([...new Set([-0])][0], -0));",
     "options": [
       "true",
       "false",
@@ -22503,7 +23001,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1290,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst { title: heading = 'Untitled', pages } = { pages: 12 };\nconsole.log(JSON.stringify({ heading, pages }));\n```",
+    "question": "会打印什么？\n\nconst { title: heading = 'Untitled', pages } = { pages: 12 };\nconsole.log(JSON.stringify({ heading, pages }));",
     "options": [
       "{\"heading\":\"Untitled\",\"pages\":12}",
       "{\"heading\":undefined,\"pages\":12}",
@@ -22520,7 +23018,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1291,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst palette = ['red', 'green', 'blue'];\nconst [primary, , accent] = palette;\nconsole.log(JSON.stringify({ primary, accent }));\n```",
+    "question": "会打印什么？\n\nconst palette = ['red', 'green', 'blue'];\nconst [primary, , accent] = palette;\nconsole.log(JSON.stringify({ primary, accent }));",
     "options": [
       "{\"primary\":\"red\",\"accent\":\"green\"}",
       "{\"primary\":\"red\",\"accent\":\"blue\"}",
@@ -22537,7 +23035,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1292,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst input = { settings: undefined };\nconst { settings: { theme = 'dark' } = {} } = input;\nconsole.log(theme);\n```",
+    "question": "会打印什么？\n\nconst input = { settings: undefined };\nconst { settings: { theme = 'dark' } = {} } = input;\nconsole.log(theme);",
     "options": [
       "light",
       "undefined",
@@ -22554,7 +23052,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1293,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nfunction scores() { return [10, 20, 30]; }\nconst [start, , finish] = scores();\nconsole.log(start + finish);\n```",
+    "question": "会打印什么？\n\nfunction scores() { return [10, 20, 30]; }\nconst [start, , finish] = scores();\nconsole.log(start + finish);",
     "options": [
       "30",
       "50",
@@ -22571,7 +23069,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1294,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst field = 'rating';\nconst { [field]: rating, count } = { rating: 9, count: 4 };\nconsole.log(rating * count);\n```",
+    "question": "会打印什么？\n\nconst field = 'rating';\nconst { [field]: rating, count } = { rating: 9, count: 4 };\nconsole.log(rating * count);",
     "options": [
       "36",
       "9",
@@ -22588,7 +23086,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1295,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst [firstUnique, secondUnique] = new Set([7, 7, 8, 9]);\nconsole.log(JSON.stringify([firstUnique, secondUnique]));\n```",
+    "question": "会打印什么？\n\nconst [firstUnique, secondUnique] = new Set([7, 7, 8, 9]);\nconsole.log(JSON.stringify([firstUnique, secondUnique]));",
     "options": [
       "[7,7]",
       "[7,8]",
@@ -22605,7 +23103,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1296,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst [aChar, bChar] = 'xy';\nconsole.log(aChar + ',' + bChar);\n```",
+    "question": "会打印什么？\n\nconst [aChar, bChar] = 'xy';\nconsole.log(aChar + ',' + bChar);",
     "options": [
       "xy",
       "undefined,y",
@@ -22622,7 +23120,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1297,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nlet firstRunner = 'Ana';\nlet secondRunner = 'Ben';\n[firstRunner, secondRunner] = [secondRunner, firstRunner];\nconsole.log(firstRunner + ' and ' + secondRunner);\n```",
+    "question": "会打印什么？\n\nlet firstRunner = 'Ana';\nlet secondRunner = 'Ben';\n[firstRunner, secondRunner] = [secondRunner, firstRunner];\nconsole.log(firstRunner + ' and ' + secondRunner);",
     "options": [
       "Ana and Ben",
       "Ana and Ana",
@@ -22639,7 +23137,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1298,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(Math.min(...[4, 2, 9, 2]));\n```",
+    "question": "会打印什么？\n\nconsole.log(Math.min(...[4, 2, 9, 2]));",
     "options": [
       "2",
       "4",
@@ -22656,7 +23154,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1299,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst leftPart = [1, 2];\nconst rightPart = [2, 3];\nconsole.log(JSON.stringify([...leftPart, ...rightPart]));\n```",
+    "question": "会打印什么？\n\nconst leftPart = [1, 2];\nconst rightPart = [2, 3];\nconsole.log(JSON.stringify([...leftPart, ...rightPart]));",
     "options": [
       "[1,2,3]",
       "[1,2,2,3]",
@@ -22673,7 +23171,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1300,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst mergedPrefs = { ...{ theme: 'light', volume: 5 }, volume: 9 };\nconsole.log(JSON.stringify(mergedPrefs));\n```",
+    "question": "会打印什么？\n\nconst mergedPrefs = { ...{ theme: 'light', volume: 5 }, volume: 9 };\nconsole.log(JSON.stringify(mergedPrefs));",
     "options": [
       "{\"theme\":\"light\",\"volume\":5}",
       "{\"volume\":9}",
@@ -22690,7 +23188,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1301,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst shared = { count: 1 };\nconst holder = { shared };\nconst cloneHolder = { ...holder };\ncloneHolder.shared.count = 5;\nconsole.log(holder.shared.count);\n```",
+    "question": "会打印什么？\n\nconst shared = { count: 1 };\nconst holder = { shared };\nconst cloneHolder = { ...holder };\ncloneHolder.shared.count = 5;\nconsole.log(holder.shared.count);",
     "options": [
       "1",
       "undefined",
@@ -22707,7 +23205,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1302,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(JSON.stringify([...new Set([3, 1, 3, 2, 1])]));\n```",
+    "question": "会打印什么？\n\nconsole.log(JSON.stringify([...new Set([3, 1, 3, 2, 1])]));",
     "options": [
       "[3,1,2]",
       "[3,1,3,2,1]",
@@ -22724,7 +23222,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1303,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(JSON.stringify({ ...null, ...undefined, ready: true }));\n```",
+    "question": "会打印什么？\n\nconsole.log(JSON.stringify({ ...null, ...undefined, ready: true }));",
     "options": [
       "TypeError",
       "{\"ready\":true}",
@@ -22741,7 +23239,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1304,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst queue = [1];\nqueue.push(...[2, 3]);\nconsole.log(JSON.stringify(queue));\n```",
+    "question": "会打印什么？\n\nconst queue = [1];\nqueue.push(...[2, 3]);\nconsole.log(JSON.stringify(queue));",
     "options": [
       "[1,[2,3]]",
       "[2,3]",
@@ -22758,7 +23256,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1305,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nfunction totalWithFirst(first, ...rest) { return first + rest.length; }\nconsole.log(totalWithFirst(10, 1, 2, 3));\n```",
+    "question": "会打印什么？\n\nfunction totalWithFirst(first, ...rest) { return first + rest.length; }\nconsole.log(totalWithFirst(10, 1, 2, 3));",
     "options": [
       "10",
       "16",
@@ -22775,7 +23273,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1306,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst library = { science: { title: 'Physics' } };\nconsole.log(library?.science?.title);\n```",
+    "question": "会打印什么？\n\nconst library = { science: { title: 'Physics' } };\nconsole.log(library?.science?.title);",
     "options": [
       "Physics",
       "undefined",
@@ -22792,7 +23290,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1307,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst cart = { items: null };\nconsole.log(cart?.items?.[0]);\n```",
+    "question": "会打印什么？\n\nconst cart = { items: null };\nconsole.log(cart?.items?.[0]);",
     "options": [
       "null",
       "undefined",
@@ -22809,7 +23307,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1308,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst sensor = { reading: 0 };\nconsole.log(sensor?.reading?.toFixed(1));\n```",
+    "question": "会打印什么？\n\nconst sensor = { reading: 0 };\nconsole.log(sensor?.reading?.toFixed(1));",
     "options": [
       "undefined",
       "0",
@@ -22826,7 +23324,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1309,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nlet attempts = 0;\nconst service = {};\nconsole.log(service.send?.(++attempts), attempts);\n```",
+    "question": "会打印什么？\n\nlet attempts = 0;\nconst service = {};\nconsole.log(service.send?.(++attempts), attempts);",
     "options": [
       "undefined 1",
       "0 0",
@@ -22843,7 +23341,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1310,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst drawer = { pens: 3 };\nconst slot = 'rulers';\nconsole.log(drawer?.[slot]?.length);\n```",
+    "question": "会打印什么？\n\nconst drawer = { pens: 3 };\nconst slot = 'rulers';\nconsole.log(drawer?.[slot]?.length);",
     "options": [
       "undefined",
       "3",
@@ -22860,7 +23358,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1311,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst currentUser = null;\ntry {\n  console.log((currentUser?.profile).name);\n} catch (error) {\n  console.log(error.constructor.name);\n}\n```",
+    "question": "会打印什么？\n\nconst currentUser = null;\ntry {\n  console.log((currentUser?.profile).name);\n} catch (error) {\n  console.log(error.constructor.name);\n}",
     "options": [
       "undefined",
       "TypeError",
@@ -22877,7 +23375,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1312,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst counterBox = { value: 41, bump() { return this.value + 1; } };\nconsole.log(counterBox.bump?.());\n```",
+    "question": "会打印什么？\n\nconst counterBox = { value: 41, bump() { return this.value + 1; } };\nconsole.log(counterBox.bump?.());",
     "options": [
       "undefined",
       "41",
@@ -22894,7 +23392,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1313,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst rowsData = [[1], [2]];\nconsole.log(rowsData?.[5]?.[0]);\n```",
+    "question": "会打印什么？\n\nconst rowsData = [[1], [2]];\nconsole.log(rowsData?.[5]?.[0]);",
     "options": [
       "1",
       "null",
@@ -22911,7 +23409,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1314,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst account = { owner: null };\nconsole.log(account?.owner?.email);\n```",
+    "question": "会打印什么？\n\nconst account = { owner: null };\nconsole.log(account?.owner?.email);",
     "options": [
       "undefined",
       "null",
@@ -22928,7 +23426,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1315,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst viewer = { profile: null };\ntry {\n  console.log(viewer?.profile.name);\n} catch (error) {\n  console.log(error.constructor.name);\n}\n```",
+    "question": "会打印什么？\n\nconst viewer = { profile: null };\ntry {\n  console.log(viewer?.profile.name);\n} catch (error) {\n  console.log(error.constructor.name);\n}",
     "options": [
       "undefined",
       "TypeError",
@@ -22945,7 +23443,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1316,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(JSON.stringify([false ?? true, '' ?? 'filled', 0 ?? 9]));\n```",
+    "question": "会打印什么？\n\nconsole.log(JSON.stringify([false ?? true, '' ?? 'filled', 0 ?? 9]));",
     "options": [
       "[true,\"filled\",9]",
       "[false,\"filled\",0]",
@@ -22962,7 +23460,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1317,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nlet increments = 0;\nconst chosen = 5 ?? (increments += 1);\nconsole.log(JSON.stringify([chosen, increments]));\n```",
+    "question": "会打印什么？\n\nlet increments = 0;\nconst chosen = 5 ?? (increments += 1);\nconsole.log(JSON.stringify([chosen, increments]));",
     "options": [
       "[5,1]",
       "[1,1]",
@@ -22979,7 +23477,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1318,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(null ?? undefined ?? 'third' ?? 'fourth');\n```",
+    "question": "会打印什么？\n\nconsole.log(null ?? undefined ?? 'third' ?? 'fourth');",
     "options": [
       "third",
       "fourth",
@@ -22996,7 +23494,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1319,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nlet mode = null;\nmode ??= 'dark';\nlet volumeLevel = 0;\nvolumeLevel ??= 9;\nconsole.log(mode + '|' + volumeLevel);\n```",
+    "question": "会打印什么？\n\nlet mode = null;\nmode ??= 'dark';\nlet volumeLevel = 0;\nvolumeLevel ??= 9;\nconsole.log(mode + '|' + volumeLevel);",
     "options": [
       "dark|9",
       "dark|0",
@@ -23013,7 +23511,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1320,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst labelText = '';\nconsole.log(JSON.stringify([labelText ?? 'fallback', labelText || 'fallback']));\n```",
+    "question": "会打印什么？\n\nconst labelText = '';\nconsole.log(JSON.stringify([labelText ?? 'fallback', labelText || 'fallback']));",
     "options": [
       "[\"fallback\",\"fallback\"]",
       "[\"\",\"\"]",
@@ -23030,7 +23528,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1321,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(undefined ?? null ?? 0 ?? 7);\n```",
+    "question": "会打印什么？\n\nconsole.log(undefined ?? null ?? 0 ?? 7);",
     "options": [
       "7",
       "undefined",
@@ -23047,7 +23545,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1322,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst settings = null;\nconsole.log(settings?.theme ?? 'light');\n```",
+    "question": "会打印什么？\n\nconst settings = null;\nconsole.log(settings?.theme ?? 'light');",
     "options": [
       "light",
       "undefined",
@@ -23065,7 +23563,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1323,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst userProfile = { name: '' };\nconsole.log(JSON.stringify(userProfile?.name ?? 'Guest'));\n```",
+    "question": "会打印什么？\n\nconst userProfile = { name: '' };\nconsole.log(JSON.stringify(userProfile?.name ?? 'Guest'));",
     "options": [
       "\"Guest\"",
       "\"\"",
@@ -23083,7 +23581,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1324,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst shopCart = { total: 0 };\nconsole.log(shopCart?.total ?? 99);\n```",
+    "question": "会打印什么？\n\nconst shopCart = { total: 0 };\nconsole.log(shopCart?.total ?? 99);",
     "options": [
       "99",
       "undefined",
@@ -23101,7 +23599,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1325,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst apiConfig = { host: 'example.test' };\nconsole.log(apiConfig?.timeout ?? 3000);\n```",
+    "question": "会打印什么？\n\nconst apiConfig = { host: 'example.test' };\nconsole.log(apiConfig?.timeout ?? 3000);",
     "options": [
       "undefined",
       "0",
@@ -23119,7 +23617,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1326,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst recordBox = { entries: { alpha: 1 } };\nconst wantedKey = 'beta';\nconsole.log(recordBox?.entries?.[wantedKey] ?? 'missing');\n```",
+    "question": "会打印什么？\n\nconst recordBox = { entries: { alpha: 1 } };\nconst wantedKey = 'beta';\nconsole.log(recordBox?.entries?.[wantedKey] ?? 'missing');",
     "options": [
       "missing",
       "1",
@@ -23137,7 +23635,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1327,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst provider = { fetchScore() { return 0; } };\nconsole.log(provider?.fetchScore?.() ?? -1);\n```",
+    "question": "会打印什么？\n\nconst provider = { fetchScore() { return 0; } };\nconsole.log(provider?.fetchScore?.() ?? -1);",
     "options": [
       "-1",
       "0",
@@ -23155,7 +23653,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1328,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nlet fallbackCalls = 0;\nconst configValue = { retries: 0 }?.retries ?? (fallbackCalls += 1);\nconsole.log(JSON.stringify([configValue, fallbackCalls]));\n```",
+    "question": "会打印什么？\n\nlet fallbackCalls = 0;\nconst configValue = { retries: 0 }?.retries ?? (fallbackCalls += 1);\nconsole.log(JSON.stringify([configValue, fallbackCalls]));",
     "options": [
       "[0,1]",
       "[1,1]",
@@ -23173,7 +23671,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1329,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst dataSource = { user: { role: 'admin' } };\nconsole.log(dataSource?.user?.role ?? 'viewer');\n```",
+    "question": "会打印什么？\n\nconst dataSource = { user: { role: 'admin' } };\nconsole.log(dataSource?.user?.role ?? 'viewer');",
     "options": [
       "viewer",
       "undefined",
@@ -23191,7 +23689,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1330,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst [headItem, ...tailItems] = [8, 9, 10, 11];\nconsole.log(JSON.stringify({ headItem, tailItems }));\n```",
+    "question": "会打印什么？\n\nconst [headItem, ...tailItems] = [8, 9, 10, 11];\nconsole.log(JSON.stringify({ headItem, tailItems }));",
     "options": [
       "{\"headItem\":8,\"tailItems\":[9,10,11]}",
       "{\"headItem\":8,\"tailItems\":[8,9,10,11]}",
@@ -23209,7 +23707,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1331,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst { id, ...publicInfo } = { id: 7, name: 'Ana', active: true };\nconsole.log(JSON.stringify(publicInfo));\n```",
+    "question": "会打印什么？\n\nconst { id, ...publicInfo } = { id: 7, name: 'Ana', active: true };\nconsole.log(JSON.stringify(publicInfo));",
     "options": [
       "{\"id\":7,\"name\":\"Ana\",\"active\":true}",
       "{\"name\":\"Ana\",\"active\":true}",
@@ -23227,7 +23725,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1332,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nfunction joinAfterFirst(firstValue, ...restValues) { return firstValue + ':' + restValues.join('-'); }\nconsole.log(joinAfterFirst('start', 'x', 'y'));\n```",
+    "question": "会打印什么？\n\nfunction joinAfterFirst(firstValue, ...restValues) { return firstValue + ':' + restValues.join('-'); }\nconsole.log(joinAfterFirst('start', 'x', 'y'));",
     "options": [
       "start:x,y",
       "x-y",
@@ -23245,7 +23743,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1333,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nfunction describeItem({ label, ...meta }) { return label + '=' + meta.color; }\nconsole.log(describeItem({ label: 'pen', color: 'blue', size: 2 }));\n```",
+    "question": "会打印什么？\n\nfunction describeItem({ label, ...meta }) { return label + '=' + meta.color; }\nconsole.log(describeItem({ label: 'pen', color: 'blue', size: 2 }));",
     "options": [
       "undefined=blue",
       "pen=undefined",
@@ -23263,7 +23761,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1334,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst sourceList = [1, 2, 3];\nconst [listHead, ...listTail] = sourceList;\nlistTail.push(99);\nconsole.log(JSON.stringify({ sourceList, listTail }));\n```",
+    "question": "会打印什么？\n\nconst sourceList = [1, 2, 3];\nconst [listHead, ...listTail] = sourceList;\nlistTail.push(99);\nconsole.log(JSON.stringify({ sourceList, listTail }));",
     "options": [
       "{\"sourceList\":[1,2,3],\"listTail\":[2,3,99]}",
       "{\"sourceList\":[1,2,3,99],\"listTail\":[2,3,99]}",
@@ -23281,7 +23779,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1335,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst originalNested = { nested: { x: 1 }, keep: 'yes' };\nconst { keep, ...restObject } = originalNested;\nrestObject.nested.x = 9;\nconsole.log(originalNested.nested.x);\n```",
+    "question": "会打印什么？\n\nconst originalNested = { nested: { x: 1 }, keep: 'yes' };\nconst { keep, ...restObject } = originalNested;\nrestObject.nested.x = 9;\nconsole.log(originalNested.nested.x);",
     "options": [
       "1",
       "9",
@@ -23299,7 +23797,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1336,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst [[innerFirst, ...innerRest], outerSecond] = [[1, 2, 3], 4];\nconsole.log(JSON.stringify({ innerFirst, innerRest, outerSecond }));\n```",
+    "question": "会打印什么？\n\nconst [[innerFirst, ...innerRest], outerSecond] = [[1, 2, 3], 4];\nconsole.log(JSON.stringify({ innerFirst, innerRest, outerSecond }));",
     "options": [
       "{\"innerFirst\":[1,2,3]}",
       "{\"innerFirst\":1,\"innerRest\":[3],\"outerSecond\":4}",
@@ -23317,7 +23815,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1337,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nfunction tag(parts, value) {\n  return parts[0] + '|' + value + '|' + parts[1];\n}\nconsole.log(tag`a${2 + 3}b`);\n```",
+    "question": "会打印什么？\n\nfunction tag(parts, value) {\n  return parts[0] + '|' + value + '|' + parts[1];\n}\nconsole.log(tag`a${2 + 3}b`);",
     "options": [
       "a|5|b",
       "a|2 + 3|b",
@@ -23335,7 +23833,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1338,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst s = `line1\nline2`;\nconsole.log(s.split('\\n').length);\n```",
+    "question": "会打印什么？\n\nconst s = `line1\nline2`;\nconsole.log(s.split('\\n').length);",
     "options": [
       "1",
       "3",
@@ -23353,7 +23851,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1339,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst n = 3;\nconsole.log(`n=${n}${n + 1}`);\n```",
+    "question": "会打印什么？\n\nconst n = 3;\nconsole.log(`n=${n}${n + 1}`);",
     "options": [
       "n=34",
       "n=${n}${n + 1}",
@@ -23371,7 +23869,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1340,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(`outer ${`inner ${1 + 1}`} end`);\n```",
+    "question": "会打印什么？\n\nconsole.log(`outer ${`inner ${1 + 1}`} end`);",
     "options": [
       "outer inner 2 end",
       "outer `inner 2` end",
@@ -23389,7 +23887,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1341,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nfunction tag(parts) {\n  return parts.raw[0];\n}\nconsole.log(tag`a\\nb`);\n```",
+    "question": "会打印什么？\n\nfunction tag(parts) {\n  return parts.raw[0];\n}\nconsole.log(tag`a\\nb`);",
     "options": [
       "a b（带真实换行）",
       "ab",
@@ -23407,7 +23905,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1342,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(`${undefined}-${null}`);\n```",
+    "question": "会打印什么？\n\nconsole.log(`${undefined}-${null}`);",
     "options": [
       "-",
       "null-undefined",
@@ -23443,7 +23941,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1344,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst o = { toString() { return 'OBJ'; } };\nconsole.log(`${o}`);\n```",
+    "question": "会打印什么？\n\nconst o = { toString() { return 'OBJ'; } };\nconsole.log(`${o}`);",
     "options": [
       "OBJ",
       "[object Object]",
@@ -23461,7 +23959,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1345,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(`${[1, 2, 3]}`);\n```",
+    "question": "会打印什么？\n\nconsole.log(`${[1, 2, 3]}`);",
     "options": [
       "123",
       "1,2,3",
@@ -23479,7 +23977,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1346,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nfunction tag(parts, ...values) {\n  return parts.length + ':' + values.length;\n}\nconsole.log(tag`a${1}b${2}c`);\n```",
+    "question": "会打印什么？\n\nfunction tag(parts, ...values) {\n  return parts.length + ':' + values.length;\n}\nconsole.log(tag`a${1}b${2}c`);",
     "options": [
       "3:2",
       "2:3",
@@ -23497,7 +23995,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1347,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nfunction tag(parts) {\n  return parts[0] + '!';\n}\nconsole.log(tag`plain`);\n```",
+    "question": "会打印什么？\n\nfunction tag(parts) {\n  return parts[0] + '!';\n}\nconsole.log(tag`plain`);",
     "options": [
       "plain!",
       "!",
@@ -23515,7 +24013,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1348,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(`price $5 and $ {x}`);\n```",
+    "question": "会打印什么？\n\nconsole.log(`price $5 and $ {x}`);",
     "options": [
       "price ${x} and $ {x}",
       "price 5 and x",
@@ -23533,7 +24031,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1349,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst x = 0;\nconsole.log(`v=${x ? 'yes' : 'no'}`);\n```",
+    "question": "会打印什么？\n\nconst x = 0;\nconsole.log(`v=${x ? 'yes' : 'no'}`);",
     "options": [
       "v=undefined",
       "v=true",
@@ -23551,7 +24049,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1350,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nfunction tag(parts) {\n  return parts.raw[0].length;\n}\nconsole.log(tag`a\\nb`);\n```",
+    "question": "会打印什么？\n\nfunction tag(parts) {\n  return parts.raw[0].length;\n}\nconsole.log(tag`a\\nb`);",
     "options": [
       "3",
       "2",
@@ -23569,7 +24067,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1351,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst log = [];\nfunction f(v) { log.push(v); return v; }\nconst s = `${f(1)}${f(2)}`;\nconsole.log(log.join(','));\n```",
+    "question": "会打印什么？\n\nconst log = [];\nfunction f(v) { log.push(v); return v; }\nconst s = `${f(1)}${f(2)}`;\nconsole.log(log.join(','));",
     "options": [
       "2,1",
       "2",
@@ -23587,7 +24085,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1352,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(Symbol('x') === Symbol('x'));\n```",
+    "question": "会打印什么？\n\nconsole.log(Symbol('x') === Symbol('x'));",
     "options": [
       "true",
       "undefined",
@@ -23605,7 +24103,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1353,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(Symbol.for('k') === Symbol.for('k'));\n```",
+    "question": "会打印什么？\n\nconsole.log(Symbol.for('k') === Symbol.for('k'));",
     "options": [
       "true",
       "false",
@@ -23622,7 +24120,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1354,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(Symbol.keyFor(Symbol.for('uid')));\n```",
+    "question": "会打印什么？\n\nconsole.log(Symbol.keyFor(Symbol.for('uid')));",
     "options": [
       "undefined",
       "Symbol(uid)",
@@ -23639,7 +24137,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1355,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(Symbol.keyFor(Symbol('uid')));\n```",
+    "question": "会打印什么？\n\nconsole.log(Symbol.keyFor(Symbol('uid')));",
     "options": [
       "uid",
       "undefined",
@@ -23656,7 +24154,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1356,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(typeof Symbol('id'));\n```",
+    "question": "会打印什么？\n\nconsole.log(typeof Symbol('id'));",
     "options": [
       "string",
       "symbol",
@@ -23674,7 +24172,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1357,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst s = Symbol('s');\nconst o = { [s]: 42 };\nconsole.log(o[s]);\n```",
+    "question": "会打印什么？\n\nconst s = Symbol('s');\nconst o = { [s]: 42 };\nconsole.log(o[s]);",
     "options": [
       "'s'",
       "undefined",
@@ -23692,7 +24190,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1358,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst o = { [Symbol('s')]: 1, a: 2 };\nconsole.log(Object.keys(o).join(','));\n```",
+    "question": "会打印什么？\n\nconst o = { [Symbol('s')]: 1, a: 2 };\nconsole.log(Object.keys(o).join(','));",
     "options": [
       "a,s",
       "s,a",
@@ -23710,7 +24208,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1359,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(Symbol('hello').description);\n```",
+    "question": "会打印什么？\n\nconsole.log(Symbol('hello').description);",
     "options": [
       "Symbol(hello)",
       "'hello'",
@@ -23728,7 +24226,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1360,
     "type": "practical",
-    "question": "这段代码运行时会发生什么？\n\n```\nconsole.log(`${Symbol('x')}`);\n```",
+    "question": "这段代码运行时会发生什么？\n\nconsole.log(`${Symbol('x')}`);",
     "options": [
       "抛出 TypeError",
       "打印 Symbol(x)",
@@ -23746,7 +24244,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1361,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst s = Symbol('s');\nconsole.log(JSON.stringify({ [s]: 1, a: 2 }));\n```",
+    "question": "会打印什么？\n\nconst s = Symbol('s');\nconsole.log(JSON.stringify({ [s]: 1, a: 2 }));",
     "options": [
       "undefined",
       "{\"s\":1,\"a\":2}",
@@ -23764,7 +24262,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1362,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(Object.getOwnPropertySymbols({ [Symbol('a')]: 1, [Symbol('b')]: 2 }).length);\n```",
+    "question": "会打印什么？\n\nconsole.log(Object.getOwnPropertySymbols({ [Symbol('a')]: 1, [Symbol('b')]: 2 }).length);",
     "options": [
       "0",
       "2",
@@ -23782,7 +24280,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1363,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst o = {\n  [Symbol.iterator]: function* () { yield 1; yield 2; }\n};\nconsole.log([...o].join(','));\n```",
+    "question": "会打印什么？\n\nconst o = {\n  [Symbol.iterator]: function* () { yield 1; yield 2; }\n};\nconsole.log([...o].join(','));",
     "options": [
       "1,2,",
       "undefined,undefined",
@@ -23800,7 +24298,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1364,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst o = { [Symbol.toPrimitive]() { return 7; } };\nconsole.log(o + 1);\n```",
+    "question": "会打印什么？\n\nconst o = { [Symbol.toPrimitive]() { return 7; } };\nconsole.log(o + 1);",
     "options": [
       "71",
       "[object Object]1",
@@ -23818,7 +24316,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1365,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst s = Symbol('s');\nconst copy = Object.assign({}, { [s]: 9 });\nconsole.log(copy[s]);\n```",
+    "question": "会打印什么？\n\nconst s = Symbol('s');\nconst copy = Object.assign({}, { [s]: 9 });\nconsole.log(copy[s]);",
     "options": [
       "9",
       "undefined",
@@ -23836,7 +24334,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1366,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(Object.prototype.toString.call({ [Symbol.toStringTag]: 'Widget' }));\n```",
+    "question": "会打印什么？\n\nconsole.log(Object.prototype.toString.call({ [Symbol.toStringTag]: 'Widget' }));",
     "options": [
       "[object Object]",
       "Widget",
@@ -23854,7 +24352,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1367,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(typeof 10n);\n```",
+    "question": "会打印什么？\n\nconsole.log(typeof 10n);",
     "options": [
       "number",
       "string",
@@ -23872,7 +24370,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1368,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(2n + 3n);\n```",
+    "question": "会打印什么？\n\nconsole.log(2n + 3n);",
     "options": [
       "5",
       "23n",
@@ -23890,7 +24388,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1369,
     "type": "practical",
-    "question": "这段代码运行时会发生什么？\n\n```\nconsole.log(1n + 1);\n```",
+    "question": "这段代码运行时会发生什么？\n\nconsole.log(1n + 1);",
     "options": [
       "打印 2",
       "打印 11",
@@ -23908,7 +24406,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1370,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(BigInt('123') + 1n);\n```",
+    "question": "会打印什么？\n\nconsole.log(BigInt('123') + 1n);",
     "options": [
       "1231",
       "124n",
@@ -23926,7 +24424,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1371,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(10n == 10, 10n === 10);\n```",
+    "question": "会打印什么？\n\nconsole.log(10n == 10, 10n === 10);",
     "options": [
       "true false",
       "false false",
@@ -23944,7 +24442,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1372,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(2n > 1);\n```",
+    "question": "会打印什么？\n\nconsole.log(2n > 1);",
     "options": [
       "false",
       "undefined",
@@ -23962,7 +24460,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1373,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(7n / 2n);\n```",
+    "question": "会打印什么？\n\nconsole.log(7n / 2n);",
     "options": [
       "3",
       "4n",
@@ -23980,7 +24478,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1374,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(-7n % 2n);\n```",
+    "question": "会打印什么？\n\nconsole.log(-7n % 2n);",
     "options": [
       "1n",
       "1n（余数丢失）",
@@ -23998,7 +24496,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1375,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(2n ** 10n);\n```",
+    "question": "会打印什么？\n\nconsole.log(2n ** 10n);",
     "options": [
       "100n",
       "20n",
@@ -24016,7 +24514,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1376,
     "type": "practical",
-    "question": "这段代码运行时会发生什么？\n\n```\nconsole.log(BigInt(1.5));\n```",
+    "question": "这段代码运行时会发生什么？\n\nconsole.log(BigInt(1.5));",
     "options": [
       "打印 1n",
       "抛出 RangeError",
@@ -24034,7 +24532,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1377,
     "type": "practical",
-    "question": "这段代码运行时会发生什么？\n\n```\nconsole.log(BigInt('abc'));\n```",
+    "question": "这段代码运行时会发生什么？\n\nconsole.log(BigInt('abc'));",
     "options": [
       "打印 0n",
       "打印 NaN",
@@ -24052,7 +24550,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1378,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(Boolean(0n));\n```",
+    "question": "会打印什么？\n\nconsole.log(Boolean(0n));",
     "options": [
       "true",
       "undefined",
@@ -24070,7 +24568,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1379,
     "type": "practical",
-    "question": "这段代码运行时会发生什么？\n\n```\nconsole.log(JSON.stringify({ x: 10n }));\n```",
+    "question": "这段代码运行时会发生什么？\n\nconsole.log(JSON.stringify({ x: 10n }));",
     "options": [
       "打印 {\"x\":10}",
       "抛出 TypeError",
@@ -24088,7 +24586,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1380,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nlet x = 5n;\nx++;\nconsole.log(x);\n```",
+    "question": "会打印什么？\n\nlet x = 5n;\nx++;\nconsole.log(x);",
     "options": [
       "5n",
       "6n",
@@ -24106,7 +24604,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1381,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(9007199254740993n > 9007199254740992n);\n```",
+    "question": "会打印什么？\n\nconsole.log(9007199254740993n > 9007199254740992n);",
     "options": [
       "抛出 TypeError",
       "false（两者都舍入为同一 Number）",
@@ -24124,7 +24622,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1382,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(String.raw`a\\nb`);\n```",
+    "question": "会打印什么？\n\nconsole.log(String.raw`a\\nb`);",
     "options": [
       "a\\nb（字面反斜杠）",
       "ab",
@@ -24142,7 +24640,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1383,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(`\\${not}`);\n```",
+    "question": "会打印什么？\n\nconsole.log(`\\${not}`);",
     "options": [
       "${not}",
       "not",
@@ -24160,7 +24658,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1384,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst u = { name: 'Ana' };\nconsole.log(`Hi ${u.name}!`);\n```",
+    "question": "会打印什么？\n\nconst u = { name: 'Ana' };\nconsole.log(`Hi ${u.name}!`);",
     "options": [
       "Hi Ana!",
       "Hi undefined!",
@@ -24178,7 +24676,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1385,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(`${'ab'.toUpperCase()} ${[1, 2].length}`);\n```",
+    "question": "会打印什么？\n\nconsole.log(`${'ab'.toUpperCase()} ${[1, 2].length}`);",
     "options": [
       "ab 1,2",
       "AB 2",
@@ -24196,7 +24694,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1386,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst s = `  a  `;\nconsole.log(s.length);\n```",
+    "question": "会打印什么？\n\nconst s = `  a  `;\nconsole.log(s.length);",
     "options": [
       "1",
       "5",
@@ -24214,7 +24712,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1387,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(Symbol().description);\n```",
+    "question": "会打印什么？\n\nconsole.log(Symbol().description);",
     "options": [
       "''（空字符串）",
       "undefined",
@@ -24231,7 +24729,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1388,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst s = Symbol('s');\nconst m = new Map([[s, 'v']]);\nconsole.log(m.get(s));\n```",
+    "question": "会打印什么？\n\nconst s = Symbol('s');\nconst m = new Map([[s, 'v']]);\nconsole.log(m.get(s));",
     "options": [
       "'v'",
       "undefined",
@@ -24249,7 +24747,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1389,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(Symbol('x').toString());\n```",
+    "question": "会打印什么？\n\nconsole.log(Symbol('x').toString());",
     "options": [
       "undefined",
       "x",
@@ -24267,7 +24765,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1390,
     "type": "practical",
-    "question": "这段代码运行时会发生什么？\n\n```\nconsole.log(+10n);\n```",
+    "question": "这段代码运行时会发生什么？\n\nconsole.log(+10n);",
     "options": [
       "打印 10",
       "抛出 TypeError",
@@ -24285,7 +24783,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1391,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(0xffn);\n```",
+    "question": "会打印什么？\n\nconsole.log(0xffn);",
     "options": [
       "255n",
       "255",
@@ -24303,7 +24801,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1392,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(BigInt(' 42 '));\n```",
+    "question": "会打印什么？\n\nconsole.log(BigInt(' 42 '));",
     "options": [
       "SyntaxError",
       "42n",
@@ -24321,7 +24819,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1393,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(10n == '10');\n```",
+    "question": "会打印什么？\n\nconsole.log(10n == '10');",
     "options": [
       "false",
       "true",
@@ -24339,7 +24837,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1394,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(JSON.parse('{\"a\":1}').a);\n```",
+    "question": "会打印什么？\n\nconsole.log(JSON.parse('{\"a\":1}').a);",
     "options": [
       "\"1\"",
       "undefined",
@@ -24357,7 +24855,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1395,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(JSON.stringify('a\"b'));\n```",
+    "question": "会打印什么？\n\nconsole.log(JSON.stringify('a\"b'));",
     "options": [
       "\"a\\\"b\"",
       "undefined",
@@ -24375,7 +24873,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1396,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst out = JSON.parse('{\"n\":\"5\"}', (k, v) => k === 'n' ? Number(v) : v);\nconsole.log(out.n + 1);\n```",
+    "question": "会打印什么？\n\nconst out = JSON.parse('{\"n\":\"5\"}', (k, v) => k === 'n' ? Number(v) : v);\nconsole.log(out.n + 1);",
     "options": [
       "51",
       "6n",
@@ -24393,7 +24891,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1397,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(JSON.stringify({ a: 1, b: 2, c: 3 }, ['a', 'c']));\n```",
+    "question": "会打印什么？\n\nconsole.log(JSON.stringify({ a: 1, b: 2, c: 3 }, ['a', 'c']));",
     "options": [
       "{\"b\":2}",
       "{\"a\":1,\"b\":2,\"c\":3}",
@@ -24411,7 +24909,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1398,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(JSON.stringify({ n: 1 }, (k, v) => k === 'n' ? v + 10 : v));\n```",
+    "question": "会打印什么？\n\nconsole.log(JSON.stringify({ n: 1 }, (k, v) => k === 'n' ? v + 10 : v));",
     "options": [
       "{\"n\":1}",
       "{\"n\":11}",
@@ -24429,7 +24927,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1399,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconsole.log(JSON.stringify({ a: undefined, b: () => 1, c: 2 }));\n```",
+    "question": "会打印什么？\n\nconsole.log(JSON.stringify({ a: undefined, b: () => 1, c: 2 }));",
     "options": [
       "{\"a\":null,\"c\":2}",
       "{\"a\":undefined,\"c\":2}",
@@ -24447,7 +24945,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1400,
     "type": "practical",
-    "question": "会打印什么？\n\n```\nconst o = { x: 1, toJSON() { return 'custom'; } };\nconsole.log(JSON.stringify(o));\n```",
+    "question": "会打印什么？\n\nconst o = { x: 1, toJSON() { return 'custom'; } };\nconsole.log(JSON.stringify(o));",
     "options": [
       "{\"x\":1,\"toJSON\":\"custom\"}",
       "\"custom\"",
@@ -24465,7 +24963,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1401,
     "type": "practical",
-    "question": "这段代码运行时会发生什么？\n\n```\nconst o = {};\no.self = o;\nconsole.log(JSON.stringify(o));\n```",
+    "question": "这段代码运行时会发生什么？\n\nconst o = {};\no.self = o;\nconsole.log(JSON.stringify(o));",
     "options": [
       "无限循环",
       "打印 undefined",
@@ -24483,7 +24981,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1402,
     "type": "practical",
-    "question": "```\nHTML: <div id=\"parent\"><button id=\"child\">go</button></div>\n```\n\n点击 #child 时会输出什么？\n\n```\nchild.addEventListener(\"click\", e => { console.log(\"child\"); e.stopPropagation(); });\nparent.addEventListener(\"click\", () => console.log(\"parent\"));\n```",
+    "question": "HTML: <div id=\"parent\"><button id=\"child\">go</button></div>\n点击 #child 时会输出什么？\nchild.addEventListener(\"click\", e => { console.log(\"child\"); e.stopPropagation(); });\nparent.addEventListener(\"click\", () => console.log(\"parent\"));",
     "options": [
       "child",
       "child\nparent",
@@ -24501,7 +24999,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1403,
     "type": "practical",
-    "question": "```\nHTML: <div id=\"parent\"><button id=\"child\">go</button></div>\n```\n\n点击 #child 时会输出什么？\n\n```\nchild.addEventListener(\"click\", e => { console.log(\"one\"); e.stopImmediatePropagation(); });\nchild.addEventListener(\"click\", () => console.log(\"two\"));\nparent.addEventListener(\"click\", () => console.log(\"parent\"));\n```",
+    "question": "HTML: <div id=\"parent\"><button id=\"child\">go</button></div>\n点击 #child 时会输出什么？\nchild.addEventListener(\"click\", e => { console.log(\"one\"); e.stopImmediatePropagation(); });\nchild.addEventListener(\"click\", () => console.log(\"two\"));\nparent.addEventListener(\"click\", () => console.log(\"parent\"));",
     "options": [
       "one\ntwo",
       "one",
@@ -24519,7 +25017,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1404,
     "type": "practical",
-    "question": "```\nHTML: <button id=\"child\">go</button>\n```\n\n会输出什么？\n\n```\nchild.addEventListener(\"click\", () => console.log(\"hit\"), { once: true });\nchild.click(); child.click();\n```",
+    "question": "HTML: <button id=\"child\">go</button>\n会输出什么？\nchild.addEventListener(\"click\", () => console.log(\"hit\"), { once: true });\nchild.click(); child.click();",
     "options": [
       "hit\nhit",
       "nothing",
@@ -24537,7 +25035,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1405,
     "type": "practical",
-    "question": "```\nHTML: <button id=\"child\">go</button>\n```\n\n会输出什么？\n\n```\nconst h = () => console.log(\"hit\");\nchild.addEventListener(\"click\", h);\nchild.removeEventListener(\"click\", h);\nchild.click();\n```",
+    "question": "HTML: <button id=\"child\">go</button>\n会输出什么？\nconst h = () => console.log(\"hit\");\nchild.addEventListener(\"click\", h);\nchild.removeEventListener(\"click\", h);\nchild.click();",
     "options": [
       "hit",
       "hit\nhit",
@@ -24555,7 +25053,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1406,
     "type": "practical",
-    "question": "```\nHTML: <button id=\"child\">go</button>\n```\n\n会输出什么？\n\n```\nchild.addEventListener(\"click\", () => console.log(\"hit\"));\nchild.removeEventListener(\"click\", () => console.log(\"hit\"));\nchild.click();\n```",
+    "question": "HTML: <button id=\"child\">go</button>\n会输出什么？\nchild.addEventListener(\"click\", () => console.log(\"hit\"));\nchild.removeEventListener(\"click\", () => console.log(\"hit\"));\nchild.click();",
     "options": [
       "hit",
       "nothing（空输出）",
@@ -24573,7 +25071,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1407,
     "type": "practical",
-    "question": "```\nHTML: <div id=\"parent\"><button id=\"child\">go</button></div>\n```\n\n点击 #child 时会输出什么？\n\n```\nparent.addEventListener(\"click\", () => console.log(\"parent\"), { capture: true });\nchild.addEventListener(\"click\", () => console.log(\"child\"));\n```",
+    "question": "HTML: <div id=\"parent\"><button id=\"child\">go</button></div>\n点击 #child 时会输出什么？\nparent.addEventListener(\"click\", () => console.log(\"parent\"), { capture: true });\nchild.addEventListener(\"click\", () => console.log(\"child\"));",
     "options": [
       "child\nparent",
       "parent\nchild",
@@ -24591,7 +25089,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1408,
     "type": "practical",
-    "question": "```\nHTML: <ul id=\"list\"><li data-id=\"7\"><span>seven</span></li></ul>\n```\n\n点击 span 时会输出什么？\n\n```\nlist.addEventListener(\"click\", e => {\n  const item = e.target.closest(\"li\");\n  console.log(item ? item.dataset.id : \"none\");\n});\n```",
+    "question": "HTML: <ul id=\"list\"><li data-id=\"7\"><span>seven</span></li></ul>\n点击 span 时会输出什么？\nlist.addEventListener(\"click\", e => {\n  const item = e.target.closest(\"li\");\n  console.log(item ? item.dataset.id : \"none\");\n});",
     "options": [
       "none",
       "undefined",
@@ -24609,7 +25107,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1409,
     "type": "practical",
-    "question": "```\nHTML: <div id=\"box\"><button id=\"child\">go</button></div>\n```\n\n会输出什么？\n\n```\nbox.addEventListener(\"click\", e => {\n  console.log(e.target.closest(\".row\") ? \"row\" : \"none\");\n});\nchild.click();\n```",
+    "question": "HTML: <div id=\"box\"><button id=\"child\">go</button></div>\n会输出什么？\nbox.addEventListener(\"click\", e => {\n  console.log(e.target.closest(\".row\") ? \"row\" : \"none\");\n});\nchild.click();",
     "options": [
       "row",
       "box",
@@ -24627,7 +25125,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1410,
     "type": "practical",
-    "question": "```\nHTML: <ul id=\"list\"><li id=\"item\">x</li></ul>\n```\n\n点击 li 时会输出什么？\n\n```\nlist.addEventListener(\"click\", e => console.log(e.currentTarget.id, e.target.id));\n```",
+    "question": "HTML: <ul id=\"list\"><li id=\"item\">x</li></ul>\n点击 li 时会输出什么？\nlist.addEventListener(\"click\", e => console.log(e.currentTarget.id, e.target.id));",
     "options": [
       "list item",
       "item list",
@@ -24645,7 +25143,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1411,
     "type": "practical",
-    "question": "```\nHTML: <form id=\"form\"><button>save</button></form>\n```\n\n尝试提交。给定这段代码会发生什么？\n\n```\nform.addEventListener(\"submit\", e => { e.preventDefault(); console.log(\"handled\"); });\n```",
+    "question": "HTML: <form id=\"form\"><button>save</button></form>\n尝试提交。给定这段代码会发生什么？\nform.addEventListener(\"submit\", e => { e.preventDefault(); console.log(\"handled\"); });",
     "options": [
       "输出 handled 且表单提交两次",
       "输出 handled 且表单提交/导航的默认行为被取消",
@@ -24663,7 +25161,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1412,
     "type": "practical",
-    "question": "```\nHTML: <button id=\"child\" data-count=\"0\">go</button>\n```\n\n会输出什么？\n\n```\nchild.addEventListener(\"click\", () => {\n  child.dataset.count = Number(child.dataset.count || 0) + 1;\n});\nchild.click(); child.click();\nconsole.log(child.dataset.count);\n```",
+    "question": "HTML: <button id=\"child\" data-count=\"0\">go</button>\n会输出什么？\nchild.addEventListener(\"click\", () => {\n  child.dataset.count = Number(child.dataset.count || 0) + 1;\n});\nchild.click(); child.click();\nconsole.log(child.dataset.count);",
     "options": [
       "1",
       "0",
@@ -24681,7 +25179,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1413,
     "type": "practical",
-    "question": "```\nHTML: <button id=\"child\">go</button>\n```\n\n会输出什么？\n\n```\nchild.addEventListener(\"click\", () => child.classList.toggle(\"active\"));\nchild.click(); child.click();\nconsole.log(child.classList.contains(\"active\"));\n```",
+    "question": "HTML: <button id=\"child\">go</button>\n会输出什么？\nchild.addEventListener(\"click\", () => child.classList.toggle(\"active\"));\nchild.click(); child.click();\nconsole.log(child.classList.contains(\"active\"));",
     "options": [
       "true",
       "undefined",
@@ -24699,7 +25197,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1414,
     "type": "practical",
-    "question": "```\nHTML: <div id=\"box\"><b>old</b></div>\n```\n\n会输出什么？\n\n```\nbox.textContent = \"new\";\nconsole.log(box.childNodes.length, box.textContent);\n```",
+    "question": "HTML: <div id=\"box\"><b>old</b></div>\n会输出什么？\nbox.textContent = \"new\";\nconsole.log(box.childNodes.length, box.textContent);",
     "options": [
       "1 new",
       "2 new",
@@ -24717,7 +25215,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1415,
     "type": "practical",
-    "question": "```\nHTML: <ul id=\"list\"></ul>\n```\n\n会输出什么？\n\n```\nconst li = document.createElement(\"li\");\nli.textContent = \"Row\";\nlist.append(li);\nconsole.log(list.children.length, list.lastElementChild.textContent);\n```",
+    "question": "HTML: <ul id=\"list\"></ul>\n会输出什么？\nconst li = document.createElement(\"li\");\nli.textContent = \"Row\";\nlist.append(li);\nconsole.log(list.children.length, list.lastElementChild.textContent);",
     "options": [
       "0 Row",
       "1 Row",
@@ -24735,7 +25233,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1416,
     "type": "practical",
-    "question": "```\nHTML: <button id=\"child\">go</button>\n```\n\n会输出什么？\n\n```\nchild.setAttribute(\"data-state\", \"on\");\nconsole.log(child.getAttribute(\"data-state\"), child.dataset.state);\n```",
+    "question": "HTML: <button id=\"child\">go</button>\n会输出什么？\nchild.setAttribute(\"data-state\", \"on\");\nconsole.log(child.getAttribute(\"data-state\"), child.dataset.state);",
     "options": [
       "on undefined",
       "undefined on",
@@ -24753,7 +25251,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1417,
     "type": "practical",
-    "question": "```\nHTML: 有两个元素类名为 \"item\"，第一个 id 为 \"first\"。\n```\n\n会输出什么？\n\n```\nconst items = document.querySelectorAll(\".item\");\nitems.forEach(el => el.classList.add(\"ready\"));\nconsole.log(items[0].className);\n```",
+    "question": "HTML: 有两个元素类名为 \"item\"，第一个 id 为 \"first\"。\n会输出什么？\nconst items = document.querySelectorAll(\".item\");\nitems.forEach(el => el.classList.add(\"ready\"));\nconsole.log(items[0].className);",
     "options": [
       "item",
       "ready",
@@ -24771,7 +25269,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1418,
     "type": "practical",
-    "question": "```\nHTML: <input id=\"field\">\n```\n\n会输出什么？\n\n```\nfield.addEventListener(\"keydown\", e => console.log(e.key));\nfield.dispatchEvent(new KeyboardEvent(\"keydown\", { key: \"Enter\", bubbles: true }));\n```",
+    "question": "HTML: <input id=\"field\">\n会输出什么？\nfield.addEventListener(\"keydown\", e => console.log(e.key));\nfield.dispatchEvent(new KeyboardEvent(\"keydown\", { key: \"Enter\", bubbles: true }));",
     "options": [
       "Enter",
       "keydown",
@@ -24789,7 +25287,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1419,
     "type": "practical",
-    "question": "```\nHTML: <button id=\"child\">go</button>\n```\n\n会输出什么？\n\n```\nconst ac = new AbortController();\nchild.addEventListener(\"click\", () => console.log(\"hit\"), { signal: ac.signal });\nac.abort();\nchild.click();\n```",
+    "question": "HTML: <button id=\"child\">go</button>\n会输出什么？\nconst ac = new AbortController();\nchild.addEventListener(\"click\", () => console.log(\"hit\"), { signal: ac.signal });\nac.abort();\nchild.click();",
     "options": [
       "hit",
       "nothing（空输出）",
@@ -24807,7 +25305,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1420,
     "type": "practical",
-    "question": "在 https://app.example 上，storage 中已有 token = \"abc\"。注入脚本在页面中运行（XSS）。它能输出什么？\n\n```\nconsole.log(localStorage.getItem(\"token\"));\n```",
+    "question": "在 https://app.example 上，storage 中已有 token = \"abc\"。注入脚本在页面中运行（XSS）。它能输出什么？\nconsole.log(localStorage.getItem(\"token\"));",
     "options": [
       "null",
       "一个空字符串",
@@ -24825,7 +25323,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1421,
     "type": "practical",
-    "question": "所存名称是字面字符串 <b>Ada</b>。会输出什么？\n\n```\nconst el = document.createElement(\"div\");\nel.textContent = localStorage.getItem(\"name\");\nconsole.log(el.textContent, el.children.length);\n```",
+    "question": "所存名称是字面字符串 <b>Ada</b>。会输出什么？\nconst el = document.createElement(\"div\");\nel.textContent = localStorage.getItem(\"name\");\nconsole.log(el.textContent, el.children.length);",
     "options": [
       "Ada 1",
       "<b>Ada</b> 1",
@@ -24843,7 +25341,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1422,
     "type": "practical",
-    "question": "所存名称为 <b>Ada</b>。若该值以 HTML 渲染会输出什么？\n\n```\nbox.innerHTML = localStorage.getItem(\"name\");\nconsole.log(box.children.length, box.textContent);\n```",
+    "question": "所存名称为 <b>Ada</b>。若该值以 HTML 渲染会输出什么？\nbox.innerHTML = localStorage.getItem(\"name\");\nconsole.log(box.children.length, box.textContent);",
     "options": [
       "1 Ada",
       "0 <b>Ada</b>",
@@ -24879,7 +25377,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1424,
     "type": "practical",
-    "question": "https://app.example 在 localStorage 设置了 token = \"abc\"。在 https://other.example 上运行的代码：\n\n```\nconsole.log(localStorage.getItem(\"token\"));\n```\n\n会输出什么？",
+    "question": "https://app.example 在 localStorage 设置了 token = \"abc\"。在 https://other.example 上运行的代码：\nconsole.log(localStorage.getItem(\"token\"));\n会输出什么？",
     "options": [
       "abc",
       "\"\"",
@@ -24897,7 +25395,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1425,
     "type": "practical",
-    "question": "本地存储保存着被攻击者篡改的客户端角色值：\n\n```\nlocalStorage.setItem(\"role\", \"admin\");\nconst role = localStorage.getItem(\"role\");\nconsole.log(role);\n```\n\n这说明了什么？",
+    "question": "本地存储保存着被攻击者篡改的客户端角色值：\nlocalStorage.setItem(\"role\", \"admin\");\nconst role = localStorage.getItem(\"role\");\nconsole.log(role);\n这说明了什么？",
     "options": [
       "user —— 服务器在脚本读取前重写角色",
       "null —— 浏览器阻止篡改",
@@ -24915,7 +25413,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1426,
     "type": "practical",
-    "question": "在同一标签页的如下设置下，重新加载后会发生什么？\n\n```\nsessionStorage.setItem(\"token\", \"t\");\n// 页面重新加载，标签页保持打开\nconsole.log(sessionStorage.getItem(\"token\"));\n```",
+    "question": "在同一标签页的如下设置下，重新加载后会发生什么？\nsessionStorage.setItem(\"token\", \"t\");\n// 页面重新加载，标签页保持打开\nconsole.log(sessionStorage.getItem(\"token\"));",
     "options": [
       "t —— sessionStorage 在标签页会话内可跨重加载存活，但标签页会话结束时被清除",
       "null —— sessionStorage 每次重加载都被清除",
@@ -24933,7 +25431,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1427,
     "type": "practical",
-    "question": "所存值是损坏的字符串 {bad。会输出什么？\n\n```\ntry { JSON.parse(localStorage.getItem(\"prefs\")); console.log(\"ok\"); }\ncatch { console.log(\"guest\"); }\n```",
+    "question": "所存值是损坏的字符串 {bad。会输出什么？\ntry { JSON.parse(localStorage.getItem(\"prefs\")); console.log(\"ok\"); }\ncatch { console.log(\"guest\"); }",
     "options": [
       "ok",
       "guest",
@@ -24951,7 +25449,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1428,
     "type": "practical",
-    "question": "标签页 A 运行 localStorage.setItem(\"theme\", \"dark\")。同源的标签页 B 有：\n\n```\naddEventListener(\"storage\", e => console.log(e.key, e.newValue));\n```\n\n标签页 B 会输出什么？",
+    "question": "标签页 A 运行 localStorage.setItem(\"theme\", \"dark\")。同源的标签页 B 有：\naddEventListener(\"storage\", e => console.log(e.key, e.newValue));\n标签页 B 会输出什么？",
     "options": [
       "什么都不输出 —— storage 事件只在作出变更的标签页触发",
       "token abc",
@@ -24969,7 +25467,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1429,
     "type": "practical",
-    "question": "存储 token 后运行退出登录代码。会输出什么？\n\n```\nlocalStorage.setItem(\"token\", \"abc\");\nlocalStorage.removeItem(\"token\");\nconsole.log(localStorage.getItem(\"token\"));\n```",
+    "question": "存储 token 后运行退出登录代码。会输出什么？\nlocalStorage.setItem(\"token\", \"abc\");\nlocalStorage.removeItem(\"token\");\nconsole.log(localStorage.getItem(\"token\"));",
     "options": [
       "abc",
       "\"\"",
@@ -24987,7 +25485,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1430,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconsole.log(localStorage.getItem(\"never-set\"));\n```",
+    "question": "会输出什么？\nconsole.log(localStorage.getItem(\"never-set\"));",
     "options": [
       "null",
       "undefined",
@@ -25004,7 +25502,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1431,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nlocalStorage.setItem(\"a\", \"1\");\nlocalStorage.setItem(\"a\", \"2\");\nconsole.log(localStorage.length, localStorage.getItem(\"a\"));\n```",
+    "question": "会输出什么？\nlocalStorage.setItem(\"a\", \"1\");\nlocalStorage.setItem(\"a\", \"2\");\nconsole.log(localStorage.length, localStorage.getItem(\"a\"));",
     "options": [
       "2 2",
       "1 2",
@@ -25021,7 +25519,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1432,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nlocalStorage.setItem(\"a\", \"1\");\nlocalStorage.setItem(\"b\", \"2\");\nlocalStorage.removeItem(\"a\");\nconsole.log(localStorage.getItem(\"a\"), localStorage.getItem(\"b\"), localStorage.length);\n```",
+    "question": "会输出什么？\nlocalStorage.setItem(\"a\", \"1\");\nlocalStorage.setItem(\"b\", \"2\");\nlocalStorage.removeItem(\"a\");\nconsole.log(localStorage.getItem(\"a\"), localStorage.getItem(\"b\"), localStorage.length);",
     "options": [
       "null null 0",
       "undefined 2 1",
@@ -25038,7 +25536,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1433,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nlocalStorage.setItem(\"a\", \"1\");\nlocalStorage.setItem(\"b\", \"2\");\nlocalStorage.clear();\nconsole.log(localStorage.length, localStorage.getItem(\"b\"));\n```",
+    "question": "会输出什么？\nlocalStorage.setItem(\"a\", \"1\");\nlocalStorage.setItem(\"b\", \"2\");\nlocalStorage.clear();\nconsole.log(localStorage.length, localStorage.getItem(\"b\"));",
     "options": [
       "2 2",
       "0 undefined",
@@ -25055,7 +25553,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1434,
     "type": "practical",
-    "question": "已存键 \"a\" 和 \"b\"。会输出什么？\n\n```\nconsole.log(typeof localStorage.key(0), localStorage.length);\n```",
+    "question": "已存键 \"a\" 和 \"b\"。会输出什么？\nconsole.log(typeof localStorage.key(0), localStorage.length);",
     "options": [
       "string 2",
       "undefined 2",
@@ -25072,7 +25570,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1435,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nlocalStorage.setItem(\"prefs\", JSON.stringify({ theme: \"dark\" }));\nconsole.log(JSON.parse(localStorage.getItem(\"prefs\")).theme);\n```",
+    "question": "会输出什么？\nlocalStorage.setItem(\"prefs\", JSON.stringify({ theme: \"dark\" }));\nconsole.log(JSON.parse(localStorage.getItem(\"prefs\")).theme);",
     "options": [
       "undefined",
       "dark",
@@ -25089,7 +25587,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1436,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nlocalStorage.setItem(\"mode\", \"keep\");\nsessionStorage.setItem(\"mode\", \"tab\");\nconsole.log(localStorage.getItem(\"mode\"), sessionStorage.getItem(\"mode\"));\n```",
+    "question": "会输出什么？\nlocalStorage.setItem(\"mode\", \"keep\");\nsessionStorage.setItem(\"mode\", \"tab\");\nconsole.log(localStorage.getItem(\"mode\"), sessionStorage.getItem(\"mode\"));",
     "options": [
       "tab tab",
       "keep keep",
@@ -25106,7 +25604,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1437,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nlocalStorage.theme = \"dark\";\nconsole.log(localStorage.getItem(\"theme\"));\n```",
+    "question": "会输出什么？\nlocalStorage.theme = \"dark\";\nconsole.log(localStorage.getItem(\"theme\"));",
     "options": [
       "null",
       "undefined",
@@ -25123,7 +25621,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1438,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nlocalStorage.setItem(\"count\", \"2\");\nconst n = Number(localStorage.getItem(\"count\")) + 1;\nconsole.log(n);\n```",
+    "question": "会输出什么？\nlocalStorage.setItem(\"count\", \"2\");\nconst n = Number(localStorage.getItem(\"count\")) + 1;\nconsole.log(n);",
     "options": [
       "3",
       "\"21\"",
@@ -25230,7 +25728,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1444,
     "type": "practical",
-    "question": "跨源响应包含头 X-Request-Id: r1 但无 Access-Control-Expose-Headers。会输出什么？\n\n```\nconsole.log(res.headers.get(\"X-Request-Id\"));\n```",
+    "question": "跨源响应包含头 X-Request-Id: r1 但无 Access-Control-Expose-Headers。会输出什么？\nconsole.log(res.headers.get(\"X-Request-Id\"));",
     "options": [
       "r1",
       "undefined",
@@ -25248,7 +25746,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1445,
     "type": "practical",
-    "question": "同一响应现发送 Access-Control-Expose-Headers: X-Request-Id。会输出什么？\n\n```\nconsole.log(res.headers.get(\"X-Request-Id\"));\n```",
+    "question": "同一响应现发送 Access-Control-Expose-Headers: X-Request-Id。会输出什么？\nconsole.log(res.headers.get(\"X-Request-Id\"));",
     "options": [
       "null",
       "undefined",
@@ -25490,7 +25988,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1459,
     "type": "practical",
-    "question": "会输出什么？\n\n```\ntry {\n  const o = null;\n  console.log(o.x);\n} catch (e) {\n  console.log(e.name);\n}\n```",
+    "question": "会输出什么？\n\ntry {\n  const o = null;\n  console.log(o.x);\n} catch (e) {\n  console.log(e.name);\n}",
     "options": [
       "TypeError",
       "ReferenceError",
@@ -25507,7 +26005,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1460,
     "type": "practical",
-    "question": "会输出什么？\n\n```\ntry {\n  console.log(missingVariable);\n} catch (e) {\n  console.log(e.name);\n}\n```",
+    "question": "会输出什么？\n\ntry {\n  console.log(missingVariable);\n} catch (e) {\n  console.log(e.name);\n}",
     "options": [
       "TypeError",
       "ReferenceError",
@@ -25524,7 +26022,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1461,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nfunction inner() { console.log('inner'); }\nfunction outer() { console.log('start'); inner(); console.log('end'); }\nouter();\n```",
+    "question": "会输出什么？\n\nfunction inner() { console.log('inner'); }\nfunction outer() { console.log('start'); inner(); console.log('end'); }\nouter();",
     "options": [
       "inner, start, end",
       "start, end, inner",
@@ -25541,7 +26039,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1462,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconsole.log('a');\nsetTimeout(() => console.log('c'), 0);\nconsole.log('b');\n```",
+    "question": "会输出什么？\n\nconsole.log('a');\nsetTimeout(() => console.log('c'), 0);\nconsole.log('b');",
     "options": [
       "a, c, b",
       "c, a, b",
@@ -25558,7 +26056,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1463,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nPromise.reject(new Error('boom'))\n  .catch(e => console.log('caught ' + e.message));\nconsole.log('sync');\n```",
+    "question": "会输出什么？\n\nPromise.reject(new Error('boom'))\n  .catch(e => console.log('caught ' + e.message));\nconsole.log('sync');",
     "options": [
       "sync, then caught boom",
       "caught boom, then sync",
@@ -25575,7 +26073,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1464,
     "type": "practical",
-    "question": "会输出什么？\n\n```\ntry {\n  throw new RangeError('too big');\n} catch (e) {\n  console.log(e.name + ': ' + e.message);\n}\n```",
+    "question": "会输出什么？\n\ntry {\n  throw new RangeError('too big');\n} catch (e) {\n  console.log(e.name + ': ' + e.message);\n}",
     "options": [
       "Error: too big",
       "RangeError: too big",
@@ -25592,7 +26090,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1465,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nfunction make() {\n  let secret = 42;\n  return () => secret;\n}\nconsole.log(make()());\n```",
+    "question": "会输出什么？\n\nfunction make() {\n  let secret = 42;\n  return () => secret;\n}\nconsole.log(make()());",
     "options": [
       "undefined",
       "ReferenceError",
@@ -25609,7 +26107,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1466,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nlet hits = [];\nfor (let i = 0; i < 5; i++) {\n  if (i === 3) hits.push(i);\n}\nconsole.log(hits.join(','));\n```",
+    "question": "会输出什么？\n\nlet hits = [];\nfor (let i = 0; i < 5; i++) {\n  if (i === 3) hits.push(i);\n}\nconsole.log(hits.join(','));",
     "options": [
       "0,1,2,3,4",
       "3,4",
@@ -25626,7 +26124,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1467,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconsole.count('check');\nconsole.count('check');\nconsole.count('check');\n```",
+    "question": "会输出什么？\n\nconsole.count('check');\nconsole.count('check');\nconsole.count('check');",
     "options": [
       "check: 1, check: 2, check: 3",
       "仅 check: 3",
@@ -25643,7 +26141,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1468,
     "type": "practical",
-    "question": "会输出什么？\n\n```\ntry {\n  eval('const = 3');\n} catch (e) {\n  console.log(e.name);\n}\n```",
+    "question": "会输出什么？\n\ntry {\n  eval('const = 3');\n} catch (e) {\n  console.log(e.name);\n}",
     "options": [
       "TypeError",
       "SyntaxError",
@@ -25660,7 +26158,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1469,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nasync function load() {\n  try { throw new Error('net down'); }\n  catch (e) { console.log('failed: ' + e.message); }\n}\nload();\n```",
+    "question": "会输出什么？\n\nasync function load() {\n  try { throw new Error('net down'); }\n  catch (e) { console.log('failed: ' + e.message); }\n}\nload();",
     "options": [
       "net down",
       "Promise 被拒绝且什么都不输出",
@@ -25694,7 +26192,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1471,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nfunction caller() { probe(); }\nfunction probe() {\n  console.log(new Error().stack.includes('caller'));\n}\ncaller();\n```",
+    "question": "会输出什么？\n\nfunction caller() { probe(); }\nfunction probe() {\n  console.log(new Error().stack.includes('caller'));\n}\ncaller();",
     "options": [
       "true",
       "false",
@@ -25711,7 +26209,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1472,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst cause = new Error('root cause');\nconst wrapped = new Error('wrapped', { cause });\nconsole.log(wrapped.cause.message);\n```",
+    "question": "会输出什么？\n\nconst cause = new Error('root cause');\nconst wrapped = new Error('wrapped', { cause });\nconsole.log(wrapped.cause.message);",
     "options": [
       "wrapped",
       "root cause",
@@ -25728,7 +26226,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1473,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nfor (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}\n```",
+    "question": "会输出什么？\n\nfor (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
     "options": [
       "3, 3, 3",
       "0, 0, 0",
@@ -25745,7 +26243,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1474,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nlet log = [];\nfunction step(n) { log.push(n); return n; }\nstep(step(step(1)) + 1);\nconsole.log(log.join(','));\n```",
+    "question": "会输出什么？\n\nlet log = [];\nfunction step(n) { log.push(n); return n; }\nstep(step(step(1)) + 1);\nconsole.log(log.join(','));",
     "options": [
       "1,2,3",
       "2,1,1",
@@ -25779,7 +26277,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1476,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconsole.log(typeof notDeclaredAnywhere);\n```",
+    "question": "会输出什么？\n\nconsole.log(typeof notDeclaredAnywhere);",
     "options": [
       "ReferenceError",
       "undefined",
@@ -25796,7 +26294,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1477,
     "type": "practical",
-    "question": "会输出什么？\n\n```\ntry {\n  JSON.parse('{\"a\":}');\n} catch (e) {\n  console.log(e.constructor.name);\n}\n```",
+    "question": "会输出什么？\n\ntry {\n  JSON.parse('{\"a\":}');\n} catch (e) {\n  console.log(e.constructor.name);\n}",
     "options": [
       "TypeError",
       "Error",
@@ -25813,7 +26311,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1478,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nlet sum = 0;\nfor (let i = 1; i <= 4; i++) sum += i;\nconsole.log(sum);\n```",
+    "question": "会输出什么？\n\nlet sum = 0;\nfor (let i = 1; i <= 4; i++) sum += i;\nconsole.log(sum);",
     "options": [
       "4",
       "24",
@@ -25830,7 +26328,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1479,
     "type": "practical",
-    "question": "内层循环体运行多少次？\n\n```\nlet count = 0;\nfor (let i = 0; i < 3; i++)\n  for (let j = 0; j < 3; j++) count++;\nconsole.log(count);\n```",
+    "question": "内层循环体运行多少次？\n\nlet count = 0;\nfor (let i = 0; i < 3; i++)\n  for (let j = 0; j < 3; j++) count++;\nconsole.log(count);",
     "options": [
       "9",
       "6",
@@ -25898,7 +26396,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1483,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nlet seen = 0;\nfor (const v of [5, 12, 7, 20]) {\n  seen++;\n  if (v > 10) break;\n}\nconsole.log(seen);\n```",
+    "question": "会输出什么？\n\nlet seen = 0;\nfor (const v of [5, 12, 7, 20]) {\n  seen++;\n  if (v > 10) break;\n}\nconsole.log(seen);",
     "options": [
       "2",
       "4",
@@ -25915,7 +26413,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1484,
     "type": "practical",
-    "question": "回调被调用多少次？\n\n```\nlet calls = 0;\n[1, 2, 3].map(x => { calls++; return x * 2; });\nconsole.log(calls);\n```",
+    "question": "回调被调用多少次？\n\nlet calls = 0;\n[1, 2, 3].map(x => { calls++; return x * 2; });\nconsole.log(calls);",
     "options": [
       "6",
       "3",
@@ -25932,7 +26430,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1485,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst cache = new Map();\nfunction square(n) {\n  if (cache.has(n)) return cache.get(n);\n  const r = n * n;\n  cache.set(n, r);\n  return r;\n}\nsquare(4); square(4); square(5);\nconsole.log(cache.size);\n```",
+    "question": "会输出什么？\n\nconst cache = new Map();\nfunction square(n) {\n  if (cache.has(n)) return cache.get(n);\n  const r = n * n;\n  cache.set(n, r);\n  return r;\n}\nsquare(4); square(4); square(5);\nconsole.log(cache.size);",
     "options": [
       "3",
       "1",
@@ -25949,7 +26447,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1486,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst s = new Set([1, 2, 2, 3, 3, 3]);\nconsole.log(s.size);\n```",
+    "question": "会输出什么？\n\nconst s = new Set([1, 2, 2, 3, 3, 3]);\nconsole.log(s.size);",
     "options": [
       "6",
       "2",
@@ -25967,7 +26465,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1487,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nlet out = '';\nfor (let i = 0; i < 3; i++) out += i;\nconsole.log(out);\n```",
+    "question": "会输出什么？\n\nlet out = '';\nfor (let i = 0; i < 3; i++) out += i;\nconsole.log(out);",
     "options": [
       "012",
       "0123",
@@ -26001,7 +26499,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1489,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nlet runs = 0;\nfunction tick() { runs++; if (runs < 3) requestAnimationFrame(tick); }\nrequestAnimationFrame(tick);\nconsole.log(typeof tick);\n```",
+    "question": "会输出什么？\n\nlet runs = 0;\nfunction tick() { runs++; if (runs < 3) requestAnimationFrame(tick); }\nrequestAnimationFrame(tick);\nconsole.log(typeof tick);",
     "options": [
       "number",
       "undefined",
@@ -26036,7 +26534,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1491,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nfunction memoSq(n) {\n  const c = memoSq.c ||= {};\n  return n in c ? c[n] : (c[n] = n * n);\n}\nmemoSq(3); memoSq(3);\nconsole.log(Object.keys(memoSq.c).length);\n```",
+    "question": "会输出什么？\n\nfunction memoSq(n) {\n  const c = memoSq.c ||= {};\n  return n in c ? c[n] : (c[n] = n * n);\n}\nmemoSq(3); memoSq(3);\nconsole.log(Object.keys(memoSq.c).length);",
     "options": [
       "1",
       "2",
@@ -26139,7 +26637,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1497,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nlet a = { n: 1 };\nlet b = a;\na = null;\nconsole.log(b.n);\n```",
+    "question": "会输出什么？\n\nlet a = { n: 1 };\nlet b = a;\na = null;\nconsole.log(b.n);",
     "options": [
       "null",
       "undefined",
@@ -26156,7 +26654,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1498,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nlet count = 0;\nfunction bump() { return ++count; }\nbump(); bump();\nconsole.log(bump());\n```",
+    "question": "会输出什么？\n\nlet count = 0;\nfunction bump() { return ++count; }\nbump(); bump();\nconsole.log(bump());",
     "options": [
       "2",
       "undefined",
@@ -26173,7 +26671,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1499,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst handlers = [];\nfunction onClick() { handlers.push('clicked'); }\nconsole.log(typeof onClick);\n```",
+    "question": "会输出什么？\n\nconst handlers = [];\nfunction onClick() { handlers.push('clicked'); }\nconsole.log(typeof onClick);",
     "options": [
       "function",
       "object",
@@ -26190,7 +26688,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1500,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst wm = new WeakMap();\nconst key = {};\nwm.set(key, 'meta');\nconsole.log(wm.get(key));\n```",
+    "question": "会输出什么？\n\nconst wm = new WeakMap();\nconst key = {};\nwm.set(key, 'meta');\nconsole.log(wm.get(key));",
     "options": [
       "undefined",
       "meta",
@@ -26207,7 +26705,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1501,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst wm = new WeakMap();\ntry { wm.set('not an object', 1); }\ncatch (e) { console.log(e.name); }\n```",
+    "question": "会输出什么？\n\nconst wm = new WeakMap();\ntry { wm.set('not an object', 1); }\ncatch (e) { console.log(e.name); }",
     "options": [
       "RangeError",
       "ReferenceError",
@@ -26224,7 +26722,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1502,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst ws = new WeakSet();\nconst obj = {};\nws.add(obj);\nconsole.log(ws.has(obj));\n```",
+    "question": "会输出什么？\n\nconst ws = new WeakSet();\nconst obj = {};\nws.add(obj);\nconsole.log(ws.has(obj));",
     "options": [
       "false",
       "undefined",
@@ -26241,7 +26739,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1503,
     "type": "practical",
-    "question": "会输出什么？\n\n```\ntry {\n  const ws = new WeakSet();\n  ws.add(42);\n} catch (e) { console.log(e.name); }\n```",
+    "question": "会输出什么？\n\ntry {\n  const ws = new WeakSet();\n  ws.add(42);\n} catch (e) { console.log(e.name); }",
     "options": [
       "TypeError",
       "SyntaxError",
@@ -26258,7 +26756,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1504,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst cache = new Map();\ncache.set({}, 1);\ncache.set({}, 2);\ncache.set({}, 3);\nconsole.log(cache.size);\n```",
+    "question": "会输出什么？\n\nconst cache = new Map();\ncache.set({}, 1);\ncache.set({}, 2);\ncache.set({}, 3);\nconsole.log(cache.size);",
     "options": [
       "1",
       "3",
@@ -26275,7 +26773,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1505,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst a = [1, 2, 3];\nconst b = a;\na.length = 0;\nconsole.log(b.length);\n```",
+    "question": "会输出什么？\n\nconst a = [1, 2, 3];\nconst b = a;\na.length = 0;\nconsole.log(b.length);",
     "options": [
       "3",
       "undefined",
@@ -26292,7 +26790,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1506,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst m = new Map([['a', 1], ['b', 2]]);\nm.delete('a');\nconsole.log(m.size);\n```",
+    "question": "会输出什么？\n\nconst m = new Map([['a', 1], ['b', 2]]);\nm.delete('a');\nconsole.log(m.size);",
     "options": [
       "2",
       "0",
@@ -26309,7 +26807,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1507,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst obj = { tag: 'DIV' };\nconst detached = obj;\nconsole.log(detached.tag);\n```",
+    "question": "会输出什么？\n\nconst obj = { tag: 'DIV' };\nconst detached = obj;\nconsole.log(detached.tag);",
     "options": [
       "DIV",
       "null",
@@ -26326,7 +26824,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1508,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nfunction counter() {\n  let n = 10;\n  return () => ++n;\n}\nconst c = counter();\nc();\nconsole.log(c());\n```",
+    "question": "会输出什么？\n\nfunction counter() {\n  let n = 10;\n  return () => ++n;\n}\nconst c = counter();\nc();\nconsole.log(c());",
     "options": [
       "11",
       "12",
@@ -26343,7 +26841,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1509,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst fns = [];\nfor (let i = 0; i < 3; i++) fns.push(() => i);\nconsole.log(fns.map(f => f()).join(','));\n```",
+    "question": "会输出什么？\n\nconst fns = [];\nfor (let i = 0; i < 3; i++) fns.push(() => i);\nconsole.log(fns.map(f => f()).join(','));",
     "options": [
       "3,3,3",
       "0,0,0",
@@ -26360,7 +26858,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1510,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst o = { name: 'x' };\no.self = o;\ntry { JSON.stringify(o); }\ncatch (e) { console.log(e.name); }\n```",
+    "question": "会输出什么？\n\nconst o = { name: 'x' };\no.self = o;\ntry { JSON.stringify(o); }\ncatch (e) { console.log(e.name); }",
     "options": [
       "SyntaxError",
       "RangeError",
@@ -26377,7 +26875,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1511,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst original = { nested: [1, 2] };\nconst copy = structuredClone(original);\ncopy.nested.push(3);\nconsole.log(original.nested.length);\n```",
+    "question": "会输出什么？\n\nconst original = { nested: [1, 2] };\nconst copy = structuredClone(original);\ncopy.nested.push(3);\nconsole.log(original.nested.length);",
     "options": [
       "2",
       "3",
@@ -26394,7 +26892,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1512,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst target = { id: 7 };\nconst ref = new WeakRef(target);\nconsole.log(ref.deref() === target);\n```",
+    "question": "会输出什么？\n\nconst target = { id: 7 };\nconst ref = new WeakRef(target);\nconsole.log(ref.deref() === target);",
     "options": [
       "false",
       "true",
@@ -26411,7 +26909,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1513,
     "type": "practical",
-    "question": "会输出什么？\n\n```\nconst reg = new FinalizationRegistry(() => {});\nconst held = {};\nconst token = {};\nreg.register(held, 'cleanup', token);\nconsole.log(reg.unregister(token));\n```",
+    "question": "会输出什么？\n\nconst reg = new FinalizationRegistry(() => {});\nconst held = {};\nconst token = {};\nreg.register(held, 'cleanup', token);\nconsole.log(reg.unregister(token));",
     "options": [
       "false",
       "undefined",
@@ -26462,7 +26960,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1516,
     "type": "practical",
-    "question": "模块 `counter.js` 导出 `let n = 0` 和自增 `n` 的 `inc()`。主模块导入两者，调用 `inc()`，然后输出 `n`。会输出什么？",
+    "question": "模块 `counter.js` 导出 `let n = 0` 和 `inc()`，该函数自增 `n`。主模块导入两者，调用 `inc()`，然后输出 `n`。会输出什么？",
     "options": [
       "0（导入是过期副本）",
       "1",
@@ -26582,7 +27080,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1523,
     "type": "practical",
-    "question": "入口从 `lib.js` 导入 `{ used }`；`lib.js` 还导出含大表格的 `unusedHeavy`。已启用摇树且该模块无副作用。打包中留什么？",
+    "question": "入口导入 `{ used }`（来自 `lib.js`）；`lib.js` 还导出含大表格的 `unusedHeavy`。已启用摇树且该模块无副作用。打包中留什么？",
     "options": [
       "保留 `used`，`unusedHeavy` 可被丢弃",
       "两个导出总是完整保留",
@@ -26702,7 +27200,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1530,
     "type": "practical",
-    "question": "`feature.js` 导出 `export function feature() { return 'on'; }`。任何动态 import 执行前，主模块仅静态 `import { boot }` 另一模块后输出 `typeof feature`。会输出什么？",
+    "question": "`feature.js` 导出 `export function feature() { return 'on'; }`。任何动态 import 执行前，主模块记录 `typeof feature`，此记录仅发生在从另一模块静态 `import { boot }` 之后。会输出什么？",
     "options": [
       "function",
       "string",
@@ -26719,7 +27217,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1531,
     "type": "practical",
-    "question": "循环 ESM：`a.js` 从 `b.js` 导入被提升的函数声明 `who()`，并在 `a.js` 求值期间调用它；`b.js` 从 `a.js` 导入一个 `const` 值，但只在 `who()` 内以后读取它。两模块加载后调用 `who()` 会从 `b.js` 输出 `who`。为什么这不触发暂时性死区？",
+    "question": "循环 ESM：`a.js` 导入一个被提升的函数声明 `who()`（来自 `b.js`），并在 `a.js` 求值期间调用它；`b.js` 导入一个 `const` 值（来自 `a.js`），但只在 `who()` 内以后读取它。两模块加载后调用 `who()` 会输出 `who`（来自 `b.js`）。为什么这不触发暂时性死区？",
     "options": [
       "因为该 `const` 只在 `a.js` 求值结束并初始化它之后才读取",
       "循环导入总是抛出，所以日志不可能发生",
@@ -26992,7 +27490,7 @@ const INLINE_QUESTIONS = [
   {
     "id": 1547,
     "type": "practical",
-    "question": "异步 `fetchName()` 被打桩为解析 `'Ada'`。await 后测试断言值等于 `'Ada'`。结果：",
+    "question": "异步 `fetchName()` 被打桩为解析 `'Ada'`。`await` 后测试断言值等于 `'Ada'`。结果：",
     "options": [
       "通过",
       "失败，因为桩无法解析 Promise",
@@ -27091,7 +27589,18905 @@ const INLINE_QUESTIONS = [
       "testing",
       "debugging"
     ]
+  },
+  {
+    "id": 1553,
+    "type": "theoretical",
+    "question": "在经典脚本中，为什么 `window.items` 仍为 `undefined`，即使有顶层 `let items = []`，而顶层 `var items = []` 会使 `window.items` 指向该数组？",
+    "options": [
+      "`let` 变量存放在声明式脚本作用域中，而不是全局对象的属性上；顶层 `var` 声明则确实会创建全局对象属性",
+      "`let` 创建的属性名与变量名不同",
+      "数组只有用 `var` 声明时才能成为全局属性",
+      "`window.items` 会在每次运行 `let` 声明时被删除"
+    ],
+    "correctIndex": 0,
+    "explanation": "顶层 let/const 位于脚本的声明式环境中，而顶层 var 绑定是全局对象的属性。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Variable",
+    "topics": [
+      "variables"
+    ]
+  },
+  {
+    "id": 1554,
+    "type": "theoretical",
+    "question": "读取一个从未声明过的变量，与读取对象上不存在的属性，有什么区别？",
+    "options": [
+      "两者都抛出 ReferenceError",
+      "读取未声明变量会抛出 ReferenceError，但读取缺失的对象属性只是得到 `undefined`",
+      "这两种查找都无法安全进行",
+      "读取缺失属性会抛出，读取未声明变量会得到 `undefined`"
+    ],
+    "correctIndex": 1,
+    "explanation": "未声明的标识符无法解析到任何绑定，因此会抛出错误；不存在的属性是一次正常查找未命中，会返回 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Variable",
+    "topics": [
+      "variables"
+    ]
+  },
+  {
+    "id": 1555,
+    "type": "theoretical",
+    "question": "为什么 `typeof neverDeclared` 求值为 `'undefined'` 而不是抛出错误，尽管直接读取 `neverDeclared` 会抛出？",
+    "options": [
+      "`typeof` 会抑制所有错误",
+      "`typeof` 会以值 `undefined` 创建该变量",
+      "`typeof` 运算符对无法解析到绑定的标识符返回 `'undefined'`，这是有意为之的例外",
+      "未声明变量会被自动存放在 `window` 上"
+    ],
+    "correctIndex": 2,
+    "explanation": "typeof 对未解析的引用按规范返回 'undefined'，但暂时性死区是个例外，仍会抛出错误。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/typeof",
+    "topics": [
+      "variables",
+      "data-types"
+    ]
+  },
+  {
+    "id": 1556,
+    "type": "theoretical",
+    "question": "持有数组的 `const` 绑定允许 `push`，却禁止重新赋值。`const` 到底冻结了什么？",
+    "options": [
+      "永久冻结数组的内容",
+      "冻结数组内每一个嵌套对象",
+      "仅冻结 length 属性",
+      "冻结绑定的值身份，使其不能改指向另一个数组"
+    ],
+    "correctIndex": 3,
+    "explanation": "const 保护的是绑定本身；所引用的对象除非另外用 Object.freeze 冻结，否则仍可修改。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/const",
+    "topics": [
+      "variables",
+      "objects"
+    ]
+  },
+  {
+    "id": 1557,
+    "type": "theoretical",
+    "question": "为什么在裸块内声明的 `var` 在该块结束后仍可见，而同一块内声明的 `let` 则不可见？",
+    "options": [
+      "`var` 是函数作用域（或脚本作用域）的，所以块对它不是边界；`let` 是块作用域的",
+      "块会为 `var` 创建函数作用域",
+      "该块会在执行前被解析器移除",
+      "`var` 变量在函数内也会存放在 window 对象上"
+    ],
+    "correctIndex": 0,
+    "explanation": "var 会提升到外层函数或脚本作用域，不受块限制；let 被限制在其块内。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/var",
+    "topics": [
+      "variables",
+      "scope"
+    ]
+  },
+  {
+    "id": 1558,
+    "type": "theoretical",
+    "question": "哪项说法正确地区分了 `let x;` 的声明与初始化？",
+    "options": [
+      "它声明 `x` 并将其初始化为 `null`",
+      "它声明 `x` 并将其初始化为 `undefined`，这正是同一语法对 `const` 禁止的原因",
+      "它只声明 `x`，使其留在暂时性死区",
+      "它在全局对象上创建一个属性"
+    ],
+    "correctIndex": 1,
+    "explanation": "没有初始化表达式的 let 会初始化为 undefined；const 要求初始化表达式，正是因为它之后永远不能被赋值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/let",
+    "topics": [
+      "variables"
+    ]
+  },
+  {
+    "id": 1559,
+    "type": "theoretical",
+    "question": "为什么 `total` 和 `Total` 在 JavaScript 中是两个不同的变量？",
+    "options": [
+      "标识符按不区分大小写匹配，但分开存储",
+      "大写开头的名称会自动成为全局属性",
+      "JavaScript 标识符区分大小写，所以大小写不同的名称是不同的绑定",
+      "解析器会把首字母改为小写"
+    ],
+    "correctIndex": 2,
+    "explanation": "绑定查找会比较标识符的精确文本，因此大小写差异会创建不同的变量。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Identifier",
+    "topics": [
+      "variables"
+    ]
+  },
+  {
+    "id": 1560,
+    "type": "theoretical",
+    "question": "在宽松模式下，代码给一个完全未声明的标识符赋值时（例如顶层的 `count = 5;`），JavaScript 会做什么？",
+    "options": [
+      "立即抛出 ReferenceError",
+      "隐式声明一个块作用域的 `let`",
+      "什么都不做，丢弃该值",
+      "悄悄在全局对象上创建属性（严格模式下则会抛出错误）"
+    ],
+    "correctIndex": 3,
+    "explanation": "宽松模式会为未声明的赋值目标在全局对象上创建属性；严格模式则将此变为 ReferenceError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Strict_mode",
+    "topics": [
+      "variables",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 1561,
+    "type": "theoretical",
+    "question": "为什么数字字符串变量可以直接乘以 2，无需任何转换调用？",
+    "options": [
+      "`*` 运算符会对操作数进行数值转换，与变量当前的值类型无关",
+      "变量会记住最初被赋予的类型",
+      "字符串变量实际上是数字",
+      "赋值会把变量重新声明为数字"
+    ],
+    "correctIndex": 0,
+    "explanation": "绑定不携带固定类型；每个运算符都会为其自身运算重新转换操作数值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Variable",
+    "topics": [
+      "variables",
+      "coercion"
+    ]
+  },
+  {
+    "id": 1562,
+    "type": "theoretical",
+    "question": "哪项特性让单条声明语句能创建多个独立绑定，如 `let a = 1, b = a + 1;`？",
+    "options": [
+      "表达式语句中的逗号运算符",
+      "词法声明可以包含以逗号分隔的声明符列表，从左到右求值",
+      "对象字面量的属性",
+      "解构中的多个赋值目标"
+    ],
+    "correctIndex": 1,
+    "explanation": "每个声明符按顺序初始化，所以同一语句中后面的声明符可以使用前面声明的。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/let",
+    "topics": [
+      "variables"
+    ]
+  },
+  {
+    "id": 1563,
+    "type": "theoretical",
+    "question": "为什么 `typeof null` 返回 `'object'`，而 `null` 是基本值？",
+    "options": [
+      "`null` 实际上是空对象",
+      "`typeof` 只查看原型链",
+      "`typeof` 运算符用一套遗留算法检查对象值，它把 `null` 归为对象；这是为兼容而保留的历史 bug",
+      "`null` 继承自 `Object.prototype`"
+    ],
+    "correctIndex": 2,
+    "explanation": "最初 typeof 的实现把 null 标记为对象代码，改变它会破坏 Web，所以这个怪癖一直保留。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/typeof",
+    "topics": [
+      "data-types"
+    ]
+  },
+  {
+    "id": 1564,
+    "type": "theoretical",
+    "question": "哪项说法正确地统计了 JavaScript 的基本类型？",
+    "options": [
+      "共有六种基本类型，而 null 是对象",
+      "共有八种基本类型，包括数组",
+      "对象是第八种基本类型",
+      "共有七种基本类型：string、number、bigint、boolean、undefined、symbol 和 null"
+    ],
+    "correctIndex": 3,
+    "explanation": "不是对象的一切都归入那七种基本类别之一，null 也包括在内。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Data_structures",
+    "topics": [
+      "data-types"
+    ]
+  },
+  {
+    "id": 1565,
+    "type": "theoretical",
+    "question": "为什么需要 `Array.isArray([])`，既然 `typeof []` 已经能告诉你某些信息？",
+    "options": [
+      "`typeof` 对数组和普通对象都返回 `'object'`，无法区分二者",
+      "现代引擎中 `typeof` 对数组返回 `'array'`",
+      "`Array.isArray` 检查原型是否恰好是 `Array.prototype`",
+      "`typeof` 对数组会抛出错误"
+    ],
+    "correctIndex": 0,
+    "explanation": "typeof 把数组、日期、正则表达式和普通对象都归为 'object'；Array.isArray 做的是专门的检查。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray",
+    "topics": [
+      "data-types",
+      "arrays"
+    ]
+  },
+  {
+    "id": 1566,
+    "type": "theoretical",
+    "question": "为什么字面量 `1.5n` 是 SyntaxError，而不是小数的 BigInt？",
+    "options": [
+      "小数的 BigInt 需要用 `BigInt()` 构造函数",
+      "BigInt 字面量必须是整数；字面量语法中不允许小数点",
+      "`n` 只能跟在十六进制数字后面",
+      "BigInt 根本没有字面量形式"
+    ],
+    "correctIndex": 1,
+    "explanation": "BigInt 值是任意精度的整数，所以字面量语法只接受 n 后缀前的整数字符。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "data-types",
+      "bigint"
+    ]
+  },
+  {
+    "id": 1567,
+    "type": "theoretical",
+    "question": "`0b101`、`0o17` 和 `0xff` 这些数字字面量前缀是什么意思？",
+    "options": [
+      "它们在严格模式下无效",
+      "它们只在字符串内有效",
+      "它们分别选择二进制、八进制和十六进制的整数字面量",
+      "它们自动创建 BigInt 值"
+    ],
+    "correctIndex": 2,
+    "explanation": "0b、0o 和 0x 前缀选择进制基数；没有 n 后缀时结果是普通 Number。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Numbers_and_dates",
+    "topics": [
+      "data-types"
+    ]
+  },
+  {
+    "id": 1568,
+    "type": "theoretical",
+    "question": "诸如 `1_000_000` 的字面量中，下划线有什么作用？",
+    "options": [
+      "每个下划线把数值乘以 1000",
+      "它们使字面量成为字符串",
+      "它们只允许出现在 BigInt 字面量中",
+      "它们是被忽略的分隔符，仅提高可读性，不改变数值"
+    ],
+    "correctIndex": 3,
+    "explanation": "数字分隔符纯粹是视觉分组；解析器会丢弃它们，且它们不能出现在开头、结尾或连续出现。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Lexical_grammar",
+    "topics": [
+      "data-types"
+    ]
+  },
+  {
+    "id": 1569,
+    "type": "theoretical",
+    "question": "为什么 `1 / 0` 求值为 `Infinity`，而不是抛出算术错误？",
+    "options": [
+      "JavaScript 数字遵循 IEEE 754 行为，其中溢出和除以零会产生无穷大和 NaN，而不是异常",
+      "除以零会转为 `null`",
+      "整数内部以字符串存储",
+      "`Infinity` 是单独的基本类型"
+    ],
+    "correctIndex": 0,
+    "explanation": "IEEE 754 算术把 Infinity 和 NaN 作为值保留，所以数值运算很少会因数值原因抛出错误。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Infinity",
+    "topics": [
+      "data-types"
+    ]
+  },
+  {
+    "id": 1570,
+    "type": "theoretical",
+    "question": "关于基本字符串，哪项说法正确？",
+    "options": [
+      "索引赋值 `s[0] = 'x'` 会替换第一个字符",
+      "基本字符串是不可变的；看起来编辑它们的操作会产生新的字符串值",
+      "字符串是可变的，但替换时必须用等长文本",
+      "`replace` 这样的方法会在原地改变其字符"
+    ],
+    "correctIndex": 1,
+    "explanation": "字符串基本值不能原地编辑；方法返回新的字符串，原值不变。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/String",
+    "topics": [
+      "data-types",
+      "strings"
+    ]
+  },
+  {
+    "id": 1571,
+    "type": "theoretical",
+    "question": "`'a'` 和 `new String('a')` 之间有什么类型区别？",
+    "options": [
+      "两者都是基本值",
+      "字面量是对象，包装对象是基本值",
+      "字面量是基本字符串，而包装对象是 String 对象，其 typeof 为 `'object'`",
+      "两者都是 typeof 为 `'object'` 的对象"
+    ],
+    "correctIndex": 2,
+    "explanation": "new String 在基本值外创建了一个包装对象，这正是其 typeof 和身份不同的原因。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String",
+    "topics": [
+      "data-types",
+      "strings"
+    ]
+  },
+  {
+    "id": 1572,
+    "type": "theoretical",
+    "question": "在 typeof 为 `'object'` 的值中，为什么 `typeof` 不能告诉你其中某个值是否可调用？",
+    "options": [
+      "函数也报告为 `'object'`，所以可调用值藏在对象之中",
+      "没有任何值可调用",
+      "可调用性由 `callable` 属性决定",
+      "只有函数才报告 typeof `'function'`，它把可调用值从 `'object'` 组中隔离出来"
+    ],
+    "correctIndex": 3,
+    "explanation": "typeof 把所有函数映射为 'function'，把其他一切类对象值映射为 'object'，从而干净地区分了可调用值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/typeof",
+    "topics": [
+      "data-types",
+      "functions"
+    ]
+  },
+  {
+    "id": 1573,
+    "type": "theoretical",
+    "question": "当对象定义 `[Symbol.toPrimitive](hint)` 时，`hint` 参数可以取哪些值？",
+    "options": [
+      "'string'、'number' 或 'default'，描述这个转换的目的",
+      "'array'、'object' 或 'function'",
+      "'plain' 或 'class'",
+      "'valueOf' 或 'toString'"
+    ],
+    "correctIndex": 0,
+    "explanation": "hint 告诉该方法想要的是字符串、数字还是对运算符中立的默认结果，以便它做出适当选择。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toPrimitive",
+    "topics": [
+      "coercion",
+      "symbols"
+    ]
+  },
+  {
+    "id": 1574,
+    "type": "theoretical",
+    "question": "普通对象与 `+` 运算符一起使用时（默认提示），ToPrimitive 会按什么顺序尝试方法？",
+    "options": [
+      "先 `toString`，后 `valueOf`",
+      "先 `valueOf`，后 `toString`，若两者都未产生基本值则抛出 TypeError",
+      "只用 `valueOf`，从不尝试 `toString`",
+      "只查找 `[Symbol.toPrimitive]` 并就此停止"
+    ],
+    "correctIndex": 1,
+    "explanation": "使用默认提示时，普通对象先尝试 valueOf 再尝试 toString，这与 String(obj) 使用的字符串提示顺序相反。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf",
+    "topics": [
+      "coercion",
+      "objects"
+    ]
+  },
+  {
+    "id": 1575,
+    "type": "theoretical",
+    "question": "如果对象的 `valueOf` 没有返回基本值，而是返回另一个对象，会发生什么？",
+    "options": [
+      "转换会用它返回的对象作为基本值结果",
+      "立即抛出 TypeError",
+      "转换会忽略这一非基本值结果，转去尝试 `toString`",
+      "结果会用 JSON.stringify 转换"
+    ],
+    "correctIndex": 2,
+    "explanation": "ToPrimitive 只接受各方法返回的基本值结果；非基本值的返回会被跳过，转而尝试下一个方法。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf",
+    "topics": [
+      "coercion"
+    ]
+  },
+  {
+    "id": 1576,
+    "type": "theoretical",
+    "question": "宽松相等中布尔操作数如何处理，例如 `true == '1'` 与 `true == 'true'`？",
+    "options": [
+      "字符串总会转为布尔值",
+      "两个表达式都为 true，因为非空字符串为真值",
+      "布尔值按与字符串恒等进行比较",
+      "布尔值先转为数字（true 转为 1）再比较，所以第一个为 true，第二个为 false"
+    ],
+    "correctIndex": 3,
+    "explanation": "抽象相等会先把任意布尔操作数转为数字，然后以数值方式重新开始比较。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
+    "topics": [
+      "coercion",
+      "equality"
+    ]
+  },
+  {
+    "id": 1577,
+    "type": "theoretical",
+    "question": "`null` 除了自身以外，还与哪些值宽松相等（`==`）？",
+    "options": [
+      "`undefined`，除此别无其他",
+      "`undefined`、`0` 和 `''`",
+      "每一个假值",
+      "`undefined` 和 `NaN`"
+    ],
+    "correctIndex": 0,
+    "explanation": "null 和 undefined 构成它们自己的一对宽松相等值；对 == 而言，null 不会转为 0 或 ''。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
+    "topics": [
+      "coercion",
+      "equality"
+    ]
+  },
+  {
+    "id": 1578,
+    "type": "theoretical",
+    "question": "为什么 `'10' < '9'` 为 true，而 `'10' < 9` 为 false？",
+    "options": [
+      "两种情况下都会进行字符串转数字的转换",
+      "两个字符串时，`<` 按码元字典序比较（'1' 在 '9' 之前）；有数字时，字符串转为 10",
+      "字符串 `'10'` 在比较中被解析为八进制",
+      "`<` 运算符会把字符串的操作数顺序颠倒"
+    ],
+    "correctIndex": 1,
+    "explanation": "关系比较仅当操作数不都是字符串时才转为数字；两个字符串则逐字符比较。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Less_than",
+    "topics": [
+      "coercion",
+      "operators"
+    ]
+  },
+  {
+    "id": 1579,
+    "type": "theoretical",
+    "question": "`String(Symbol('x'))` 与隐式转换（例如 `'value: ' + Symbol('x')`）有什么区别？",
+    "options": [
+      "两者都会抛出 TypeError",
+      "只有显式的 `String()` 调用不被允许",
+      "显式 `String()` 可以成功，但隐式转为字符串会抛出 TypeError",
+      "Symbol 两者都不行"
+    ],
+    "correctIndex": 2,
+    "explanation": "String() 对 Symbol 有特殊情形，返回其描述文本，而 + 运算符的 ToString 步骤会拒绝 Symbol。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol",
+    "topics": [
+      "coercion",
+      "symbols"
+    ]
+  },
+  {
+    "id": 1580,
+    "type": "theoretical",
+    "question": "诸如 `[1, [2, 3]]` 的数组与字符串拼接时，如何变成基本值？",
+    "options": [
+      "通过 `valueOf`，它返回第一个元素",
+      "通过 JSON 序列化并去掉方括号",
+      "通过 `Symbol.toPrimitive` 返回长度",
+      "通过 `toString`，它以逗号连接嵌套元素，得到 '1,2,3'"
+    ],
+    "correctIndex": 3,
+    "explanation": "Array#toString 以逗号递归连接元素，而它的 valueOf 返回数组本身，所以 toString 胜出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/toString",
+    "topics": [
+      "coercion",
+      "arrays"
+    ]
+  },
+  {
+    "id": 1581,
+    "type": "theoretical",
+    "question": "为什么 `Number({ valueOf() { return 42; } })` 产生 42？",
+    "options": [
+      "数值转换尝试 `valueOf`（数值提示），并使用其基本值结果 42",
+      "`Number` 读取 `value` 属性",
+      "对象总会转为其属性个数",
+      "`Number` 对对象先调用 `toString`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Number 转换使用数值提示，而普通对象在该提示下先尝试 valueOf 再尝试 toString。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf",
+    "topics": [
+      "coercion"
+    ]
+  },
+  {
+    "id": 1582,
+    "type": "theoretical",
+    "question": "宽松相等比较对象与基本值时，对象首先要经历什么？",
+    "options": [
+      "被克隆",
+      "通过默认提示的 ToPrimitive 转为基本值",
+      "被序列化为 JSON",
+      "按其属性列表比较"
+    ],
+    "correctIndex": 1,
+    "explanation": "抽象相等会对对象操作数应用 ToPrimitive（默认提示），然后用该基本值重试比较。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
+    "topics": [
+      "coercion",
+      "equality"
+    ]
+  },
+  {
+    "id": 1583,
+    "type": "theoretical",
+    "question": "为什么用双重否定习语 `!!value` 来强制得到真正的布尔值 true？",
+    "options": [
+      "它转换两次以获得额外精度",
+      "它把 'true' 这类字符串解析为布尔值",
+      "第一个 `!` 应用 ToBoolean 并取反，第二个再取反回来，产生真正的 `true`/`false` 而不是原值",
+      "它检查值的类型"
+    ],
+    "correctIndex": 2,
+    "explanation": "! 始终返回布尔值，所以用两次就把操作数剥减为其真值性，作为真正的 Boolean。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Negation",
+    "topics": [
+      "truthiness",
+      "operators"
+    ]
+  },
+  {
+    "id": 1584,
+    "type": "theoretical",
+    "question": "`&&` 和 `||` 用作取值选择器而非条件时，到底返回什么？",
+    "options": [
+      "始终是 `true` 或 `false`",
+      "对两个操作数做 ToBoolean 转换的结果",
+      "除非两个操作数都是布尔值，否则会类型错误",
+      "`&&` 返回第一个假值操作数或最后一个操作数；`||` 返回第一个真值操作数或最后一个"
+    ],
+    "correctIndex": 3,
+    "explanation": "逻辑运算符会短路，并原样返回其中一个操作数值，这是守卫和默认值习语的基础。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Logical_AND",
+    "topics": [
+      "truthiness"
+    ]
+  },
+  {
+    "id": 1585,
+    "type": "theoretical",
+    "question": "JavaScript 在每一轮迭代中如何处理 `while` 循环的条件？",
+    "options": [
+      "它对条件值应用 ToBoolean，所以仅真值性决定函数体是否再次运行",
+      "它要求条件按恒等严格等于 `true`",
+      "它先把条件用 Number 转换",
+      "它把条件与 `null` 比较"
+    ],
+    "correctIndex": 0,
+    "explanation": "每一个条件位置——if、while、三元、!——都经过相同的 ToBoolean 转换。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Truthy",
+    "topics": [
+      "truthiness"
+    ]
+  },
+  {
+    "id": 1586,
+    "type": "theoretical",
+    "question": "关于条件中的 `-0` 和 `0n`，哪项说法正确？",
+    "options": [
+      "`-0` 因为有符号所以为真值",
+      "`-0` 和 `0n` 都是假值，就像其他任何零一样",
+      "BigInt 零为真值，因为 BigInt 是对象",
+      "只有 `0n` 为假值，`-0` 走真值分支"
+    ],
+    "correctIndex": 1,
+    "explanation": "ToBoolean 把每一个数值零——正的、负的或 BigInt 的——都视为假值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Falsy",
+    "topics": [
+      "truthiness",
+      "bigint"
+    ]
+  },
+  {
+    "id": 1587,
+    "type": "theoretical",
+    "question": "为什么每个 Symbol 的 `!Symbol('x')` 都求值为 `false`？",
+    "options": [
+      "Symbol 先被转为其描述字符串",
+      "Symbol 只有在有描述时才是真值",
+      "ToBoolean 对所有对象和 Symbol 都返回 true，`!` 再将其取反",
+      "`!` 运算符跳过 Symbol 操作数"
+    ],
+    "correctIndex": 2,
+    "explanation": "Symbol 不在八个假值之列，所以它总是真值，取反后得到 false。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Truthy",
+    "topics": [
+      "truthiness",
+      "symbols"
+    ]
+  },
+  {
+    "id": 1588,
+    "type": "theoretical",
+    "question": "为假与严格等于 `false` 有什么区别？",
+    "options": [
+      "两者是相同的检查",
+      "`''` 或 `0` 这样的假值无法通过 `=== false`，因为严格相等从不转换类型",
+      "假值总是 `=== false`",
+      "严格相等会把两边都转为布尔值"
+    ],
+    "correctIndex": 3,
+    "explanation": "真值性是一次 ToBoolean 转换，而 === 精确比较值和类型，所以 '' 是假值但不是 false 本身。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
+    "topics": [
+      "truthiness",
+      "equality"
+    ]
+  },
+  {
+    "id": 1589,
+    "type": "theoretical",
+    "question": "`false && sideEffect()` 的右手边会运行吗？",
+    "options": [
+      "不会：`&&` 短路，因为左操作数已经决定了结果",
+      "会，两个操作数总是都求值",
+      "只在严格模式下会",
+      "它运行了，但结果会被丢弃"
+    ],
+    "correctIndex": 0,
+    "explanation": "当 && 的左操作数为假值时，表达式已经定局，所以右手边永远不会被求值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Logical_AND",
+    "topics": [
+      "truthiness"
+    ]
+  },
+  {
+    "id": 1590,
+    "type": "theoretical",
+    "question": "为什么 `a ?? b || c` 必须加括号才能解析？",
+    "options": [
+      "`??` 和 `||` 优先级相同且右结合",
+      "未加括号地把 `??` 与 `||`/`&&` 混合是 SyntaxError，以迫使明确选择分组",
+      "混合它们只在模块中允许",
+      "括号会改变所涉及的类型"
+    ],
+    "correctIndex": 1,
+    "explanation": "语法禁止未加括号地混合 ?? 与 ||/&&，因为它们的分组是逻辑错误的常见来源。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "truthiness",
+      "nullish-coalescing"
+    ]
+  },
+  {
+    "id": 1591,
+    "type": "theoretical",
+    "question": "哪一份完整列表包含 JavaScript 中每一个假值？",
+    "options": [
+      "`false`、`0`、`''`、`null` 仅此而已",
+      "`false`、`0`、`''`、`null`、`undefined` 和 `[]`",
+      "`false`、`0`、`-0`、`0n`、`''`、`null`、`undefined` 和 `NaN`",
+      "只有 `false` 和 `0`"
+    ],
+    "correctIndex": 2,
+    "explanation": "这八个值就是全部假值集合；其他一切，包括空数组和空对象，都是真值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Falsy",
+    "topics": [
+      "truthiness"
+    ]
+  },
+  {
+    "id": 1592,
+    "type": "theoretical",
+    "question": "`Boolean(x)` 与直接用 `x` 于 `if` 中有差异吗？",
+    "options": [
+      "有：`if` 用与 `true` 的严格恒等",
+      "有：`Boolean` 还会把字符串转为数字",
+      "两种情况下都不发生类型转换",
+      "没有：两者都应用相同的 ToBoolean 转换；`Boolean` 只是把结果作为值显式呈现"
+    ],
+    "correctIndex": 3,
+    "explanation": "条件与 Boolean 构造函数共享 ToBoolean 抽象操作，所以它们总是结论一致。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Boolean",
+    "topics": [
+      "truthiness",
+      "data-types"
+    ]
+  },
+  {
+    "id": 1593,
+    "type": "theoretical",
+    "question": "链式赋值 `a = b = 5` 中，赋值如何分组，结果是什么值？",
+    "options": [
+      "右结合：先运行 `b = 5`，其值 5 赋给 a，整个表达式产生 5",
+      "左结合：`(a = b) = 5`，所以 a 和 b 都以 undefined 结束",
+      "两个变量各得到一个新对象的副本",
+      "它是 SyntaxError"
+    ],
+    "correctIndex": 0,
+    "explanation": "赋值右结合，所以内层赋值产生的值被外层赋值储存，两个绑定最后都是 5。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Assignment",
+    "topics": [
+      "operators"
+    ]
+  },
+  {
+    "id": 1594,
+    "type": "theoretical",
+    "question": "`a || b && c` 如何分组？",
+    "options": [
+      "`(a || b) && c`",
+      "`a || (b && c)`，因为 `&&` 的优先级高于 `||`",
+      "`a || (b && c)` 是错的，因为 || 结合得更紧",
+      "不论优先级，求值顺序都从左到右"
+    ],
+    "correctIndex": 1,
+    "explanation": "AND 比 OR 结合得更紧，所以先计算 b && c（受短路影响），再做 || 的决定。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Logical_AND",
+    "topics": [
+      "operators",
+      "truthiness"
+    ]
+  },
+  {
+    "id": 1595,
+    "type": "theoretical",
+    "question": "嵌套三元 `a ? x : b ? y : z` 如何结合？",
+    "options": [
+      "它左结合：`(a ? x : b) ? y : z`",
+      "嵌套三元是被禁止的",
+      "它右结合：`a ? x : (b ? y : z)`",
+      "中间分支 `x` 成为下一个条件"
+    ],
+    "correctIndex": 2,
+    "explanation": "条件运算符右结合，所以 else 分支把内层三元作为一个整体包含进来。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Conditional_operator",
+    "topics": [
+      "operators"
+    ]
+  },
+  {
+    "id": 1596,
+    "type": "theoretical",
+    "question": "`typeof count + 1` 如何解析？",
+    "options": [
+      "`typeof (count + 1)`",
+      "`typeof` 只作用于数字 1",
+      "SyntaxError，因为 typeof 需要括号",
+      "`(typeof count) + 1`，因为 typeof 是一元运算符，结合比 `+` 更紧"
+    ],
+    "correctIndex": 3,
+    "explanation": "一元运算符比二元 + 结合得更紧，所以先求值 typeof，其字符串结果再与 1 拼接。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/typeof",
+    "topics": [
+      "operators",
+      "data-types"
+    ]
+  },
+  {
+    "id": 1597,
+    "type": "theoretical",
+    "question": "为什么逗号运算符可以自然地出现在 `for` 更新子句中（`i++, j--`），却在别处具有误导性？",
+    "options": [
+      "逗号优先级最低，所以它只在期望完整表达式处对整体表达式分组",
+      "逗号只在 for 循环中合法",
+      "逗号在 for 循环中把操作数相乘",
+      "在任何上下文中它的优先级都高于赋值"
+    ],
+    "correctIndex": 0,
+    "explanation": "因为逗号运算符的优先级是所有运算符中最低的，它在期望单个 Expression 的上下文中（如 for 子句）把表达式串联起来。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Comma_operator",
+    "topics": [
+      "operators"
+    ]
+  },
+  {
+    "id": 1598,
+    "type": "theoretical",
+    "question": "`!flag instanceof Wrapper` 如何解析，为什么这是个陷阱？",
+    "options": [
+      "解析为 `!(flag instanceof Wrapper)`",
+      "解析为 `(!flag) instanceof Wrapper`，因为一元 `!` 比 `instanceof` 结合得更紧",
+      "解析为 `(flag instanceof Wrapper) === false`",
+      "它总是抛出 SyntaxError"
+    ],
+    "correctIndex": 1,
+    "explanation": "一元运算符优先级高于 instanceof 这类关系运算符，所以 ! 先只作用于 flag，然后再做 instanceof 测试。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/instanceof",
+    "topics": [
+      "operators"
+    ]
+  },
+  {
+    "id": 1599,
+    "type": "theoretical",
+    "question": "`delete` 运算符返回什么，何时返回 `false`？",
+    "options": [
+      "它返回被删除的值，不存在时返回 `null`",
+      "它总是返回 `true`",
+      "成功时返回 `true`，属性存在但不可配置时返回 `false`",
+      "对缺失属性它会抛出错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "delete 报告删除是否生效；不可配置的自有属性会抵制并产生 false（严格模式下抛出错误）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/delete",
+    "topics": [
+      "operators",
+      "objects"
+    ]
+  },
+  {
+    "id": 1600,
+    "type": "theoretical",
+    "question": "作为表达式，前缀 `++x` 与后缀 `x++` 的本质区别是什么？",
+    "options": [
+      "后缀不能用于 let 变量",
+      "前缀返回旧值，后缀返回新值",
+      "在返回值上没有区别",
+      "前缀 `++x` 产生更新后的值，后缀 `x++` 产生自增前的值"
+    ],
+    "correctIndex": 3,
+    "explanation": "两者都自增绑定，但后缀表达式求值为它先捕获的自增前的值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Increment",
+    "topics": [
+      "operators"
+    ]
+  },
+  {
+    "id": 1601,
+    "type": "theoretical",
+    "question": "求幂运算时负底数（如 (-2) ** 3）必须如何书写，为什么？",
+    "options": [
+      "`(-2) ** 3` 有效，因为括号使一元负号成为底数的一部分；裸写 `-2 ** 3` 含义模糊而被拒绝",
+      "负底数会自动转为正数",
+      "负数求幂需要用 `Math.pow` 函数",
+      "应该给指数加括号"
+    ],
+    "correctIndex": 0,
+    "explanation": "语法禁止 ** 左侧出现一元表达式，所以给负底数显式加括号可消除歧义。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Exponentiation",
+    "topics": [
+      "operators"
+    ]
+  },
+  {
+    "id": 1602,
+    "type": "theoretical",
+    "question": "诸如 `|` 和 `~` 的位运算符会对操作数做什么？",
+    "options": [
+      "它们在 32 位以上保持完整的双精度",
+      "它们先转为 int32 值，所以值按 2^32 取模截断",
+      "它们转为字符串",
+      "它们必须是 BigInt"
+    ],
+    "correctIndex": 1,
+    "explanation": "位运算符通过 ToInt32 强制转换操作数，丢弃 32 位以上的量级并解释符号位。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Bitwise_OR",
+    "topics": [
+      "operators",
+      "data-types"
+    ]
+  },
+  {
+    "id": 1603,
+    "type": "theoretical",
+    "question": "为什么 `[NaN].includes(NaN)` 返回 `true`，而 `[NaN].indexOf(NaN)` 返回 `-1`？",
+    "options": [
+      "`includes` 先把 NaN 转为字符串",
+      "`indexOf` 在第一个元素处停止搜索",
+      "`includes` 使用 SameValueZero 比较，它把 NaN 视为与自身相等，这与 `indexOf` 所用的严格相等不同",
+      "两个方法应当一致；其中一个结果是 `undefined`"
+    ],
+    "correctIndex": 2,
+    "explanation": "includes 按规范使用 SameValueZero，它把 NaN 与 NaN 视为相等，而 indexOf 使用严格相等，NaN 永不匹配。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/includes",
+    "topics": [
+      "equality",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 1604,
+    "type": "theoretical",
+    "question": "同时加入两个 `NaN` 值以及 `+0` 和 `-0` 到 `Set` 时会发生什么？",
+    "options": [
+      "四个条目：每次加入都不同",
+      "三个条目：+0 和 -0 是不同的键",
+      "两个条目：NaN 重复折叠，但零保持分开",
+      "一个条目：NaN 重复以及 +0/-0 都作为 SameValueZero 键折叠"
+    ],
+    "correctIndex": 3,
+    "explanation": "Set 成员判定使用 SameValueZero，所以重复的 NaN 是同一个键，+0/-0 是同一个键。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Keyed_collections",
+    "topics": [
+      "equality",
+      "map-set"
+    ]
+  },
+  {
+    "id": 1605,
+    "type": "theoretical",
+    "question": "为什么 `switch (1) { case '1': ... }` 不匹配而直接跳过？",
+    "options": [
+      "不进行任何转换：`switch` 用严格相等把判别值与每个 case 匹配，而 1 !== '1'",
+      "`switch` 用宽松相等，而 1 == '1' 在该上下文中为 false",
+      "case 表达式总是字符串",
+      "case 标签需要 break 才能匹配"
+    ],
+    "correctIndex": 0,
+    "explanation": "switch 使用 === 比较，所以数值判别值永远不会匹配字符串 case 标签。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/switch",
+    "topics": [
+      "equality",
+      "operators"
+    ]
+  },
+  {
+    "id": 1606,
+    "type": "theoretical",
+    "question": "为什么习语 `value == null` 被认为安全而精确？",
+    "options": [
+      "因为涉及 null 时，`==` 根本不做转换",
+      "因为与 null 宽松相等的只有 null 本身和 undefined，所以一次测试即可检查“缺失”",
+      "因为 null 与每个假值都宽松相等",
+      "因为 `== null` 的行为与 `=== null` 完全相同"
+    ],
+    "correctIndex": 1,
+    "explanation": "抽象相等只把 null 与 undefined 配对，因此 == null 是对两种缺失值的一次简洁测试。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
+    "topics": [
+      "equality"
+    ]
+  },
+  {
+    "id": 1607,
+    "type": "theoretical",
+    "question": "对两个属性相同但不同的对象，`===` 比较的是什么？",
+    "options": [
+      "它们属性值的深层内容",
+      "它们序列化后的 JSON 文本",
+      "它们的身份：除非两个操作数引用同一对象，否则 `===` 为 false",
+      "它们的原型"
+    ],
+    "correctIndex": 2,
+    "explanation": "严格相等下对象按引用比较；没有深相等工具时结构无关紧要。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
+    "topics": [
+      "equality",
+      "objects"
+    ]
+  },
+  {
+    "id": 1608,
+    "type": "theoretical",
+    "question": "`Object.is` 和 `===` 对有符号零的分歧在哪里？",
+    "options": [
+      "没有分歧：两者都把 +0 和 -0 视为相等",
+      "=== 区分它们而 Object.is 不区分",
+      "两者对有符号零都返回 NaN",
+      "Object.is(0, -0) 为 false，而 0 === -0 为 true，因为 Object.is 区分符号位"
+    ],
+    "correctIndex": 3,
+    "explanation": "Object.is 使用 SameValue，它把 +0 与 -0 分开，尽管严格相等把它们视为相同。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/is",
+    "topics": [
+      "equality"
+    ]
+  },
+  {
+    "id": 1609,
+    "type": "theoretical",
+    "question": "`1n == '1'` 和 `1n === '1'` 的结果分别是什么，为什么？",
+    "options": [
+      "宽松比较把字符串转为 BigInt，所以 == 为 true；=== 为 false，因为类型不同",
+      "都为 false：BigInt 永远不等于字符串",
+      "都为 true：这里宽松和严格一致",
+      "混合 BigInt 与字符串会抛出 TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "BigInt 与字符串的宽松相等会把字符串解析为 BigInt，但严格相等要求类型匹配。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "equality",
+      "bigint"
+    ]
+  },
+  {
+    "id": 1610,
+    "type": "theoretical",
+    "question": "当 `==` 比较两个对象时，会把任一操作数转为基本值吗？",
+    "options": [
+      "会：两边都变成字符串",
+      "不会：对象对对象的宽松相等只是恒等比较，与 === 一样",
+      "只有左操作数转换",
+      "两边都通过 JSON.stringify 转换"
+    ],
+    "correctIndex": 1,
+    "explanation": "只有当一边是对象、另一边是基本值时才应用 ToPrimitive；两个对象按引用比较。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
+    "topics": [
+      "equality",
+      "coercion"
+    ]
+  },
+  {
+    "id": 1611,
+    "type": "theoretical",
+    "question": "所有涉及 NaN 的关系比较，如 `NaN < 1` 和 `NaN >= NaN`，求值为什么？",
+    "options": [
+      "NaN 在右侧时为 `true`",
+      "它们抛出 RangeError",
+      "每一情况都为 `false`（<、≤、>、≥ 这一 family 在涉及 NaN 时全都失败）",
+      "只有 `NaN == NaN` 为 false；关系比较为 true"
+    ],
+    "correctIndex": 2,
+    "explanation": "关系比较转为数字后，任何 NaN 都会让抽象结果为 undefined，每个关系运算符都把这报告为 false。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/NaN",
+    "topics": [
+      "equality",
+      "data-types"
+    ]
+  },
+  {
+    "id": 1612,
+    "type": "theoretical",
+    "question": "为什么 `new Number(5) == 5` 求值为 `true`，而 `new Number(5) === 5` 为 `false`？",
+    "options": [
+      "宽松相等是按包装对象的内部内容与任何对象比较",
+      "包装对象在一般的 == 运算中被解包",
+      "Number 对象在构造后就是基本值",
+      "宽松相等通过 valueOf 把包装对象转为其基本值 5，但严格相等仍把它保留为对象"
+    ],
+    "correctIndex": 3,
+    "explanation": "对象-基本值的 == 会对包装对象应用 ToPrimitive（得到 5），而 === 要求类型和身份都相同。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Number",
+    "topics": [
+      "equality",
+      "data-types"
+    ]
+  },
+  {
+    "id": 1613,
+    "type": "theoretical",
+    "question": "`try { mayThrow(); } catch (err) { console.log(err); }` 中参数的作用域是什么？",
+    "options": [
+      "仅 catch 块：`err` 是作用于该块的新鲜绑定，在块外不可读",
+      "整个外层函数",
+      "整个脚本",
+      "全局对象"
+    ],
+    "correctIndex": 0,
+    "explanation": "catch 子句创建它自己的声明式环境，所以被捕获值的绑定只存在于 catch 块内。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/try...catch",
+    "topics": [
+      "scope",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1614,
+    "type": "theoretical",
+    "question": "在 `const fact = function compute(n) { return n <= 1 ? 1 : n * compute(n - 1); };` 中，名称 `compute` 在哪里可见？",
+    "options": [
+      "在外层作用域中，与 `fact` 并列",
+      "只在函数体内部，不在 `fact` 所在的外层作用域中",
+      "只在模块顶层",
+      "文件中的声明之后处处可见"
+    ],
+    "correctIndex": 1,
+    "explanation": "命名函数表达式把其名称绑定在只包围函数体的中间作用域中，从而实现递归而不污染外层作用域。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function",
+    "topics": [
+      "scope",
+      "functions"
+    ]
+  },
+  {
+    "id": 1615,
+    "type": "theoretical",
+    "question": "默认参数引用了后面的参数时，如 `function f(a = b, b = 2) {}`，会发生什么？",
+    "options": [
+      "两个参数都回退到全局变量",
+      "`a` 静默地得到 2",
+      "读取 `b` 抛出 ReferenceError，因为参数绑定在按顺序初始化之前处于暂时性死区",
+      "该声明在解析时是 SyntaxError"
+    ],
+    "correctIndex": 2,
+    "explanation": "参数在它们自己的作用域中从左到右初始化；先碰后面的参数就会撞上其 TDZ。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/arguments",
+    "topics": [
+      "scope",
+      "functions"
+    ]
+  },
+  {
+    "id": 1616,
+    "type": "theoretical",
+    "question": "一个函数定义在 `label` 为 `'inner'` 的块内，被返回后又从 `label` 为 `'outer'` 的代码中调用。它读取哪个值？",
+    "options": [
+      "`'outer'`，因为调用时调用者的作用域获胜",
+      "以最近一次赋值为准的那个作用域",
+      "它会抛出错误，因为调用点处 label 不在作用域内",
+      "`'inner'`，因为标识符解析遵循函数被定义时的词法作用域，而不是被调用时的作用域"
+    ],
+    "correctIndex": 3,
+    "explanation": "JavaScript 是词法作用域：函数的作用域链在定义时就已固定，并随函数一起传递。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Scope",
+    "topics": [
+      "scope",
+      "closures"
+    ]
+  },
+  {
+    "id": 1617,
+    "type": "theoretical",
+    "question": "函数中的 `for (let i = 0; i < 3; i++) {}` 结束后，函数后面的代码能读取 `i` 吗？",
+    "options": [
+      "不能：for 头中的 `let` 作用域限于循环，后面读取无法解析",
+      "能，`i` 保持最终值 3",
+      "只有不存在其他 `i` 时可以",
+      "能，但读取得到 `undefined`"
+    ],
+    "correctIndex": 0,
+    "explanation": "for 头中的词法声明被限制在循环语句内；不像 var，它不会泄漏进函数作用域。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/for",
+    "topics": [
+      "scope"
+    ]
+  },
+  {
+    "id": 1618,
+    "type": "theoretical",
+    "question": "在严格模式代码中，放在块内的函数声明（如 `{ function helper() {} }`）的作用域是什么？",
+    "options": [
+      "整个外层函数",
+      "仅该块：声明像 `let` 一样是块作用域的",
+      "全局对象",
+      "最近的 var 作用域，跨越该块"
+    ],
+    "correctIndex": 1,
+    "explanation": "ES6 的块级函数声明在严格模式和模块中作用域限于其块。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function",
+    "topics": [
+      "scope",
+      "hoisting"
+    ]
+  },
+  {
+    "id": 1619,
+    "type": "theoretical",
+    "question": "两个 ES 模块都声明了顶层 `const config = ...`。它们为什么不冲突？",
+    "options": [
+      "模块为 const 共享一个全局作用域",
+      "第二个声明被忽略",
+      "顶层模块绑定是模块作用域的，未导出时是私有的，所以每个模块都有自己的 `config`",
+      "模块中的 const 声明会挂到 window 上"
+    ],
+    "correctIndex": 2,
+    "explanation": "每个模块都有自己的声明式环境；只有导出的绑定才与导入者共享。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "scope",
+      "modules"
+    ]
+  },
+  {
+    "id": 1620,
+    "type": "theoretical",
+    "question": "经典脚本中的顶层 `let settings` 可被之后加载的另一个经典脚本读取，但 `window.settings` 是 `undefined`。这是怎么回事？",
+    "options": [
+      "第二个脚本重新执行了该声明",
+      "let 绑定存放在 window 上但被隐藏",
+      "脚本通过 localStorage 互相复制变量",
+      "两个脚本共享 let/const 的全局词法声明式环境，它与全局对象上的属性是分开的"
+    ],
+    "correctIndex": 3,
+    "explanation": "经典脚本共享独立于全局对象属性存储的 let/const 全局词法环境。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Scope",
+    "topics": [
+      "scope",
+      "variables"
+    ]
+  },
+  {
+    "id": 1621,
+    "type": "theoretical",
+    "question": "标识符解析耗尽作用域链仍找不到绑定时，读取会发生什么？",
+    "options": [
+      "抛出 ReferenceError，因为一直到全局作用域都没有绑定",
+      "静默返回 `null`",
+      "它去 localStorage 查找",
+      "创建一个初始化为 `undefined` 的绑定"
+    ],
+    "correctIndex": 0,
+    "explanation": "词法解析向外走到全局作用域；读取找不到任何东西就是 ReferenceError（typeof 是特殊情形）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Scope",
+    "topics": [
+      "scope"
+    ]
+  },
+  {
+    "id": 1622,
+    "type": "theoretical",
+    "question": "为什么内层块可以声明 `let x` 遮蔽外层 `x`，但在块内该声明之前读取 `x` 会抛出错误，而不是用外层的值？",
+    "options": [
+      "遮蔽只在块结束后才生效",
+      "内层 `let x` 被提升进块中并处于死区，遮住了外层绑定，直到它初始化",
+      "块不能遮蔽外层变量",
+      "外层变量被内层声明删除"
+    ],
+    "correctIndex": 1,
+    "explanation": "块作用域绑定在整个块内都存在但未初始化；内层读取会解析到它并撞上 TDZ，而不是穿透到外层 x。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/let",
+    "topics": [
+      "scope",
+      "hoisting"
+    ]
+  },
+  {
+    "id": 1623,
+    "type": "theoretical",
+    "question": "进入作用域时，在执行其中任何语句之前，引擎在实例化阶段做什么？",
+    "options": [
+      "立即执行所有函数声明",
+      "按文本顺序求值每个初始化表达式",
+      "为该作用域的声明创建绑定：函数完成初始化、`var` 设为 `undefined`，`let`/`const`/`class` 保持未初始化",
+      "把所有绑定推迟到首次使用时"
+    ],
+    "correctIndex": 2,
+    "explanation": "提升就是进入作用域时这种绑定的预创建；代码运行前每种声明都会得到其初始状态。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Hoisting",
+    "topics": [
+      "hoisting",
+      "scope"
+    ]
+  },
+  {
+    "id": 1624,
+    "type": "theoretical",
+    "question": "为什么函数声明可以在同一作用域中其文本位置之上被调用？",
+    "options": [
+      "解析器把调用下移到声明处",
+      "声明前的调用之后会被重试",
+      "提升把函数复制进全局注册表",
+      "函数声明在实例化阶段、任意语句执行前就用其函数对象完整初始化"
+    ],
+    "correctIndex": 3,
+    "explanation": "不像 var（初始化为 undefined）或 let（死区），函数声明在实例化时就得到其值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Hoisting",
+    "topics": [
+      "hoisting",
+      "functions"
+    ]
+  },
+  {
+    "id": 1625,
+    "type": "theoretical",
+    "question": "同一作用域中有两个同名函数声明时，执行开始前绑定的是哪一个？",
+    "options": [
+      "最后一个，因为实例化按顺序处理声明，后者覆盖前者",
+      "第一个，后面的重复声明被忽略",
+      "都不绑定：模块中总是抛出 SyntaxError",
+      "参数较少的那一个"
+    ],
+    "correctIndex": 0,
+    "explanation": "实例化按顺序遍历声明，所以后面的函数声明会替换前面的绑定。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function",
+    "topics": [
+      "hoisting",
+      "functions"
+    ]
+  },
+  {
+    "id": 1626,
+    "type": "theoretical",
+    "question": "作用域中既有 `function f() {}` 又有后面的 `var f`，在任何赋值执行前，`f` 是什么？",
+    "options": [
+      "`undefined`，因为 var 总是获胜",
+      "该函数，因为实例化让函数声明覆盖 var 的 undefined 而完成初始化",
+      "在 var 行之前一直是 ReferenceError",
+      "字符串 'f'"
+    ],
+    "correctIndex": 1,
+    "explanation": "函数声明在实例化时初始化其绑定，优先于 var 默认的 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Hoisting",
+    "topics": [
+      "hoisting",
+      "variables"
+    ]
+  },
+  {
+    "id": 1627,
+    "type": "theoretical",
+    "question": "从什么意义上说 `let` 和 `const` 声明被提升了，如果提前读取它们会抛出错误？",
+    "options": [
+      "它们被提升并像 var 一样初始化为 `undefined`",
+      "它们根本没有被提升；TDZ 是解析器假象",
+      "它们的绑定在进入作用域时创建，但保持未初始化（TDZ），直到声明行执行",
+      "它们被完全移到作用域下方"
+    ],
+    "correctIndex": 2,
+    "explanation": "词法绑定从进入作用域起就存在于整个作用域中，这正是内层声明遮住外层名称、早期读取抛错的原因。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Hoisting",
+    "topics": [
+      "hoisting"
+    ]
+  },
+  {
+    "id": 1628,
+    "type": "theoretical",
+    "question": "为什么在定义之上调用 `const` 赋值的箭头函数会抛出，而函数声明则不会？",
+    "options": [
+      "箭头函数无法通过任何机制提升",
+      "箭头函数被当作类处理",
+      "const 对早期调用产生 SyntaxError",
+      "const 绑定在其赋值执行之前处于暂时性死区；实例化时没有安装任何可调用的东西"
+    ],
+    "correctIndex": 3,
+    "explanation": "早期存在的只有（未声明值的）绑定；函数值本身要等 const 初始化表达式运行时才到来。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Arrow_function",
+    "topics": [
+      "hoisting",
+      "functions"
+    ]
+  },
+  {
+    "id": 1629,
+    "type": "theoretical",
+    "question": "一个 `var` 声明位于永不执行的分支中。跳过该分支后，绑定的状态是什么？",
+    "options": [
+      "已声明的绑定存在且值为 `undefined`，因为提升会扫描声明，不论其可达性",
+      "读取时 ReferenceError，因为声明从未运行",
+      "值为 `null`",
+      "解析时 SyntaxError"
+    ],
+    "correctIndex": 0,
+    "explanation": "实例化会从整个函数体收集 var 声明，包括死分支；只有初始化表达式被跳过。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/var",
+    "topics": [
+      "hoisting",
+      "variables"
+    ]
+  },
+  {
+    "id": 1630,
+    "type": "theoretical",
+    "question": "为什么函数参数在函数体最顶部就可以读取？",
+    "options": [
+      "参数从全局作用域复制而来",
+      "参数绑定在作用域实例化时用实参创建并初始化，在函数体运行之前",
+      "函数体执行两次，一次专门为参数",
+      "实参在调用者中被提升为 var 声明"
+    ],
+    "correctIndex": 1,
+    "explanation": "进入函数会用传入的值实例化其参数绑定，所以它们从第一条语句起就是活的。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Hoisting",
+    "topics": [
+      "hoisting",
+      "functions"
+    ]
+  },
+  {
+    "id": 1631,
+    "type": "theoretical",
+    "question": "`import` 声明如何受提升影响？",
+    "options": [
+      "导入在 import 语句位置惰性执行",
+      "导入被替换为按文本顺序的运行时 require 调用",
+      "导入被提升：依赖先于导入模块的函数体执行，且导入绑定在整个模块中可用",
+      "提升不适用于模块"
+    ],
+    "correctIndex": 2,
+    "explanation": "模块实例化先链接并求值依赖，所以导入绑定在导入者自己的代码运行前就已初始化。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "hoisting",
+      "modules"
+    ]
+  },
+  {
+    "id": 1632,
+    "type": "theoretical",
+    "question": "为什么类声明执行前对类名做 `typeof` 会抛出，而对从未声明的名称做 `typeof` 不会？",
+    "options": [
+      "类被登记为全局属性",
+      "typeof 把类当作函数，而函数会抛出",
+      "类声明像 `var` 一样被提升",
+      "类绑定从实例化起就存在于作用域中但未初始化，且 typeof 不豁免 TDZ"
+    ],
+    "correctIndex": 3,
+    "explanation": "类在提升上表现得像 let/const：绑定在 TDZ 中预创建，连 typeof 都必须对它抛出错误。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes",
+    "topics": [
+      "hoisting",
+      "classes"
+    ]
+  },
+  {
+    "id": 1633,
+    "type": "theoretical",
+    "question": "外层函数的一次调用同时返回两个闭包，两者都引用同一个局部变量 `count`。第一个闭包自增它时发生什么？",
+    "options": [
+      "两个闭包共享那唯一的绑定，所以第二个闭包能看到自增",
+      "每个闭包拥有一份 count 的私有副本",
+      "外层环境为每个闭包克隆一份",
+      "自增在外层函数返回时丢失"
+    ],
+    "correctIndex": 0,
+    "explanation": "同一次调用中创建的闭包捕获相同的环境记录，所以通过一个闭包的写入可通过另一个看到。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures"
+    ]
+  },
+  {
+    "id": 1634,
+    "type": "theoretical",
+    "question": "闭包读取变量 `n`。闭包创建后，其他代码执行 `n = 99`。该闭包稍后返回什么？",
+    "options": [
+      "n 在闭包创建时的值",
+      "99，因为闭包捕获的是绑定本身，而不是创建时值的一张快照",
+      "undefined，因为绑定已经消失",
+      "ReferenceError"
+    ],
+    "correctIndex": 1,
+    "explanation": "闭包保留对环境绑定的引用；之后通过该绑定的赋值在它运行时可见。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures"
+    ]
+  },
+  {
+    "id": 1635,
+    "type": "theoretical",
+    "question": "外层函数已经返回，但它创建的闭包仍存放在变量中。是什么让捕获的变量存活？",
+    "options": [
+      "全局作用域",
+      "调用栈帧，它对闭包从不弹出",
+      "可达性：只要闭包本身可达，它捕获的环境和绑定就无法被回收",
+      "引擎为每个局部变量制作的隐藏副本"
+    ],
+    "correctIndex": 2,
+    "explanation": "被捕获的环境是被闭包引用的堆对象，所以适用基于可达性的常规垃圾回收。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures",
+      "memory-management"
+    ]
+  },
+  {
+    "id": 1636,
+    "type": "theoretical",
+    "question": "函数内注册的回调捕获函数的 `userId` 参数。几分钟后回调运行，此时 `userId` 已被重新赋值两次。它看到哪个值？",
+    "options": [
+      "注册时的值，被冻结",
+      "原始函数实参，不受重新赋值影响",
+      "`undefined`，因为参数随调用消亡",
+      "执行时该参数绑定的最新值"
+    ],
+    "correctIndex": 3,
+    "explanation": "回调捕获的是活绑定；之后的执行会观察到运行时该绑定持有的值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures"
+    ]
+  },
+  {
+    "id": 1637,
+    "type": "theoretical",
+    "question": "柯里化加法工厂 `add(a)` 返回 `b => a + b`，它如何使用闭包？",
+    "options": [
+      "返回的函数在供后续调用的捕获环境中保留第一个参数 `a`",
+      "它每次调用都会改变原始的 `a`",
+      "它把实参以属性形式存放在函数对象上",
+      "柯里化依赖 arguments 对象"
+    ],
+    "correctIndex": 0,
+    "explanation": "每次工厂调用都创建持有其 `a` 的新环境，返回的闭包让该值保持可用。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures",
+      "functions"
+    ]
+  },
+  {
+    "id": 1638,
+    "type": "theoretical",
+    "question": "备忘化函数的闭包通常在多次调用之间保留什么私有状态？",
+    "options": [
+      "整个全局作用域",
+      "工厂环境中持有的以输入为键的缓存，让重复调用避免重算",
+      "只有最近的实参，从不使用映射",
+      "什么也不保留：备忘化需要模块级变量"
+    ],
+    "correctIndex": 1,
+    "explanation": "缓存位于被包装函数捕获的外层作用域中，跨调用持续存在而不污染全局。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures"
+    ]
+  },
+  {
+    "id": 1639,
+    "type": "theoretical",
+    "question": "同一段产生函数的代码运行两次得到的两个闭包，是同一个函数对象吗？",
+    "options": [
+      "是，代码相同意味着函数相同",
+      "只有当它们捕获不同的变量时才是",
+      "不是：每次求值都创建一个不同的函数对象，即使源码相同",
+      "是的，如果两者都还没被调用过"
+    ],
+    "correctIndex": 2,
+    "explanation": "函数创建每次求值都分配一个新的可调用对象，所以不同运行得到的闭包永远不会 ===。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures",
+      "functions"
+    ]
+  },
+  {
+    "id": 1640,
+    "type": "theoretical",
+    "question": "为什么一起返回的访问器闭包常用来实现私有变量模式？",
+    "options": [
+      "访问器比属性运行得快",
+      "getter 和 setter 不能定义在对象上",
+      "闭包会加密它们捕获的值",
+      "捕获的局部变量只能通过返回的闭包访问，从而对外界代码隐藏状态"
+    ],
+    "correctIndex": 3,
+    "explanation": "保存在捕获绑定中的状态除通过闭包它的函数外不可见——这就是经典模块模式。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures"
+    ]
+  },
+  {
+    "id": 1641,
+    "type": "theoretical",
+    "question": "用作回调的箭头函数与普通函数回调相比，如何捕获 `this`？",
+    "options": [
+      "箭头函数在创建时从其词法外层作用域绑定 `this`；普通函数在调用时决定 `this`",
+      "两者都在调用时决定 `this`",
+      "箭头函数完全忽略 `this`，它总是 undefined",
+      "普通函数像箭头函数一样词法地捕获 `this`"
+    ],
+    "correctIndex": 0,
+    "explanation": "箭头函数没有自己的 this；它使用创建时其周围词法上下文的 this。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/this",
+    "topics": [
+      "closures",
+      "this-binding"
+    ]
+  },
+  {
+    "id": 1642,
+    "type": "theoretical",
+    "question": "如果一个长存的闭包通过捕获变量顺带引用了某个大对象，会有什么内存后果？",
+    "options": [
+      "大对象会被复制，原对象被释放",
+      "只要闭包可达，大对象就保持可达（不被回收）",
+      "闭包在首次调用后就释放捕获",
+      "闭包运行前没有任何影响"
+    ],
+    "correctIndex": 1,
+    "explanation": "通过闭包环境的引用把每个捕获绑定的值固定住，直到闭包本身不可达为止。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Memory_management",
+    "topics": [
+      "closures",
+      "memory-management"
+    ]
+  },
+  {
+    "id": 1643,
+    "type": "theoretical",
+    "question": "`function f(a, b = 2, ...rest) {}` 的 length 是什么？",
+    "options": [
+      "3，数上每一个参数",
+      "0，因为默认值隐藏了参数",
+      "1，因为 length 只数第一个默认值之前的参数",
+      "2，数上 a 和 rest 参数"
+    ],
+    "correctIndex": 2,
+    "explanation": "Function.length 数第一个带默认值参数之前的参数；默认值和 rest 参数不计入。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/length",
+    "topics": [
+      "functions"
+    ]
+  },
+  {
+    "id": 1644,
+    "type": "theoretical",
+    "question": "该函数的 `name` 是什么，其中函数是 `const handler = function () {};`？",
+    "options": [
+      "''——匿名表达式永远得不到名称",
+      "'function'",
+      "它会抛出错误，因为名称未声明",
+      "'handler'，从赋值给它的绑定推断而来"
+    ],
+    "correctIndex": 3,
+    "explanation": "匿名函数表达式被赋给变量时，引擎从该绑定推断其 name 属性。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/name",
+    "topics": [
+      "functions"
+    ]
+  },
+  {
+    "id": 1645,
+    "type": "theoretical",
+    "question": "rest 参数与 `arguments` 对象有什么区别？",
+    "options": [
+      "rest 必须在最后；arguments 收集一切但只是类数组对象，而 ...rest 是真正的全新 Array",
+      "rest 是像 arguments 一样的类数组对象",
+      "arguments 是真正的 Array，rest 是类数组的",
+      "两者是相同的别名"
+    ],
+    "correctIndex": 0,
+    "explanation": "...rest 把尾随值收进每次调用全新创建的真正 Array 里，而 arguments 是特殊的类数组对象。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/rest_parameters",
+    "topics": [
+      "functions"
+    ]
+  },
+  {
+    "id": 1646,
+    "type": "theoretical",
+    "question": "调用 `f(1, 2, 3, 4)` 会怎样，当 `f` 只声明两个参数且既不用 `arguments` 也不用 rest 时？",
+    "options": [
+      "因实参过多抛出 TypeError",
+      "忽略多余的值：JavaScript 调用不强制参数个数",
+      "把它们存在隐式的数组参数中",
+      "用多余的值填充已声明参数"
+    ],
+    "correctIndex": 1,
+    "explanation": "JavaScript 不强制参数个数；多余的值只不过不绑定到任何参数。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Functions",
+    "topics": [
+      "functions"
+    ]
+  },
+  {
+    "id": 1647,
+    "type": "theoretical",
+    "question": "对 `function f(a, b) {}`，`b` 在以 `f(1)` 调用时是什么？",
+    "options": [
+      "`null`",
+      "ReferenceError",
+      "`undefined`，因为没有实参绑定的参数会初始化为 undefined",
+      "空字符串"
+    ],
+    "correctIndex": 2,
+    "explanation": "缺失的实参把其参数初始化为 undefined，而不是让它保持未绑定或为 null。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Functions",
+    "topics": [
+      "functions"
+    ]
+  },
+  {
+    "id": 1648,
+    "type": "theoretical",
+    "question": "为什么普通函数内 `Array.isArray(arguments)` 为 false？",
+    "options": [
+      "函数剥去了其实参的数组特性",
+      "arguments 只存在于箭头函数中",
+      "Array.isArray 对所有局部变量都返回 false",
+      "`arguments` 是带索引属性和 length 的类数组奇异对象，但不是 Array 实例"
+    ],
+    "correctIndex": 3,
+    "explanation": "arguments 对象模仿数组索引和 length，但它的原型是 Object.prototype，不是 Array.prototype。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/arguments",
+    "topics": [
+      "functions"
+    ]
+  },
+  {
+    "id": 1649,
+    "type": "theoretical",
+    "question": "什么使函数成为 JavaScript 中的“一级”值？",
+    "options": [
+      "它们可以用表达式创建，存放在变量和对象中，作为实参传递和被返回——就像任何其他值一样",
+      "它们只能在顶层声明",
+      "它们被存储时会自动转为字符串",
+      "它们必须是类包装后才能是值"
+    ],
+    "correctIndex": 0,
+    "explanation": "函数是普通值，在语言中流动，从而支持回调、工厂和高阶工具。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Functions",
+    "topics": [
+      "functions"
+    ]
+  },
+  {
+    "id": 1650,
+    "type": "theoretical",
+    "question": "函数值能携带自己自定义的属性吗？",
+    "options": [
+      "不能，函数被引擎密封",
+      "能：函数是对象，所以赋值 `f.meta = 1` 会把属性存到函数上",
+      "只有内置函数可以有属性",
+      "只有以 `function` 关键字声明且在严格模式下才行"
+    ],
+    "correctIndex": 1,
+    "explanation": "可调用对象就是对象；除 length 和 name 外，它们可以持有任意扩展属性。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function",
+    "topics": [
+      "functions",
+      "objects"
+    ]
+  },
+  {
+    "id": 1651,
+    "type": "theoretical",
+    "question": "默认参数值何时求值？",
+    "options": [
+      "声明时求值一次",
+      "从不：默认值只能是字面量",
+      "调用时求值，仅当实参为 `undefined`（或省略）时",
+      "在函数首次定义时，在定义作用域中求值"
+    ],
+    "correctIndex": 2,
+    "explanation": "默认值每次调用时在参数作用域中求值，这正是它们能依赖更早的参数和当前外层值的原因。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions_default_parameters",
+    "topics": [
+      "functions"
+    ]
+  },
+  {
+    "id": 1652,
+    "type": "theoretical",
+    "question": "调用生成器函数 `function* g() { yield 1; }` 在函数体运行前返回什么？",
+    "options": [
+      "第一个 yield 的值 1",
+      "Promise",
+      "迭代前一直是 `undefined`",
+      "挂起的生成器迭代器对象；函数体在第一次 `next()` 前不执行"
+    ],
+    "correctIndex": 3,
+    "explanation": "生成器函数立即返回一个迭代器；其函数体被惰性驱动，一次一个 yield，由 next() 推进。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator",
+    "topics": [
+      "functions",
+      "generators"
+    ]
+  },
+  {
+    "id": 1653,
+    "type": "theoretical",
+    "question": "两个函数 `isEven` 和 `isOdd` 互相以 `n - 1` 调用，直到 `n` 到达 0。这是什么递归？",
+    "options": [
+      "相互（间接）递归：调用环经过不止一个函数",
+      "直接递归",
+      "仅尾递归",
+      "伪装成递归的迭代"
+    ],
+    "correctIndex": 0,
+    "explanation": "isEven 调用 isOdd，isOdd 可能再次调用 isEven；经过多个函数的环是相互递归。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Recursion",
+    "topics": [
+      "recursion",
+      "functions"
+    ]
+  },
+  {
+    "id": 1654,
+    "type": "theoretical",
+    "question": "在 `fact(n) { return n === 0 ? 1 : n * fact(n - 1); }` 中，乘法何时进行？",
+    "options": [
+      "全部在任何基例之前的 winding 阶段进行",
+      "在 unwinding 阶段进行，每次挂起的调用返回时把它的结果乘进外层帧",
+      "由引擎在最后自动进行",
+      "只运行最内层那次乘法"
+    ],
+    "correctIndex": 1,
+    "explanation": "每帧都挂起等待其递归结果，所以乘法在栈展开时组合结果。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Recursion",
+    "topics": [
+      "recursion"
+    ]
+  },
+  {
+    "id": 1655,
+    "type": "theoretical",
+    "question": "递归辅助函数本应计算 `return helper(n - 1) + n;`，但开发者把递归调用写成裸语句而没有 `return`。调用者得到什么？",
+    "options": [
+      "反正得到计算出的和",
+      "n 的值",
+      "`undefined`，因为表达式语句丢弃了递归结果，函数走到结尾",
+      "ReferenceError"
+    ],
+    "correctIndex": 2,
+    "explanation": "递归结果必须返回并组合；丢弃调用值会让函数产生 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Recursion",
+    "topics": [
+      "recursion",
+      "functions"
+    ]
+  },
+  {
+    "id": 1656,
+    "type": "theoretical",
+    "question": "哪一次递归调用不在尾位置？",
+    "options": [
+      "倒计时中的 `return f(n - 1);`",
+      "到达基例后的 `return acc + n;`",
+      "作为最后语句的 `count(n - 1, acc);`",
+      "长度计数器中的 `return f(n - 1) + 1;`，因为调用返回后还有加法待进行"
+    ],
+    "correctIndex": 3,
+    "explanation": "尾位置意味着调用后无事可算；`+ 1` 让调用者帧为那次待办运算存活。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Recursion",
+    "topics": [
+      "recursion"
+    ]
+  },
+  {
+    "id": 1657,
+    "type": "theoretical",
+    "question": "正确的递归倒计时能处理 `count(100000)` 却抛出 `RangeError: Maximum call stack size exceeded`。发生了什么？",
+    "options": [
+      "每次挂起调用消耗一个栈帧，深度而非正确性耗尽了有限的调用栈",
+      "缺少基例",
+      "尾调用总是被优化掉",
+      "JavaScript 按规范把递归限制为 1000 帧"
+    ],
+    "correctIndex": 0,
+    "explanation": "挂起帧积累内存；即使基例正确，数百万次嵌套调用也会溢出栈。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/RangeError",
+    "topics": [
+      "recursion",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1658,
+    "type": "theoretical",
+    "question": "是什么保证 `rev(s) { return s ? rev(s.slice(1)) + s[0] : ''; }` 会终止？",
+    "options": [
+      "基例返回空字符串",
+      "字符串在每次递归步中都被缩短，所以其长度严格递减直至基例",
+      "slice() 会复制字符串",
+      "引擎限制了递归深度"
+    ],
+    "correctIndex": 1,
+    "explanation": "终止度量（这里是字符串长度）每步都缩小，保证最终到达基例。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Recursion",
+    "topics": [
+      "recursion",
+      "strings"
+    ]
+  },
+  {
+    "id": 1659,
+    "type": "theoretical",
+    "question": "为什么 `const f = function fact(n) { ... fact(n - 1) ... }` 在 `f` 之后被重新赋值时仍具韧性？",
+    "options": [
+      "命名表达式会被提升",
+      "给 const 重新赋值不可能",
+      "内层名称 `fact` 绑定函数本身，不依赖外层变量的后续值",
+      "引擎缓存了第一次绑定"
+    ],
+    "correctIndex": 2,
+    "explanation": "函数自身的名称在它的私有作用域中绑定，所以即使外层别名改变，递归调用仍能工作。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function",
+    "topics": [
+      "recursion",
+      "functions"
+    ]
+  },
+  {
+    "id": 1660,
+    "type": "theoretical",
+    "question": "匿名递归辅助函数在严格模式中使用 `arguments.callee` 会怎样？",
+    "options": [
+      "它正常递归",
+      "它返回调用者的函数",
+      "它静默地是 undefined",
+      "在严格模式中访问 `arguments.callee` 抛出 TypeError；该属性被毒化"
+    ],
+    "correctIndex": 3,
+    "explanation": "严格模式毒化 arguments.callee，因为它阻塞优化且含义模糊；命名函数是受支持的替代办法。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/arguments",
+    "topics": [
+      "recursion",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 1661,
+    "type": "theoretical",
+    "question": "蹦床如何让深递归栈安全？",
+    "options": [
+      "递归步返回 thunk（下一次要调用的函数）而不是直接调用，底层的循环来驱动它们而不增长栈",
+      "通过增大栈大小",
+      "通过禁用基例",
+      "通过把递归转为引擎优化的尾调用"
+    ],
+    "correctIndex": 0,
+    "explanation": "返回一个延迟 thunk 并循环驱动它，就把嵌套调用替换成了常量栈迭代。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Recursion",
+    "topics": [
+      "recursion"
+    ]
+  },
+  {
+    "id": 1662,
+    "type": "theoretical",
+    "question": "为什么朴素递归斐波那契是指数级的，而备忘化版本是线性的？",
+    "options": [
+      "斐波那契数呈指数增长",
+      "每次调用的子问题大量重叠；没有缓存时 fib(n-1) 和 fib(n-2) 会反复重算相同的较小值",
+      "备忘化改变了基例",
+      "引擎缺少对 fib 的尾调用优化"
+    ],
+    "correctIndex": 1,
+    "explanation": "重叠子问题被指数多次重算；缓存每个结果后每个不同的 n 只计算一次。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Recursion",
+    "topics": [
+      "recursion"
+    ]
+  },
+  {
+    "id": 1663,
+    "type": "theoretical",
+    "question": "对于 `outer.inner.method()`，`method` 内部的 `this` 是哪个对象？",
+    "options": [
+      "`outer`",
+      "全局对象",
+      "`inner`，即调用中紧挨在方法之前的对象",
+      "严格模式下的 `undefined`"
+    ],
+    "correctIndex": 2,
+    "explanation": "接收者规则使用属性引用的基对象，即直接的容器 `inner`，而不是任何外层对象。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/this",
+    "topics": [
+      "this-binding"
+    ]
+  },
+  {
+    "id": 1664,
+    "type": "theoretical",
+    "question": "在 `const g = fn.bind(ctxA)` 之后，严格模式下运行 `g.call(ctxB)` 会发生什么？",
+    "options": [
+      "`this` 变为 ctxB",
+      "`this` 变为 undefined",
+      "重新绑定会抛出错误",
+      "`this` 保持为 ctxA：绑定函数的 this 不能被之后的 call/apply/bind 改变"
+    ],
+    "correctIndex": 3,
+    "explanation": "绑定会永久固定被绑定的 this；之后显式传入的 thisArg 会被忽略。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/bind",
+    "topics": [
+      "this-binding",
+      "functions"
+    ]
+  },
+  {
+    "id": 1665,
+    "type": "theoretical",
+    "question": "当用 `new` 调用绑定函数时，什么会被忽略，又会发生什么？",
+    "options": [
+      "被绑定的 `this` 会被忽略，（带有目标原型的）全新实例成为 `this`",
+      "预设的参数会被丢弃",
+      "构造总是失败",
+      "被绑定的 this 用作实例"
+    ],
+    "correctIndex": 0,
+    "explanation": "对绑定函数使用 new 会丢弃被绑定的 this，并通过目标函数构造，而绑定的参数仍然生效。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/bind",
+    "topics": [
+      "this-binding",
+      "functions"
+    ]
+  },
+  {
+    "id": 1666,
+    "type": "theoretical",
+    "question": "在 `obj.method()` 内部创建的箭头函数被取出，之后作为普通函数调用。它的 `this` 是什么？",
+    "options": [
+      "全局对象",
+      "仍然是 `obj`，因为箭头函数从其创建上下文按词法捕获 `this`",
+      "它之后被附加到的任何对象",
+      "始终是 `undefined`"
+    ],
+    "correctIndex": 1,
+    "explanation": "箭头函数没有自己的 this 绑定；它们永远使用创建时所在外层作用域的 this。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/this",
+    "topics": [
+      "this-binding",
+      "functions"
+    ]
+  },
+  {
+    "id": 1667,
+    "type": "theoretical",
+    "question": "一个严格模式方法被按引用传给辅助函数，后者以 `callback()` 调用它。方法内部的 `this` 是什么？",
+    "options": [
+      "原始对象，通过引用保留",
+      "辅助函数",
+      "`undefined`，因为普通调用不提供接收者，严格模式也不会用全局对象替代",
+      "全局对象"
+    ],
+    "correctIndex": 2,
+    "explanation": "取出方法会切断与接收者的联系；严格模式下的普通调用会让 this 保持 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/this",
+    "topics": [
+      "this-binding",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 1668,
+    "type": "theoretical",
+    "question": "定义在原型上的 getter 读取 `this.name`。通过子对象访问该 getter。读取的是哪个 `name`？",
+    "options": [
+      "原型自身的 name 属性",
+      "在构造函数上设置的 name",
+      "没有 name：getter 运行时 this 为 undefined",
+      "子对象的 `name` 属性，因为访问的接收者是子对象"
+    ],
+    "correctIndex": 3,
+    "explanation": "即使 getter 函数位于原型上，通过子对象访问属性时接收者仍是子对象。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/get",
+    "topics": [
+      "this-binding",
+      "getters-setters"
+    ]
+  },
+  {
+    "id": 1669,
+    "type": "theoretical",
+    "question": "类 `B extends A` 继承静态方法 `A.who()`，该方法返回 `this`。调用 `B.who()` 得到什么？",
+    "options": [
+      "类 B 本身：静态方法把 `this` 绑定到被调用的构造函数",
+      "始终是类 A",
+      "B 的实例",
+      "`undefined`"
+    ],
+    "correctIndex": 0,
+    "explanation": "静态方法调用以被调用的构造函数作为接收者，因此继承的静态方法看到的是子类。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/static",
+    "topics": [
+      "this-binding",
+      "classes"
+    ]
+  },
+  {
+    "id": 1670,
+    "type": "theoretical",
+    "question": "用 `new` 调用的构造函数显式返回了另一个对象。`new` 表达式的结果是什么？",
+    "options": [
+      "隐式创建的实例",
+      "显式返回的对象，它替换了 `this`",
+      "一个 TypeError",
+      "构造函数本身"
+    ],
+    "correctIndex": 1,
+    "explanation": "如果构造函数返回对象，该对象就是结果；返回原始值会被忽略，改用新实例。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/new",
+    "topics": [
+      "this-binding",
+      "functions"
+    ]
+  },
+  {
+    "id": 1671,
+    "type": "theoretical",
+    "question": "方法位于原型上，并以 `child.method()` 调用。`this` 是哪个对象？",
+    "options": [
+      "定义该方法的原型对象",
+      "创建该原型的构造函数",
+      "子对象接收者，因为调用点的基对象决定 this",
+      "`undefined`"
+    ],
+    "correctIndex": 2,
+    "explanation": "接收者的判定在调用点上是语法性的：child.method() 绑定子对象，无论函数是在哪里找到的。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/this",
+    "topics": [
+      "this-binding",
+      "prototypes"
+    ]
+  },
+  {
+    "id": 1672,
+    "type": "theoretical",
+    "question": "在 ES 模块中，顶层 `this` 是什么？",
+    "options": [
+      "全局对象（window/globalThis）",
+      "模块命名空间对象",
+      "导入方脚本",
+      "`undefined`，因为模块的顶层 this 没有全局对象绑定"
+    ],
+    "correctIndex": 3,
+    "explanation": "与经典脚本不同，模块在全局对象之外执行，因此顶层 this 是 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/this",
+    "topics": [
+      "this-binding",
+      "modules"
+    ]
+  },
+  {
+    "id": 1673,
+    "type": "theoretical",
+    "question": "类体中是否需要 `'use strict';` 指令才能应用严格语义？",
+    "options": [
+      "不需要：类体始终是严格代码，因此宽松模式的放宽规则在类内从不适用",
+      "需要：类像经典脚本一样默认处于宽松模式",
+      "仅在模块中需要",
+      "仅在类被导出时需要"
+    ],
+    "correctIndex": 0,
+    "explanation": "类声明会隐式创建严格模式代码；例如在类内给仅有 setter 的属性赋值会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes",
+    "topics": [
+      "strict-mode",
+      "classes"
+    ]
+  },
+  {
+    "id": 1674,
+    "type": "theoretical",
+    "question": "模块文件是否需要 `'use strict';` 指令来禁止给未声明的变量赋值？",
+    "options": [
+      "需要，模块默认是宽松模式",
+      "不需要：ES 模块始终处于严格模式，与任何指令无关",
+      "仅 Firefox 模块需要",
+      "仅在使用打包器标志时需要"
+    ],
+    "correctIndex": 1,
+    "explanation": "按照规范，模块在严格模式下执行，因此不加任何指令，通过赋值创建全局变量也会抛出错误。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "strict-mode",
+      "modules"
+    ]
+  },
+  {
+    "id": 1675,
+    "type": "theoretical",
+    "question": "在严格模式下，给密封对象赋一个新属性会发生什么？",
+    "options": [
+      "静默忽略该赋值",
+      "删除一个已有属性以腾出空间",
+      "抛出 TypeError，而不是静默失败",
+      "自动解封该对象"
+    ],
+    "correctIndex": 2,
+    "explanation": "严格模式会把失败的属性赋值（不可扩展的目标、只读属性）变成 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Strict_mode",
+    "topics": [
+      "strict-mode",
+      "objects"
+    ]
+  },
+  {
+    "id": 1676,
+    "type": "theoretical",
+    "question": "严格模式代码读取 `arguments.caller` 或 `arguments.callee` 时会发生什么？",
+    "options": [
+      "返回函数对象",
+      "静默返回 `undefined`",
+      "返回调用者的副本",
+      "访问会抛出 TypeError：这两个属性在严格模式下都被投毒"
+    ],
+    "correctIndex": 3,
+    "explanation": "严格模式会把 arguments.caller/callee 访问器属性投毒，使旧的反射技巧显式失败。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/arguments",
+    "topics": [
+      "strict-mode",
+      "functions"
+    ]
+  },
+  {
+    "id": 1677,
+    "type": "theoretical",
+    "question": "严格模式下的直接 `eval` 调用如何处理被求值代码中声明的 `var`？",
+    "options": [
+      "在全新的 eval 作用域中声明变量，不会泄漏到调用作用域",
+      "在全局对象上创建属性",
+      "会引发 SyntaxError",
+      "行为与宽松模式下 eval 中的 `var` 完全相同"
+    ],
+    "correctIndex": 0,
+    "explanation": "严格模式下的 eval 调用拥有自己的变量环境，因此声明会留在 eval 代码内部。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Strict_mode",
+    "topics": [
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 1678,
+    "type": "theoretical",
+    "question": "在严格模式函数内，省略第一个参数，然后设置 `arguments[0]`，会对该参数产生什么影响？",
+    "options": [
+      "与参数同步，和宽松模式一样",
+      "参数保持不变：严格模式解除了 `arguments` 条目与参数的链接",
+      "抛出 TypeError",
+      "删除参数绑定"
+    ],
+    "correctIndex": 1,
+    "explanation": "严格模式把 arguments 复制成与参数绑定脱钩的快照，从而避免诡异的别名现象。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/arguments",
+    "topics": [
+      "strict-mode",
+      "functions"
+    ]
+  },
+  {
+    "id": 1679,
+    "type": "theoretical",
+    "question": "为什么严格模式拒绝 `0755`，却接受 `0o755`？",
+    "options": [
+      "八进制现在已被全面禁用",
+      "0o755 是十六进制",
+      "以 0 开头的旧式八进制字面量在严格模式中被禁用；显式的 0o 前缀是现代写法",
+      "严格模式会把 0755 转换为十进制"
+    ],
+    "correctIndex": 2,
+    "explanation": "严格模式拒绝有歧义的旧式八进制字面量；0o 前缀明确表示进制，因而被允许。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Strict_mode",
+    "topics": [
+      "strict-mode",
+      "data-types"
+    ]
+  },
+  {
+    "id": 1680,
+    "type": "theoretical",
+    "question": "在函数体中，`'use strict';` 指令必须出现在哪里才能生效？",
+    "options": [
+      "函数体中的任意位置",
+      "仅在最后一行",
+      "在任意深度的块内",
+      "只能作为指令序言的第一个（些）语句，位于任何其他语句之前"
+    ],
+    "correctIndex": 3,
+    "explanation": "只有脚本或函数体最开头的字符串字面量语句才构成指令序言；后面的字符串只是无操作的表达式。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Strict_mode",
+    "topics": [
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 1681,
+    "type": "theoretical",
+    "question": "为什么严格模式禁止 `with` 语句？",
+    "options": [
+      "它把对象的属性注入作用域链，破坏词法分析和优化",
+      "`with` 比替代方案更慢",
+      "它只在模块中与块级作用域冲突",
+      "它需要 eval 作用域"
+    ],
+    "correctIndex": 0,
+    "explanation": "with 使静态作用域解析无法进行，因为标识符可能解析为对象属性，所以严格模式禁用它。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Strict_mode",
+    "topics": [
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 1682,
+    "type": "theoretical",
+    "question": "在严格模式下，对已声明变量执行 `delete someVariable;` 会发生什么？",
+    "options": [
+      "返回 `true` 并移除绑定",
+      "这是语法错误：禁止不带限定的 delete，因为变量不是可删除的属性",
+      "返回 `false`",
+      "抛出 RangeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "delete 作用于属性；在严格模式下删除裸标识符是语法错误。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/delete",
+    "topics": [
+      "strict-mode",
+      "operators"
+    ]
+  },
+  {
+    "id": 1683,
+    "type": "theoretical",
+    "question": "在执行了 `return` 的 `try` 块中，`finally` 块何时运行？",
+    "options": [
+      "从不：return 会跳过 finally",
+      "仅在发生异常时",
+      "在返回值交给调用者之前，在包括 return、break 和 continue 的每种完成路径上",
+      "在调用者恢复执行之后"
+    ],
+    "correctIndex": 2,
+    "explanation": "无论以何种方式完成，finally 都会在 try 语句结束、控制权转移之前运行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/try...catch",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1684,
+    "type": "theoretical",
+    "question": "如果 `try` 块正要返回 1，而 `finally` 块本身执行了 `return 99`，会发生什么？",
+    "options": [
+      "返回 try 块中的 1",
+      "抛出 SyntaxError",
+      "两个值以数组形式返回",
+      "finally 的 return 覆盖挂起的完成，因此函数返回 99"
+    ],
+    "correctIndex": 3,
+    "explanation": "finally 中的突然完成会替换挂起的完成，这就是不鼓励从 finally 中返回的原因。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/try...catch",
+    "topics": [
+      "error-handling",
+      "functions"
+    ]
+  },
+  {
+    "id": 1685,
+    "type": "theoretical",
+    "question": "如果代码执行 `throw 'disk full'`，catch 参数会收到什么？",
+    "options": [
+      "字符串本身，保持不变：任何值都可以被抛出，并原样被捕获",
+      "包装该字符串的 Error 对象",
+      "`undefined`，因为只能抛出 Error",
+      "一个 SyntaxError"
+    ],
+    "correctIndex": 0,
+    "explanation": "throw 接受任何值；catch 原样绑定该值，不做包装或转换。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/throw",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1686,
+    "type": "theoretical",
+    "question": "当 catch 块用 `throw e;` 重新抛出时，什么会传播到外层处理程序？",
+    "options": [
+      "一个堆栈为空的新 Error",
+      "同一个错误对象，保留其身份和原始堆栈",
+      "描述该错误的字符串",
+      "什么也没有：重新抛出是无操作"
+    ],
+    "correctIndex": 1,
+    "explanation": "throw e 重新抛出同一个对象，因此外层处理程序看到的仍是原始错误及其创建时的堆栈。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/throw",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1687,
+    "type": "theoretical",
+    "question": "在 `new Error('wrapped', { cause })` 中，`{ cause }` 选项有什么作用？",
+    "options": [
+      "把 cause 的堆栈复制到新错误中",
+      "导致改为抛出新错误",
+      "把原始错误存为不可枚举的 `cause` 属性，以便检查错误链",
+      "删除原始错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "cause 选项在包装错误上保留底层失败信息，而不改变其自身的消息或堆栈。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Error/cause",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1688,
+    "type": "theoretical",
+    "question": "错误对象的 `stack` 字符串在何时被捕获？",
+    "options": [
+      "在 `throw` 语句处",
+      "当处理程序首次读取它时",
+      "当错误被记录日志时",
+      "在构造错误时，捕获创建位置的调用堆栈"
+    ],
+    "correctIndex": 3,
+    "explanation": "堆栈在构造时根据调用栈格式化，这就是为什么包装错误会丢失原始抛出位置，除非保留 cause。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Error/stack",
+    "topics": [
+      "error-handling",
+      "debugging"
+    ]
+  },
+  {
+    "id": 1689,
+    "type": "theoretical",
+    "question": "`try` 块调度了 `setTimeout(() => { throw new Error('late'); }, 0)` 并立即返回。外层的 catch 会处理之后的那次抛出吗？",
+    "options": [
+      "不会：回调运行前 try 块已经退出，因此该抛出不会被它捕获",
+      "会，catch 对回调保持有效",
+      "仅当延迟为 0 时",
+      "它会变成未处理的拒绝"
+    ],
+    "correctIndex": 0,
+    "explanation": "try/catch 守护块内的同步执行；异步回调在其完成后运行，不在其保护范围内。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/try...catch",
+    "topics": [
+      "error-handling",
+      "timers"
+    ]
+  },
+  {
+    "id": 1690,
+    "type": "theoretical",
+    "question": "为什么继承 Error 的类在某些转译环境下调用 `super(message)` 后会报告 `instanceof` 失败，标准修复是什么？",
+    "options": [
+      "Error 无法被继承",
+      "基类构造函数返回新对象可能破坏原型链；`Object.setPrototypeOf(this, new.target.prototype)` 可以修复它",
+      "instanceof 只对函数有效",
+      "自定义错误必须改为继承 TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "原生类能正确处理原型；转译后的 Error 会返回一个新对象，其原型需要重设为子类原型。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Error",
+    "topics": [
+      "error-handling",
+      "classes"
+    ]
+  },
+  {
+    "id": 1691,
+    "type": "theoretical",
+    "question": "在异步函数中，`try { await mayReject(); } catch (e) {}` 会捕获 `mayReject()` 的拒绝吗？",
+    "options": [
+      "不会：await 的拒绝会绕过 try/catch",
+      "仅当 mayReject 不是异步函数时",
+      "会：在 try 内 await 会把拒绝变成 await 处可捕获的抛出",
+      "仅当同时附加了 .catch 时"
+    ],
+    "correctIndex": 2,
+    "explanation": "await 展开 promise，并在 await 表达式处同步重新抛出拒绝，此时外层的 catch 会生效。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "error-handling",
+      "async-await"
+    ]
+  },
+  {
+    "id": 1692,
+    "type": "theoretical",
+    "question": "可选 catch 绑定 `catch { ... }` 的目的是什么？",
+    "options": [
+      "它只捕获 SyntaxError",
+      "它禁用错误处理",
+      "它要求错误是 Error 实例",
+      "它表示不需要被捕获的值，从而省略参数"
+    ],
+    "correctIndex": 3,
+    "explanation": "当清理逻辑不检查被抛出的值时，裸 catch 形式可以避免未使用的绑定。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/try...catch",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1693,
+    "type": "theoretical",
+    "question": "在代码的某个位置调用 `console.trace(label)` 会做什么？",
+    "options": [
+      "打印堆栈跟踪，显示执行如何到达该位置，但不会暂停",
+      "抛出带有该标签的错误",
+      "暂停执行直到恢复",
+      "记录性能分析"
+    ],
+    "correctIndex": 0,
+    "explanation": "console.trace 记录当前的调用堆栈，揭示到达路径，同时执行继续。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Console_API",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 1694,
+    "type": "theoretical",
+    "question": "当条件为假时，`console.assert(condition, message)` 的行为如何？",
+    "options": [
+      "它会抛出 AssertionError",
+      "它记录一条断言消息，但不抛出错误也不停止执行",
+      "它在调试器中暂停",
+      "它设置一个标志并中止执行"
+    ],
+    "correctIndex": 1,
+    "explanation": "console.assert 是一种不抛出的诊断手段：失败的条件会被记录，通过的条件不输出任何内容。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Console_API",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 1695,
+    "type": "theoretical",
+    "question": "在调试器中，执行暂停时监视表达式有什么作用？",
+    "options": [
+      "它永久设置断点条件",
+      "它在执行结束后运行该表达式",
+      "它在暂停的作用域中求值表达式，并随着单步过程中值的变化而更新",
+      "它只对全局变量有效"
+    ],
+    "correctIndex": 2,
+    "explanation": "每次执行暂停时，监视表达式都会在所选帧的作用域中重新求值，从而跟踪实时值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 1696,
+    "type": "theoretical",
+    "question": "在断点暂停时，作用域的各个分区通常分隔什么？",
+    "options": [
+      "网络请求",
+      "CSS 规则和 DOM 节点",
+      "仅函数参数",
+      "当前帧的局部变量、来自外层（闭包）作用域的变量以及全局变量"
+    ],
+    "correctIndex": 3,
+    "explanation": "开发者工具按词法来源对绑定分组：局部、闭包/外层和全局，与作用域链一致。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+    "topics": [
+      "debugging",
+      "scope"
+    ]
+  },
+  {
+    "id": 1697,
+    "type": "theoretical",
+    "question": "在嵌套函数内部暂停时，单步跳出会做什么？",
+    "options": [
+      "运行到当前函数末尾，然后暂停回其调用者",
+      "从第一行重新启动该函数",
+      "跳过文件剩余部分",
+      "回退到上一个断点"
+    ],
+    "correctIndex": 0,
+    "explanation": "单步跳出会结束当前帧，并暂停在调用者的调用点。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+    "topics": [
+      "debugging",
+      "functions"
+    ]
+  },
+  {
+    "id": 1698,
+    "type": "theoretical",
+    "question": "与通过函数调用记录日志的条件断点相比，日志点有什么优势？",
+    "options": [
+      "日志点在每次命中时暂停并恢复",
+      "日志点在不暂停执行的情况下输出消息，避免手动恢复的循环",
+      "日志点不能出现在生产环境",
+      "日志点只在工作线程中有效"
+    ],
+    "correctIndex": 1,
+    "explanation": "日志点就地记录日志而不中断流程，适合跟踪热点路径，不过会增加引擎开销。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 1699,
+    "type": "theoretical",
+    "question": "在版本控制的二分查找中，如何找出引入回归的那个提交？",
+    "options": [
+      "阅读每个提交信息",
+      "每次删除一半代码库",
+      "测试中间提交：如果存在缺陷就搜索较旧的一半，否则搜索较新的一半，重复直到只剩一个提交",
+      "始终先测试最新的提交"
+    ],
+    "correctIndex": 2,
+    "explanation": "二分法每次测试都把候选历史减半，以对数步数定位第一个坏提交。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 1700,
+    "type": "theoretical",
+    "question": "为什么在修复之前要把缺陷报告缩减为最小复现？",
+    "options": [
+      "最小示例在持续集成中运行更快",
+      "它会删除原始的失败测试",
+      "它向维护者隐藏缺陷",
+      "移除无关代码可以隔离出故障机制，并证明你理解了触发条件"
+    ],
+    "correctIndex": 3,
+    "explanation": "最小用例能精确定位必要条件，使原因显而易见，回归测试也更清晰。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 1701,
+    "type": "theoretical",
+    "question": "浏览器开发者工具中的“异步堆栈跟踪”是什么？",
+    "options": [
+      "一种还显示异步调度来源的堆栈（例如将回调排入队列的事件处理程序或定时器）",
+      "网络请求的跟踪记录",
+      "压缩后的生产环境堆栈",
+      "仅由 Node 打印的跟踪记录"
+    ],
+    "correctIndex": 0,
+    "explanation": "开发者工具把回调的堆栈与调度它的代码拼接起来，否则这些信息会在异步边界处消失。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+    "topics": [
+      "debugging",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1702,
+    "type": "theoretical",
+    "question": "与在未捕获异常时暂停相比，在“已捕获异常”时暂停多提供了什么？",
+    "options": [
+      "它只在语法错误处暂停",
+      "即使在附近有 catch 处理该错误的地方也会中断，揭示代码目前吞掉的失败",
+      "它会在断点处中断两次",
+      "它禁用所有 catch 块"
+    ],
+    "correctIndex": 1,
+    "explanation": "被吞掉的异常会把缺陷藏在通用兜底逻辑之后；在已捕获异常处暂停能暴露它们的来源。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+    "topics": [
+      "debugging",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1703,
+    "type": "theoretical",
+    "question": "`Object.keys` 以什么顺序列出 `{ b: 1, 2: 'two', 1: 'one', a: 3 }` 的属性？",
+    "options": [
+      "插入顺序：b, 2, 1, a",
+      "ReferenceError：混合键是非法的",
+      "类整数键按数值升序排在前面（'1', '2'），然后字符串键按插入顺序（'b', 'a'）",
+      "按字母顺序：1, 2, a, b"
+    ],
+    "correctIndex": 2,
+    "explanation": "自有键的顺序会先把规范整数索引按升序排列，再按创建顺序排列其余的字符串键。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+    "topics": [
+      "objects"
+    ]
+  },
+  {
+    "id": 1704,
+    "type": "theoretical",
+    "question": "在 `Object.freeze(obj)` 之后（其中 `obj.nested = { x: 1 }`），代码还能修改 `obj.nested.x` 吗？",
+    "options": [
+      "不能：freeze 是深冻结",
+      "仅在非严格模式下",
+      "freeze 会删除嵌套属性",
+      "能：freeze 是浅冻结，所以嵌套对象仍可修改，除非单独冻结它们"
+    ],
+    "correctIndex": 3,
+    "explanation": "Object.freeze 锁定的是顶层对象的属性；可访问到的嵌套对象不受影响。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze",
+    "topics": [
+      "objects"
+    ]
+  },
+  {
+    "id": 1705,
+    "type": "theoretical",
+    "question": "对于已存在的可写属性，`Object.seal(obj)` 与 `Object.freeze(obj)` 有什么区别？",
+    "options": [
+      "被密封的对象仍可修改该属性的值；被冻结的对象则不能",
+      "seal 会阻止所有读取",
+      "freeze 允许添加属性，而 seal 不允许",
+      "两者完全相同"
+    ],
+    "correctIndex": 0,
+    "explanation": "密封会阻止添加和删除属性，并使属性不可配置，但可写的值仍可修改；冻结还会把可写标志清除。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/seal",
+    "topics": [
+      "objects"
+    ]
+  },
+  {
+    "id": 1706,
+    "type": "theoretical",
+    "question": "在 `Object.preventExtensions(obj)` 之后，对已存在的可配置属性进行哪种操作仍然合法？",
+    "options": [
+      "添加新属性",
+      "修改其值和删除它都仍然可行；只有添加被阻止",
+      "删除已存在的属性",
+      "让对象重新变为可扩展"
+    ],
+    "correctIndex": 1,
+    "explanation": "preventExtensions 只禁止新增属性；已有属性仍可按照其描述符被修改或删除。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/preventExtensions",
+    "topics": [
+      "objects"
+    ]
+  },
+  {
+    "id": 1707,
+    "type": "theoretical",
+    "question": "当对象展开 `{ ...obj }` 复制一个由 getter 定义的属性时，复制的是什么？",
+    "options": [
+      "getter 函数本身",
+      "什么都不复制：getter 会被跳过",
+      "getter 会被调用，其返回值作为普通数据属性被复制",
+      "仅复制可枚举的 getter，且按引用复制"
+    ],
+    "correctIndex": 2,
+    "explanation": "展开操作通过读取每个值来复制自有可枚举属性，因此访问器属性会具体化为数据值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "objects",
+      "spread-rest"
+    ]
+  },
+  {
+    "id": 1708,
+    "type": "theoretical",
+    "question": "`Object.fromEntries([['a', 1], ['a', 2]])` 会得到什么？",
+    "options": [
+      "两个值都保留在不同的键下",
+      "{ a: 1 }：第一对生效",
+      "因键重复而抛出 SyntaxError",
+      "{ a: 2 }：对于同一个键，后面的对会覆盖前面的"
+    ],
+    "correctIndex": 3,
+    "explanation": "fromEntries 按顺序以普通的属性赋值应用每一对，因此同一个键最后的值会保留下来。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries",
+    "topics": [
+      "objects"
+    ]
+  },
+  {
+    "id": 1709,
+    "type": "theoretical",
+    "question": "为什么无原型对象会报告 `o.toString === undefined`？",
+    "options": [
+      "该对象没有原型链，因此不会继承任何 Object.prototype 方法",
+      "toString 被引擎删除了",
+      "toString 是不可枚举的",
+      "它在创建时就被冻结了"
+    ],
+    "correctIndex": 0,
+    "explanation": "Object.create(null) 会立即终止原型链，因此实例上没有任何 Object.prototype 的实用方法。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/create",
+    "topics": [
+      "objects",
+      "prototypes"
+    ]
+  },
+  {
+    "id": 1710,
+    "type": "theoretical",
+    "question": "当属性不存在时，`delete obj.missing` 的求值结果是什么？",
+    "options": [
+      "`false`",
+      "`true`：删除不存在的属性是一次成功的空操作",
+      "`undefined`",
+      "会抛出 TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "delete 报告的是操作之后该属性是否已不存在；不存在的属性自然满足这一点，因此返回 true。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/delete",
+    "topics": [
+      "objects"
+    ]
+  },
+  {
+    "id": 1711,
+    "type": "theoretical",
+    "question": "对象上的键 `'1'` 和 `'01'` 是同一个属性吗？",
+    "options": [
+      "是：两者都解析为数字 1",
+      "仅在严格模式下",
+      "不是：'01' 不是规范的整数索引，因此它们是不同的字符串键",
+      "排序后它们会冲突"
+    ],
+    "correctIndex": 2,
+    "explanation": "属性键是字符串（或符号）；只有规范的数值字符串才会被当作整数索引，而 '01' 并不规范。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+    "topics": [
+      "objects"
+    ]
+  },
+  {
+    "id": 1712,
+    "type": "theoretical",
+    "question": "对于嵌套数据，`structuredClone` 与对象展开有何不同？",
+    "options": [
+      "它更慢，但共享方式相同",
+      "它只对数组有效",
+      "它像展开一样按引用复制函数",
+      "它会深拷贝嵌套结构，因此对副本的修改不会影响原对象的嵌套对象"
+    ],
+    "correctIndex": 3,
+    "explanation": "展开是浅复制（只有一层）；structuredClone 会递归地把对象图克隆成相互独立的副本。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/structuredClone",
+    "topics": [
+      "objects",
+      "spread-rest"
+    ]
+  },
+  {
+    "id": 1713,
+    "type": "theoretical",
+    "question": "用 `Object.create(proto)` 创建了一个对象，之后代码又添加了 `proto.newMethod = () => 1`。这个已创建的对象能观察到什么？",
+    "options": [
+      "能看到新方法，因为原型链接是实时的，查找会沿当前的原型链进行",
+      "什么都看不到：原型在创建时就被复制了",
+      "proto 在创建时的冻结快照",
+      "只有创建时已存在的方法"
+    ],
+    "correctIndex": 0,
+    "explanation": "[[Prototype]] 链接指向实时的 proto 对象；之后添加的内容会在后续的属性查找中被找到。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/create",
+    "topics": [
+      "prototypes",
+      "objects"
+    ]
+  },
+  {
+    "id": 1714,
+    "type": "theoretical",
+    "question": "当代码执行 `obj.x = 1`，而某个祖先对象已有可写数据属性 `x` 时，祖先对象会发生什么？",
+    "options": [
+      "祖先对象的 x 会被更新",
+      "在 obj 上创建一个新的自有属性 x，遮蔽祖先对象的同名属性，而祖先对象的值不变",
+      "会抛出 TypeError",
+      "赋值会被忽略"
+    ],
+    "correctIndex": 1,
+    "explanation": "赋值会在接收者上创建或更新自有属性；继承来的数据属性会被遮蔽，而不会被修改。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
+    "topics": [
+      "prototypes"
+    ]
+  },
+  {
+    "id": 1715,
+    "type": "theoretical",
+    "question": "如果原型为 `name` 定义了一个 setter，而代码执行 `instance.name = value`，那么会发生什么，而不是创建一个遮蔽的自有属性？",
+    "options": [
+      "仍然会静默创建一个自有属性",
+      "赋值会落到祖父级原型上",
+      "setter 会以该实例作为 `this` 运行，并自行控制存储",
+      "总是抛出 TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "原型链上的访问器 setter 会拦截赋值，因此不会创建遮蔽的数据属性。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/set",
+    "topics": [
+      "prototypes",
+      "getters-setters"
+    ]
+  },
+  {
+    "id": 1716,
+    "type": "theoretical",
+    "question": "`obj instanceof C` 实际检查的是什么？",
+    "options": [
+      "是否 obj.constructor === C",
+      "C.prototype 的属性是否是 obj 的自有属性",
+      "obj 是否在文本上由 `new C` 表达式创建",
+      "C.prototype 是否出现在 obj 原型链的任意位置（或 C 的 Symbol.hasInstance 如此判定）"
+    ],
+    "correctIndex": 3,
+    "explanation": "instanceof 会遍历对象的原型链寻找 C.prototype，与 constructor 属性或创建语法无关。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/instanceof",
+    "topics": [
+      "prototypes"
+    ]
+  },
+  {
+    "id": 1717,
+    "type": "theoretical",
+    "question": "在 `const a = new A(); A.prototype = {};` 之后，`a instanceof A` 的结果是什么？",
+    "options": [
+      "`false`，因为原型链中已不再包含 A.prototype 当前引用的对象",
+      "`true`，因为 a 的原型链仍包含最初的 A.prototype 对象，但 instanceof 使用的是当前的那个",
+      "会抛出异常，因为 A.prototype 改变了",
+      "仅在严格模式下为 `true`"
+    ],
+    "correctIndex": 0,
+    "explanation": "instanceof 比较的是 A.prototype 的当前值；a 仍然指向旧的原型对象，因此检查失败。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/instanceof",
+    "topics": [
+      "prototypes"
+    ]
+  },
+  {
+    "id": 1718,
+    "type": "theoretical",
+    "question": "普通原型链在哪个对象处终止？",
+    "options": [
+      "在构造函数处",
+      "`Object.prototype`，它自身的原型是 `null`，从而终止原型链",
+      "总在全局对象处",
+      "它是循环的，永不终止"
+    ],
+    "correctIndex": 1,
+    "explanation": "对于普通对象，Object.prototype 是最后一环；它的 [[Prototype]] 为 null，从而终止查找。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/proto",
+    "topics": [
+      "prototypes"
+    ]
+  },
+  {
+    "id": 1719,
+    "type": "theoretical",
+    "question": "当 `new C()` 运行时，新实例的 [[Prototype]] 会是什么？",
+    "options": [
+      "总是 Object.prototype",
+      "C 本身（函数）",
+      "构造时 C.prototype 的值",
+      "C 被定义时所拥有的原型"
+    ],
+    "correctIndex": 2,
+    "explanation": "构造时会读取构造函数当前的 `.prototype` 属性，并将其安装为实例的原型。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/new",
+    "topics": [
+      "prototypes",
+      "functions"
+    ]
+  },
+  {
+    "id": 1720,
+    "type": "theoretical",
+    "question": "`Object.getPrototypeOf(obj)` 与读取 `obj.__proto__` 有什么区别？",
+    "options": [
+      "在任何环境下两者都相同",
+      "__proto__ 返回构造函数",
+      "getPrototypeOf 返回自有属性",
+      "getPrototypeOf 是标准的静态访问器；__proto__ 是 Object.prototype 上的遗留访问器，无原型对象不具备它"
+    ],
+    "correctIndex": 3,
+    "explanation": "Object.getPrototypeOf 是规范定义的 API；__proto__ 访问器位于 Object.prototype 上，无原型对象中没有它。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/getPrototypeOf",
+    "topics": [
+      "prototypes",
+      "objects"
+    ]
+  },
+  {
+    "id": 1721,
+    "type": "theoretical",
+    "question": "为什么删除一个自有的遮蔽属性后，原型的值会重新显现？",
+    "options": [
+      "一旦没有自有属性遮蔽，查找就会落到原型上",
+      "delete 会把原型的值复制下来",
+      "delete 会触发 setter",
+      "原型的值一直就存储在实例内部"
+    ],
+    "correctIndex": 0,
+    "explanation": "属性读取先查询自有属性，再沿原型链查找；移除自有遮蔽后，继承的值便显露出来。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/delete",
+    "topics": [
+      "prototypes"
+    ]
+  },
+  {
+    "id": 1722,
+    "type": "theoretical",
+    "question": "如果一个属性既作为自有属性存在，又存在于原型上，读取时返回哪个值？",
+    "options": [
+      "原型的值，因为继承优先",
+      "自有属性的值，因为查找会先检查对象自身，再检查其原型链",
+      "最近定义的那个",
+      "因歧义而抛出 TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "读取会先解析自有属性，再遍历原型链，因此自有值会遮蔽继承值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Prototype",
+    "topics": [
+      "prototypes"
+    ]
+  },
+  {
+    "id": 1723,
+    "type": "theoretical",
+    "question": "类中的代码如何检验某个任意对象是否是携带私有字段 `#token` 的真正实例？",
+    "options": [
+      "`obj instanceof` 该类总能证明其品牌",
+      "`obj.hasOwnProperty('#token')`",
+      "`#token in obj` 会对该私有字段进行品牌检查，而不会访问其值",
+      "私有字段会出现在 Object.keys 中"
+    ],
+    "correctIndex": 2,
+    "explanation": "带私有名称的 `in` 运算符会检查构造时安装的内部品牌，从而把真正的实例与仿冒对象区分开来。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/Private_fields",
+    "topics": [
+      "classes"
+    ]
+  },
+  {
+    "id": 1724,
+    "type": "theoretical",
+    "question": "派生类的公有实例字段在构造过程中究竟何时初始化？",
+    "options": [
+      "在调用 `super()` 之前",
+      "在首次读取时惰性初始化",
+      "在类定义时",
+      "在 `super()` 返回之后、派生构造函数其余主体运行之前"
+    ],
+    "correctIndex": 3,
+    "explanation": "派生字段会在 super() 完成后立即安装，在构造函数主体语句继续之前覆盖任何同名的基类值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/Public_class_fields",
+    "topics": [
+      "classes"
+    ]
+  },
+  {
+    "id": 1725,
+    "type": "theoretical",
+    "question": "派生类没有声明构造函数。它会继承什么样的构造函数行为？",
+    "options": [
+      "一个默认的派生构造函数，把所有参数转发给 `super(...)` 并返回其结果",
+      "`Object` 的空构造函数，丢弃参数",
+      "一个在用 new 调用时抛错的构造函数",
+      "完全就是基类的构造函数，包括其名称"
+    ],
+    "correctIndex": 0,
+    "explanation": "省略构造函数会自动生成一个，把每个参数都传递给超类构造函数。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/constructor",
+    "topics": [
+      "classes",
+      "inheritance"
+    ]
+  },
+  {
+    "id": 1726,
+    "type": "theoretical",
+    "question": "`class C extends null {}` 有什么特别之处？",
+    "options": [
+      "它是 SyntaxError",
+      "实例通过 C.prototype 创建，而 C.prototype 的 [[Prototype]] 为 null，因此形成无原型链",
+      "C 无法被实例化",
+      "它暗中继承了 Object"
+    ],
+    "correctIndex": 1,
+    "explanation": "继承 null 会把实例原型链的根设为 null，因此实例不会从 Object.prototype 继承任何东西。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/extends",
+    "topics": [
+      "classes",
+      "prototypes"
+    ]
+  },
+  {
+    "id": 1727,
+    "type": "theoretical",
+    "question": "在 `const C = class Inner { static isSelf() { return Inner === C; } }` 中，名称 `Inner` 在哪些位置可以被成功引用？",
+    "options": [
+      "文件中的任何位置，和 C 一样",
+      "仅在其他模块中",
+      "仅在类体内部；在外部，Inner 未声明",
+      "任何位置都不行，这是 SyntaxError"
+    ],
+    "correctIndex": 2,
+    "explanation": "类表达式的名称只绑定在类体内部，这一点与具名函数表达式类似。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/class",
+    "topics": [
+      "classes"
+    ]
+  },
+  {
+    "id": 1728,
+    "type": "theoretical",
+    "question": "当 `B.who()` 被调用，而只有基类定义了 `B.who()` 时，自身没有该静态方法的子类 B 会怎样？",
+    "options": [
+      "抛出 TypeError",
+      "能找到它，但把 this 绑定到基类",
+      "静态成员从不被继承",
+      "它通过构造函数的原型链找到基类的静态方法，且 `this` 绑定到 B"
+    ],
+    "correctIndex": 3,
+    "explanation": "子类构造函数通过其指向基类构造函数的 [[Prototype]] 链接继承静态成员，而接收者是子类。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/static",
+    "topics": [
+      "classes",
+      "prototypes"
+    ]
+  },
+  {
+    "id": 1729,
+    "type": "theoretical",
+    "question": "在类体中定义的方法和 getter 位于何处，它们的可枚举性如何？",
+    "options": [
+      "位于原型上，作为不可枚举属性",
+      "作为每个实例的自有可枚举属性",
+      "位于构造函数上",
+      "作为私有字段"
+    ],
+    "correctIndex": 0,
+    "explanation": "类方法和访问器以 enumerable: false 安装在原型上，这与对象字面量的方法不同。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes",
+    "topics": [
+      "classes",
+      "prototypes"
+    ]
+  },
+  {
+    "id": 1730,
+    "type": "theoretical",
+    "question": "在类中声明 `get #secret() { ... }` 会创建什么？",
+    "options": [
+      "一个名为 secret 的公有 getter",
+      "一个只能在类内部使用的私有访问器属性，就像带 getter 行为的私有字段",
+      "一个静态方法",
+      "在所有模式下都是语法错误"
+    ],
+    "correctIndex": 1,
+    "explanation": "私有访问器把 #name 品牌与只能在类体内访问的 getter/setter 函数配对在一起。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/Private_elements",
+    "topics": [
+      "classes"
+    ]
+  },
+  {
+    "id": 1731,
+    "type": "theoretical",
+    "question": "重写方法与超类版本之间如何交互？",
+    "options": [
+      "超类方法会被删除",
+      "只有超类方法会运行",
+      "两者都保留：`this` 分派会先找到子类方法，而 `super.method()` 会显式访问超类的实现",
+      "除非使用 super，否则重写会产生语法错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "子类原型会在分派时遮蔽基类方法，而 super 提供对被重写实现的显式访问。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/super",
+    "topics": [
+      "classes",
+      "inheritance"
+    ]
+  },
+  {
+    "id": 1732,
+    "type": "theoretical",
+    "question": "一个期望被子类重写的基类方法通常应当做什么？",
+    "options": [
+      "自动返回 `this`",
+      "隐式调用 super()",
+      "被声明为私有",
+      "抛出错误或返回默认值，为子类记录重写点"
+    ],
+    "correctIndex": 3,
+    "explanation": "抽象风格的基类方法通过抛错（或返回中性默认值）来表明契约，直到子类提供真正的行为。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes",
+    "topics": [
+      "classes",
+      "inheritance"
+    ]
+  },
+  {
+    "id": 1733,
+    "type": "theoretical",
+    "question": "对于 `class Puppy extends Dog` 和 `const p = new Puppy()`，哪些 instanceof 检查成立？",
+    "options": [
+      "`p instanceof Puppy`、`p instanceof Dog` 和 `p instanceof Animal` 都成立，因为每个类的原型都在原型链中",
+      "只有 `p instanceof Puppy`",
+      "只有 `p instanceof Puppy` 和 `p instanceof Dog`",
+      "都不成立：instanceof 不跨类"
+    ],
+    "correctIndex": 0,
+    "explanation": "每一层都会把自身的原型加入原型链，因此 Puppy 实例对每个祖先类都能通过 instanceof 检查。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/instanceof",
+    "topics": [
+      "inheritance",
+      "classes"
+    ]
+  },
+  {
+    "id": 1734,
+    "type": "theoretical",
+    "question": "`Object.getPrototypeOf(SubClass)` 在 `class SubClass extends Base {}` 的情况下是什么？",
+    "options": [
+      "`Base.prototype`",
+      "`Base` 本身，它链接两个构造函数，从而继承静态成员",
+      "`Function.prototype`",
+      "`null`"
+    ],
+    "correctIndex": 1,
+    "explanation": "子类构造函数的 [[Prototype]] 是超类构造函数，静态成员正是沿这种方式在继承层次中向下传递的。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/extends",
+    "topics": [
+      "inheritance",
+      "classes"
+    ]
+  },
+  {
+    "id": 1735,
+    "type": "theoretical",
+    "question": "子类方法写了 `return this.#token;`，而 `#token` 只在基类中声明。会发生什么？",
+    "options": [
+      "它会读到基类的私有 token",
+      "返回 undefined",
+      "在解析阶段：抛出 SyntaxError，因为 `#token` 未在子类的私有名称作用域中声明",
+      "它会读取一个新的独立 #token 字段"
+    ],
+    "correctIndex": 2,
+    "explanation": "私有名称在词法上作用于声明它的类；在子类代码中引用未声明的私有名称会引发 SyntaxError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/Private_fields",
+    "topics": [
+      "inheritance",
+      "classes"
+    ]
+  },
+  {
+    "id": 1736,
+    "type": "theoretical",
+    "question": "在单一直接超类继承的前提下，混入如何构建具有多种行为的类？",
+    "options": [
+      "类可以继承一个逗号分隔的列表",
+      "Object.assign 复制方法，这是唯一的混入机制",
+      "子类会继承每一个兄弟类",
+      "混入是一个函数，它返回一个继承其参数的类，从而逐个函数地叠加行为"
+    ],
+    "correctIndex": 3,
+    "explanation": "混入工厂通过包装来组合：`class C extends Mixin(Base) {}` 在只保留一个继承表达式的同时叠加行为。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/extends",
+    "topics": [
+      "inheritance"
+    ]
+  },
+  {
+    "id": 1737,
+    "type": "theoretical",
+    "question": "`class C extends makeBase() {}` 中的继承表达式何时求值？",
+    "options": [
+      "一次，在类定义时求值，产生超类的值",
+      "在每次实例化时",
+      "在首次方法调用时惰性求值",
+      "从不：它必须是标识符"
+    ],
+    "correctIndex": 0,
+    "explanation": "extends 表达式会在类定义执行时求值，其结果成为直接超类。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/extends",
+    "topics": [
+      "inheritance"
+    ]
+  },
+  {
+    "id": 1738,
+    "type": "theoretical",
+    "question": "基类方法 `render()` 调用了 `this.template()`，而子类重写了 `template()`。哪个实现会运行？",
+    "options": [
+      "基类的 template，在定义时被固定",
+      "子类的重写版本，因为 `this` 分派是动态的（多态）",
+      "都不是：基类上的 template 是 undefined",
+      "文件中最后定义的那个"
+    ],
+    "correctIndex": 1,
+    "explanation": "通过 `this` 发起的调用会在调用时沿接收者的原型链解析，因此子类的重写会参与到基类算法中。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/this",
+    "topics": [
+      "inheritance",
+      "this-binding"
+    ]
+  },
+  {
+    "id": 1739,
+    "type": "theoretical",
+    "question": "基类应如何向子类暴露私有字段的值，而又不公开泄露它？",
+    "options": [
+      "把字段声明为公有",
+      "把它存储在原型上",
+      "提供一个基类方法（getter），读取该私有字段并返回给子类使用",
+      "仅通过构造函数参数传递"
+    ],
+    "correctIndex": 2,
+    "explanation": "在声明类中定义的方法可以读取该品牌作用域内的私有字段，并充当受认可的访问入口。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/Private_fields",
+    "topics": [
+      "inheritance",
+      "classes"
+    ]
+  },
+  {
+    "id": 1740,
+    "type": "theoretical",
+    "question": "在派生类中，一个公有字段和基类构造函数都给 `this.x` 赋值。实例最终保留哪个值？",
+    "options": [
+      "基类构造函数的值，因为字段先运行",
+      "因重复赋值而报错",
+      "可枚举的那次赋值",
+      "派生字段初始化器的值，它在 super() 之后、派生构造函数主体之前应用"
+    ],
+    "correctIndex": 3,
+    "explanation": "基类构造完成后，派生字段初始化，然后派生构造函数主体运行——因此除非主体覆盖，字段的值会胜出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/Public_class_fields",
+    "topics": [
+      "inheritance",
+      "classes"
+    ]
+  },
+  {
+    "id": 1741,
+    "type": "theoretical",
+    "question": "为什么 JavaScript 的单继承能避免菱形问题？",
+    "options": [
+      "一个类恰好只有一个直接超类，因此原型链是线性的，不会有相互冲突的重复祖先",
+      "多个超类会按字母顺序展平",
+      "菱形由 super 自动解决",
+      "混入完全消除了对继承层次的需求"
+    ],
+    "correctIndex": 0,
+    "explanation": "每个类只有一个继承来源，原型链便是一条单线；不存在通往同一祖先的歧义第二路径。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/extends",
+    "topics": [
+      "inheritance"
+    ]
+  },
+  {
+    "id": 1742,
+    "type": "theoretical",
+    "question": "在派生构造函数中调用 `super()` 除了走个形式之外，还返回或使用了什么？",
+    "options": [
+      "它会创建第二个实例",
+      "它通过运行基类构造函数链并安装基类字段来初始化隐藏的 `this` 绑定",
+      "它把基类的静态成员复制到实例上",
+      "它向引擎注册该类"
+    ],
+    "correctIndex": 1,
+    "explanation": "super() 通过基类链构造 this 值；在它返回之前，`this` 处于暂时性死区。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/constructor",
+    "topics": [
+      "inheritance",
+      "classes"
+    ]
+  },
+  {
+    "id": 1743,
+    "type": "theoretical",
+    "question": "当 `Object.defineProperty` 创建一个全新属性且省略 `writable`、`enumerable` 和 `configurable` 时，它们各自的默认值是什么？",
+    "options": [
+      "全部默认为 `true`",
+      "writable 默认为 true，其余为 false",
+      "全部默认为 `false`，这一点与通过赋值创建的属性不同，后者默认为 `true`",
+      "它们从原型继承"
+    ],
+    "correctIndex": 2,
+    "explanation": "defineProperty 很保守：省略的描述符标志默认都是 false，因此除非显式开启，新属性是只读、不可枚举且不可配置的。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
+    "topics": [
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 1744,
+    "type": "theoretical",
+    "question": "为什么 `Object.defineProperty(obj, 'x', { value: 1, get() { return 2; } })` 会抛出异常？",
+    "options": [
+      "描述符中不允许使用函数",
+      "属性 x 已经存在",
+      "get 必须命名为 getter",
+      "描述符不能把数据字段（value/writable）与访问器字段（get/set）混在一起"
+    ],
+    "correctIndex": 3,
+    "explanation": "描述符要么是数据描述符，要么是访问器描述符；把两者的字段混在一起会引发 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
+    "topics": [
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 1745,
+    "type": "theoretical",
+    "question": "对于一个 `writable: true` 的不可配置数据属性，仍然允许做哪种描述符修改？",
+    "options": [
+      "把 `writable` 从 true 改为 false（单向棘轮）",
+      "把它改为访问器属性",
+      "让它变为可枚举",
+      "删除它"
+    ],
+    "correctIndex": 0,
+    "explanation": "不可配置的可写属性只能把 writable 从 true 改为 false；其他形状变更都会被拒绝。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
+    "topics": [
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 1746,
+    "type": "theoretical",
+    "question": "当 `x` 只存在于 child 的原型上时，`Object.getOwnPropertyDescriptor(child, 'x')` 返回什么？",
+    "options": [
+      "原型的描述符",
+      "`undefined`，因为该 API 只报告自有属性",
+      "带有 inherited: true 的描述符",
+      "抛出 TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "getOwnPropertyDescriptor 只查询自有属性；继承来的描述符对它是不可见的。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor",
+    "topics": [
+      "property-descriptors",
+      "prototypes"
+    ]
+  },
+  {
+    "id": 1747,
+    "type": "theoretical",
+    "question": "代码执行 `const d = Object.getOwnPropertyDescriptor(o, 'x'); d.value = 99;`。o 的 x 会发生什么？",
+    "options": [
+      "o.x 变为 99",
+      "o.x 被删除",
+      "什么也不会发生：返回的描述符是一份快照副本，修改它并不会重新定义该属性",
+      "抛出 TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "描述符对象只是描述该属性的一份新副本；只有把描述符传给 defineProperty 才会真正改变什么。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor",
+    "topics": [
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 1748,
+    "type": "theoretical",
+    "question": "某个属性带有 `enumerable: false`。它仍然会出现在哪里？",
+    "options": [
+      "在 Object.keys 和 for...in 中",
+      "在 JSON.stringify 的输出中",
+      "哪里都不会：它变得无法访问",
+      "直接访问和 hasOwnProperty 仍能找到它；枚举类 API 会跳过它"
+    ],
+    "correctIndex": 3,
+    "explanation": "enumerable 控制的是属性在枚举（keys、for...in、JSON）中的可见性；对于读取和自有属性检查，该属性照常存在。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+    "topics": [
+      "property-descriptors",
+      "objects"
+    ]
+  },
+  {
+    "id": 1749,
+    "type": "theoretical",
+    "question": "getOwnPropertyDescriptor 返回的访问器描述符，用什么代替 value/writable？",
+    "options": [
+      "`get` 和 `set` 字段（没有 setter/getter 时为 undefined），再加上 enumerable/configurable",
+      "`value` 被设为 getter 的结果",
+      "只有 `enumerable`",
+      "一个 `writable` 标志"
+    ],
+    "correctIndex": 0,
+    "explanation": "访问器描述符描述的是 get/set 函数而不是存储的值，与数据描述符只共享 enumerable 和 configurable。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor",
+    "topics": [
+      "property-descriptors",
+      "getters-setters"
+    ]
+  },
+  {
+    "id": 1750,
+    "type": "theoretical",
+    "question": "不可配置的数据属性可以转换为访问器属性吗？",
+    "options": [
+      "可以，随意转换",
+      "不可以：数据属性与访问器属性之间的相互转换要求现有属性是可配置的",
+      "仅当 writable:true 时可以",
+      "仅当 enumerable 为 true 时可以"
+    ],
+    "correctIndex": 1,
+    "explanation": "描述符种类之间的形状转换属于重新定义，因此会被 configurable: false 阻止。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
+    "topics": [
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 1751,
+    "type": "theoretical",
+    "question": "与依次重复调用 defineProperty 相比，`Object.defineProperties(obj, { a: {...}, b: {...} })` 有什么不同？",
+    "options": [
+      "它会忽略 enumerable 标志",
+      "它会在之后冻结 obj",
+      "它把所有描述符作为一个批量操作应用，每个属性的语义相同",
+      "它只定义 symbol 键"
+    ],
+    "correctIndex": 2,
+    "explanation": "defineProperties 只是对每个条目循环调用 defineProperty 的便捷写法，每个属性的描述符规则完全相同。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperties",
+    "topics": [
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 1752,
+    "type": "theoretical",
+    "question": "对于带有 `configurable: false` 的现有属性，哪种尝试必然失败（在严格模式下或重新定义时抛出异常）？",
+    "options": [
+      "读取该属性",
+      "给可写属性赋新值",
+      "调用 hasOwnProperty",
+      "把它的可枚举性从 true 重新定义为 false"
+    ],
+    "correctIndex": 3,
+    "explanation": "不可配置属性不能更改 enumerable/configurable 或种类；defineProperty 若尝试这样做就会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
+    "topics": [
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 1753,
+    "type": "theoretical",
+    "question": "某个 getter 返回 `++this._n`。连续两次读取该属性会得到什么？",
+    "options": [
+      "每次都是一个递增后的值：getter 在每次读取时都会运行，引擎不会缓存",
+      "两次都是相同的缓存值",
+      "先是一个值，然后是 `undefined`",
+      "第二次读取时抛出 TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "访问器就是每次访问时调用的普通函数；任何缓存都必须自己在 getter 函数体里实现。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/get",
+    "topics": [
+      "getters-setters"
+    ]
+  },
+  {
+    "id": 1754,
+    "type": "theoretical",
+    "question": "在对象字面量中定义的访问器（例如 `{ get x() {} }`）默认的 enumerable/configurable 标志是什么？",
+    "options": [
+      "两者都是 false",
+      "两者都是 true，这一点与用 defineProperty 创建的访问器不同，后者省略的标志默认为 false",
+      "enumerable 为 true，configurable 为 false",
+      "它们复制原型的标志"
+    ],
+    "correctIndex": 1,
+    "explanation": "字面量访问器是类似赋值的普通属性，enumerable 和 configurable 都为 true；defineProperty 的默认值更严格。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/get",
+    "topics": [
+      "getters-setters",
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 1755,
+    "type": "theoretical",
+    "question": "某个 setter 会校验输入，并对负值抛出 RangeError。一次不合规的赋值会怎样？",
+    "options": [
+      "仍然存储该值并记录一条警告",
+      "静默地截断为 0",
+      "把 setter 的 RangeError 传播给执行赋值的代码",
+      "忽略这次赋值"
+    ],
+    "correctIndex": 2,
+    "explanation": "setter 就是普通函数；它抛出的异常会原样地传播出赋值表达式。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/set",
+    "topics": [
+      "getters-setters",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1756,
+    "type": "theoretical",
+    "question": "当 x 的 setter 返回别的值时，赋值表达式 `obj.x = 5` 的求值结果是什么？",
+    "options": [
+      "setter 的返回值",
+      "`undefined`",
+      "随后 getter 的结果",
+      "5：无论 setter 返回什么，赋值表达式的值都是被赋的值"
+    ],
+    "correctIndex": 3,
+    "explanation": "赋值表达式的值是右侧的值；setter 的返回值会被语言丢弃。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Assignment",
+    "topics": [
+      "getters-setters",
+      "operators"
+    ]
+  },
+  {
+    "id": 1757,
+    "type": "theoretical",
+    "question": "为什么名为 `_x` 的后备字段实际上并不是私有的？",
+    "options": [
+      "它是一个普通的可枚举属性，任何能拿到该对象的代码都可以读写它",
+      "下划线字段会被引擎冻结",
+      "getter 会自动把它隐藏起来",
+      "它存储在原型上"
+    ],
+    "correctIndex": 0,
+    "explanation": "下划线只是一种命名约定；除非使用 #private 语法或闭包，否则 _x 就是普通属性。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/Private_fields",
+    "topics": [
+      "getters-setters",
+      "classes"
+    ]
+  },
+  {
+    "id": 1758,
+    "type": "theoretical",
+    "question": "当对象展开复制一个可枚举的 getter 属性时，副本里得到的是什么？",
+    "options": [
+      "绑定到源对象的实时 getter",
+      "getter 当前的返回值，作为普通数据属性存储",
+      "什么也不复制",
+      "对 getter 函数的引用"
+    ],
+    "correctIndex": 1,
+    "explanation": "展开语法对每个可枚举自有属性读取一次，把访问器的结果具体化为副本中的数据值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "getters-setters",
+      "spread-rest"
+    ]
+  },
+  {
+    "id": 1759,
+    "type": "theoretical",
+    "question": "在对象字面量中，如何在计算键下定义 getter？",
+    "options": [
+      "总是使用 `get prefixName()`",
+      "计算 getter 必须使用 defineProperty",
+      "`get [prefix + 'Name']() { ... }` 在定义时对键表达式求值",
+      "方括号只用于数据属性"
+    ],
+    "correctIndex": 2,
+    "explanation": "计算属性名对访问器同样适用：方括号表达式会被求值以生成属性键。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Object_initializer",
+    "topics": [
+      "getters-setters",
+      "objects"
+    ]
+  },
+  {
+    "id": 1760,
+    "type": "theoretical",
+    "question": "在子类中，重写的 getter 里的 `super.label` 会调用什么？",
+    "options": [
+      "递归调用子类自己的 getter",
+      "实例上的数据属性",
+      "什么也不调用：getter 不能使用 super",
+      "以当前实例作为 `this` 调用父类的 getter"
+    ],
+    "correctIndex": 3,
+    "explanation": "访问器中的 super 会访问父类原型上的访问器，并以子类实例作为接收者执行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/super",
+    "topics": [
+      "getters-setters",
+      "inheritance"
+    ]
+  },
+  {
+    "id": 1761,
+    "type": "theoretical",
+    "question": "`Object.assign(target, source)` 如何处理源对象上的 getter 和目标对象上的 setter？",
+    "options": [
+      "它通过源对象的 getter 读取，并通过目标对象的 setter 写入，从而传递值",
+      "它按引用复制函数",
+      "它完全跳过访问器属性",
+      "它在目标对象上定义对应的访问器"
+    ],
+    "correctIndex": 0,
+    "explanation": "assign 执行的是普通的读取和写入，因此两侧的访问器逻辑都会运行，传递过去的是值（而不是函数）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/assign",
+    "topics": [
+      "getters-setters",
+      "objects"
+    ]
+  },
+  {
+    "id": 1762,
+    "type": "theoretical",
+    "question": "从一个只有 setter 的访问器属性读取时会得到什么？",
+    "options": [
+      "最后一次传给 setter 的值",
+      "`undefined`，因为不存在 getter 函数来产生值",
+      "在任何模式下都抛出 TypeError",
+      "自动读取后备字段"
+    ],
+    "correctIndex": 1,
+    "explanation": "读取没有 get 的访问器会得到 undefined；setter 存储的值必须通过显式的 getter 暴露出来才能被读取。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/set",
+    "topics": [
+      "getters-setters"
+    ]
+  },
+  {
+    "id": 1763,
+    "type": "theoretical",
+    "question": "如果模块代码试图给命名空间对象 `import * as ns` 的属性赋新值，会发生什么？",
+    "options": [
+      "它静默地更新导出",
+      "它只更新本地视图",
+      "在严格模式下抛出 TypeError：命名空间对象是不可变且密封的",
+      "它删除该导出"
+    ],
+    "correctIndex": 2,
+    "explanation": "模块命名空间异质对象是冻结的；写入会失败（在严格模式代码中抛出 TypeError），而不会改变导出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/import",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 1764,
+    "type": "theoretical",
+    "question": "如果 `main.js` 导入了 `lib.js` 并未导出的名字，错误会在什么时候抛出？",
+    "options": [
+      "仅当该名字实际被读取时",
+      "在运行时，main 第一次输出日志之后",
+      "它会静默地绑定为 undefined",
+      "在链接阶段，两个模块的代码体执行之前（一个 SyntaxError）"
+    ],
+    "correctIndex": 3,
+    "explanation": "模块链接会在求值之前解析每一个被请求的导出，因此缺少导出会使整个依赖图在任何代码运行之前就失败。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/import",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 1765,
+    "type": "theoretical",
+    "question": "在循环导入中，模块 A 在自身求值期间调用了 B 导出的函数声明。为什么这可以成功？",
+    "options": [
+      "函数声明在实例化阶段就已初始化，早于任何模块代码体的求值",
+      "循环依赖无法被解析",
+      "B 会被求值两次",
+      "A 的调用会被自动推迟"
+    ],
+    "correctIndex": 0,
+    "explanation": "实例化会预先创建并初始化函数声明的绑定，因此循环依赖的一方可以在求值期间调用它们。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 1766,
+    "type": "theoretical",
+    "question": "菱形依赖：main 导入 a 和 b，而两者都导入 shared。shared 会被求值多少次，在什么时候？",
+    "options": [
+      "两次，每个导入者一次",
+      "一次，在深度优先顺序中首次遇到它时，早于两个导入者的代码体",
+      "一次，在所有导入者完成之后",
+      "从不，因为存在循环"
+    ],
+    "correctIndex": 1,
+    "explanation": "模块图是单例并按深度优先求值；shared 在 a 和 b 的代码体运行之前只被实例化和求值一次。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 1767,
+    "type": "theoretical",
+    "question": "相比于不带 defer 的经典脚本，`<script type=\"module\">` 的执行时机有何不同？",
+    "options": [
+      "两者在解析期间运行，行为相同",
+      "模块阻塞解析的时间更长",
+      "模块脚本默认被推迟到解析完成之后执行；经典脚本则在出现的位置立即执行",
+      "经典脚本反而被推迟"
+    ],
+    "correctIndex": 2,
+    "explanation": "模块脚本在文档解析完成后才获取并求值（类似 defer），而经典脚本在所处位置立即执行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "modules",
+      "dom"
+    ]
+  },
+  {
+    "id": 1768,
+    "type": "theoretical",
+    "question": "纯副作用导入 `import './polyfill.js';` 能实现什么？",
+    "options": [
+      "它匿名导入默认导出",
+      "什么也不做：没有请求任何绑定，所以什么也不会加载",
+      "它在首次使用时懒加载",
+      "它为副作用而求值该模块，但不创建本地绑定"
+    ],
+    "correctIndex": 3,
+    "explanation": "副作用导入仍会获取、链接并求值该模块；只是不在导入者中绑定任何名字。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/import",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 1769,
+    "type": "theoretical",
+    "question": "在 `export { internal as publicName }` 中，这两个名字是什么关系？",
+    "options": [
+      "`internal` 是本地绑定；`publicName` 是其他模块导入时使用的名字",
+      "两个名字都成为局部变量",
+      "`publicName` 是本地名，而 `internal` 被导出",
+      "该导出会在所有地方重命名变量"
+    ],
+    "correctIndex": 0,
+    "explanation": "导出列表把本地绑定映射到对外的导出名，而不改变本地引用。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/export",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 1770,
+    "type": "theoretical",
+    "question": "如果动态导入的模块加载或链接失败，`import(url)` 会怎么做？",
+    "options": [
+      "同步抛出异常",
+      "返回一个已拒绝的 Promise（失败是异步的）",
+      "返回空的命名空间",
+      "自动重试一次"
+    ],
+    "correctIndex": 1,
+    "explanation": "动态导入是返回 Promise 的异步操作；加载/链接失败会表现为拒绝，而不是同步抛出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/import",
+    "topics": [
+      "modules",
+      "promises"
+    ]
+  },
+  {
+    "id": 1771,
+    "type": "theoretical",
+    "question": "两个导入者使用不同的相对说明符，却解析到同一个模块的相同绝对 URL。引擎会如何对待它们？",
+    "options": [
+      "当作两份副本，状态彼此独立",
+      "第二次导入被完全忽略",
+      "当作以解析后的 URL 为键的同一个单例模块实例",
+      "仅当两者都使用默认导出时才共享状态"
+    ],
+    "correctIndex": 2,
+    "explanation": "模块的身份就是解析后的 URL；解析到同一 URL 的说明符共享同一个已求值的实例。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 1772,
+    "type": "theoretical",
+    "question": "为什么依赖中的顶层 await 会延迟导入模块的代码体？",
+    "options": [
+      "await 会在全局暂停解析",
+      "顶层 await 反而在导入者中求值",
+      "它把该导入转换为动态导入",
+      "依赖模块的求值要等它 await 的 Promise 落定后才完成，而导入者只在依赖完成后才求值"
+    ],
+    "correctIndex": 3,
+    "explanation": "模块求值按深度优先排序；未完成的顶层 await 会让依赖保持未完成状态，从而推迟依赖方的代码体。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/top-level_await",
+    "topics": [
+      "modules",
+      "async-await"
+    ]
+  },
+  {
+    "id": 1773,
+    "type": "theoretical",
+    "question": "`for...of` 迭代一个可迭代对象时执行哪些步骤？",
+    "options": [
+      "它调用可迭代对象的 `[Symbol.iterator]()` 取得迭代器，然后反复调用 `next()` 直到 `done` 为 true",
+      "它依次读取索引属性 0、1、2……直到 undefined",
+      "它先用 Array.from 转换该值",
+      "它使用一个隐藏的 length 属性"
+    ],
+    "correctIndex": 0,
+    "explanation": "for...of 驱动迭代协议：通过 Symbol.iterator 取得迭代器，然后从 next() 拉取结果对象。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Iteration_protocols",
+    "topics": [
+      "iterators"
+    ]
+  },
+  {
+    "id": 1774,
+    "type": "theoretical",
+    "question": "为什么自定义的可迭代对象可以被完整地循环两次，而单个迭代器不行？",
+    "options": [
+      "迭代器会自动重置",
+      "对可迭代对象每次调用 `[Symbol.iterator]()` 都会制造一个新的迭代器；而迭代器本身只能遍历一遍",
+      "for...of 会克隆迭代器",
+      "只有数组被特殊处理"
+    ],
+    "correctIndex": 1,
+    "explanation": "可迭代对象是迭代器的工厂，因此每次遍历都开始新的一遍；已被耗尽的迭代器则保持耗尽状态。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Iteration_protocols",
+    "topics": [
+      "iterators"
+    ]
+  },
+  {
+    "id": 1775,
+    "type": "theoretical",
+    "question": "当迭代器的 `next()` 返回 `{ value: 99, done: true }` 时，`for...of` 循环会如何处理 99？",
+    "options": [
+      "把它作为最后一项产出",
+      "因为 value 必须为 undefined 而抛出异常",
+      "忽略该值并结束循环",
+      "把它赋给循环变量一次"
+    ],
+    "correctIndex": 2,
+    "explanation": "for...of 在 done 为 true 时停止，并丢弃该结果中的 value；只有 done:false 的值才会进入循环变量。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Iterator",
+    "topics": [
+      "iterators"
+    ]
+  },
+  {
+    "id": 1776,
+    "type": "theoretical",
+    "question": "当循环通过 `break` 提前退出时，`for...of` 会对迭代器做什么？",
+    "options": [
+      "不做任何特殊处理",
+      "再调用一次 `next(true)`",
+      "抛出 TypeError",
+      "如果存在就调用 `iterator.return()`，从而让生成器执行 finally 块"
+    ],
+    "correctIndex": 3,
+    "explanation": "循环突然退出时会调用迭代器的 return 方法进行清理，这会让生成器在 finally 块中恢复执行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Iteration_protocols",
+    "topics": [
+      "iterators",
+      "generators"
+    ]
+  },
+  {
+    "id": 1777,
+    "type": "theoretical",
+    "question": "用 for...of 迭代字符串 `'a😀b'` 会产出多少项，分别是什么？",
+    "options": [
+      "3 项：'a'、作为一个码点的表情符号、'b'",
+      "4 个 UTF-16 码元，包括两个单独的代理项",
+      "2 项，因为表情符号被跳过",
+      "`undefined`"
+    ],
+    "correctIndex": 0,
+    "explanation": "字符串迭代器按 Unicode 码点前进，因此一个代理对会作为单个两码元的字符串产出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/Symbol.iterator",
+    "topics": [
+      "iterators",
+      "strings"
+    ]
+  },
+  {
+    "id": 1778,
+    "type": "theoretical",
+    "question": "如果在迭代过程中添加条目，Map 迭代器的行为如何？",
+    "options": [
+      "迭代在开始时对 Map 做快照",
+      "在迭代器结束之前新增的条目会按插入顺序被访问",
+      "迭代期间添加会抛出异常",
+      "只反映删除操作"
+    ],
+    "correctIndex": 1,
+    "explanation": "Map 迭代器是基于插入顺序的实时视图；迭代中途追加的条目会在同一循环的后续被访问到。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map",
+    "topics": [
+      "iterators",
+      "map-set"
+    ]
+  },
+  {
+    "id": 1779,
+    "type": "theoretical",
+    "question": "`Array.from` 能接受而展开语法不能接受的输入是什么？",
+    "options": [
+      "只有真正的数组",
+      "Promise",
+      "除可迭代对象之外，还有带 length 和索引属性的类数组对象",
+      "函数"
+    ],
+    "correctIndex": 2,
+    "explanation": "Array.from 同时处理可迭代对象和类数组对象（借助 length），而展开语法要求实现迭代协议。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/from",
+    "topics": [
+      "iterators",
+      "arrays"
+    ]
+  },
+  {
+    "id": 1780,
+    "type": "theoretical",
+    "question": "当迭代器对象被用在期望可迭代对象的地方时，它自身必须提供什么才能满足协议？",
+    "options": [
+      "一个 length 属性",
+      "一个 Symbol.toStringTag",
+      "一个索引计数器",
+      "一个返回结果对象的 `next` 方法，以及惯例上返回自身的 `[Symbol.iterator]`"
+    ],
+    "correctIndex": 3,
+    "explanation": "迭代器暴露 next()；行为良好的迭代器还会从 Symbol.iterator() 返回自身，从而使自己也可迭代。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Iteration_protocols",
+    "topics": [
+      "iterators"
+    ]
+  },
+  {
+    "id": 1781,
+    "type": "theoretical",
+    "question": "用 for...of 迭代稀疏数组 `[1, , 3]` 会访问哪些值？",
+    "options": [
+      "1、undefined、3——数组迭代器会访问每个索引，包括空洞",
+      "只有 1 和 3（跳过空洞）",
+      "只有 undefined",
+      "遇到空洞时抛出异常"
+    ],
+    "correctIndex": 0,
+    "explanation": "数组迭代器基于索引，对空洞产出 undefined 而不是跳过。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/Symbol.iterator",
+    "topics": [
+      "iterators",
+      "arrays"
+    ]
+  },
+  {
+    "id": 1782,
+    "type": "theoretical",
+    "question": "`next()` 返回的每个值必须是什么形状？",
+    "options": [
+      "原始条目本身",
+      "像 `{ value, done }` 这样的对象（done 为真值即结束迭代）",
+      "一个数组 [value, done]",
+      "一个字符串"
+    ],
+    "correctIndex": 1,
+    "explanation": "迭代器结果协议会把每个条目包装进带有 value 和 done 标志的对象。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Iterator/next",
+    "topics": [
+      "iterators"
+    ]
+  },
+  {
+    "id": 1783,
+    "type": "theoretical",
+    "question": "在全新的生成器上，第一次调用 `next(value)` 时传入的值会怎样？",
+    "options": [
+      "它成为第一个 `yield` 表达式的结果",
+      "它被保存下来，在第二次 yield 时传递",
+      "它被丢弃：此时还没有挂起的 yield 在等待接收它",
+      "它会抛出 TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "第一次调用 next() 的参数会被忽略，因为执行尚未到达任何能够接收它的 yield。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator/next",
+    "topics": [
+      "generators"
+    ]
+  },
+  {
+    "id": 1784,
+    "type": "theoretical",
+    "question": "生成器函数的主体什么时候开始执行？",
+    "options": [
+      "在调用生成器函数时立即执行",
+      "当它被展开到数组中时",
+      "在解析时",
+      "只有在返回的迭代器上第一次调用 `next()` 时"
+    ],
+    "correctIndex": 3,
+    "explanation": "调用生成器函数只是创建一个挂起的迭代器；主体从第一次调用 next() 起才惰性执行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator",
+    "topics": [
+      "generators"
+    ]
+  },
+  {
+    "id": 1785,
+    "type": "theoretical",
+    "question": "如果运行中的生成器内部的代码对同一个生成器调用 `next()`，会发生什么？",
+    "options": [
+      "会抛出 TypeError：生成器已在执行中，无法重入",
+      "它会递归进入主体",
+      "它把调用排队到稍后",
+      "它返回 `{ done: true }`"
+    ],
+    "correctIndex": 0,
+    "explanation": "生成器不可重入；主体运行期间嵌套调用 next() 会引发 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator",
+    "topics": [
+      "generators"
+    ]
+  },
+  {
+    "id": 1786,
+    "type": "theoretical",
+    "question": "对一个已创建但从未启动的生成器调用 `return()`：它的 `finally` 块会运行吗？",
+    "options": [
+      "会，finally 在 return() 时总是运行",
+      "不会：主体（包括 try）从未进入，因此没有需要展开的东西；它会立即完成",
+      "只有已挂起的 finally 块会运行",
+      "它反而会抛出异常"
+    ],
+    "correctIndex": 1,
+    "explanation": "未启动的生成器尚未进入任何 try 块，因此 return() 会直接完成它，而不执行主体代码。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator/return",
+    "topics": [
+      "generators"
+    ]
+  },
+  {
+    "id": 1787,
+    "type": "theoretical",
+    "question": "在 try 块内挂起的 yield 处，`gen.throw(err)` 会做什么？",
+    "options": [
+      "静默终止生成器",
+      "为下一个 yield 保存 err",
+      "注入 err，就像 yield 表达式抛出了它一样，可被生成器自身的 try/catch 捕获",
+      "仅在调用方抛出"
+    ],
+    "correctIndex": 2,
+    "explanation": "throw() 通过在挂起点抛出异常来恢复生成器，因此内部处理器可以捕获并 yield 一个回退值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator/throw",
+    "topics": [
+      "generators",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1788,
+    "type": "theoretical",
+    "question": "`yield* delegate` 如何转发来自外层生成器的调用？",
+    "options": [
+      "它先缓冲所有委托值",
+      "它忽略 return() 调用",
+      "它每次 yield 都重新启动委托",
+      "它把 next/return/throw 转发给委托迭代器，而 yield* 表达式的值是委托的返回值"
+    ],
+    "correctIndex": 3,
+    "explanation": "委托会把协议调用直接传递过去，并把委托的最终返回值呈现给外层主体。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function*",
+    "topics": [
+      "generators"
+    ]
+  },
+  {
+    "id": 1789,
+    "type": "theoretical",
+    "question": "生成器如何在各次 yield 之间记住局部变量和循环位置？",
+    "options": [
+      "它的执行上下文（局部变量和指令位置）被挂起到堆上，并由 next() 恢复",
+      "每次从头重新运行主体",
+      "把局部变量序列化为字符串",
+      "由调用方保存它们"
+    ],
+    "correctIndex": 0,
+    "explanation": "每次 yield 都会挂起生成器的环境；next() 会在执行暂停的确切位置恢复，局部变量保持不变。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator",
+    "topics": [
+      "generators",
+      "closures"
+    ]
+  },
+  {
+    "id": 1790,
+    "type": "theoretical",
+    "question": "生成器完成后，后续的 `next()` 调用返回什么？",
+    "options": [
+      "它们重新启动主体",
+      "反复返回 `{ value: undefined, done: true }`",
+      "它们抛出 RangeError",
+      "带 done:false 的最后一次 yield 值"
+    ],
+    "correctIndex": 1,
+    "explanation": "已完成的生成器已耗尽；next() 会持续报告 done，值为 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator/next",
+    "topics": [
+      "generators"
+    ]
+  },
+  {
+    "id": 1791,
+    "type": "theoretical",
+    "question": "生成器的默认参数表达式什么时候运行？",
+    "options": [
+      "在函数声明时",
+      "每次 yield 时",
+      "当生成器第一次通过 next() 推进时，作为进入主体的一部分",
+      "仅当传入了该参数时"
+    ],
+    "correctIndex": 2,
+    "explanation": "参数（包括默认值）在主体首次启动时才惰性求值，而不是在创建迭代器时。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function*",
+    "topics": [
+      "generators",
+      "functions"
+    ]
+  },
+  {
+    "id": 1792,
+    "type": "theoretical",
+    "question": "调用异步生成器函数返回什么？它的 `next()` 产出什么？",
+    "options": [
+      "第一个值的 Promise",
+      "一个普通数组",
+      "一个同步迭代器",
+      "一个异步生成器对象，其 next() 返回迭代器结果的 Promise"
+    ],
+    "correctIndex": 3,
+    "explanation": "异步生成器 yield 的值本身也可能需要等待；每次 next() 都会解析为一个迭代器结果 Promise。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/AsyncGenerator",
+    "topics": [
+      "generators",
+      "async-iteration"
+    ]
+  },
+  {
+    "id": 1793,
+    "type": "theoretical",
+    "question": "Promise 执行器函数什么时候运行？",
+    "options": [
+      "在构造期间同步运行，在 `new Promise` 表达式返回之前",
+      "在构造后的微任务中",
+      "在附加第一个 .then 时",
+      "仅当 promise 拒绝时"
+    ],
+    "correctIndex": 0,
+    "explanation": "执行器由 Promise 构造函数立即调用；只有之后附加的处理器才会被推迟。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 1794,
+    "type": "theoretical",
+    "question": "执行器先调用 `resolve(1)`，再调用 `reject(new Error())`，然后调用 `resolve(2)`。这个 promise 的结果是什么？",
+    "options": [
+      "最后一次调用生效：2",
+      "以 1 兑现：第一次敲定生效，之后的 resolve/reject 调用被忽略",
+      "构造时抛出 TypeError",
+      "被拒绝，因为 reject 覆盖 resolve"
+    ],
+    "correctIndex": 1,
+    "explanation": "Promise 只敲定一次；在第一次 resolve/reject 生效后，后续的敲定尝试都是空操作。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 1795,
+    "type": "theoretical",
+    "question": "每次调用 `promise.then(...)` 返回什么？",
+    "options": [
+      "同一个 promise 对象",
+      "undefined",
+      "一个全新的 promise，代表该处理器链节",
+      "仅对异步处理器才有的 thenable 包装"
+    ],
+    "correctIndex": 2,
+    "explanation": "then() 总是为派生链创建一个新的 promise；原来的 promise 不变。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/then",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 1796,
+    "type": "theoretical",
+    "question": "`finally` 回调会收到什么参数？",
+    "options": [
+      "兑现的值",
+      "拒绝原因",
+      "值和原因两者",
+      "完全没有参数（undefined）：finally 无法直接查看已敲定的值"
+    ],
+    "correctIndex": 3,
+    "explanation": "finally 回调不带参数运行；已敲定的值或原因会原封不动地穿过它。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/finally",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 1797,
+    "type": "theoretical",
+    "question": "在 `Promise.all([slow, fast])` 中，结果按什么顺序出现？",
+    "options": [
+      "输入顺序：slow 的结果在前，与输入数组的位置对应",
+      "完成顺序：fast 在前",
+      "输入顺序的反向",
+      "按值排序"
+    ],
+    "correctIndex": 0,
+    "explanation": "Promise.all 按输入顺序兑现值，与哪个输入先敲定无关。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 1798,
+    "type": "theoretical",
+    "question": "当 `Promise.any` 因所有输入都被拒绝而拒绝时，拒绝原因是什么？",
+    "options": [
+      "遇到的第一个原因",
+      "一个 AggregateError，其 `errors` 数组按输入顺序收集了所有拒绝原因",
+      "`undefined`",
+      "把所有原因拼接成的字符串"
+    ],
+    "correctIndex": 1,
+    "explanation": "Promise.any 在全部被拒绝的情况下会以一个 AggregateError 拒绝，其 errors 属性包含每个原因。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/any",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 1799,
+    "type": "theoretical",
+    "question": "在拒绝之后，catch 之前链中后续的 `onFulfilled` 处理器会怎样？",
+    "options": [
+      "它们以 undefined 运行",
+      "链永久停止",
+      "它们会被跳过，直到某个拒绝处理器处理该原因",
+      "它们把拒绝转为兑现"
+    ],
+    "correctIndex": 2,
+    "explanation": "拒绝会沿链向下传播，绕过兑现处理器，直到 catch/拒绝处理器将其拦截。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 1800,
+    "type": "theoretical",
+    "question": "如果 `.then` 处理器返回一个待定的 promise，派生的 promise 何时敲定？",
+    "options": [
+      "立即以 undefined 敲定",
+      "它会以 TypeError 拒绝",
+      "只有在附加 catch 时",
+      "它采用所返回 promise 的最终状态和时序"
+    ],
+    "correctIndex": 3,
+    "explanation": "返回 thenable 会使派生的 promise 跟随它，从而推迟敲定，直到内部的 promise 敲定。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/then",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 1801,
+    "type": "theoretical",
+    "question": "对同一个 promise 附加两个不同的 `.then` 处理器：会发生什么？",
+    "options": [
+      "两个处理器作为独立分支各自运行",
+      "只有最后一个处理器运行",
+      "第二次附加会抛出异常",
+      "处理器被合并为一次调用"
+    ],
+    "correctIndex": 0,
+    "explanation": "Promise 支持多个订阅者；每次 then() 都会创建一个独立分支，各自接收已敲定的值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/then",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 1802,
+    "type": "theoretical",
+    "question": "如果 promise 执行器同步抛出异常，会发生什么？",
+    "options": [
+      "构造函数向调用方重新抛出",
+      "promise 以抛出的值拒绝",
+      "抛出的异常被忽略",
+      "promise 永远保持待定"
+    ],
+    "correctIndex": 1,
+    "explanation": "构造函数会捕获执行器的异常，并将其转换为新 promise 的拒绝。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise",
+    "topics": [
+      "promises",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1803,
+    "type": "theoretical",
+    "question": "调用一个先记录日志、await、再记录日志的异步函数：当调用表达式返回时，哪部分已经运行？",
+    "options": [
+      "没有：整个主体都被推迟",
+      "只有调度用的样板代码",
+      "直到第一个 `await`（或 return/throw）之前的全部内容，然后挂起",
+      "主体只在微任务之后运行"
+    ],
+    "correctIndex": 2,
+    "explanation": "异步函数会同步执行，直到第一个 await 使其挂起；其余部分作为微任务恢复。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "functions"
+    ]
+  },
+  {
+    "id": 1804,
+    "type": "theoretical",
+    "question": "异步函数在任何 await 之前抛出异常。调用方会观察到什么？",
+    "options": [
+      "调用处抛出同步异常",
+      "函数在 Worker 上运行",
+      "`undefined`",
+      "调用返回一个被拒绝的 Promise；抛出的异常永远不会到达调用方的调用栈"
+    ],
+    "correctIndex": 3,
+    "explanation": "异步函数主体会把任何抛出转换为所返回 promise 的拒绝，即使发生在第一个 await 之前。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await"
+    ]
+  },
+  {
+    "id": 1805,
+    "type": "theoretical",
+    "question": "为什么在 try/finally 中 `return await promise` 的行为与 `return promise` 不同？",
+    "options": [
+      "return await 会推迟 finally，直到 promise 敲定；而普通 return 会在所返回的 promise 仍待定时立即运行 finally",
+      "它们总是一样的",
+      "return await 使其变为同步",
+      "使用 return await 时 finally 从不运行"
+    ],
+    "correctIndex": 0,
+    "explanation": "返回前先 await 会让 try/finally 作用域在敲定期间保持有效；普通 return 则立即退出该作用域。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "promises"
+    ]
+  },
+  {
+    "id": 1806,
+    "type": "theoretical",
+    "question": "如何为并发启动两个独立的异步操作？",
+    "options": [
+      "完整等待第一个，然后启动第二个",
+      "先启动两者（调用但不等待），然后等待两者，例如通过 Promise.all",
+      "把它们包进 setTimeout 0",
+      "只用一个异步函数"
+    ],
+    "correctIndex": 1,
+    "explanation": "先调用异步操作会让两者同时在途；之后再 await 即可让它们的等待时间重叠。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
+    "topics": [
+      "async-await",
+      "promises"
+    ]
+  },
+  {
+    "id": 1807,
+    "type": "theoretical",
+    "question": "在顺序循环中逐个 await 每一项，与 Promise.all 相比在时序上有什么影响？",
+    "options": [
+      "总时间相同",
+      "比 Promise.all 更快",
+      "总时间是各操作时间之和，因为每个操作只有在前一个敲定后才开始",
+      "操作部分重叠"
+    ],
+    "correctIndex": 2,
+    "explanation": "逐次 await 的循环会把工作串行化；Promise.all 则同时启动所有工作。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await"
+    ]
+  },
+  {
+    "id": 1808,
+    "type": "theoretical",
+    "question": "把未 await 的异步调用包在同步 try/catch 中：它能捕获什么？",
+    "options": [
+      "它之后的拒绝",
+      "全局的未处理拒绝",
+      "finally 块",
+      "捕获不到任何异步内容：只能捕获挂起前的同步抛出，而异步函数也会把这些转换为拒绝"
+    ],
+    "correctIndex": 3,
+    "explanation": "异步调用会立即返回一个 promise；之后的拒绝需要 .catch/await 处理，而同步抛出已经变成了拒绝。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1809,
+    "type": "theoretical",
+    "question": "`await` 对像 `await 5` 这样的普通（非 thenable）值会做什么？",
+    "options": [
+      "把它包装为已兑现的 promise，并挂起到一个产出 5 的微任务",
+      "在同一轮中同步返回它",
+      "因为 await 需要 Promise 而抛出",
+      "忽略它"
+    ],
+    "correctIndex": 0,
+    "explanation": "await 总是把后续执行推迟到微任务，并把普通值包装为已兑现的结果。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/await",
+    "topics": [
+      "async-await",
+      "promises"
+    ]
+  },
+  {
+    "id": 1810,
+    "type": "theoretical",
+    "question": "顶层 await 允许用在哪些地方？",
+    "options": [
+      "任何经典脚本的顶层",
+      "在模块（顶层）和异步函数内部，但不在经典脚本/普通函数中",
+      "仅在 Worker 中",
+      "在生成器函数内部"
+    ],
+    "correctIndex": 1,
+    "explanation": "顶层 await 是模块特性；经典脚本和非异步函数会把裸 await 视为 SyntaxError 而拒绝。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/top-level_await",
+    "topics": [
+      "async-await",
+      "modules"
+    ]
+  },
+  {
+    "id": 1811,
+    "type": "theoretical",
+    "question": "异步函数没有返回值就结束了。它的 promise 以什么兑现？",
+    "options": [
+      "`null`",
+      "arguments 对象",
+      "`undefined`",
+      "它保持待定"
+    ],
+    "correctIndex": 2,
+    "explanation": "异步函数执行到结尾会以 undefined 兑现其 promise，就像没有值的普通 return。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await"
+    ]
+  },
+  {
+    "id": 1812,
+    "type": "theoretical",
+    "question": "当同步代码调用异步函数时，调用方在何时重新获得控制权？",
+    "options": [
+      "在整个函数执行完毕之后",
+      "永远不会：异步调用会阻塞",
+      "仅在宏任务之后",
+      "当函数首次 await（挂起）或完成时，立即返回一个（待定或已敲定的）promise"
+    ],
+    "correctIndex": 3,
+    "explanation": "调用会在第一个挂起点返回一个 promise；调用方从那里继续同步执行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1813,
+    "type": "theoretical",
+    "question": "一个任务完成后，事件循环在选取下一个任务之前会做什么？",
+    "options": [
+      "它会清空整个微任务队列，包括微任务排入的微任务",
+      "立即渲染",
+      "只运行一个微任务",
+      "等待输入"
+    ],
+    "correctIndex": 0,
+    "explanation": "每个任务/回调之后，微任务检查点会完全清空队列（包括新加入的）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Execution_model",
+    "topics": [
+      "event-loop",
+      "microtasks"
+    ]
+  },
+  {
+    "id": 1814,
+    "type": "theoretical",
+    "question": "在同一段同步代码中排队时，`queueMicrotask(cb)` 和 `Promise.resolve().then(cb)` 的回调顺序如何？",
+    "options": [
+      "所有 promise 回调都在 queueMicrotask 回调之前运行",
+      "它们共用同一个先进先出的微任务队列，按排队时间排序",
+      "queueMicrotask 总是先运行",
+      "顺序取决于回调长度"
+    ],
+    "correctIndex": 1,
+    "explanation": "两者都排入同一个微任务队列，因此交错顺序取决于排队顺序，而非所用的 API。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/HTML_DOM_API/Microtask_guide",
+    "topics": [
+      "event-loop",
+      "microtasks"
+    ]
+  },
+  {
+    "id": 1815,
+    "type": "theoretical",
+    "question": "如果微任务无休止地排入另一个微任务，会发生什么？",
+    "options": [
+      "定时器仍能公平交错",
+      "引擎立即抛出队列溢出错误",
+      "微任务队列永远无法清空，无限期地饿死定时器、渲染和输入",
+      "它转换为宏任务"
+    ],
+    "correctIndex": 2,
+    "explanation": "由于检查点会一直清空到队列为空，自我延续的微任务会完全阻塞事件循环。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Execution_model",
+    "topics": [
+      "event-loop",
+      "microtasks"
+    ]
+  },
+  {
+    "id": 1816,
+    "type": "theoretical",
+    "question": "为什么一个已经到期的定时器会被长时间的同步循环延迟？",
+    "options": [
+      "定时器在独立线程上并发触发",
+      "循环增加了定时器的延迟",
+      "定时器只会被微任务暂停",
+      "JavaScript 一次只运行一个任务；定时器回调无法中断正在执行的循环"
+    ],
+    "correctIndex": 3,
+    "explanation": "单线程任务会运行到完成；到期的定时器要等到当前任务及其微任务结束后才会运行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Execution_model",
+    "topics": [
+      "event-loop",
+      "timers"
+    ]
+  },
+  {
+    "id": 1817,
+    "type": "theoretical",
+    "question": "对于深度嵌套的 `setTimeout(..., 0)` 回调，嵌套钳制是什么？",
+    "options": [
+      "嵌套超过五层后，延迟被钳制为至少约 4 ms",
+      "不存在钳制",
+      "每层延迟翻倍且无上限",
+      "嵌套的 timeout 变为微任务"
+    ],
+    "correctIndex": 0,
+    "explanation": "浏览器会把超过五层的嵌套定时器延迟钳制为至少 4 ms，以抑制基于 setTimeout 的递归。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setTimeout",
+    "topics": [
+      "event-loop",
+      "timers"
+    ]
+  },
+  {
+    "id": 1818,
+    "type": "theoretical",
+    "question": "相对于任务和微任务，浏览器何时可能绘制一帧？",
+    "options": [
+      "任务中途，任意两条语句之间",
+      "只在任务/微任务处理完后的渲染时机，通常每个刷新周期一次",
+      "每个宏任务之前",
+      "仅在 requestAnimationFrame 回调时"
+    ],
+    "correctIndex": 1,
+    "explanation": "渲染发生在微任务检查点之后的独立步骤中，通常通过 rAF 与显示刷新对齐。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/requestAnimationFrame",
+    "topics": [
+      "event-loop",
+      "performance"
+    ]
+  },
+  {
+    "id": 1819,
+    "type": "theoretical",
+    "question": "两个独立的点击事件被分派给处理器。事件循环如何处理它们的回调？",
+    "options": [
+      "两个处理器作为一个任务运行",
+      "微任务会等到两个处理器都结束",
+      "每次处理器调用都是独立任务，其间会清空微任务",
+      "如果有待处理的微任务，第二次点击会被丢弃"
+    ],
+    "correctIndex": 2,
+    "explanation": "每次事件分派都是独立任务；任务之间的检查点让第一个处理器的微任务在第二个处理器之前运行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Execution_model",
+    "topics": [
+      "event-loop",
+      "events"
+    ]
+  },
+  {
+    "id": 1820,
+    "type": "theoretical",
+    "question": "如果回调超出了间隔时间，`setInterval` 会怎样？",
+    "options": [
+      "它把每个错过的节拍排队，以便集中补发",
+      "两次超时后抛出",
+      "它暂停事件循环",
+      "节拍按开始时间调度，错过/合并的触发可能会被跳过，而不是永远排队"
+    ],
+    "correctIndex": 3,
+    "explanation": "间隔基于速率；较长的回调会延迟下一个节拍，错过的节拍不会逐一重放。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setInterval",
+    "topics": [
+      "event-loop",
+      "timers"
+    ]
+  },
+  {
+    "id": 1821,
+    "type": "theoretical",
+    "question": "就事件循环而言，`postMessage` 的投递属于哪类工作？",
+    "options": [
+      "投递到目标事件循环的任务（宏任务级别）",
+      "微任务",
+      "同步内联执行",
+      "渲染步骤"
+    ],
+    "correctIndex": 0,
+    "explanation": "postMessage 会在接收方上下文的循环上调度一个异步任务，排在当前微任务完成之后。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/postMessage",
+    "topics": [
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1822,
+    "type": "theoretical",
+    "question": "`setTimeout(cb, 0)` 的延迟实际上保证了什么？",
+    "options": [
+      "cb 至少在当前任务/微任务之后运行，但没有确切的墙钟时间",
+      "cb 在调用后立即运行",
+      "cb 在待处理的微任务之前运行",
+      "cb 恰好在 1 ms 内运行"
+    ],
+    "correctIndex": 1,
+    "explanation": "零是对稍后任务的“最小延迟”提示；与微任务及其他任务的排序决定真实时刻。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setTimeout",
+    "topics": [
+      "event-loop",
+      "timers"
+    ]
+  },
+  {
+    "id": 1823,
+    "type": "theoretical",
+    "question": "MutationObserver 回调何时被投递？",
+    "options": [
+      "在每个 DOM 变更时同步执行",
+      "作为定时器任务",
+      "作为微任务，在当前任务之后的检查点执行，并对所有排队的变更批量处理",
+      "仅在下一个动画帧"
+    ],
+    "correctIndex": 2,
+    "explanation": "MutationObserver 的记录会被批量收集，并在微任务中投递，因此在变更之后的同步代码会先执行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/MutationObserver",
+    "topics": [
+      "microtasks",
+      "dom"
+    ]
+  },
+  {
+    "id": 1824,
+    "type": "theoretical",
+    "question": "一个任务调度了一个会修改 DOM 的微任务，然后在稍后的微任务中读取一个依赖布局的属性。这次读取会观察到什么？",
+    "options": [
+      "修改前的布局",
+      "在微任务中读取布局会抛出异常",
+      "`undefined`",
+      "已被先前的微任务修改后的 DOM，因为微任务在渲染之前按 FIFO 顺序执行"
+    ],
+    "correctIndex": 3,
+    "explanation": "微任务在下一个渲染更新之前依次执行，因此较晚的微任务能看到较早的修改。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/HTML_DOM_API/Microtask_guide",
+    "topics": [
+      "microtasks",
+      "dom"
+    ]
+  },
+  {
+    "id": 1825,
+    "type": "theoretical",
+    "question": "如果 `queueMicrotask` 回调抛出异常，其他已经排队的微任务会怎样？",
+    "options": [
+      "异常会作为未捕获异常上报，检查点处理会继续执行剩余的微任务",
+      "整个队列被丢弃",
+      "所有剩余的微任务都变成宏任务",
+      "页面必然崩溃"
+    ],
+    "correctIndex": 0,
+    "explanation": "每个微任务都在各自的 try 上报包装中运行；抛出异常的回调会被上报，而不会取消检查点其余的部分。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/queueMicrotask",
+    "topics": [
+      "microtasks",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1826,
+    "type": "theoretical",
+    "question": "为什么在 `await resolvedPromise` 之后恢复执行从不会在同一个任务内同步发生？",
+    "options": [
+      "await 会等待定时器",
+      "续体被作为微任务作业入队，只在检查点运行",
+      "已解决的 Promise 会在下一帧才解决",
+      "await 需要用户输入"
+    ],
+    "correctIndex": 1,
+    "explanation": "await 总是会挂起，并把续体重新作为微任务排队，即使 Promise 已经敲定也是如此。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/await",
+    "topics": [
+      "microtasks",
+      "async-await"
+    ]
+  },
+  {
+    "id": 1827,
+    "type": "theoretical",
+    "question": "`Promise.prototype.finally` 与普通的 `.then` 相比可能引入什么顺序上的怪异行为？",
+    "options": [
+      "finally 在所有微任务中最后运行",
+      "finally 是同步的",
+      "finally 的敲定可能需要额外的微任务轮次，因此穿插的 queueMicrotask 回调可能在接下来的 .then 之前运行",
+      "finally 回调是定时器任务"
+    ],
+    "correctIndex": 2,
+    "explanation": "finally 通过 thenable 垫片作业实现，在派生 Promise 敲定之前会多消耗几个微任务节拍。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/finally",
+    "topics": [
+      "microtasks",
+      "promises"
+    ]
+  },
+  {
+    "id": 1828,
+    "type": "theoretical",
+    "question": "当一个 Promise 以 thenable 解决时，thenable 的 `then` 方法何时被调用？",
+    "options": [
+      "在 resolve() 期间立即调用",
+      "仅在再次调用 .then 时",
+      "对原生 thenable 从不调用",
+      "在稍后的作业中（PromiseResolveThenableJob），而不是同步调用"
+    ],
+    "correctIndex": 3,
+    "explanation": "thenable 的吸收会被排入作业队列，以避免外部 then 实现带来的同步重入意外。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/resolve",
+    "topics": [
+      "microtasks",
+      "promises"
+    ]
+  },
+  {
+    "id": 1829,
+    "type": "theoretical",
+    "question": "在同一个任务中，一个定时器比一个微任务更早被调度。当前同步代码执行完之后，哪个先运行？",
+    "options": [
+      "微任务，因为检查点会在下一个宏任务之前被排空",
+      "定时器，因为它先被调度",
+      "两者同时运行",
+      "只有当延迟为 0 时才是定时器"
+    ],
+    "correctIndex": 0,
+    "explanation": "跨队列类型的调度顺序并不重要：微任务检查点总是先于下一个任务。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Execution_model",
+    "topics": [
+      "microtasks",
+      "timers"
+    ]
+  },
+  {
+    "id": 1830,
+    "type": "theoretical",
+    "question": "在浏览器事件循环中，微任务检查点会在哪些时机发生？",
+    "options": [
+      "仅在页面加载时",
+      "在每个任务/回调完成之后（以及其他执行微任务检查点的步骤），在渲染或下一个任务之前",
+      "在每条语句之后",
+      "仅在 Promise 处理函数内部"
+    ],
+    "correctIndex": 1,
+    "explanation": "检查点跟随任务和选定的回调之后发生，这就是为什么 Promise 作业会在事件处理函数之间以及绘制之前被排空。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Execution_model",
+    "topics": [
+      "microtasks",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 1831,
+    "type": "theoretical",
+    "question": "为什么用微任务来代替把繁重工作推迟到定时器可能是糟糕的选择？",
+    "options": [
+      "微任务在另一个线程上运行",
+      "微任务无法运行循环",
+      "它们必须在定时器/渲染之前全部完成，因此繁重的微任务工作会像长任务一样阻塞帧",
+      "定时器总是抢占微任务"
+    ],
+    "correctIndex": 2,
+    "explanation": "推迟到微任务只会在同一帧的检查点内延后，对阻塞性任务毫无缓解。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/HTML_DOM_API/Microtask_guide",
+    "topics": [
+      "microtasks",
+      "performance"
+    ]
+  },
+  {
+    "id": 1832,
+    "type": "theoretical",
+    "question": "在不同时间排队的微任务之间，有什么顺序保证？",
+    "options": [
+      "LIFO（栈）顺序",
+      "按回调名称字母顺序",
+      "按 Promise 的创建时间",
+      "整个队列保持 FIFO，无论来源是 Promise 还是 queueMicrotask"
+    ],
+    "correctIndex": 3,
+    "explanation": "微任务队列是单一的 FIFO；选择哪个 API 并不会创建优先级通道。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/HTML_DOM_API/Microtask_guide",
+    "topics": [
+      "microtasks"
+    ]
+  },
+  {
+    "id": 1833,
+    "type": "theoretical",
+    "question": "`setTimeout(fn, 10, 'a', 'b')` 的回调会收到哪些参数？",
+    "options": [
+      "`fn` 会收到 'a' 和 'b' 作为它的前两个参数",
+      "没有参数",
+      "定时器 id 和延迟",
+      "一个 AbortSignal"
+    ],
+    "correctIndex": 0,
+    "explanation": "setTimeout 的额外参数会在回调运行时转发给它，位于延迟参数之后。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setTimeout",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 1834,
+    "type": "theoretical",
+    "question": "当用负数延迟调用 `setTimeout` 时会发生什么？",
+    "options": [
+      "抛出 RangeError",
+      "被钳制/当作 0 处理，并尽快调度（作为稍后的任务）",
+      "同步地调度到过去",
+      "被转换为微任务"
+    ],
+    "correctIndex": 1,
+    "explanation": "负延迟会被当作零处理；回调仍然作为宏任务投递，而不是内联执行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setTimeout",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 1835,
+    "type": "theoretical",
+    "question": "在浏览器中，如果定时器延迟超过 2^31 - 1 毫秒会发生什么？",
+    "options": [
+      "它会在约 24 天后准确调度",
+      "抛出异常",
+      "溢出并被当作 1 毫秒处理（被 32 位转换钳制/回绕）",
+      "变成 Infinity（永不触发）"
+    ],
+    "correctIndex": 2,
+    "explanation": "延迟转换为有符号 32 位整数时会让巨大数值回绕，因此浏览器会把溢出钳制为最小约 1 毫秒的定时器。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setTimeout",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 1836,
+    "type": "theoretical",
+    "question": "`clearTimeout` 能取消 setInterval 定时器吗（反之亦然）？",
+    "options": [
+      "不能：id 池是分开的",
+      "仅在 Worker 中",
+      "仅当 id 以字符串形式存储时",
+      "能：在浏览器中超时和间隔共享同一个定时器池，因此任一清除函数都能取消任一类型"
+    ],
+    "correctIndex": 3,
+    "explanation": "两者都调度到同一个定时器列表并返回可互换的 id，因此 clearTimeout 对 setInterval 的 id 也有效。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/clearInterval",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 1837,
+    "type": "theoretical",
+    "question": "当每次运行的时长各不相同，为什么更倾向于使用递归 setTimeout 而不是 setInterval？",
+    "options": [
+      "递归超时会在当前回调结束后再调度下一次运行，避免漂移和重叠",
+      "间隔无法被清除",
+      "setTimeout 在绝对时间上总是更准确",
+      "间隔作为微任务运行"
+    ],
+    "correctIndex": 0,
+    "explanation": "自我重调度的超时以完成到开始的方式拉开各次运行，而间隔无论回调时长如何都以固定速率滴答。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setTimeout",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 1838,
+    "type": "theoretical",
+    "question": "在 `setTimeout(fn)` 中省略延迟参数会怎样？",
+    "options": [
+      "抛出 TypeError",
+      "延迟默认为 0",
+      "永不触发",
+      "默认为 1000 毫秒"
+    ],
+    "correctIndex": 1,
+    "explanation": "延迟参数是可选的，默认为 0，就像显式传入 0 一样。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setTimeout",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 1839,
+    "type": "theoretical",
+    "question": "信号触发之后，`AbortSignal.timeout(50).reason.name` 是什么？",
+    "options": [
+      "'AbortError'",
+      "'Event'",
+      "'TimeoutError'",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "因超时而中止的信号携带一个名为 TimeoutError 的 DOMException，与手动的 AbortError 不同。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal/timeout_static",
+    "topics": [
+      "timers",
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 1840,
+    "type": "theoretical",
+    "question": "为什么在 fetch 敲定之后要清除手动的 `setTimeout(() => controller.abort(), 5000)`？",
+    "options": [
+      "定时器会让浏览器中的进程保持存活",
+      "clearTimeout 能加快 fetch",
+      "它只能防止重复记录日志",
+      "否则信号会在之后中止，可能污染被复用的 controller，或触发多余的处理函数"
+    ],
+    "correctIndex": 3,
+    "explanation": "在敲定时清除，就不会留下多余的中止定时器在操作结束后触发处理函数或持有引用。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortController",
+    "topics": [
+      "timers",
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 1841,
+    "type": "theoretical",
+    "question": "用未知的或已经清除的 id 调用 `clearTimeout` 会怎样？",
+    "options": [
+      "静默地什么都不做",
+      "抛出 ReferenceError",
+      "取消最旧的定时器",
+      "立即触发回调"
+    ],
+    "correctIndex": 0,
+    "explanation": "对于那些并不指向待处理定时器的 id，清除是一个宽容的空操作。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/clearTimeout",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 1842,
+    "type": "theoretical",
+    "question": "在异步生成器的轮询循环中，为什么在每次 yield 之间 await 一个定时器延迟，而不是忙等待？",
+    "options": [
+      "忙循环更快",
+      "await 会让出事件循环，使定时器、输入和渲染能在两次轮询之间继续进行",
+      "yield 需要定时器",
+      "忙循环会破坏生成器"
+    ],
+    "correctIndex": 1,
+    "explanation": "被 await 的延迟会把生成器挂起为微任务/定时器等待，从而在两次轮询之间保持页面响应。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "timers",
+      "async-iteration"
+    ]
+  },
+  {
+    "id": 1843,
+    "type": "theoretical",
+    "question": "在两次调用之间不 await，对异步生成器迭代器多次调用 `next()` 会发生什么？",
+    "options": [
+      "调用并行运行，可能乱序",
+      "只有最后一次调用保留",
+      "它们会排队并按调用顺序依次执行，各自解决自己的结果",
+      "并发 next() 会抛出 TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "异步生成器通过内部队列将 next() 请求串行化，因此未 await 的调用仍会按顺序逐个推进。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/AsyncGenerator/next",
+    "topics": [
+      "async-iteration"
+    ]
+  },
+  {
+    "id": 1844,
+    "type": "theoretical",
+    "question": "当 `for await...of` 循环在异步生成器上提前跳出时，生成器会怎样？",
+    "options": [
+      "被丢弃而不清理",
+      "下次使用时重新开始",
+      "自动抛出异常",
+      "它的 `return()` 会被 await，在循环真正退出之前运行 finally 块"
+    ],
+    "correctIndex": 3,
+    "explanation": "突然退出会 await 迭代器的 return()，让生成器的 finally 块在控制权离开循环之前完成。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/for-await...of",
+    "topics": [
+      "async-iteration",
+      "generators"
+    ]
+  },
+  {
+    "id": 1845,
+    "type": "theoretical",
+    "question": "对于包含 Promise 的普通数组，`for await...of` 会产生什么？",
+    "options": [
+      "每个 Promise 都会被 await，并产生其解决后的值",
+      "Promise 对象本身",
+      "抛出异常，因为数组是同步可迭代对象",
+      "只有已敲定的值，并静默跳过拒绝"
+    ],
+    "correctIndex": 0,
+    "explanation": "for await 也接受同步可迭代对象，在把每个产生的值交给循环体之前先 await 它。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/for-await...of",
+    "topics": [
+      "async-iteration"
+    ]
+  },
+  {
+    "id": 1846,
+    "type": "theoretical",
+    "question": "异步迭代器的 `next()` 返回什么？",
+    "options": [
+      "一个普通的 `{ value, done }` 对象",
+      "一个解决为 `{ value, done }` 结果对象的 Promise",
+      "直接是产生的值",
+      "在 await 两次之前为 undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "异步迭代把每一步包装在 Promise 中，使生产者可以在两次 yield 之间 await 工作。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/AsyncIterator/next",
+    "topics": [
+      "async-iteration"
+    ]
+  },
+  {
+    "id": 1847,
+    "type": "theoretical",
+    "question": "一个对象实现了 `[Symbol.asyncIterator]() { return { next() { /* ... */ } }; }`。外层对象与被返回的对象分别扮演什么角色？",
+    "options": [
+      "它们是相同的术语",
+      "可迭代对象不能被循环",
+      "异步可迭代对象通过 `[Symbol.asyncIterator]()` 产生异步迭代器；迭代器用 next() 驱动各个步骤",
+      "迭代器没有 next()"
+    ],
+    "correctIndex": 2,
+    "explanation": "与同步协议一样，可迭代对象是工厂，迭代器是有状态的步进器。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Symbol/asyncIterator",
+    "topics": [
+      "async-iteration"
+    ]
+  },
+  {
+    "id": 1848,
+    "type": "theoretical",
+    "question": "异步生成器中的 `yield*` 如何处理被委托的异步可迭代对象？",
+    "options": [
+      "先把它收集到数组中",
+      "抛出异常，因为 yield* 仅支持同步",
+      "自动把值包装进 Promise",
+      "逐步委托，转发 next/return/throw，并 await 每个产生的值"
+    ],
+    "correctIndex": 3,
+    "explanation": "异步 yield* 会把被委托对象的值流经外层生成器，保持惰性背压。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function*",
+    "topics": [
+      "async-iteration",
+      "generators"
+    ]
+  },
+  {
+    "id": 1849,
+    "type": "theoretical",
+    "question": "对一个暂停在 yield 处、且内部没有 catch 的异步生成器调用 `throw(err)` 会发生什么？",
+    "options": [
+      "throw() 调用的 Promise 以 err 拒绝，生成器随之完成",
+      "错误被存储起来留给下一次 yield",
+      "生成器把 err 作为一个值产生",
+      "什么也不会发生"
+    ],
+    "correctIndex": 0,
+    "explanation": "未捕获的注入错误会终止生成器，并以该错误拒绝调用方待处理的 next/throw Promise。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/AsyncGenerator/throw",
+    "topics": [
+      "async-iteration",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1850,
+    "type": "theoretical",
+    "question": "从 fetch 响应 body 上的 `for await...of` 中跳出，会自动中止网络请求吗？",
+    "options": [
+      "会，总是如此",
+      "不会：跳出会停止迭代（并可能取消流读取器），但一般而言中止请求需要 AbortSignal 或显式取消读取器",
+      "会重试请求",
+      "会同步抛出 AbortError"
+    ],
+    "correctIndex": 1,
+    "explanation": "循环退出会清理迭代器，但除非流被显式取消，fetch 的取消由请求的 signal 决定。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Streams/ReadableStream",
+    "topics": [
+      "async-iteration",
+      "fetch"
+    ]
+  },
+  {
+    "id": 1851,
+    "type": "theoretical",
+    "question": "为什么要在 `for await...of` 循环体中的各项之间检查 AbortSignal？",
+    "options": [
+      "signal 会自动跳出循环",
+      "AbortSignal 无法传给迭代器",
+      "待处理的 next() 可能正在等待工作，因此在各项之间轮询 signal 才能及时观察到取消",
+      "检查会增加 yield"
+    ],
+    "correctIndex": 2,
+    "explanation": "取消是协作式的：在每个被 await 的项之后，循环体代码可以检测 signal.aborted 并显式跳出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/for-await...of",
+    "topics": [
+      "async-iteration",
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 1852,
+    "type": "theoretical",
+    "question": "如果 `for await...of` 循环的循环体抛出异常，异步迭代器会怎样？",
+    "options": [
+      "它在后台继续运行",
+      "错误被吞掉",
+      "它重新开始循环",
+      "它的 `return()` 会被 await 以进行清理，然后循环体的错误继续传播"
+    ],
+    "correctIndex": 3,
+    "explanation": "循环体突然结束会关闭迭代器（await return()），然后重新抛出，这与同步 for...of 的清理行为一致。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/for-await...of",
+    "topics": [
+      "async-iteration",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1853,
+    "type": "theoretical",
+    "question": "一次 fetch 从服务器收到 HTTP 500。这个 Promise 会怎样？",
+    "options": [
+      "正常解决；HTTP 错误状态不是 fetch 的拒绝，因此代码必须检查 `response.ok`/`status`",
+      "以 HTTPError 拒绝",
+      "自动重试",
+      "仅在手动处理后解决"
+    ],
+    "correctIndex": 0,
+    "explanation": "fetch 只在网络失败/中止/CORS 时拒绝；4xx/5xx 响应会正常解决，必须通过 status 来检测。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Fetch_API/Using_Fetch",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 1854,
+    "type": "theoretical",
+    "question": "在 `await response.text()` 之后，`response.bodyUsed` 是什么？",
+    "options": [
+      "在读取响应头之前为 `false`",
+      "`true`：body 流已被消费，无法再次读取",
+      "`null`",
+      "经过一个事件循环节拍后重置"
+    ],
+    "correctIndex": 1,
+    "explanation": "body 的消费是一次性的；bodyUsed 会翻转为 true，后续读取会因已读取而拒绝。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Response/bodyUsed",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 1855,
+    "type": "theoretical",
+    "question": "要读取 body 两次，必须在何时调用 `response.clone()`？",
+    "options": [
+      "在第一次 text() 调用之后",
+      "不需要 clone；body 可以倒回",
+      "在任一副本被读取之前：clone 会对流做 tee 分流，一旦流被读取扰乱/锁定就会失败",
+      "仅对 JSON 响应"
+    ],
+    "correctIndex": 2,
+    "explanation": "clone() 在消费之前对流做 tee 分流；在读取任一分支之前调用它，否则第二次读取会失败。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Response/clone",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 1856,
+    "type": "theoretical",
+    "question": "`headers.get('x-tag')` 在两次以值 'a' 和 'b' 调用 `append('X-Tag', ...)` 之后返回什么？",
+    "options": [
+      "'a'",
+      "'b'",
+      "两者的数组",
+      "'a, b'（各值以逗号加空格合并）"
+    ],
+    "correctIndex": 3,
+    "explanation": "Headers 会按 HTTP 列表规则合并重复字段；get 返回以 ', ' 连接后的结果（名称不区分大小写）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Headers/get",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 1857,
+    "type": "theoretical",
+    "question": "默认情况下（省略 credentials），跨源 fetch 会发送哪些 cookie？",
+    "options": [
+      "跨源时不发送：默认的 same-origin 凭据模式只为同源请求发送 cookie",
+      "目标源的所有 cookie",
+      "仅会话 cookie",
+      "fetch 总是阻止 cookie"
+    ],
+    "correctIndex": 0,
+    "explanation": "默认的 credentials:'same-origin' 会扣留跨源 cookie；要发送它们需要 'include'（同时 CORS 允许凭据）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Fetch_API/Using_Fetch",
+    "topics": [
+      "fetch",
+      "cors"
+    ]
+  },
+  {
+    "id": 1858,
+    "type": "theoretical",
+    "question": "跨源的 `mode: 'no-cors'` fetch 会解决成什么？",
+    "options": [
+      "一个可读的普通 Response",
+      "一个不透明响应（status 为 0，body 不可读），隐藏跨源细节",
+      "总是拒绝",
+      "请求本身"
+    ],
+    "correctIndex": 1,
+    "explanation": "no-cors 会产生不透明的过滤响应；调用方无法检查其 status 或 body。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Fetch_API/Using_Fetch",
+    "topics": [
+      "fetch",
+      "cors"
+    ]
+  },
+  {
+    "id": 1859,
+    "type": "theoretical",
+    "question": "一次 fetch 发送 `{ body: JSON.stringify(data) }` 且不带任何请求头。服务器通常看到什么 Content-Type？",
+    "options": [
+      "自动为 application/json",
+      "multipart/form-data",
+      "text/plain;charset=UTF-8（字符串 body 默认为 text/plain）",
+      "不发送 Content-Type"
+    ],
+    "correctIndex": 2,
+    "explanation": "字符串 body 默认为 text/plain；对 JSON API 需显式设置 Content-Type: application/json。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Fetch_API/Using_Fetch",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 1860,
+    "type": "theoretical",
+    "question": "`new URLSearchParams({ q: 'a b' }).toString()` 对空格会生成什么？",
+    "options": [
+      "'q=a%20b'",
+      "'q=a b'",
+      "SyntaxError",
+      "'q=a+b'（表单编码用 + 表示空格）"
+    ],
+    "correctIndex": 3,
+    "explanation": "URLSearchParams 遵循 application/x-www-form-urlencoded 序列化，把空格编码为 '+'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/URLSearchParams",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 1861,
+    "type": "theoretical",
+    "question": "当 body 是 FormData 对象时，fetch 会采用什么 Content-Type 和 boundary 处理？",
+    "options": [
+      "浏览器自动生成带随机 boundary 的 multipart/form-data",
+      "必须手动设置 boundary",
+      "发送 application/json",
+      "总是发送 text/plain"
+    ],
+    "correctIndex": 0,
+    "explanation": "FormData body 会被序列化为 multipart/form-data，其 boundary 由浏览器生成并管理。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/FormData",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 1862,
+    "type": "theoretical",
+    "question": "当 body 是有效 JSON 时，`response.json()` 返回的 Promise 会以什么完成？",
+    "options": [
+      "原始文本",
+      "一个解决为解析后的 JavaScript 值的 Promise",
+      "对象时为 `undefined`",
+      "一个 Response 对象"
+    ],
+    "correctIndex": 1,
+    "explanation": "json() 读取 body 文本并解析它，以得到的 JS 值完成（或在解析/网络错误时拒绝）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Response/json",
+    "topics": [
+      "fetch",
+      "json"
+    ]
+  },
+  {
+    "id": 1863,
+    "type": "theoretical",
+    "question": "AbortSignal 触发后，还能回到 `aborted === false` 吗？",
+    "options": [
+      "可以，只要再次调用 abort()",
+      "仅当不再有监听器时",
+      "不能：中止是单向锁存，已触发的信号永远保持中止",
+      "可以，在当前任务结束后"
+    ],
+    "correctIndex": 2,
+    "explanation": "一旦中止，信号就永久处于中止状态；要重试工作必须使用新的 AbortController 和信号。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal",
+    "topics": [
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 1864,
+    "type": "theoretical",
+    "question": "信号上的 `abort` 事件监听器，相对于 `controller.abort()` 调用返回，在什么时候运行？",
+    "options": [
+      "在之后的宏任务中",
+      "总是在下一个微任务检查点",
+      "从不同步运行",
+      "在 abort() 期间同步运行，早于该调用返回"
+    ],
+    "correctIndex": 3,
+    "explanation": "abort 事件由 abort() 同步派发，因此监听器会在调用尚未结束时就观察到信号。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal/abort_event",
+    "topics": [
+      "abort-controller",
+      "events"
+    ]
+  },
+  {
+    "id": 1865,
+    "type": "theoretical",
+    "question": "向一个已经中止的信号添加监听器会发生什么？",
+    "options": [
+      "它不会为过去的那次中止被调用；代码必须自行检查 `signal.aborted`",
+      "它会带着过去的事件立即被调用",
+      "它会在下一次 abort() 调用时触发",
+      "向已中止的信号添加监听器会抛出异常"
+    ],
+    "correctIndex": 0,
+    "explanation": "中止事件不会重放给迟到的监听器，这正是需要 throwIfAborted/aborted 检查的原因。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal",
+    "topics": [
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 1866,
+    "type": "theoretical",
+    "question": "调用 `controller.abort(customError)` 后再读取 `signal.reason` 会得到什么？",
+    "options": [
+      "`undefined`",
+      "customError 对象本身（保持同一引用）",
+      "总是得到一个通用的 AbortError DOMException",
+      "controller 本身"
+    ],
+    "correctIndex": 1,
+    "explanation": "可选的中止原因会原样存为 signal.reason；未提供时默认为 AbortError DOMException。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal/reason",
+    "topics": [
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 1867,
+    "type": "theoretical",
+    "question": "使用 `AbortSignal.any([a, b])` 时，如果 `b` 先中止，组合信号的 reason 是什么？",
+    "options": [
+      "信号 a 的 reason",
+      "合并后的 AggregateError",
+      "信号 b 的 reason：最先中止的来源生效",
+      "总是 AbortError"
+    ],
+    "correctIndex": 2,
+    "explanation": "any() 会镜像最先中止的那个输入，包括该信号的 reason。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal/any_static",
+    "topics": [
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 1868,
+    "type": "theoretical",
+    "question": "在长时间的协作式循环中，为什么必须在各个 await 之间调用 `signal.throwIfAborted()`？",
+    "options": [
+      "它会重置信号",
+      "它会把监听器加回去",
+      "它只适用于 fetch",
+      "它会在检查点及时抛出中止原因，让循环能够停止，而不是一直运行到结束"
+    ],
+    "correctIndex": 3,
+    "explanation": "协作式取消需要显式检查；throwIfAborted 会在每个检查点把已中止的信号转换为抛出的原因。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal/throwIfAborted",
+    "topics": [
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 1869,
+    "type": "theoretical",
+    "question": "当 AbortController 的所有引用都被丢弃，而它的信号已传给 fetch 时，用户代码再也无法做什么？",
+    "options": [
+      "调用 controller.abort() 取消正在进行的请求",
+      "读取 signal.aborted",
+      "接收响应",
+      "挂接 promise 处理函数"
+    ],
+    "correctIndex": 0,
+    "explanation": "没有 controller，就没人能触发 abort()；除非有其他机制取消请求，否则它会一直运行到完成。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortController",
+    "topics": [
+      "abort-controller",
+      "fetch"
+    ]
+  },
+  {
+    "id": 1870,
+    "type": "theoretical",
+    "question": "在第一次 `controller.abort()` 之后再次调用会发生什么？",
+    "options": [
+      "abort 事件会再次触发",
+      "什么也不做：信号已中止，监听器不会再次触发",
+      "reason 会被替换",
+      "会抛出异常"
+    ],
+    "correctIndex": 1,
+    "explanation": "中止一个已中止的信号不会改变任何东西；锁存状态及其 reason 只设置一次。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortController/abort",
+    "topics": [
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 1871,
+    "type": "theoretical",
+    "question": "两个操作共享同一个 AbortSignal。当 controller 中止时，它们会怎样？",
+    "options": [
+      "只有第一个操作被取消",
+      "第二个会自动获得新信号",
+      "两者都会观察到中止并取消（各自按自己的方式）",
+      "都不会：信号只取消一次"
+    ],
+    "correctIndex": 2,
+    "explanation": "信号是一种广播式锁存；每个监听它的消费者都会对这一次中止做出反应。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal",
+    "topics": [
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 1872,
+    "type": "theoretical",
+    "question": "如果在 `response.json()` 仍在流式读取响应体时 controller 中止了，这次读取会怎样？",
+    "options": [
+      "它会正常完成",
+      "它会重新发起 fetch",
+      "它会返回不完整的 JSON",
+      "读取的 promise 会以中止原因被拒绝"
+    ],
+    "correctIndex": 3,
+    "explanation": "在消费响应体期间中止，会让挂起的响应体读取以信号的 reason 被拒绝。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Fetch_API",
+    "topics": [
+      "abort-controller",
+      "fetch"
+    ]
+  },
+  {
+    "id": 1873,
+    "type": "theoretical",
+    "question": "`Array(3)` 和 `Array.of(3)` 有什么区别？",
+    "options": [
+      "`Array(3)` 创建一个长度为 3、带空洞的稀疏数组；`Array.of(3)` 创建 `[3]`，把 3 当作元素",
+      "它们完全相同",
+      "`Array.of(3)` 会创建空洞",
+      "`Array(3)` 会创建 `[undefined, undefined, undefined]` 这些自有元素"
+    ],
+    "correctIndex": 0,
+    "explanation": "带单个数字参数的 Array 构造函数只设置长度（留下空洞），而 Array.of 总是把参数当作元素。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/of",
+    "topics": [
+      "arrays"
+    ]
+  },
+  {
+    "id": 1874,
+    "type": "theoretical",
+    "question": "对于 `const a = [1, , 3]`，`1 in a` 的结果是什么，`a[1]` 又是什么？",
+    "options": [
+      "`true`，且为 3",
+      "`false`（空洞没有自有属性），但 `a[1]` 会沿原型链读到 `undefined`",
+      "`true`，且 `undefined` 是被存储的元素",
+      "会抛出 TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "空洞是缺失的属性：`in` 检查为 false，而读取则得到 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array",
+    "topics": [
+      "arrays"
+    ]
+  },
+  {
+    "id": 1875,
+    "type": "theoretical",
+    "question": "执行 `const a = [1, 2]; a.length = 5;` 之后，`3 in a` 是什么？",
+    "options": [
+      "`true`：加长会用 undefined 元素填充",
+      "`undefined`",
+      "`false`：扩展长度只会创建空洞，而不是存储 undefined 值",
+      "SyntaxError：length 是只读的"
+    ],
+    "correctIndex": 2,
+    "explanation": "增加 length 会用空槽拉伸数组；新索引不会创建对应属性。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/length",
+    "topics": [
+      "arrays"
+    ]
+  },
+  {
+    "id": 1876,
+    "type": "theoretical",
+    "question": "如果排序比较器返回前后不一致的符号（不满足传递性），会产生什么结果？",
+    "options": [
+      "确定的字母顺序",
+      "一个 TypeError",
+      "保证维持原顺序",
+      "顺序未定义或错误：比较器约定要求一致的全序（负/零/正）"
+    ],
+    "correctIndex": 3,
+    "explanation": "排序假定比较器定义了前后一致的顺序；违反传递性会让最终排列不可靠。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+    "topics": [
+      "arrays",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 1877,
+    "type": "theoretical",
+    "question": "为什么说 `slice` 是浅拷贝？",
+    "options": [
+      "它只复制第一层；嵌套对象在原数组和副本之间共享",
+      "它把引用当作字符串复制",
+      "它会展平嵌套数组",
+      "它会冻结副本"
+    ],
+    "correctIndex": 0,
+    "explanation": "slice 复制的是元素槽位（引用），因此嵌套对象仍与原数组共享。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/slice",
+    "topics": [
+      "arrays",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 1878,
+    "type": "theoretical",
+    "question": "`splice` 在 deleteCount 为 0 进行插入时，返回值和对数组的修改效果是什么？",
+    "options": [
+      "返回被插入的元素，且不修改原数组",
+      "返回被删除元素组成的空数组，并就地插入新元素，同时修改原数组",
+      "返回新的长度",
+      "因为 deleteCount 为 0 不合法而抛出异常"
+    ],
+    "correctIndex": 1,
+    "explanation": "splice 总是会修改目标数组并返回被删除的片段（没有删除任何元素时为空）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/splice",
+    "topics": [
+      "arrays",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 1879,
+    "type": "theoretical",
+    "question": "`[].every(Boolean)` 和 `[].some(Boolean)` 的结果分别是什么？",
+    "options": [
+      "两者都为 false",
+      "两者都为 true",
+      "对空数组，`every` 为 true（空真），而 `some` 为 false",
+      "两者都会抛出 TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "空真：对没有元素的 every() 为 true，而 some() 至少需要一个通过的元素，因此为 false。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/every",
+    "topics": [
+      "arrays",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 1880,
+    "type": "theoretical",
+    "question": "当多个元素匹配时，`find` 和 `filter` 的返回值有何不同？",
+    "options": [
+      "它们完全相同",
+      "`filter` 只返回第一个匹配项",
+      "`find` 返回匹配项的数组",
+      "`find` 返回第一个匹配的元素（或 undefined）；`filter` 在新数组中返回所有匹配项"
+    ],
+    "correctIndex": 3,
+    "explanation": "find 在第一个匹配处停止；filter 把所有匹配项收集到新的（可能为空的）数组中。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/find",
+    "topics": [
+      "arrays",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 1881,
+    "type": "theoretical",
+    "question": "不带初始值的 `[].reduce((a, b) => a + b)` 会怎样？",
+    "options": [
+      "抛出 TypeError：对没有初始值的空数组调用 reduce",
+      "返回 undefined",
+      "返回 0",
+      "调用一次回调"
+    ],
+    "correctIndex": 0,
+    "explanation": "既没有元素也没有初始值，就没有可供累加的起点，因此 reduce 会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+    "topics": [
+      "arrays",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 1882,
+    "type": "theoretical",
+    "question": "对空数组调用 `pop()` 返回什么，length 又会怎样？",
+    "options": [
+      "`null`，length 变成 -1",
+      "`undefined`，且 length 保持为 0",
+      "抛出 RangeError",
+      "数组本身"
+    ],
+    "correctIndex": 1,
+    "explanation": "对空数组调用 pop 会得到 undefined，同时不会让 length 变成负数。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/pop",
+    "topics": [
+      "arrays",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 1883,
+    "type": "theoretical",
+    "question": "第二个 `thisArg` 参数在 `[1].map(function () { return this.x; }, { x: 9 })` 中的作用是什么？",
+    "options": [
+      "它用于过滤结果",
+      "它设置数组的原型",
+      "它把（非箭头）回调中的 `this` 绑定到给定对象",
+      "它是初始累加值"
+    ],
+    "correctIndex": 2,
+    "explanation": "迭代方法接受一个 thisArg，作为回调中的 `this`（对普通函数有效，箭头函数会忽略）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+    "topics": [
+      "array-methods",
+      "this-binding"
+    ]
+  },
+  {
+    "id": 1884,
+    "type": "theoretical",
+    "question": "在 `[1, 2, 3].forEach(...)` 中，回调里的 `return` 会做什么？",
+    "options": [
+      "完全中断循环",
+      "从 forEach 返回一个值",
+      "按设计抛出异常",
+      "只是跳到下一个元素；forEach 无法提前中断"
+    ],
+    "correctIndex": 3,
+    "explanation": "forEach 没有 break 机制；回调 return 只会结束那一次迭代，循环仍会继续。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach",
+    "topics": [
+      "array-methods"
+    ]
+  },
+  {
+    "id": 1885,
+    "type": "theoretical",
+    "question": "失败的 `find` 与失败的 `findIndex`/`findLastIndex` 分别返回什么？",
+    "options": [
+      "`undefined` 和 `-1`",
+      "`-1` 和 `undefined`",
+      "两者都是 `null`",
+      "两者都会抛出异常"
+    ],
+    "correctIndex": 0,
+    "explanation": "返回值的 find 在没有匹配时得到 undefined；返回索引的变体则得到 -1。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex",
+    "topics": [
+      "array-methods"
+    ]
+  },
+  {
+    "id": 1886,
+    "type": "theoretical",
+    "question": "`arr.flat(-1)` 中传入负数深度会怎样？",
+    "options": [
+      "向上无限层展平",
+      "它被当作 0，因此不会展平",
+      "抛出 RangeError",
+      "反转数组"
+    ],
+    "correctIndex": 1,
+    "explanation": "负数深度会被钳制为 0，因此 flat(-1) 返回结构不变的浅拷贝。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/flat",
+    "topics": [
+      "array-methods"
+    ]
+  },
+  {
+    "id": 1887,
+    "type": "theoretical",
+    "question": "`concat` 会展平数组参数和元素到多深？",
+    "options": [
+      "递归到无限层",
+      "完全不展平",
+      "一层：数组参数/元素只展开一次，更深的嵌套保持不变",
+      "总是两层"
+    ],
+    "correctIndex": 2,
+    "explanation": "concat 对数组值只做一层展开；其中的嵌套数组仍然是数组。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/concat",
+    "topics": [
+      "array-methods",
+      "arrays"
+    ]
+  },
+  {
+    "id": 1888,
+    "type": "theoretical",
+    "question": "`fill(value, start, end)` 不会改动什么？",
+    "options": [
+      "什么都不保留——它会替换整个数组",
+      "只有索引 0",
+      "只有空洞",
+      "start 之前以及 end 及其之后的索引保持原值"
+    ],
+    "correctIndex": 3,
+    "explanation": "fill 只使用类似 slice 的索引归一化，在 [start, end) 范围内写入，其余部分保持不变。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/fill",
+    "topics": [
+      "array-methods"
+    ]
+  },
+  {
+    "id": 1889,
+    "type": "theoretical",
+    "question": "`copyWithin(1, 3)` 在 `[1,2,3,4,5]` 上执行时，当源区间与目标区间重叠，行为如何？",
+    "options": [
+      "它表现得像是先把切片取到临时副本，从而避免元素涂抹",
+      "元素会反复涂抹，如同逐个向前复制",
+      "重叠时会抛出异常",
+      "它会对被复制的区域排序"
+    ],
+    "correctIndex": 0,
+    "explanation": "copyWithin 在写入前先快照源区间，因此重叠复制不会级联。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin",
+    "topics": [
+      "array-methods"
+    ]
+  },
+  {
+    "id": 1890,
+    "type": "theoretical",
+    "question": "回调式迭代方法（map/filter/forEach）如何处理稀疏数组中的空洞？",
+    "options": [
+      "它们会以 undefined 调用回调处理空洞",
+      "它们会跳过空洞：缺失的索引不会调用回调",
+      "它们在第一个空洞处停止",
+      "遇到空洞会抛出异常"
+    ],
+    "correctIndex": 1,
+    "explanation": "大多数回调方法会逐个索引检查是否存在并跳过空洞，这与基于索引的 for...of 迭代不同。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+    "topics": [
+      "array-methods",
+      "arrays"
+    ]
+  },
+  {
+    "id": 1891,
+    "type": "theoretical",
+    "question": "`toSorted`、`toReversed`、`toSpliced` 和 `with` 与 sort/reverse/splice/索引赋值有何区别？",
+    "options": [
+      "它们更快",
+      "它们只适用于类型化数组",
+      "它们返回新数组，不修改原数组",
+      "它们是非标准提案"
+    ],
+    "correctIndex": 2,
+    "explanation": "ES2023 的这些复制型变体会保留源数组，而不像对应的会修改数组的方法。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted",
+    "topics": [
+      "array-methods",
+      "arrays"
+    ]
+  },
+  {
+    "id": 1892,
+    "type": "theoretical",
+    "question": "在 `reduceRight` 中，回调收到的索引参数按什么顺序排列？",
+    "options": [
+      "像 reduce 一样从左到右",
+      "由外向内",
+      "由引擎随机决定",
+      "从右到左：从最后一个索引开始，累加值反向传递"
+    ],
+    "correctIndex": 3,
+    "explanation": "reduceRight 从末尾开始镜像 reduce，因此回调看到的索引是递减的。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/reduceRight",
+    "topics": [
+      "array-methods"
+    ]
+  },
+  {
+    "id": 1893,
+    "type": "theoretical",
+    "question": "如果字符串是没有自身方法的原始值，为什么 `'abc'.toUpperCase()` 仍然可用？",
+    "options": [
+      "属性访问会把原始值装箱成临时的 String 对象，执行方法后再丢弃这个包装",
+      "原始值暗中其实是对象",
+      "解析器把它改写成普通函数",
+      "字符串继承自 Function.prototype"
+    ],
+    "correctIndex": 0,
+    "explanation": "对原始值进行方法访问会临时包装它（装箱），因此 String.prototype 的方法能在拆箱前执行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String",
+    "topics": [
+      "strings",
+      "data-types"
+    ]
+  },
+  {
+    "id": 1894,
+    "type": "theoretical",
+    "question": "`'7'.padStart(3, 'ab')` 的结果是什么，填充字符串是如何处理的？",
+    "options": [
+      "'7ab'",
+      "'ab7'（填充串被重复并截断到所需长度）",
+      "'007'",
+      "RangeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "padStart 会重复填充字符串并截断，刚好达到目标长度，然后放在原文本之前。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/padStart",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1895,
+    "type": "theoretical",
+    "question": "`'ab'.repeat(-1)` 会怎样？",
+    "options": [
+      "返回 'ab'",
+      "返回 ''",
+      "抛出 RangeError（次数为负）",
+      "无限重复"
+    ],
+    "correctIndex": 2,
+    "explanation": "repeat 的次数必须非负；负数会抛出 RangeError（小数次数会向零截断）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/repeat",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1896,
+    "type": "theoretical",
+    "question": "`'a-b-c-d'.split('-', 2)` 中的 limit 控制什么？",
+    "options": [
+      "它跳过前 2 个分隔符",
+      "它限制分隔符的长度",
+      "它把分割重复两次",
+      "它把返回数组限制为 2 项（'a','b'），丢弃其余部分"
+    ],
+    "correctIndex": 3,
+    "explanation": "split 的 limit 会截断结果数组的长度；字符串的剩余部分不会作为额外片段包含进来。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/split",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1897,
+    "type": "theoretical",
+    "question": "在替换字符串中，`$&`、`$$` 和前缀插入分别指什么？",
+    "options": [
+      "`$&` 插入匹配的子串，`$$` 表示字面量 $，而 `$`` 表示匹配之前的部分",
+      "`$&` = 环境变量，`$$` = 美元价格",
+      "它们是正则标志",
+      "只存在 $1 捕获组"
+    ],
+    "correctIndex": 0,
+    "explanation": "替换模式：$& 整个匹配，$$ 字面量美元符，前缀插入为匹配前的文本，$' 后缀文本，$n 捕获组。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/replace",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1898,
+    "type": "theoretical",
+    "question": "`match(/d+/)` 与 `match(/d+/g)` 在 `'a1 b22'` 这类文本（数字）上有什么区别？",
+    "options": [
+      "全局版有捕获组，非全局版没有",
+      "非全局返回一个带分组和索引的匹配数组；全局返回所有匹配的字符串，不含分组或索引信息",
+      "它们完全相同",
+      "全局版只返回索引"
+    ],
+    "correctIndex": 1,
+    "explanation": "非全局的 match 会得到信息丰富的单个匹配数组；全局的 match 只得到匹配子串组成的数组。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/match",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1899,
+    "type": "theoretical",
+    "question": "`'hello'.search(/l+/)` 返回什么，search 对普通字符串模式又会怎样处理？",
+    "options": [
+      "对字符串总是返回 -1",
+      "匹配的文本",
+      "2；字符串模式会被转换为 RegExp",
+      "一个匹配数组"
+    ],
+    "correctIndex": 2,
+    "explanation": "search 返回第一个匹配的索引（没有则为 -1），会把字符串模式强制转换为 RegExp，并忽略捕获组。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/search",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1900,
+    "type": "theoretical",
+    "question": "方括号访问 `'😀'[0]` 与 `codePointAt(0)` 有何不同？",
+    "options": [
+      "它们相等",
+      "对表情符号，方括号访问会抛出异常",
+      "codePointAt 返回代理项的一半",
+      "'😀'[0] 是一个 UTF-16 码元（代理对的一半）；codePointAt 返回完整的辅助平面码点数值"
+    ],
+    "correctIndex": 3,
+    "explanation": "索引基于 UTF-16 码元工作，而 codePointAt 会把代理对解码为标量值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/codePointAt",
+    "topics": [
+      "strings"
+    ]
+  },
+  {
+    "id": 1901,
+    "type": "theoretical",
+    "question": "`substring` 如何处理负数参数？",
+    "options": [
+      "当作 0（若 start > end 则交换）",
+      "像 slice 一样从末尾计数",
+      "抛出 RangeError",
+      "完全忽略"
+    ],
+    "correctIndex": 0,
+    "explanation": "substring 会把负数钳制为 0，并在 start 超过 end 时交换边界，这与 slice 从末尾计算负数不同。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/substring",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1902,
+    "type": "theoretical",
+    "question": "为什么 `matchAll` 不能用于非全局的 RegExp？",
+    "options": [
+      "它需要捕获组",
+      "matchAll 要求全局标志，才能遍历连续的匹配",
+      "它只对含数字的字符串有效",
+      "matchAll 中不允许全局标志"
+    ],
+    "correctIndex": 1,
+    "explanation": "除非正则是全局的，否则 matchAll 会抛出 TypeError，因为迭代依赖于在各次匹配之间推进 lastIndex。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1903,
+    "type": "theoretical",
+    "question": "`String.prototype.trim` 会从两端移除哪些字符？",
+    "options": [
+      "仅 ASCII 空格和制表符",
+      "仅换行符",
+      "空白字符和行终止符，包括 NBSP 以及零宽不换行空格（BOM）",
+      "仅被标记为分隔符的所有 Unicode 字母"
+    ],
+    "correctIndex": 2,
+    "explanation": "trim 移除两端的 White_Space 集合以及行终止符，其中包括 NBSP 和 U+FEFF。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/trim",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1904,
+    "type": "theoretical",
+    "question": "`'7'.padStart(3, '')` 返回什么？",
+    "options": [
+      "'007'",
+      "RangeError",
+      "'   7'",
+      "'7' 保持不变（空的填充字符串无法加长结果）"
+    ],
+    "correctIndex": 3,
+    "explanation": "填充字符串为空时没有任何内容可重复，因此原样返回原始字符串。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/padStart",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1905,
+    "type": "theoretical",
+    "question": "`'abc'.at(9)` 和 `'abc'.charAt(9)` 的越界结果有何不同？",
+    "options": [
+      "`at` 返回 `undefined`；`charAt` 返回空字符串",
+      "两者都返回 ''",
+      "两者都返回 undefined",
+      "`at` 抛出 RangeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "at() 遵循可选索引语义（undefined），而 charAt 对缺失的位置返回 ''。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/at",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1906,
+    "type": "theoretical",
+    "question": "`localeCompare` 能提供而 `<` 无法提供的额外排序是什么？",
+    "options": [
+      "仅 ASCII 排序",
+      "区域感知的排序规则，包括 `{ numeric: true }` 之类的选项，使 'a2' < 'a10'",
+      "它会反转字符串",
+      "它只比较长度"
+    ],
+    "correctIndex": 1,
+    "explanation": "localeCompare 使用排序规则（带有 numeric、sensitivity 等选项），而不是原始的码元顺序。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1907,
+    "type": "theoretical",
+    "question": "当 `concat` 收到 Symbol 参数时会发生什么？",
+    "options": [
+      "它会将描述字符串化",
+      "它会跳过 Symbol",
+      "它会抛出 TypeError（禁止对 Symbol 进行隐式字符串转换）",
+      "它会插入 'Symbol(...)'"
+    ],
+    "correctIndex": 2,
+    "explanation": "字符串 concat 会对参数执行 ToString，而 ToString 拒绝 Symbol（不同于显式的 String() 函数）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/concat",
+    "topics": [
+      "string-methods",
+      "symbols"
+    ]
+  },
+  {
+    "id": 1908,
+    "type": "theoretical",
+    "question": "`matchAll(/\\d+/g)` 在任何 `.next()` 调用之前返回什么？",
+    "options": [
+      "一个急切计算出的、包含所有匹配的数组",
+      "单个匹配数组",
+      "仅最后一个匹配",
+      "一个惰性的匹配结果迭代器；匹配在迭代器被消费时逐个产生"
+    ],
+    "correctIndex": 3,
+    "explanation": "matchAll 返回一个迭代器，它在被推进时按需查找连续的匹配。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1909,
+    "type": "theoretical",
+    "question": "`replaceAll` 如何处理普通字符串模式？",
+    "options": [
+      "替换该字符串的所有非重叠匹配",
+      "像 replace 一样只替换第一个匹配",
+      "抛出异常，因为模式必须是 RegExp",
+      "替换重叠的匹配并重复计数"
+    ],
+    "correctIndex": 0,
+    "explanation": "使用字符串模式时，replaceAll 会替换每个非重叠匹配（RegExp 模式必须是全局的）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/replaceAll",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1910,
+    "type": "theoretical",
+    "question": "当 `split` 使用带捕获组的 RegExp 时，结果中被捕获的文本会怎样？",
+    "options": [
+      "捕获组被丢弃",
+      "被捕获的子串作为独立元素包含在结果数组中",
+      "split 失败",
+      "捕获组替换整个结果"
+    ],
+    "correctIndex": 1,
+    "explanation": "当分隔符正则带有捕获组时，split 会将捕获组交错插入到被分隔出的片段之间。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/split",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1911,
+    "type": "theoretical",
+    "question": "`lastIndexOf(search, position)` 如何解释 position？",
+    "options": [
+      "它从 position 向前搜索",
+      "它忽略 position",
+      "它从 position 向后搜索（默认：字符串末尾）",
+      "它将负值从末尾回绕"
+    ],
+    "correctIndex": 2,
+    "explanation": "lastIndexOf 从 position 开始向后扫描，返回搜索字符串出现处不大于 position 的最大索引。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/lastIndexOf",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1912,
+    "type": "theoretical",
+    "question": "为什么 `normalize('NFD')` 可能增大字符串的 `.length`？",
+    "options": [
+      "它会复制字符",
+      "它会填充字符串",
+      "normalize 之后长度按字节计算",
+      "规范分解将带重音的字母拆分为基础字母加组合标记，从而增加码元"
+    ],
+    "correctIndex": 3,
+    "explanation": "NFD 分解预组合字符（例如 é -> e + 组合重音符），因此码元长度增大。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/normalize",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 1913,
+    "type": "theoretical",
+    "question": "为什么 `map.get({ id: 1 })` 取不到存储在另一个 `{ id: 1 }` 对象字面量下的值？",
+    "options": [
+      "Map 对对象键使用同一性：只有完全相同的对象引用才能命中",
+      "在 Map 中对象按形状比较",
+      "对象不能作为 Map 的键",
+      "get 要求字符串键"
+    ],
+    "correctIndex": 0,
+    "explanation": "Map 的键相等性采用 SameValueZero，对对象而言这意味着引用同一性，而非结构相似。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map/get",
+    "topics": [
+      "map-set"
+    ]
+  },
+  {
+    "id": 1914,
+    "type": "theoretical",
+    "question": "WeakMap 键的“键亡值随”语义保证了什么？",
+    "options": [
+      "键永远保持存活",
+      "当键对象在其他方面不可达时，条目可被回收，值也随之一起被回收",
+      "值以弱方式迭代",
+      "键必须是字符串"
+    ],
+    "correctIndex": 1,
+    "explanation": "WeakMap 条目不会阻止键被回收；当键消亡时，条目（及其值所引用的对象）可以一起被回收。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/WeakMap",
+    "topics": [
+      "map-set"
+    ]
+  },
+  {
+    "id": 1915,
+    "type": "theoretical",
+    "question": "代码如何区分显式设置为 `undefined` 的 Map 键和缺失的键？",
+    "options": [
+      "`get` 仅对缺失的键返回 undefined",
+      "检查 size 的变化",
+      "使用 `has(key)`：对于已存储的 undefined 条目返回 true，缺失时返回 false（单靠 get 无法判断）",
+      "对 map 执行 JSON.stringify"
+    ],
+    "correctIndex": 2,
+    "explanation": "get 在两种情况下都返回 undefined，因此 has() 是可靠的存在性检测。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map/has",
+    "topics": [
+      "map-set"
+    ]
+  },
+  {
+    "id": 1916,
+    "type": "theoretical",
+    "question": "执行 `const alias = myMap; myMap.clear();` 之后，`alias.size` 报告什么？",
+    "options": [
+      "旧的 size（clear 会复制）",
+      "一个 TypeError",
+      "在重新赋值之前 size 保持不变",
+      "0：两个名字引用同一个已被清空的 Map 对象"
+    ],
+    "correctIndex": 3,
+    "explanation": "clear() 就地清空集合；别名看到的是同一个对象。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map/clear",
+    "topics": [
+      "map-set"
+    ]
+  },
+  {
+    "id": 1917,
+    "type": "theoretical",
+    "question": "诸如 `union` 和 `difference` 之类的 Set 代数方法会对其操作数做什么？",
+    "options": [
+      "返回新的 Set，并保持两个操作数不变",
+      "就地修改接收者",
+      "返回数组",
+      "除非操作数已排序，否则抛出异常"
+    ],
+    "correctIndex": 0,
+    "explanation": "现代的 Set 方法计算出全新的结果集合，而不修改任何一个输入集合。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Set/union",
+    "topics": [
+      "map-set",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 1918,
+    "type": "theoretical",
+    "question": "当已存在的 Map 键以新值再次 `set` 时，它的迭代位置会到哪里？",
+    "options": [
+      "到末尾，如同新插入一样",
+      "它保持最初的插入位置；只有值发生变化",
+      "它被删除并重新插入到开头",
+      "顺序变为字母顺序"
+    ],
+    "correctIndex": 1,
+    "explanation": "对已存在的键重新 set 会就地更新；只有在显式 delete 之后再 set，位置才会改变。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map/set",
+    "topics": [
+      "map-set"
+    ]
+  },
+  {
+    "id": 1919,
+    "type": "theoretical",
+    "question": "在 `Map.prototype.forEach` 中，回调参数按顺序分别是什么？",
+    "options": [
+      "(key, value, map)",
+      "(index, key, map)",
+      "(value, key, map) —— value 在前，与 Object entries 的惯例不同",
+      "(value, index, array)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Map 的 forEach 以 (value, key, map) 的顺序回调。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map/forEach",
+    "topics": [
+      "map-set"
+    ]
+  },
+  {
+    "id": 1920,
+    "type": "theoretical",
+    "question": "与 Set 相比，WeakSet 在设计上有哪些限制？",
+    "options": [
+      "它不能存放对象",
+      "它要求成员是字符串",
+      "它在所有情况下都更慢",
+      "它只存储对象的成员关系：不可迭代、没有 size、没有值"
+    ],
+    "correctIndex": 3,
+    "explanation": "WeakSet 是对象的弱成员登记表，刻意不提供枚举接口。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/WeakSet",
+    "topics": [
+      "map-set"
+    ]
+  },
+  {
+    "id": 1921,
+    "type": "theoretical",
+    "question": "`Object.groupBy(items, callback)` 返回什么（与 Map.groupBy 相对）？",
+    "options": [
+      "一个原型为 null 的对象，其键是回调结果字符串化后的值",
+      "一个 Map",
+      "一个分组数组",
+      "一个 Set"
+    ],
+    "correctIndex": 0,
+    "explanation": "Object.groupBy 将结果收集到一个原型为 null 的普通对象中，以回调结果为键（转换为字符串）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy",
+    "topics": [
+      "map-set"
+    ]
+  },
+  {
+    "id": 1922,
+    "type": "theoretical",
+    "question": "为什么 Set 将 `NaN` 视为一个可存储的值，而 `[NaN].indexOf(NaN)` 却失败？",
+    "options": [
+      "Set 将 NaN 转换为字符串",
+      "Set 的成员判断使用 SameValueZero，它将 NaN 与 NaN 视为相等，不同于 indexOf 中的严格相等",
+      "NaN 被存储两次但只计数一次",
+      "Set 只对 NaN 做特殊处理"
+    ],
+    "correctIndex": 1,
+    "explanation": "SameValueZero（Set/Map/includes）刻意让 NaN 可被找到，这与 === 不同。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Set",
+    "topics": [
+      "map-set",
+      "equality"
+    ]
+  },
+  {
+    "id": 1923,
+    "type": "theoretical",
+    "question": "在 `const { a = 1, b } = { a: null }` 中，`a` 是什么？",
+    "options": [
+      "1，因为 null 会触发默认值",
+      "一个 TypeError",
+      "`null`：仅当提取出的值为 `undefined` 时才应用默认值",
+      "整个对象"
+    ],
+    "correctIndex": 2,
+    "explanation": "解构默认值只替换 undefined，因此显式的 null 会被保留。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring"
+    ]
+  },
+  {
+    "id": 1924,
+    "type": "theoretical",
+    "question": "在 `const { user: { name } } = {};` 中，嵌套模式没有默认值会发生什么？",
+    "options": [
+      "`name` 为 undefined",
+      "`user` 默认为 {}",
+      "`name` 回退到全局变量",
+      "TypeError：无法解构 `user`，因为它是 undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "嵌套模式会解构提取出的值；除非提供诸如 `= {}` 的默认值，否则 undefined/null 源会抛出异常。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring"
+    ]
+  },
+  {
+    "id": 1925,
+    "type": "theoretical",
+    "question": "在 `const { a: renamed, ...rest } = { a: 1, b: 2 }` 中，`rest` 里保留哪些键？",
+    "options": [
+      "仅 `b`：重命名提取会从 rest 中移除 `a`，与本地名称无关",
+      "`a` 和 `b`",
+      "没有",
+      "`renamed` 和 `b`"
+    ],
+    "correctIndex": 0,
+    "explanation": "对象 rest 收集未被前面条目命名的自有可枚举属性，以属性名而非本地绑定为键。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring",
+      "objects"
+    ]
+  },
+  {
+    "id": 1926,
+    "type": "theoretical",
+    "question": "数组解构模式可以消费哪些来源？",
+    "options": [
+      "仅真正的 Array",
+      "任何可迭代对象（字符串、Set、生成器、Map 条目……），通过迭代器协议惰性消费",
+      "仅带 length 的类数组对象",
+      "仅带索引的对象"
+    ],
+    "correctIndex": 1,
+    "explanation": "数组模式从迭代器协议取值，因此任何可迭代对象都可以，而不仅仅是 Array。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring",
+      "iterators"
+    ]
+  },
+  {
+    "id": 1927,
+    "type": "theoretical",
+    "question": "`const [a, , c] = [1, 2, 3]` 中的空位对迭代器做了什么？",
+    "options": [
+      "停止解构",
+      "将 `undefined` 绑定到一个隐藏变量",
+      "越过第二个元素而不绑定它，因此 `c` 为 3",
+      "抛出 SyntaxError"
+    ],
+    "correctIndex": 2,
+    "explanation": "省略项会跳过元素：迭代器前进，但被跳过的位置不会创建绑定。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring",
+      "arrays"
+    ]
+  },
+  {
+    "id": 1928,
+    "type": "theoretical",
+    "question": "同一模式中靠后的默认值可以引用靠前的绑定吗，比如 `const { a = 1, b = a + 1 } = {};`？",
+    "options": [
+      "不可以：默认值只在外层作用域中求值",
+      "仅在函数参数中",
+      "仅对数组模式",
+      "可以：绑定在模式的作用域中从左到右初始化，因此 `b` 可以使用 `a`"
+    ],
+    "correctIndex": 3,
+    "explanation": "解构在共享作用域中按顺序初始化目标，使得靠前的名称对靠后的默认值可用。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring",
+      "scope"
+    ]
+  },
+  {
+    "id": 1929,
+    "type": "theoretical",
+    "question": "为什么以 `{` 开头的赋值解构必须加括号，如 `({ a, b } = obj);`？",
+    "options": [
+      "不加括号时，开头的 `{` 会被解析为块，而不是对象模式",
+      "所有解构都需要括号",
+      "它避免宽松模式",
+      "这只是风格约定"
+    ],
+    "correctIndex": 0,
+    "explanation": "在 JS 语法中，语句开头的花括号是块；括号强制按表达式（对象模式）解析。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring"
+    ]
+  },
+  {
+    "id": 1930,
+    "type": "theoretical",
+    "question": "为什么数组 rest（`...tail`）必须是模式中的最后一个元素？",
+    "options": [
+      "rest 必须按字母顺序排在最前",
+      "rest 会消费迭代器剩余的所有值，因此它之后不能有任何内容",
+      "这仅仅是约定",
+      "rest 之后的元素反正都是 undefined，所以是允许的"
+    ],
+    "correctIndex": 1,
+    "explanation": "rest 元素会贪婪地将迭代器耗尽，使后面的任何元素都不可达——因此会报 SyntaxError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring"
+    ]
+  },
+  {
+    "id": 1931,
+    "type": "theoretical",
+    "question": "在没有默认值的情况下解构 null/undefined 源会发生什么，如 `const { a } = null;`？",
+    "options": [
+      "`a` 变为 undefined",
+      "使用一个空对象",
+      "TypeError：无法解构 null/undefined 的属性",
+      "`a` 变为 null"
+    ],
+    "correctIndex": 2,
+    "explanation": "对象/数组模式要求源可被强制转换；null 和 undefined 在任何绑定之前就抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring"
+    ]
+  },
+  {
+    "id": 1932,
+    "type": "theoretical",
+    "question": "当嵌套解构提取一个对象时，`const { cfg } = data`，`cfg` 与 `data.cfg` 是什么关系？",
+    "options": [
+      "它是深拷贝",
+      "它被冻结",
+      "它是一个仅复制了原始值的新对象",
+      "它引用同一个嵌套对象（不复制）"
+    ],
+    "correctIndex": 3,
+    "explanation": "解构原样绑定引用；嵌套对象与源保持共享。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring",
+      "objects"
+    ]
+  },
+  {
+    "id": 1933,
+    "type": "theoretical",
+    "question": "`{ ...null, ...undefined, ready: true }` 中会发生什么？",
+    "options": [
+      "它求值为 `{ ready: true }`：对象展开会忽略 null/undefined 源",
+      "对 null 展开会报 TypeError",
+      "仅对 undefined 抛出异常",
+      "ready 被跳过"
+    ],
+    "correctIndex": 0,
+    "explanation": "对象展开通过跳过 null/undefined 源来容忍它们，这与许多会在遇到它们时抛异常的其他操作不同。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "spread-rest",
+      "objects"
+    ]
+  },
+  {
+    "id": 1934,
+    "type": "theoretical",
+    "question": "对象展开如何处理来自已解析 JSON 源的 `__proto__` 键？",
+    "options": [
+      "它设置目标的原型",
+      "它定义一个名为 __proto__ 的自有数据属性，而不改变目标的原型",
+      "它丢弃该键",
+      "它抛出 SyntaxError"
+    ],
+    "correctIndex": 1,
+    "explanation": "展开使用 CreateDataProperty 语义，定义自有属性，而不是调用 __proto__ 的 setter。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "spread-rest",
+      "objects"
+    ]
+  },
+  {
+    "id": 1935,
+    "type": "theoretical",
+    "question": "当对象展开从相继的源中复制重复键时，哪个值胜出？",
+    "options": [
+      "第一个源的值",
+      "针对重复项抛出 TypeError",
+      "最后一个源的值，因为后面的属性会覆盖前面的",
+      "值会深度合并"
+    ],
+    "correctIndex": 2,
+    "explanation": "展开从左到右应用各个源；对于同一个键，后面的定义会替换前面的值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "spread-rest",
+      "objects"
+    ]
+  },
+  {
+    "id": 1936,
+    "type": "theoretical",
+    "question": "将字符串展开到数组中时，对于增补平面字符会产生什么？",
+    "options": [
+      "UTF-16 码元（代理项的两半）",
+      "字节",
+      "它抛出 TypeError",
+      "作为元素的完整 Unicode 码点"
+    ],
+    "correctIndex": 3,
+    "explanation": "数组展开消费字符串迭代器，它产生的是码点而不是码元。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "spread-rest",
+      "strings"
+    ]
+  },
+  {
+    "id": 1937,
+    "type": "theoretical",
+    "question": "为什么 `Math.max(...hugeArray)` 可能抛出 RangeError，而 `reduce` 不会？",
+    "options": [
+      "调用中的展开会扩展成真实的参数列表，对于非常大的数组会超出引擎的参数数量限制",
+      "Math.max 最多只接受 3 个参数",
+      "Math.max 不能接受展开",
+      "超过 100 项的数组会被拒绝"
+    ],
+    "correctIndex": 0,
+    "explanation": "调用展开会具体化为一个参数列表；极大的展开可能触及引擎的栈/参数限制。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Math/max",
+    "topics": [
+      "spread-rest",
+      "functions"
+    ]
+  },
+  {
+    "id": 1938,
+    "type": "theoretical",
+    "question": "对象展开会从源中复制哪些属性？",
+    "options": [
+      "所有属性，包括继承的和不可枚举的",
+      "自有的可枚举字符串键和 Symbol 键属性（会求值 getter）",
+      "仅字符串键",
+      "仅数据属性"
+    ],
+    "correctIndex": 1,
+    "explanation": "对象展开复制自有的可枚举属性（字符串和 Symbol），并调用 getter 来读取值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "spread-rest",
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 1939,
+    "type": "theoretical",
+    "question": "rest 参数如何独立于 `arguments` 对象？",
+    "options": [
+      "在非严格模式下它们是别名",
+      "arguments 是真正的 Array",
+      "rest 是一个由尾部参数组成的新真 Array；修改它不会改变 `arguments` 的条目",
+      "rest 与参数共享存储"
+    ],
+    "correctIndex": 2,
+    "explanation": "...rest 在每次调用时将剩余的值收集到一个新数组中，与 arguments 对象相互分离。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/rest_parameters",
+    "topics": [
+      "spread-rest",
+      "functions"
+    ]
+  },
+  {
+    "id": 1940,
+    "type": "theoretical",
+    "question": "当数组展开复制作为对象的元素时，共享的是什么？",
+    "options": [
+      "会进行深拷贝",
+      "对象会被序列化",
+      "只有原始值被复制",
+      "元素引用被共享（浅拷贝）；嵌套对象仍然共用"
+    ],
+    "correctIndex": 3,
+    "explanation": "展开复制的是槽位而不是结构：对象元素仍然引用相同的嵌套对象。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "spread-rest",
+      "arrays"
+    ]
+  },
+  {
+    "id": 1941,
+    "type": "theoretical",
+    "question": "对象展开会为被复制的键调用目标原型上定义的 setter 吗？",
+    "options": [
+      "不会：展开直接定义自有数据属性，绕过继承的 setter",
+      "会，就像赋值一样",
+      "仅在严格模式下",
+      "原型上从不存在 setter"
+    ],
+    "correctIndex": 0,
+    "explanation": "CreateDataProperty 语义定义属性，而不是执行 [[Set]]，因此不会调用原型上的 setter。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "spread-rest",
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 1942,
+    "type": "theoretical",
+    "question": "在解构 rest 中，rest 集合与源的剩余部分是同一个对象吗？",
+    "options": [
+      "是，它是一个视图",
+      "不是：数组 rest 创建新的 Array，对象 rest 创建新对象，保存剩余的浅拷贝",
+      "只有原始值被深拷贝",
+      "rest 被冻结"
+    ],
+    "correctIndex": 1,
+    "explanation": "rest 绑定是新分配的集合，包含剩余的元素/属性。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "spread-rest",
+      "destructuring"
+    ]
+  },
+  {
+    "id": 1943,
+    "type": "theoretical",
+    "question": "如果 `obj.fn` 存在但值是数字 5，那么 `obj.fn?.()` 会怎样？",
+    "options": [
+      "返回 undefined",
+      "静默跳过",
+      "抛出 TypeError：可选调用只保护 null/undefined 基值，而不保护不可调用的值",
+      "把 Number 当作函数调用"
+    ],
+    "correctIndex": 2,
+    "explanation": "?.() 只对 null/undefined 短路；存在但非函数的值在被调用时仍会报错。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+    "topics": [
+      "optional-chaining"
+    ]
+  },
+  {
+    "id": 1944,
+    "type": "theoretical",
+    "question": "`delete a?.b` 是合法语法吗？当 `a.b` 存在时它会做什么？",
+    "options": [
+      "SyntaxError",
+      "合法但永远不会删除",
+      "返回 undefined 并保留 b",
+      "合法：删除 b 并返回 true"
+    ],
+    "correctIndex": 3,
+    "explanation": "delete 接受可选链操作数；当目标存在时，它会正常执行删除。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/delete",
+    "topics": [
+      "optional-chaining",
+      "operators"
+    ]
+  },
+  {
+    "id": 1945,
+    "type": "theoretical",
+    "question": "为什么 `new obj?.C()` 是 SyntaxError？",
+    "options": [
+      "可选链不能出现在 `new` 表达式的成员/构造函数位置",
+      "类不能被可选地构造",
+      "new 在 ?. 之后总是需要括号",
+      "C 必须是 async"
+    ],
+    "correctIndex": 0,
+    "explanation": "语法规定禁止在 `new` 之后直接使用可选链，因为构造与短路无法以这种方式结合。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+    "topics": [
+      "optional-chaining"
+    ]
+  },
+  {
+    "id": 1946,
+    "type": "theoretical",
+    "question": "在 `a?.b[compute()][callIt()]` 中，如果 `a` 是 null，除属性读取外还会跳过什么？",
+    "options": [
+      "只跳过 .b；后面的表达式仍会执行",
+      "整条链剩余的部分，包括计算属性键和调用参数",
+      "什么也不跳过：compute() 执行一次",
+      "循环会抛错"
+    ],
+    "correctIndex": 1,
+    "explanation": "可选短路会放弃整个链表达式，因此后续的键/调用子表达式都不会被求值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+    "topics": [
+      "optional-chaining"
+    ]
+  },
+  {
+    "id": 1947,
+    "type": "theoretical",
+    "question": "为什么 `(a?.b).c` 在 `a` 为 null 时会抛错，即使 `a?.b` 是安全的？",
+    "options": [
+      "括号会在所有地方移除 null 安全性",
+      "?. 每条语句只能使用一次",
+      "括号中的 `(a?.b)` 结束了可选链，因此 `.c` 是对 undefined 的普通访问",
+      "`.c` 会先被求值"
+    ],
+    "correctIndex": 2,
+    "explanation": "括号会闭合可选链；之后的普通访问就失去了可选保护。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+    "topics": [
+      "optional-chaining"
+    ]
+  },
+  {
+    "id": 1948,
+    "type": "theoretical",
+    "question": "`cond?.5:3` 在 `?.` 后跟数字时如何被分词？",
+    "options": [
+      "总是作为可选链",
+      "总是作为 SyntaxError",
+      "作为对属性 '5' 的可选链",
+      "作为条件表达式 `cond ? .5 : 3`，因为 `?.` 后跟数字时不是可选链记号"
+    ],
+    "correctIndex": 3,
+    "explanation": "词法分析器在数字前不把 `?.` 当作可选链，以保留三元表达式中的小数字面量（`a?.5:3` 表示 a ? .5 : 3）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Conditional_operator",
+    "topics": [
+      "optional-chaining",
+      "operators"
+    ]
+  },
+  {
+    "id": 1949,
+    "type": "theoretical",
+    "question": "可选链能作为赋值目标吗，比如 `obj?.x = 1`？",
+    "options": [
+      "不能：会报 SyntaxError，可选链不是合法的赋值目标",
+      "可以，当为 null 时静默无操作",
+      "仅在严格模式下可以",
+      "仅用于方法调用"
+    ],
+    "correctIndex": 0,
+    "explanation": "赋值目标必须是简单引用；目标中任何位置出现 `?.` 都会导致 SyntaxError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+    "topics": [
+      "optional-chaining"
+    ]
+  },
+  {
+    "id": 1950,
+    "type": "theoretical",
+    "question": "当 `obj.method?.()` 执行时，`this` 在 `method` 中是什么？",
+    "options": [
+      "`undefined`",
+      "`obj`，与普通方法调用完全相同",
+      "全局对象",
+      "方法函数本身"
+    ],
+    "correctIndex": 1,
+    "explanation": "当调用实际发生时，可选调用会保留普通方法调用的接收者语义。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+    "topics": [
+      "optional-chaining",
+      "this-binding"
+    ]
+  },
+  {
+    "id": 1951,
+    "type": "theoretical",
+    "question": "哪些基值会让 `base?.prop` 短路为 undefined？",
+    "options": [
+      "所有假值",
+      "只有 `undefined`",
+      "只有 `null` 和 `undefined`",
+      "空字符串和 0 也算"
+    ],
+    "correctIndex": 2,
+    "explanation": "可选链只针对空值基值进行保护；0、'' 和 false 会正常继续链式访问。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+    "topics": [
+      "optional-chaining",
+      "nullish-coalescing"
+    ]
+  },
+  {
+    "id": 1952,
+    "type": "theoretical",
+    "question": "在 `data?.user?.role ?? 'viewer'` 中，当 `data` 本身为 null 时，为什么整个表达式是安全的？",
+    "options": [
+      "?? 会捕获 TypeError",
+      "?? 会对 ?. 访问短路",
+      "它会抛错并被隐式捕获",
+      "链式访问得到 undefined，?? 在不再继续访问的情况下提供回退值"
+    ],
+    "correctIndex": 3,
+    "explanation": "当基值为空值时，?. 产生 undefined，随后由 ?? 替换；不会发生抛错的访问。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "optional-chaining",
+      "nullish-coalescing"
+    ]
+  },
+  {
+    "id": 1953,
+    "type": "theoretical",
+    "question": "`NaN ?? 42` 的求值结果是什么？",
+    "options": [
+      "`NaN`：?? 只在 null/undefined 时回退，而 NaN 两者都不是",
+      "42，因为 NaN 是假值",
+      "TypeError",
+      "0"
+    ],
+    "correctIndex": 0,
+    "explanation": "NaN 是一个已定义的数字值，并非空值，因此 ?? 原样返回它。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "nullish-coalescing"
+    ]
+  },
+  {
+    "id": 1954,
+    "type": "theoretical",
+    "question": "逻辑赋值 `x ??= fallback()` 在 `x` 为 0 时会做什么？",
+    "options": [
+      "赋值为回退值",
+      "保持 x 为 0，且不对 fallback() 求值",
+      "`x` 变为 undefined",
+      "抛出 TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "??= 仅当当前值为 null 或 undefined 时才赋值；0 会被保留，右侧表达式不会被求值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Logical_nullish_assignment",
+    "topics": [
+      "nullish-coalescing"
+    ]
+  },
+  {
+    "id": 1955,
+    "type": "theoretical",
+    "question": "`function f(v = 9) { return v ?? 7; }` 对于 `f(null)` 和 `f()` 有何不同？",
+    "options": [
+      "两者都返回 9",
+      "两者都返回 7",
+      "`f(null)` 走 null 的 ?? 结果路径：v 保持为 null，所以 ?? 得到 7；`f()` 将 v 默认为 9 并返回 9",
+      "`f(null)` 会抛错"
+    ],
+    "correctIndex": 2,
+    "explanation": "默认值只在 undefined 时触发，因此显式传入的 null 会到达 ?? 并回退为 7，而省略参数则使用默认值 9。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "nullish-coalescing",
+      "functions"
+    ]
+  },
+  {
+    "id": 1956,
+    "type": "theoretical",
+    "question": "在 `a ?? b ?? c` 中，当 `a` 为 'x' 时，会跳过哪些操作数的副作用？",
+    "options": [
+      "都不跳过",
+      "只跳过 c",
+      "所有操作数总会求值",
+      "一旦找到非空值，b 和 c 两个表达式都不会被求值"
+    ],
+    "correctIndex": 3,
+    "explanation": "?? 链会短路：求值在第一个非空操作数处停止。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "nullish-coalescing"
+    ]
+  },
+  {
+    "id": 1957,
+    "type": "theoretical",
+    "question": "为什么 `a ?? b || c` 必须加括号才能解析？",
+    "options": [
+      "?? 和 || 不加括号不能混用（语法限制）",
+      "|| 没有优先级",
+      "?? 只能右结合",
+      "仅在模块中允许混用"
+    ],
+    "correctIndex": 0,
+    "explanation": "按设计，?? 与 ||/&& 不加括号混用会报 SyntaxError，从而强制显式分组。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "nullish-coalescing",
+      "operators"
+    ]
+  },
+  {
+    "id": 1958,
+    "type": "theoretical",
+    "question": "`0n ?? 5` 的求值结果是什么？",
+    "options": [
+      "5，因为 0n 是假值",
+      "`0n`：BigInt 零不是空值，因此 ?? 保留它（与 || 不同）",
+      "混合 BigInt 会抛出 TypeError",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "?? 只关心 null/undefined；像 0n 这样“为假但已定义”的值会原样通过。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "nullish-coalescing",
+      "bigint"
+    ]
+  },
+  {
+    "id": 1959,
+    "type": "theoretical",
+    "question": "当 `a` 是对象且执行 `a ?? b` 时，返回什么？",
+    "options": [
+      "a 的副本",
+      "被强制转换为对象的 b",
+      "同一个对象引用 `a`（不克隆也不转换）",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "当左操作数不是空值时，?? 原样返回它——包括同一个引用。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "nullish-coalescing",
+      "objects"
+    ]
+  },
+  {
+    "id": 1960,
+    "type": "theoretical",
+    "question": "对于 `obj.missing ??= computeDefault()`，computeDefault 何时执行？",
+    "options": [
+      "总是执行",
+      "从不：缺失属性会抛错",
+      "仅在严格模式下执行",
+      "仅因为 obj.missing 读取出 undefined（空值），所以才会进行赋值并对右侧求值"
+    ],
+    "correctIndex": 3,
+    "explanation": "缺失属性会读出 undefined，而它是空值，从而触发逻辑赋值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Logical_nullish_assignment",
+    "topics": [
+      "nullish-coalescing",
+      "objects"
+    ]
+  },
+  {
+    "id": 1961,
+    "type": "theoretical",
+    "question": "对于空字符串，`??` 与 `||` 有何不同？",
+    "options": [
+      "`'' ?? 'x'` 得到 ''，而 `'' || 'x'` 得到 'x'，因为 ?? 只替换 null/undefined",
+      "两者行为完全相同",
+      "?? 对 '' 会抛错",
+      "|| 返回 ''"
+    ],
+    "correctIndex": 0,
+    "explanation": "空字符串是假值但不是空值，这正是两个运算符回退触发条件的分界。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "nullish-coalescing",
+      "truthiness"
+    ]
+  },
+  {
+    "id": 1962,
+    "type": "theoretical",
+    "question": "在 `present ?? computeFallback()` 中，computeFallback 何时被调用？",
+    "options": [
+      "只要 present 是假值就调用",
+      "仅当 present 为 null 或 undefined 时",
+      "总是调用，以便及早求值",
+      "从不调用"
+    ],
+    "correctIndex": 1,
+    "explanation": "?? 的右操作数采用惰性求值，只在左侧为空值时才会执行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "nullish-coalescing"
+    ]
+  },
+  {
+    "id": 1963,
+    "type": "theoretical",
+    "question": "在未标记的模板中，像 `` `\\u{}` `` 这样的无效转义会导致什么？",
+    "options": [
+      "它是允许的，且 cooked 为 undefined",
+      "它变成字面文本",
+      "解析时抛出 SyntaxError",
+      "运行时抛出 TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "未标记的模板会严格校验转义；非法转义会引发 SyntaxError（带标记的模板是例外）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
+    "topics": [
+      "template-literals"
+    ]
+  },
+  {
+    "id": 1964,
+    "type": "theoretical",
+    "question": "对于包含非法转义的带标记模板，strings 数组包含什么？",
+    "options": [
+      "只有原始文本",
+      "在标签执行前抛出 SyntaxError",
+      "跳过标签",
+      "该位置上的 cooked 元素为 `undefined`，而 `strings.raw` 仍保存原始文本"
+    ],
+    "correctIndex": 3,
+    "explanation": "带标记的模板容忍非法转义：把该 cooked 字符串设为 undefined，同时保留 raw 段。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
+    "topics": [
+      "template-literals"
+    ]
+  },
+  {
+    "id": 1965,
+    "type": "theoretical",
+    "question": "重复求值同一个带标记模板调用点（例如在循环中）时，标签会收到哪个 strings 数组？",
+    "options": [
+      "该调用点同一个被冻结的 strings 数组对象",
+      "每次都是新的可变副本",
+      "首次调用后变为 undefined",
+      "一个字符串而不是数组"
+    ],
+    "correctIndex": 0,
+    "explanation": "引擎会按字面量位置缓存并冻结 strings 数组，因此多次求值身份保持稳定。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
+    "topics": [
+      "template-literals"
+    ]
+  },
+  {
+    "id": 1966,
+    "type": "theoretical",
+    "question": "当 Symbol 被插值到未标记模板中时会发生什么？",
+    "options": [
+      "插入它的描述",
+      "抛出 TypeError：不允许对 Symbol 进行隐式字符串转换",
+      "它变成 'Symbol()'",
+      "它被跳过"
+    ],
+    "correctIndex": 1,
+    "explanation": "模板插值会应用 ToString，而它拒绝 Symbol（显式调用 String(symbol) 是例外）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol",
+    "topics": [
+      "template-literals",
+      "symbols"
+    ]
+  },
+  {
+    "id": 1967,
+    "type": "theoretical",
+    "question": "模板字面量中的行终止符在 cooked 字符串中如何存储？",
+    "options": [
+      "CRLF 总是保留为两个字符",
+      "完全移除",
+      "规范化为 LF（字面的 CRLF 或 CR 变为单个 \\n）",
+      "转换为空格"
+    ],
+    "correctIndex": 2,
+    "explanation": "模板字面量的行终止符规范化会把源码中的 CRLF/CR 换行映射为 cooked 值中的 LF。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
+    "topics": [
+      "template-literals"
+    ]
+  },
+  {
+    "id": 1968,
+    "type": "theoretical",
+    "question": "当标签是 `obj.tag\\`x${1}\\`` 这样的成员表达式时，标签函数的 `this` 是什么？",
+    "options": [
+      "总是 `undefined`（严格模式）",
+      "字符串数组",
+      "全局对象",
+      "`obj`，遵循普通方法调用的接收者规则"
+    ],
+    "correctIndex": 3,
+    "explanation": "带成员标签的带标记模板属于方法调用，因此接收者对象会成为标签中的 `this`。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
+    "topics": [
+      "template-literals",
+      "this-binding"
+    ]
+  },
+  {
+    "id": 1969,
+    "type": "theoretical",
+    "question": "未标记模板字面量的结果是什么类型，即使插值的是数字？",
+    "options": [
+      "string（始终是 String 原始值）",
+      "如果插值是数字则为 number",
+      "object（String 包装对象）",
+      "取决于内容"
+    ],
+    "correctIndex": 0,
+    "explanation": "模板字面量总是产生原始字符串；若需要数值上下文，必须显式转换。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
+    "topics": [
+      "template-literals",
+      "data-types"
+    ]
+  },
+  {
+    "id": 1970,
+    "type": "theoretical",
+    "question": "标签的 strings 数组上的 `raw` 属性包含什么？",
+    "options": [
+      "cooked 字符串",
+      "转义处理之前、与书写完全一致的原始字面量片段",
+      "只有替换值",
+      "结果的冻结副本"
+    ],
+    "correctIndex": 1,
+    "explanation": "strings.raw 保存每个片段未经处理的源文本，从而支持 String.raw 式的行为。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/raw",
+    "topics": [
+      "template-literals"
+    ]
+  },
+  {
+    "id": 1971,
+    "type": "theoretical",
+    "question": "插值中嵌套的模板字面量如何求值？",
+    "options": [
+      "先输出外层模板的文本",
+      "内部反引号被当作字面文本",
+      "作为普通子表达式：先解析最内层插值，然后把内层字符串拼接进外层",
+      "它们抛出 SyntaxError"
+    ],
+    "correctIndex": 2,
+    "explanation": "插值是一个完整表达式，因此嵌套模板会先求值为字符串，再进行外层替换。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
+    "topics": [
+      "template-literals"
+    ]
+  },
+  {
+    "id": 1972,
+    "type": "theoretical",
+    "question": "相对于对其替换表达式求值，标签函数何时被调用？",
+    "options": [
+      "在替换表达式求值之前",
+      "只对字符串求值；替换在标签内部惰性求值",
+      "在解析时",
+      "在所有替换表达式求值之后（从左到右）"
+    ],
+    "correctIndex": 3,
+    "explanation": "替换表达式先执行，然后用 cooked 字符串和计算出的值调用标签。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
+    "topics": [
+      "template-literals"
+    ]
+  },
+  {
+    "id": 1973,
+    "type": "theoretical",
+    "question": "`Symbol.for('app.id') === Symbol.for('app.id')` 的结果是什么？",
+    "options": [
+      "`true`：Symbol.for 使用以字符串为键的全局注册表",
+      "`false`：每次调用都不同",
+      "TypeError",
+      "仅在同一个领域内才为 false"
+    ],
+    "correctIndex": 0,
+    "explanation": "Symbol.for 会查询整个运行时共享的 symbol 注册表，对相同的键返回同一个 symbol。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/for",
+    "topics": [
+      "symbols"
+    ]
+  },
+  {
+    "id": 1974,
+    "type": "theoretical",
+    "question": "`Symbol.keyFor(Symbol('local'))` 返回什么？",
+    "options": [
+      "'local'",
+      "`undefined`：keyFor 只对通过 Symbol.for 创建的注册表 symbol 有效",
+      "该 symbol 本身",
+      "空字符串"
+    ],
+    "correctIndex": 1,
+    "explanation": "只有全局注册表中的 symbol 才有键；普通的 Symbol() 值没有键，因此返回 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/keyFor",
+    "topics": [
+      "symbols"
+    ]
+  },
+  {
+    "id": 1975,
+    "type": "theoretical",
+    "question": "为什么 Symbol 适合作为 Map 键，而普通字符串不适合？",
+    "options": [
+      "字符串不能作为 Map 键",
+      "Symbol 能序列化为 JSON",
+      "即使描述相同，每个 Symbol() 也是唯一的，从而提供无冲突、近似私有的键",
+      "Map 会对 symbol 键排序"
+    ],
+    "correctIndex": 2,
+    "explanation": "唯一性让库可以使用 symbol 键，而任何与字符串打交道的代码都不会意外与之冲突。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol",
+    "topics": [
+      "symbols",
+      "map-set"
+    ]
+  },
+  {
+    "id": 1976,
+    "type": "theoretical",
+    "question": "内置知名 symbol `Symbol.hasInstance` 控制什么？",
+    "options": [
+      "迭代顺序",
+      "JSON 序列化",
+      "Promise 的解析",
+      "构造函数的 `instanceof` 运算符的结果/行为"
+    ],
+    "correctIndex": 3,
+    "explanation": "静态的 [Symbol.hasInstance] 方法会覆盖 `x instanceof C` 判断成员关系的方式。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/hasInstance",
+    "topics": [
+      "symbols",
+      "prototypes"
+    ]
+  },
+  {
+    "id": 1977,
+    "type": "theoretical",
+    "question": "在对象上定义 `[Symbol.toStringTag]` 会改变什么？",
+    "options": [
+      "`Object.prototype.toString.call(obj)` 会包含自定义标签（例如 [object Widget]）",
+      "使该对象变成 Symbol",
+      "影响 JSON 输出的键",
+      "定义迭代器"
+    ],
+    "correctIndex": 0,
+    "explanation": "toStringTag 提供 Object.prototype.toString 使用的方括号类型名。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toStringTag",
+    "topics": [
+      "symbols",
+      "objects"
+    ]
+  },
+  {
+    "id": 1978,
+    "type": "theoretical",
+    "question": "`Symbol.isConcatSpreadable` 控制什么？",
+    "options": [
+      "Symbol 的描述",
+      "Array.prototype.concat 是否像数组一样展开对象（当其值为真时），而不是整体追加",
+      "Map 键的顺序",
+      "Promise thenable"
+    ],
+    "correctIndex": 1,
+    "explanation": "concat 会检查 @@isConcatSpreadable：为真时展开 length/索引元素，为假时把对象作为单个元素追加。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/isConcatSpreadable",
+    "topics": [
+      "symbols",
+      "arrays"
+    ]
+  },
+  {
+    "id": 1979,
+    "type": "theoretical",
+    "question": "`Object(Symbol('x'))`（对 symbol 装箱）是什么？",
+    "options": [
+      "symbol 原始值本身",
+      "抛出 TypeError",
+      "typeof 为 'object' 的 Symbol 包装对象",
+      "字符串 'Symbol(x)'"
+    ],
+    "correctIndex": 2,
+    "explanation": "Object() 会对原始值装箱；装箱后的 Symbol 是区别于原始值的对象包装。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object",
+    "topics": [
+      "symbols",
+      "data-types"
+    ]
+  },
+  {
+    "id": 1980,
+    "type": "theoretical",
+    "question": "`(Symbol()).description` 与 `(Symbol('')).description` 分别是什么？",
+    "options": [
+      "两者都是 ''",
+      "两者都抛错",
+      "两者都是 'Symbol()'",
+      "无参数时为 `undefined`，传入空字符串时为 ''"
+    ],
+    "correctIndex": 3,
+    "explanation": "description 保留“没有描述（undefined）”与“空描述”之间的区别。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/description",
+    "topics": [
+      "symbols"
+    ]
+  },
+  {
+    "id": 1981,
+    "type": "theoretical",
+    "question": "像 `Symbol.iterator` 这样的知名 symbol 是否跨领域（例如 iframe）共享？",
+    "options": [
+      "是的：知名 symbol 在各领域间是同一个，而注册表键则按领域区分",
+      "不共享，每个领域各有自己的",
+      "只有 Symbol.for 会共享",
+      "知名 symbol 随引擎而异"
+    ],
+    "correctIndex": 0,
+    "explanation": "内置的知名 symbol 在每个领域中都是单例，这正是跨领域迭代能够工作的原因。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator",
+    "topics": [
+      "symbols",
+      "iterators"
+    ]
+  },
+  {
+    "id": 1982,
+    "type": "theoretical",
+    "question": "调用 `new Symbol()` 会发生什么？",
+    "options": [
+      "创建一个包装对象",
+      "抛出 TypeError：Symbol 不能与 new 一起使用",
+      "创建一个唯一的 symbol",
+      "返回全局 symbol"
+    ],
+    "correctIndex": 1,
+    "explanation": "Symbol 是一个必须调用而不能构造的函数；`new Symbol()` 会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol",
+    "topics": [
+      "symbols"
+    ]
+  },
+  {
+    "id": 1983,
+    "type": "theoretical",
+    "question": "为什么 `1n + 1` 会抛出错误，而 `1n > 0` 可以正常工作？",
+    "options": [
+      "两者都会抛出错误",
+      "在算术运算中数字会静默转换为 BigInt",
+      "比较运算会自动把 BigInt 转换为 Number；算术运算不混合类型，会抛出 TypeError",
+      "只有除法会混合类型"
+    ],
+    "correctIndex": 2,
+    "explanation": "关系比较和相等比较允许 BigInt 与 Number 进行数学比较，但算术运算符要求两个操作数都是 BigInt。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "bigint"
+    ]
+  },
+  {
+    "id": 1984,
+    "type": "theoretical",
+    "question": "`2n ** -1n` 会做什么？",
+    "options": [
+      "返回 0n",
+      "返回 0.5",
+      "返回 2n",
+      "抛出 RangeError：BigInt 的指数必须为非负数"
+    ],
+    "correctIndex": 3,
+    "explanation": "负的 BigInt 指数会被拒绝，因为结果会是小数，而 BigInt 无法表示小数。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "bigint",
+      "operators"
+    ]
+  },
+  {
+    "id": 1985,
+    "type": "theoretical",
+    "question": "对于负数操作数，BigInt 除法如何截断，例如 `-7n / 2n`？",
+    "options": [
+      "向零截断（-3n）",
+      "向下取整到 -Infinity（-4n）",
+      "四舍五入到最接近的值（-4n）",
+      "对负数抛出错误"
+    ],
+    "correctIndex": 0,
+    "explanation": "BigInt 除法向零截断，与 C 风格整数除法一致，而不是数学意义上的向下取整。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "bigint"
+    ]
+  },
+  {
+    "id": 1986,
+    "type": "theoretical",
+    "question": "`1n << 64n` 的值是什么？",
+    "options": [
+      "1n（像 Number 位运算那样按 32 位截断移位）",
+      "18446744073709551616n（任意精度，不会回绕）",
+      "0n",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "BigInt 的位运算符使用任意精度，移位不限于 32 位。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "bigint",
+      "operators"
+    ]
+  },
+  {
+    "id": 1987,
+    "type": "theoretical",
+    "question": "`BigInt.asUintN(3, -1n)` 和 `BigInt.asIntN(3, 8n)` 分别返回什么？",
+    "options": [
+      "-1n 和 8n",
+      "TypeError",
+      "7n 和 0n（对 2^3 取模后落入 3 位范围）",
+      "255n 和 8n"
+    ],
+    "correctIndex": 2,
+    "explanation": "asUintN 和 asIntN 分别把数值对 2^bits 取模后重新解释为无符号和有符号范围。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt/asUintN",
+    "topics": [
+      "bigint"
+    ]
+  },
+  {
+    "id": 1988,
+    "type": "theoretical",
+    "question": "如何让 JSON.stringify 序列化 BigInt 值？",
+    "options": [
+      "它原生就支持",
+      "把值包裹在 String 对象中",
+      "使用带 reviver 的 JSON.parse",
+      "提供一个 replacer 函数，把 BigInt 转换为字符串（如果安全则转换为数字）"
+    ],
+    "correctIndex": 3,
+    "explanation": "默认的 stringify 遇到 BigInt 会抛出错误；一个负责转换它们的 replacer（通常转成字符串）才能生成合法的 JSON。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+    "topics": [
+      "bigint",
+      "json"
+    ]
+  },
+  {
+    "id": 1989,
+    "type": "theoretical",
+    "question": "`BigInt(1.5)` 与 `BigInt('1.5')` 有什么不同？",
+    "options": [
+      "`BigInt(1.5)` 抛出 RangeError（非整数的数字）；`BigInt('1.5')` 抛出 SyntaxError（无效的整数字符串）",
+      "两者都抛出 TypeError",
+      "两者都返回 1n",
+      "字符串版本可用，数字版本会截断"
+    ],
+    "correctIndex": 0,
+    "explanation": "转换失败的形式因输入类型而异：小数是 RangeError，格式错误的整数字符串是 SyntaxError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "bigint",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1990,
+    "type": "theoretical",
+    "question": "`BigInt(null)` 会做什么？",
+    "options": [
+      "返回 0n",
+      "抛出 TypeError",
+      "返回 undefined",
+      "返回 NaN"
+    ],
+    "correctIndex": 1,
+    "explanation": "null 无法转换为 BigInt（与布尔值 true 转成 1n 不同），因此会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "bigint"
+    ]
+  },
+  {
+    "id": 1991,
+    "type": "theoretical",
+    "question": "BigInt 的 `%` 取余符号对于 `-7n % 2n` 如何表现？",
+    "options": [
+      "始终为正（欧几里得余数）",
+      "对负数抛出错误",
+      "取被除数的符号（-1n），与 Number 的取余一致",
+      "向 -Infinity 舍入"
+    ],
+    "correctIndex": 2,
+    "explanation": "BigInt 的取余遵循截断除法，保留被除数的符号。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "bigint",
+      "operators"
+    ]
+  },
+  {
+    "id": 1992,
+    "type": "theoretical",
+    "question": "为什么 `+1n` 会抛出错误，而 `-1n` 可以正常工作？",
+    "options": [
+      "两者都会抛出错误",
+      "加号会静默转换为 Number",
+      "减号会转换为字符串",
+      "一元加号对 BigInt 未定义（走 ToNumber 路径），而一元减号在 BigInt 内部取负"
+    ],
+    "correctIndex": 3,
+    "explanation": "一元加号执行 ToNumber，会拒绝 BigInt；一元减号则保持在 BigInt 运算中。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "bigint",
+      "operators"
+    ]
+  },
+  {
+    "id": 1993,
+    "type": "theoretical",
+    "question": "当 JSON.parse 的 reviver 对某个对象属性返回 `undefined` 时会发生什么？",
+    "options": [
+      "该属性会从结果对象中删除",
+      "该属性被设为 undefined 并保留",
+      "reviver 返回 undefined 会被忽略",
+      "抛出 SyntaxError"
+    ],
+    "correctIndex": 0,
+    "explanation": "在 reviver 中，对对象成员返回 undefined 会删除它；对数组则留下一个 undefined 元素。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 1994,
+    "type": "theoretical",
+    "question": "JSON.stringify 的 replacer 函数对根值收到的键是什么？",
+    "options": [
+      "`null`",
+      "空字符串 ''（持有者对象作为 `this`）",
+      "第一个属性名",
+      "'root'"
+    ],
+    "correctIndex": 1,
+    "explanation": "stringify 首先以键 '' 对包装持有者调用 replacer，然后深度优先遍历各成员。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 1995,
+    "type": "theoretical",
+    "question": "JSON.stringify 的 `space` 参数接受什么？",
+    "options": [
+      "只接受布尔型的美化输出标志",
+      "类似 CSS 的单位字符串",
+      "一个空格数量（限制在 0-10）或一个截断到 10 个字符、用作缩进的字符串",
+      "任意对象都会按原样使用"
+    ],
+    "correctIndex": 2,
+    "explanation": "space 控制美化输出的缩进：数字限制为 10，字符串截断到前 10 个字符。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 1996,
+    "type": "theoretical",
+    "question": "当 JSON 文本包含重复的对象键时，JSON.parse 会生成什么？",
+    "options": [
+      "报错",
+      "两个值都放进数组",
+      "第一个值生效",
+      "该键的最后一个值生效"
+    ],
+    "correctIndex": 3,
+    "explanation": "解析时按顺序应用各成员，因此重复的键会覆盖先前的值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 1997,
+    "type": "theoretical",
+    "question": "在 stringify 过程中，传给值的 `toJSON(key)` 方法的键是什么？",
+    "options": [
+      "该值出现时所处的属性名（或作为字符串的数组索引）",
+      "始终是 ''",
+      "父对象",
+      "不传任何参数"
+    ],
+    "correctIndex": 0,
+    "explanation": "toJSON 收到的是它在结构中所在位置的键或索引，Date 会忽略它，但自定义序列化器可以使用。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 1998,
+    "type": "theoretical",
+    "question": "为什么 `JSON.parse('9007199254740993')` 会丢失精度？",
+    "options": [
+      "按规范 JSON 数字是任意精度",
+      "解析会先把数字转换为 IEEE754 双精度浮点数，在 2^53 之外发生舍入，任何 reviver 都来不及干预",
+      "文本在 16 位数字处被截断",
+      "大整数会被解析为字符串"
+    ],
+    "correctIndex": 1,
+    "explanation": "JSON.parse 会立即生成 Number 值；超过 MAX_SAFE_INTEGER 的整数会发生舍入，因此要保留 BigInt 精度，需要在原始文本上使用自定义解析器或 reviver。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+    "topics": [
+      "json",
+      "bigint"
+    ]
+  },
+  {
+    "id": 1999,
+    "type": "theoretical",
+    "question": "JSON.stringify 如何表示数组中的 `undefined`、函数和符号？",
+    "options": [
+      "它们被省略，数组随之缩短",
+      "它们变成空字符串",
+      "每个都变成 `null`，保留位置和长度",
+      "stringify 抛出错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "数组空洞和不支持的值会序列化为 null，从而保持索引对齐。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 2000,
+    "type": "theoretical",
+    "question": "JSON.parse 的 reviver 以什么顺序访问嵌套值？",
+    "options": [
+      "仅从根开始自顶向下",
+      "按键的字母顺序",
+      "随机顺序",
+      "自底向上：子节点先被 reviver 处理（可能被替换或删除），然后才是父节点"
+    ],
+    "correctIndex": 3,
+    "explanation": "reviver 按后序遍历运行，因此父节点的 reviver 看到的是已经转换过的子节点。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 2001,
+    "type": "theoretical",
+    "question": "把数组作为 JSON.stringify 的 replacer 传入会怎样？",
+    "options": [
+      "充当属性白名单：只包含列出的键（作为字符串），并按数组顺序排列",
+      "它对每个值作为函数被调用",
+      "它用制表符美化输出",
+      "它会被忽略"
+    ],
+    "correctIndex": 0,
+    "explanation": "数组形式的 replacer 是一个键的白名单，应用于每一层对象。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 2002,
+    "type": "theoretical",
+    "question": "为什么处理不受信任的结构化数据时更推荐 JSON.parse 而不是 eval？",
+    "options": [
+      "它在所有情况下都更快",
+      "JSON 是纯数据的语法：解析不会执行代码，也无法访问作用域",
+      "eval 无法解析对象",
+      "JSON.parse 会静默忽略错误"
+    ],
+    "correctIndex": 1,
+    "explanation": "JSON.parse 只从文本构建数据值，无法运行表达式，因此不受信任的载荷保持惰性。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+    "topics": [
+      "json",
+      "security"
+    ]
+  },
+  {
+    "id": 2003,
+    "type": "theoretical",
+    "question": "在向父级监听器冒泡的过程中，`event.target` 和 `event.currentTarget` 有何不同？",
+    "options": [
+      "它们始终相同",
+      "currentTarget 始终是 document",
+      "`target` 是最初触发事件的元素；`currentTarget` 是当前正在运行其监听器的元素",
+      "target 会随监听器变化"
+    ],
+    "correctIndex": 2,
+    "explanation": "target 固定在事件派发的起点，而 currentTarget 跟随当前处理该事件的节点。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Event/target",
+    "topics": [
+      "dom",
+      "events"
+    ]
+  },
+  {
+    "id": 2004,
+    "type": "theoretical",
+    "question": "在父元素上设置捕获监听器、在子按钮上设置冒泡监听器时，点击后哪个先运行？",
+    "options": [
+      "子元素的冒泡处理程序",
+      "由注册顺序决定",
+      "同时运行",
+      "父元素的捕获处理程序（捕获阶段从 window 向下到目标，之后冒泡才返回）"
+    ],
+    "correctIndex": 3,
+    "explanation": "捕获阶段先从祖先向下到达目标，然后才运行目标阶段和冒泡阶段的处理程序。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener",
+    "topics": [
+      "dom",
+      "events"
+    ]
+  },
+  {
+    "id": 2005,
+    "type": "theoretical",
+    "question": "addEventListener 中的 `{ once: true }` 在第一次调用之后会怎样？",
+    "options": [
+      "浏览器在监听器首次调用后自动移除它",
+      "它会把监听器注册两次",
+      "它阻止一次冒泡",
+      "它使监听器变为被动监听"
+    ],
+    "correctIndex": 0,
+    "explanation": "once 监听器在触发后会自行移除，因此后续事件不会再调用它们。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener",
+    "topics": [
+      "dom",
+      "events"
+    ]
+  },
+  {
+    "id": 2006,
+    "type": "theoretical",
+    "question": "在同一元素上，stopPropagation 与 stopImmediatePropagation 在点击行为上有何区别？",
+    "options": [
+      "两者都不影响其他监听器",
+      "stopPropagation 阻止祖先元素，但让同一元素上其余监听器继续运行；stopImmediatePropagation 还会阻止这些监听器",
+      "stopImmediatePropagation 只影响捕获监听器",
+      "两者都会移除该元素"
+    ],
+    "correctIndex": 1,
+    "explanation": "立即传播还会取消当前节点上尚未运行的监听器。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Event/stopImmediatePropagation",
+    "topics": [
+      "dom",
+      "events"
+    ]
+  },
+  {
+    "id": 2007,
+    "type": "theoretical",
+    "question": "为什么 focusin/focusout 可以实现事件委托，而 focus/blur 不能？",
+    "options": [
+      "它们只在捕获阶段触发",
+      "焦点事件无法进行委托",
+      "focusin 和 focusout 会冒泡，而 focus 和 blur 不会冒泡",
+      "focusin 只在 window 上触发"
+    ],
+    "correctIndex": 2,
+    "explanation": "会冒泡的 focusin/focusout 让容器用一个监听器就能观察到后代的焦点变化。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Element/focusin_event",
+    "topics": [
+      "dom",
+      "events"
+    ]
+  },
+  {
+    "id": 2008,
+    "type": "theoretical",
+    "question": "`element.textContent = 'new'` 对已有的子元素会做什么？",
+    "options": [
+      "在它们之后追加文本",
+      "对有子元素的元素会被忽略",
+      "把值解析为 HTML",
+      "用包含该字符串的单个文本节点替换所有子元素"
+    ],
+    "correctIndex": 3,
+    "explanation": "设置 textContent 会清空子树并装入一个文本节点，把值当作纯文本处理。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Node/textContent",
+    "topics": [
+      "dom"
+    ]
+  },
+  {
+    "id": 2009,
+    "type": "theoretical",
+    "question": "当 DOM 之后发生变化时，`querySelectorAll` 返回的 NodeList 与 `getElementsByClassName` 的结果有何不同？",
+    "options": [
+      "querySelectorAll 返回静态快照；getElementsByClassName 返回实时集合",
+      "两者都是实时的",
+      "两者都是静态的",
+      "querySelectorAll 是实时的，另一个是静态的"
+    ],
+    "correctIndex": 0,
+    "explanation": "querySelectorAll 在调用时冻结匹配结果，而返回 HTMLCollection 的方法会反映之后的 DOM 变更。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Document/querySelectorAll",
+    "topics": [
+      "dom"
+    ]
+  },
+  {
+    "id": 2010,
+    "type": "theoretical",
+    "question": "`data-user-id` 如何通过 dataset API 暴露？",
+    "options": [
+      "只能通过 `dataset['data-user-id']`",
+      "`dataset.userId`（kebab-case 会转换为 camelCase）",
+      "`dataset.user-id`",
+      "它不会被暴露"
+    ],
+    "correctIndex": 1,
+    "explanation": "dataset 把 data-* 属性映射为 camelCase 属性，并去掉 data- 前缀。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLElement/dataset",
+    "topics": [
+      "dom"
+    ]
+  },
+  {
+    "id": 2011,
+    "type": "theoretical",
+    "question": "`classList.toggle('active', false)` 能保证什么？",
+    "options": [
+      "无论当前状态如何都会切换",
+      "添加该类",
+      "若存在则移除 'active'，且绝不添加它（force=false）",
+      "抛出 TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "toggle 的 force 参数使操作幂等：false 确保移除，true 确保存在。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/DOMTokenList/toggle",
+    "topics": [
+      "dom"
+    ]
+  },
+  {
+    "id": 2012,
+    "type": "theoretical",
+    "question": "为什么插入不受信任的用户文本时 textContent 比 innerHTML 更安全？",
+    "options": [
+      "innerHTML 更快",
+      "innerHTML 会自动转义",
+      "textContent 会剥离所有文本",
+      "textContent 从不解析标记，因此标签会显示为惰性文本，而不会创建元素或脚本"
+    ],
+    "correctIndex": 3,
+    "explanation": "textContent 把值当作纯文本；innerHTML 则会把它解析为 HTML，从而可能造成注入。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Node/textContent",
+    "topics": [
+      "dom",
+      "security"
+    ]
+  },
+  {
+    "id": 2013,
+    "type": "theoretical",
+    "question": "`node.dispatchEvent(event)` 在可取消事件上、处理程序调用 `preventDefault()` 时返回什么？",
+    "options": [
+      "如果事件被取消（调用了 preventDefault）则返回 `false`，否则返回 `true`",
+      "始终返回 `true`",
+      "处理程序的返回值",
+      "`undefined`"
+    ],
+    "correctIndex": 0,
+    "explanation": "dispatchEvent 报告事件的默认动作是否还能继续：false 表示它已被取消。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/dispatchEvent",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 2014,
+    "type": "theoretical",
+    "question": "如果被动监听器调用 `event.preventDefault()` 会发生什么？",
+    "options": [
+      "滚动照常被阻止",
+      "该调用会被忽略（浏览器可能会警告）：被动监听器承诺不取消事件，从而实现不间断滚动",
+      "监听器会被移除",
+      "抛出 TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "被动监听器以放弃 preventDefault 换取滚动性能；浏览器会安全地忽略取消尝试。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener",
+    "topics": [
+      "events",
+      "performance"
+    ]
+  },
+  {
+    "id": 2015,
+    "type": "theoretical",
+    "question": "在德语键盘布局上按下物理 A 键时，`event.key` 和 `event.code` 有何不同？",
+    "options": [
+      "两者都是 'a'",
+      "`code` 依赖布局，key 是物理位置",
+      "`key` 是产生的字符（此处为 'a'，取决于布局）；`code` 是物理位置（'KeyA'）",
+      "已废弃：只有 key 存在"
+    ],
+    "correctIndex": 2,
+    "explanation": "key 反映产生的字符（对布局敏感），而 code 标识物理按键位置。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/KeyboardEvent/code",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 2016,
+    "type": "theoretical",
+    "question": "对于文本输入框，`input` 和 `change` 事件有何不同？",
+    "options": [
+      "它们完全相同",
+      "`change` 在每次按键时触发",
+      "`input` 只在提交时触发",
+      "`input` 在每次编辑时触发；`change` 在值确认时触发（通常是失焦或按回车）"
+    ],
+    "correctIndex": 3,
+    "explanation": "input 在每次按键或粘贴时实时触发，而 change 表示值已确认变更。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLInputElement/input_event",
+    "topics": [
+      "events",
+      "dom"
+    ]
+  },
+  {
+    "id": 2017,
+    "type": "theoretical",
+    "question": "在事件委托中，为什么使用 `event.target.closest('[data-action]')`，而不是假定 target 就是可操作元素？",
+    "options": [
+      "实际点击目标可能是嵌套的子元素；closest 会找到预期的可操作祖先（或 null）",
+      "closest 更快",
+      "target 没有属性",
+      "closest 阻止冒泡"
+    ],
+    "correctIndex": 0,
+    "explanation": "目标可能是可操作节点内部的图标或 span；closest 会安全地向上找到匹配的祖先。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Element/closest",
+    "topics": [
+      "events",
+      "dom"
+    ]
+  },
+  {
+    "id": 2018,
+    "type": "theoretical",
+    "question": "拖动过程中 `setPointerCapture` 额外提供了什么？",
+    "options": [
+      "它会选中文本",
+      "后续的指针事件会被重定向到捕获元素，即使指针移出了它",
+      "它只禁用滚动",
+      "它阻止 click 事件"
+    ],
+    "correctIndex": 1,
+    "explanation": "指针捕获让 move 和 up 事件即使超出边界也继续流向拖动元素。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Element/setPointerCapture",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 2019,
+    "type": "theoretical",
+    "question": "`form.requestSubmit()` 做了哪些 `form.submit()` 不做的事？",
+    "options": [
+      "两者同样绕过校验",
+      "requestSubmit 只是异步的",
+      "requestSubmit 会执行校验并触发 submit 事件；submit() 则立即发送，两者都不做",
+      "submit() 会触发 submit 监听器"
+    ],
+    "correctIndex": 2,
+    "explanation": "与直接了当的 submit() 不同，requestSubmit 保留正常的提交流程（校验加 submit 事件）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLFormElement/requestSubmit",
+    "topics": [
+      "events",
+      "dom"
+    ]
+  },
+  {
+    "id": 2020,
+    "type": "theoretical",
+    "question": "在 shadow DOM 中，`event.composedPath()` 揭示了哪些 `event.target` 隐藏的内容？",
+    "options": [
+      "只有宿主元素",
+      "CSS 选择器",
+      "仅监听器的注册顺序",
+      "完整传播路径，包括重定向调整 target 之前的 shadow 树节点"
+    ],
+    "correctIndex": 3,
+    "explanation": "composedPath 列出派发路径上的每个节点，暴露了 target 重定向所隐藏的 shadow 内部结构。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Event/composedPath",
+    "topics": [
+      "events",
+      "dom"
+    ]
+  },
+  {
+    "id": 2021,
+    "type": "theoretical",
+    "question": "为什么用错误的捕获标志移除监听器会失败？",
+    "options": [
+      "移除时按（type、listener、capture）匹配；捕获标志不匹配就意味着没有匹配，监听器仍然保留",
+      "removeEventListener 忽略 capture",
+      "监听器无法被移除",
+      "只有 once 监听器可以移除"
+    ],
+    "correctIndex": 0,
+    "explanation": "监听器的身份在移除键中包含其捕获设置，因此标志不匹配时会静默失效。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/removeEventListener",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 2022,
+    "type": "theoretical",
+    "question": "`event.timeStamp` 表示什么？",
+    "options": [
+      "处理程序的剩余预算",
+      "自页面导航开始以来的毫秒数（事件在时间原点中的创建时间）",
+      "Protocol buffer 时间戳",
+      "始终为 0"
+    ],
+    "correctIndex": 1,
+    "explanation": "timeStamp 是一个 DOMHighResTimeStamp，表示从时间原点到事件创建时刻的时长。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Event/timeStamp",
+    "topics": [
+      "events",
+      "performance"
+    ]
+  },
+  {
+    "id": 2023,
+    "type": "theoretical",
+    "question": "`localStorage.setItem('flag', true)` 存储的是什么，getItem 又返回什么？",
+    "options": [
+      "布尔值 true",
+      "1",
+      "字符串 'true'（键和值都会用 String() 转换）",
+      "抛出异常"
+    ],
+    "correctIndex": 2,
+    "explanation": "Web Storage 只保存字符串；参数会被转成字符串，因此 getItem 返回 'true'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Storage/setItem",
+    "topics": [
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2024,
+    "type": "theoretical",
+    "question": "当 localStorage 发生变化时，哪些文档会收到 StorageEvent？",
+    "options": [
+      "每个文档，包括做出更改的那个文档",
+      "只有发生更改的文档",
+      "没有文档；事件是手动触发的",
+      "共享同一存储区域的其他同源文档/标签页，而不是做出更改的文档"
+    ],
+    "correctIndex": 3,
+    "explanation": "StorageEvent 会在共享该区域的其他上下文中触发，以便标签页同步，而发起者本身早已知道自己的更改。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/StorageEvent",
+    "topics": [
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2025,
+    "type": "theoretical",
+    "question": "对于发生更改的键，StorageEvent 用哪些字段来描述？",
+    "options": [
+      "`key`、`oldValue`、`newValue`（在相应情况下缺失时为 null）以及 storageArea/url 上下文",
+      "只有新值",
+      "只有时间戳和标签页 id",
+      "整个存储对象的快照"
+    ],
+    "correctIndex": 0,
+    "explanation": "StorageEvent 携带键以及旧/新值，让其他标签页能够做出反应或增量同步。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/StorageEvent/key",
+    "topics": [
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2026,
+    "type": "theoretical",
+    "question": "执行 `localStorage.setItem('length', '999')` 之后，`localStorage.length` 读到的是什么？",
+    "options": [
+      "999",
+      "已存储键的数量（内置的 length 属性遮蔽了同名键）",
+      "'999'",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "存储的命名属性永远不会遮蔽 length 之类的既有 Storage 属性；该值仍可通过 getItem('length') 获取。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Storage/length",
+    "topics": [
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2027,
+    "type": "theoretical",
+    "question": "当标签页被复制时，sessionStorage 中的数据会怎样？",
+    "options": [
+      "副本一开始是空的",
+      "两个标签页共享同一个实时存储",
+      "复制出的标签页收到一份快照副本，之后两者各自独立变化",
+      "原标签页中的数据被清除"
+    ],
+    "correctIndex": 2,
+    "explanation": "sessionStorage 按顶层浏览上下文隔离；复制操作会把当前快照克隆到新的上下文中。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/sessionStorage",
+    "topics": [
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2028,
+    "type": "theoretical",
+    "question": "当 setItem 将要超出该来源的存储配额时会发生什么？",
+    "options": [
+      "它会静默截断该值",
+      "它会自动逐出最旧的键",
+      "它会切换到 IndexedDB",
+      "它会抛出 QuotaExceededError DOMException，且新值不会被存储"
+    ],
+    "correctIndex": 3,
+    "explanation": "Web Storage 受配额限制且是同步的；溢出时会抛出异常，而不是部分写入。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Storage/setItem",
+    "topics": [
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2029,
+    "type": "theoretical",
+    "question": "cookie 与 localStorage 中的值在发送方式上有何不同？",
+    "options": [
+      "cookie 会自动发送（在适用的情况下）；localStorage 中的值必须显式读取并附加，例如作为请求头",
+      "两者都会自动附加",
+      "localStorage 自动发送，cookie 则需手动",
+      "两者都不会离开浏览器"
+    ],
+    "correctIndex": 0,
+    "explanation": "Storage 只是本地的 JavaScript 状态；只有代码显式把值复制进请求，它才会通过网络发送出去。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Web_Storage_API",
+    "topics": [
+      "browser-storage",
+      "security"
+    ]
+  },
+  {
+    "id": 2030,
+    "type": "theoretical",
+    "question": "一个应用需要在浏览器中存储数千条可查询的记录，并带有索引和事务。哪种存储 API 比 localStorage 的同步字符串映射更合适？",
+    "options": [
+      "适用于单个主题字符串",
+      "适用于大型/结构化/异步数据、索引和事务，超越 Web Storage 的小型字符串映射",
+      "从不适用",
+      "适用于在紧凑循环中需要同步获取的值"
+    ],
+    "correctIndex": 1,
+    "explanation": "IndexedDB 提供异步结构化存储，配额大得多，而且存储库可查询。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/IndexedDB_API",
+    "topics": [
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2031,
+    "type": "theoretical",
+    "question": "先执行 `localStorage.setItem('n', null)`，再执行 getItem('n')，得到什么值？",
+    "options": [
+      "`null`（JavaScript 的值）",
+      "一个不存在的键（getItem 返回 null）",
+      "字符串 'null'（String(null) 转换）",
+      "空字符串"
+    ],
+    "correctIndex": 2,
+    "explanation": "空值（nullish）参数和其他值一样会被转成字符串，最终存储的是由四个字符组成的字符串 'null'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Storage/setItem",
+    "topics": [
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2032,
+    "type": "theoretical",
+    "question": "localStorage 的生命周期具体意味着什么？",
+    "options": [
+      "它持续到标签页关闭为止",
+      "它只持续一个会话",
+      "它每次重新加载后都会过期",
+      "对于该来源，数据在浏览器重启后依然保留，直到被清除或逐出"
+    ],
+    "correctIndex": 3,
+    "explanation": "localStorage 按来源持久保存（不同于按标签页的 sessionStorage），在重启后依然存在，直到被显式移除。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/localStorage",
+    "topics": [
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2033,
+    "type": "theoretical",
+    "question": "哪种请求足够“简单”，可以跳过 CORS 预检？",
+    "options": [
+      "仅带有 CORS 安全列表头和受允许 Content-Type（text/plain、form-urlencoded、multipart）的 GET/HEAD/POST",
+      "任意 GET 请求",
+      "任何正文小于 1 KB 的请求",
+      "来自受信任来源的请求"
+    ],
+    "correctIndex": 0,
+    "explanation": "简单请求使用允许的方法、安全列表头和简单内容类型，因此不会发送预检请求。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 2034,
+    "type": "theoretical",
+    "question": "一个普通的跨源 GET 请求携带了自定义请求头 `X-Token`。首先会发生什么？",
+    "options": [
+      "GET 请求立即发送",
+      "先发送一个预检 OPTIONS 请求，为该方法和请求头申请许可",
+      "该请求头被静默丢弃",
+      "fetch 拒绝，且不产生任何网络活动"
+    ],
+    "correctIndex": 1,
+    "explanation": "自定义请求头会让即使是 GET 的请求也变成非简单请求，从而在真正的请求之前触发预检。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors",
+      "fetch"
+    ]
+  },
+  {
+    "id": 2035,
+    "type": "theoretical",
+    "question": "在没有 Access-Control-Expose-Headers 的情况下，跨源 JavaScript 默认可以读取哪些响应头？",
+    "options": [
+      "所有响应头",
+      "只有 Server 和 Date",
+      "只有 CORS 安全列表中的响应头（例如 Content-Type、Cache-Control、Content-Length）",
+      "一个都读不到"
+    ],
+    "correctIndex": 2,
+    "explanation": "默认只暴露安全列表中的响应头；自定义响应头需要 Access-Control-Expose-Headers。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors",
+      "fetch"
+    ]
+  },
+  {
+    "id": 2036,
+    "type": "theoretical",
+    "question": "要让带凭据的跨源 fetch 响应可被读取，响应必须包含哪一对？",
+    "options": [
+      "ACAO:* 和 Max-Age",
+      "只有 Allow-Credentials",
+      "只有确切的来源",
+      "值为确切来源的 Access-Control-Allow-Origin 以及 Access-Control-Allow-Credentials: true"
+    ],
+    "correctIndex": 3,
+    "explanation": "带凭据的读取要求来源请求头精确匹配，并显式允许凭据；通配符会被拒绝。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 2037,
+    "type": "theoretical",
+    "question": "成功预检响应中的 Access-Control-Max-Age 控制什么？",
+    "options": [
+      "浏览器可以缓存该预检结果多长时间（对相同请求跳过重复的 OPTIONS）",
+      "响应正文大小",
+      "服务器超时",
+      "cookie 的生命周期"
+    ],
+    "correctIndex": 0,
+    "explanation": "Max-Age 按来源/URL/凭据缓存预检结果，抑制重复的 OPTIONS 请求。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 2038,
+    "type": "theoretical",
+    "question": "一个简单跨源 POST 请求到达了不返回任何 CORS 头的服务器。会发生什么？",
+    "options": [
+      "请求在发送前被阻止",
+      "请求被发送并由服务器处理，但浏览器阻止 JavaScript 读取响应",
+      "服务器完全忽略它",
+      "fetch 以不透明的错误正文完成解析"
+    ],
+    "correctIndex": 1,
+    "explanation": "简单请求不会经过预检；缺少 CORS 头只会阻止读取响应（副作用已经发生）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 2039,
+    "type": "theoretical",
+    "question": "在带凭据的请求上，为什么 `Access-Control-Allow-Headers: *` 无法授权 `Authorization` 请求头？",
+    "options": [
+      "通配符在 CORS 中从不生效",
+      "Authorization 请求头在跨源时被禁止",
+      "对于带凭据的请求，Authorization 被明确排除在通配符处理之外，必须显式列出",
+      "该请求头必须属于安全列表"
+    ],
+    "correctIndex": 2,
+    "explanation": "涉及凭据时，通配符允许的请求头并不涵盖 Authorization；必须显式列出它。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors",
+      "security"
+    ]
+  },
+  {
+    "id": 2040,
+    "type": "theoretical",
+    "question": "跨源 fetch 的预检请求上会出现什么 Origin 值？",
+    "options": [
+      "目标 API 的来源",
+      "预检请求上没有 Origin",
+      "只有 Referer",
+      "发起页面的来源（协议/主机/端口的序列化）"
+    ],
+    "correctIndex": 3,
+    "explanation": "预检请求（和实际的 CORS 请求一样）携带发起页面的 Origin，供服务器进行授权。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 2041,
+    "type": "theoretical",
+    "question": "从被 CORS 阻止的 fetch 拒绝中，JavaScript 能得知什么？",
+    "options": [
+      "只能得知发生了 TypeError；被阻止响应的状态/正文/响应头都被隐藏",
+      "确切的 HTTP 状态和正文",
+      "服务器 CORS 策略的原文",
+      "请求是否到达了服务器（对于简单请求，它可能已经到达）"
+    ],
+    "correctIndex": 0,
+    "explanation": "CORS 失败会表现为不透明的 TypeError，故意对调用方隐藏响应细节。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Fetch_API/Using_Fetch",
+    "topics": [
+      "cors",
+      "fetch"
+    ]
+  },
+  {
+    "id": 2042,
+    "type": "theoretical",
+    "question": "当 CORS 响应的 ACAO 针对具体来源时，为什么应当包含 `Vary: Origin`？",
+    "options": [
+      "HTTP/2 要求如此",
+      "这样共享缓存就不会把一个来源的许可提供给另一个来源",
+      "为了启用预检缓存",
+      "为了暴露响应头"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vary: Origin 让缓存按请求来源分区，防止为某个来源生成的许可被重放给另一个来源。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 2043,
+    "type": "theoretical",
+    "question": "同源策略的主要防御目的是什么？",
+    "options": [
+      "加密流量",
+      "验证用户身份",
+      "防止来自一个来源的脚本读取或篡改另一个来源的数据/DOM/存储",
+      "压缩响应"
+    ],
+    "correctIndex": 2,
+    "explanation": "SOP 把脚本的权限限制在其自身来源的数据之内，默认阻止跨源读取。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Security/Same-origin_policy",
+    "topics": [
+      "security"
+    ]
+  },
+  {
+    "id": 2044,
+    "type": "theoretical",
+    "question": "反 CSRF 令牌主要向服务器证明了什么？",
+    "options": [
+      "用户读过该表单",
+      "密码是正确的",
+      "该 IP 是可信的",
+      "该请求源自服务器下发的页面，并携带与会话绑定的密钥（意图）"
+    ],
+    "correctIndex": 3,
+    "explanation": "不可预测的按会话令牌能把真正的用户意图请求与伪造的跨站请求区分开来。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Security/Same-origin_policy",
+    "topics": [
+      "security"
+    ]
+  },
+  {
+    "id": 2045,
+    "type": "theoretical",
+    "question": "`Secure` cookie 属性有何作用？",
+    "options": [
+      "它把该 cookie 限制为仅通过 HTTPS 连接发送",
+      "它加密 cookie 的值",
+      "它对 JavaScript 隐藏该 cookie",
+      "它使其仅限会话期间"
+    ],
+    "correctIndex": 0,
+    "explanation": "带 Secure 的 cookie 只在加密连接上发送，减少在明文 HTTP 上被拦截的风险。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Security/Same-origin_policy",
+    "topics": [
+      "security",
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2046,
+    "type": "theoretical",
+    "question": "Content-Security-Policy 的 `script-src 'self'` 主要缓解什么？",
+    "options": [
+      "SQL 注入",
+      "内联/外部脚本的执行（一种纵深防御式的 XSS 缓解）",
+      "CSRF",
+      "点击劫持"
+    ],
+    "correctIndex": 1,
+    "explanation": "限制脚本来源可以阻止许多注入的内联代码载荷执行，即使标记注入已经发生。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CSP",
+    "topics": [
+      "security"
+    ]
+  },
+  {
+    "id": 2047,
+    "type": "theoretical",
+    "question": "为什么 localStorage 中由客户端存储的角色值绝不能用于授权？",
+    "options": [
+      "localStorage 是加密的",
+      "角色不能是字符串",
+      "客户端上的任何脚本/用户都能篡改它；授权必须在服务端强制执行",
+      "服务器在每次请求时都能直接读取 localStorage"
+    ],
+    "correctIndex": 2,
+    "explanation": "客户端存储是受攻击者控制的输入；服务器必须在每次请求时自行校验权限。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Security",
+    "topics": [
+      "security",
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2048,
+    "type": "theoretical",
+    "question": "SameSite=Lax/Strict 如何帮助防御 CSRF？",
+    "options": [
+      "它加密 cookie",
+      "它自动添加令牌",
+      "它禁用 cookie",
+      "它对跨站请求不附带 cookie（Strict 范围更广，Lax 对大多数 POST 如此），从而破坏伪造的带凭据 POST"
+    ],
+    "correctIndex": 3,
+    "explanation": "SameSite 限制了浏览器在跨站时附带 cookie 的时机，消除了 CSRF 所利用的“环境权限”。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Security/Same-origin_policy",
+    "topics": [
+      "security",
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2049,
+    "type": "theoretical",
+    "question": "加载 CDN 脚本时，子资源完整性（SRI）保护什么？",
+    "options": [
+      "确保获取到的字节与预期的哈希一致，从而检测篡改/损坏",
+      "服务器的正常运行时间",
+      "传输中的用户密码",
+      "cookie 标志"
+    ],
+    "correctIndex": 0,
+    "explanation": "integrity 哈希固定了预期内容，使被攻破的 CDN 无法静默替换代码。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Security/Subresource_Integrity",
+    "topics": [
+      "security"
+    ]
+  },
+  {
+    "id": 2050,
+    "type": "theoretical",
+    "question": "为什么在带凭据的情况下反射任意 Origin 是危险的？",
+    "options": [
+      "它很慢",
+      "任何网站都能利用受害者的浏览器 cookie 对该 API 进行带凭据的读取",
+      "它会破坏 HTTP/2",
+      "浏览器总是拒绝反射的来源"
+    ],
+    "correctIndex": 1,
+    "explanation": "反射的 ACAO 加上凭据，等于为每个来源授予已认证的读取权限，使该策略失去意义。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "security",
+      "cors"
+    ]
+  },
+  {
+    "id": 2051,
+    "type": "theoretical",
+    "question": "CSP 中的 `frame-ancestors` 能防止什么？",
+    "options": [
+      "混合内容",
+      "内联脚本执行",
+      "页面被不允许的祖先框架嵌入（点击劫持防护）",
+      "cookie 发送"
+    ],
+    "correctIndex": 2,
+    "explanation": "frame-ancestors 控制哪些来源可以嵌入该页面，阻止点击劫持式的框架嵌入。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CSP",
+    "topics": [
+      "security"
+    ]
+  },
+  {
+    "id": 2052,
+    "type": "theoretical",
+    "question": "为什么在插入 innerHTML 之前必须对用户提供的 HTML 进行净化（例如使用 DOMPurify）？",
+    "options": [
+      "innerHTML 总会对它转义",
+      "净化器能改善布局",
+      "innerHTML 无法解析 HTML",
+      "未经净化的标记会变成活动的元素/事件处理器（XSS）；净化器会剔除危险的构造"
+    ],
+    "correctIndex": 3,
+    "explanation": "innerHTML 会主动把标记解析为 DOM，因此不可信的 HTML 需要先经过白名单净化。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Security",
+    "topics": [
+      "security",
+      "dom"
+    ]
+  },
+  {
+    "id": 2053,
+    "type": "theoretical",
+    "question": "INP（Interaction to Next Paint）衡量什么？",
+    "options": [
+      "响应性：从用户交互到下一帧绘制之间的延迟",
+      "首字节时间",
+      "传输的总字节数",
+      "交互后的内存占用"
+    ],
+    "correctIndex": 0,
+    "explanation": "INP 记录页面对点击/轻触/按键做出视觉响应的快慢，取代 FID 成为响应性指标。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Performance",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 2054,
+    "type": "theoretical",
+    "question": "在 Web 性能术语中，什么是“长任务”（long task）？",
+    "options": [
+      "任何超过 5 ms 的任务",
+      "超过约 50 ms 的主线程任务，在此期间页面无法流畅地响应输入/绘制",
+      "超过 1 MB 的下载",
+      "使用 worker 的任务"
+    ],
+    "correctIndex": 1,
+    "explanation": "大约超过 50 ms 的任务会长时间阻塞主线程，足以延误帧绘制和输入处理。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/PerformanceObserver",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 2055,
+    "type": "theoretical",
+    "question": "FCP 与 LCP 有何区别？",
+    "options": [
+      "它们是同义词",
+      "LCP 总是更早",
+      "FCP 是首次内容渲染；LCP 是最大内容元素完成渲染的时刻",
+      "FCP 只衡量网络"
+    ],
+    "correctIndex": 2,
+    "explanation": "First Contentful Paint 标记任意内容出现；Largest Contentful Paint 则等待主要的视觉主元素。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Performance",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 2056,
+    "type": "theoretical",
+    "question": "为什么要在图片加载前为它们指定明确的宽度/高度或宽高比？",
+    "options": [
+      "为了压缩它们",
+      "为了使它们延迟加载",
+      "为了启用缓存",
+      "为了预留布局空间，使迟到的加载不会导致周围内容位移（降低 CLS）"
+    ],
+    "correctIndex": 3,
+    "explanation": "预留空间可防止图片到达时发生布局位移，从而改善累积布局偏移（CLS）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Performance",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 2057,
+    "type": "theoretical",
+    "question": "为什么要预加载主视觉图片，却对首屏以下的图片延迟加载？",
+    "options": [
+      "预加载会优先处理 LCP 主视觉资源；延迟加载把屏幕外的图片推迟到接近视口时再加载",
+      "预加载总是对一切都有帮助",
+      "延迟加载的图片质量更高",
+      "预加载会禁用缓存"
+    ],
+    "correctIndex": 0,
+    "explanation": "资源优先级应与渲染重要性相匹配：主视觉图片尽早获取，屏幕外的图片则推迟。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Performance",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 2058,
+    "type": "theoretical",
+    "question": "`font-display: swap` 能防止什么？",
+    "options": [
+      "Web 字体的完全加载",
+      "字体加载期间不可见的文本（FOIT），方式是先显示回退字体文本",
+      "由图片引起的布局位移",
+      "JS 执行"
+    ],
+    "correctIndex": 1,
+    "explanation": "swap 会立即渲染回退文本，稍后再换入 Web 字体，从而避免文本空白的时段。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/@font-face/font-display",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 2059,
+    "type": "theoretical",
+    "question": "为什么 `Cache-Control: immutable` 只在文件名带内容哈希时才安全？",
+    "options": [
+      "immutable 意味着加密",
+      "否则浏览器会忽略它",
+      "内容一旦变化 URL 就会变化，因此缓存的副本永远不需要重新验证",
+      "它会禁用 HTTP/2"
+    ],
+    "correctIndex": 2,
+    "explanation": "新的哈希意味着新内容对应新的 URL，因此旧条目可以安全地永久复用。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Performance",
+    "topics": [
+      "performance",
+      "bundlers"
+    ]
+  },
+  {
+    "id": 2060,
+    "type": "theoretical",
+    "question": "带有 rootMargin 的 IntersectionObserver 如何帮助延迟加载媒体？",
+    "options": [
+      "它会立即下载所有内容",
+      "它会禁用延迟加载",
+      "它测量图片尺寸",
+      "它在元素进入视口之前稍早开始加载/获取，从而隐藏延迟"
+    ],
+    "correctIndex": 3,
+    "explanation": "正的 rootMargin 会扩展检测区域，使接近视口的资源提前开始加载。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/IntersectionObserver",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 2061,
+    "type": "theoretical",
+    "question": "总阻塞时间（TBT）根据长任务估算什么？",
+    "options": [
+      "主线程任务超过 50 ms 运行的多余时间，用来间接反映输入延迟",
+      "网络吞吐量",
+      "JS 总内存",
+      "缓存命中率"
+    ],
+    "correctIndex": 0,
+    "explanation": "TBT 把超过 50 ms 的长任务时间累加，作为实验室环境下响应性问题的代理指标。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Performance",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 2062,
+    "type": "theoretical",
+    "question": "为什么把长时间计算拆分为可让出的分块有助于响应性？",
+    "options": [
+      "它会自动在 CPU 核心上并行",
+      "在分块之间浏览器可以绘制并处理输入，减少长任务阻塞",
+      "它减少了总 CPU 工作量",
+      "分块会隐式地在 worker 中运行"
+    ],
+    "correctIndex": 1,
+    "explanation": "协作式让出会把一个长任务拆成多个短任务，其间有渲染和处理输入的机会。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Performance",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 2063,
+    "type": "theoretical",
+    "question": "在 JavaScript 引擎中，垃圾回收的“根”是什么？",
+    "options": [
+      "只有全局变量",
+      "只有 DOM 节点",
+      "可达的入口点，例如调用栈、寄存器、全局变量和闭包环境，标记过程从这些入口开始",
+      "WeakRef 的目标对象"
+    ],
+    "correctIndex": 2,
+    "explanation": "标记从根开始（栈、全局变量、句柄、被捕获的环境）；凡是从这些根可达的对象都会存活下来。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Memory_management",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 2064,
+    "type": "theoretical",
+    "question": "程序中大多数临时对象在创建后几乎立即死亡。分代垃圾回收器如何利用这一群体特征？",
+    "options": [
+      "年轻对象比年老对象存活更久",
+      "循环引用需要分代",
+      "它完全取代了标记-清除",
+      "大多数对象都很年轻就死亡，因此频繁而廉价地回收年轻代（并晋升幸存对象）是高效的"
+    ],
+    "correctIndex": 3,
+    "explanation": "分代回收利用短命对象的分布特征：小规模 GC 只扫描新生代对象，并晋升幸存者。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Memory_management",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 2065,
+    "type": "theoretical",
+    "question": "两个对象只相互引用（形成循环），除此之外没有任何其他引用指向它们。它们在回收时的命运是：",
+    "options": [
+      "它们从根不可达，因此标记-清除会回收整个循环",
+      "它们会永远泄漏，因为循环引用无法回收",
+      "取决于它们的顺序",
+      "这一对中只会回收一个"
+    ],
+    "correctIndex": 0,
+    "explanation": "决定存活的是可达性，而不是引用计数；不可达的循环就是垃圾。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Memory_management",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 2066,
+    "type": "theoretical",
+    "question": "当目标对象在别处仍被强引用时，WeakRef 的解引用可能返回什么？",
+    "options": [
+      "在首次强引用使用之前返回 undefined",
+      "目标对象本身",
+      "目标对象的副本",
+      "它总是返回 undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "只要目标尚未被回收，deref() 就返回仍然存活的目标。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/WeakRef/deref",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 2067,
+    "type": "theoretical",
+    "question": "当已注册的目标被回收时，FinalizationRegistry 回调能提供什么样的清理保证？",
+    "options": [
+      "在回收时以固定延迟同步运行",
+      "在回收完成之前运行",
+      "在不确定的时间异步运行（可能在页面生命周期内永远不会运行），并携带持有的值",
+      "只在标签页关闭时运行"
+    ],
+    "correctIndex": 2,
+    "explanation": "终结回调是引擎调度的尽力而为的提示，而不是确定性的生命周期钩子。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/FinalizationRegistry",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 2068,
+    "type": "theoretical",
+    "question": "一个已从文档中移除的元素仍被存储在模块级数组中。它的内存状态是：",
+    "options": [
+      "因为已分离而被回收",
+      "被移回文档中",
+      "被回收器冻结",
+      "一直保留（泄漏），直到该数组引用被丢弃，整个已分离的子树也随之保留"
+    ],
+    "correctIndex": 3,
+    "explanation": "从根（该数组）可达，使已分离的子树无限期存活。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Memory_management",
+    "topics": [
+      "memory-management",
+      "dom"
+    ]
+  },
+  {
+    "id": 2069,
+    "type": "theoretical",
+    "question": "为什么闭包中捕获的一个变量即使闭包只使用其中一个元素，也能保留一个大数组？",
+    "options": [
+      "捕获的绑定引用的是数组对象本身；可达性使整个数组存活",
+      "闭包会急切地克隆整个作用域及其全部内容",
+      "在闭包中数组默认是全局的",
+      "只有被使用的索引才是特殊的"
+    ],
+    "correctIndex": 0,
+    "explanation": "捕获绑定的是数组对象；只要闭包存活，被引用的整个数组就保持可达。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Memory_management",
+    "topics": [
+      "memory-management",
+      "closures"
+    ]
+  },
+  {
+    "id": 2070,
+    "type": "theoretical",
+    "question": "在 SPA 中，一个被遗忘的 window 监听器捕获了某个视图的 DOM 节点，它如何造成泄漏？",
+    "options": [
+      "监听器会按视图复制",
+      "长期存在的全局目标使处理函数闭包（以及它捕获的视图对象）在视图消失后仍然可达",
+      "window 会在视图之间被回收",
+      "在 SPA 内部导航时会释放捕获"
+    ],
+    "correctIndex": 1,
+    "explanation": "挂在永久根上的监听器会固定住它的闭包环境，除非被显式移除或中止。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Memory_management",
+    "topics": [
+      "memory-management",
+      "events"
+    ]
+  },
+  {
+    "id": 2071,
+    "type": "theoretical",
+    "question": "对于每个对象的元数据，WeakMap 的主要内存优势是什么？",
+    "options": [
+      "弱持有的是值而不是键",
+      "它比普通对象更快",
+      "键被弱持有，因此当键对象变得不可达时，元数据会自动消失",
+      "它可以序列化为 JSON"
+    ],
+    "correctIndex": 2,
+    "explanation": "弱键让条目随其对象一起消失，从而防止元数据把已死亡的键固定为存活。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/WeakMap",
+    "topics": [
+      "memory-management",
+      "map-set"
+    ]
+  },
+  {
+    "id": 2072,
+    "type": "theoretical",
+    "question": "标记-清除回收器执行的第一步是什么？",
+    "options": [
+      "清除不可达对象",
+      "压缩堆",
+      "停止世界并序列化",
+      "标记从 GC 根可达的每个对象"
+    ],
+    "correctIndex": 3,
+    "explanation": "标记阶段从根出发遍历引用，为存活对象打上标记，然后清除未标记的对象。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Memory_management",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 2073,
+    "type": "theoretical",
+    "question": "打包工具的生产模式通常比开发构建额外启用了什么？",
+    "options": [
+      "压缩以及死代码/基于环境变量的优化（例如剔除仅开发用的分支）",
+      "仅生成 source map",
+      "热重载",
+      "自动转译以兼容旧浏览器"
+    ],
+    "correctIndex": 0,
+    "explanation": "生产模式用可调试性换取体积：压缩器和常量折叠会移除死代码和开发分支。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Client-side_tools/Overview",
+    "topics": [
+      "bundlers"
+    ]
+  },
+  {
+    "id": 2074,
+    "type": "theoretical",
+    "question": "为什么要把稳定的第三方依赖块（如 React 等）与应用代码分开？",
+    "options": [
+      "第三方代码单独运行时更快",
+      "它的哈希很少变化，因此浏览器在应用多次部署之间都能保持缓存",
+      "它避免了 tree-shaking",
+      "它移除了 source map"
+    ],
+    "correctIndex": 1,
+    "explanation": "长期不变的第三方依赖包能最大化缓存命中，而频繁变化的应用代码块则需要重新校验。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Client-side_tools/Overview",
+    "topics": [
+      "bundlers",
+      "performance"
+    ]
+  },
+  {
+    "id": 2075,
+    "type": "theoretical",
+    "question": "browserslist/目标配置主要决定什么？",
+    "options": [
+      "文件命名",
+      "仅开发服务器的端口",
+      "为支持的浏览器集合需要哪些语法转换和 polyfill",
+      "CSS 类命名"
+    ],
+    "correctIndex": 2,
+    "explanation": "目标配置告诉转译器/polyfill 工具需要把语法降级到什么程度，以及需要为哪些运行时特性提供兼容层。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Client-side_tools/Overview",
+    "topics": [
+      "bundlers"
+    ]
+  },
+  {
+    "id": 2076,
+    "type": "theoretical",
+    "question": "为什么打包工具可能把一张很小的图片内联为 data URL 而不是输出成文件？",
+    "options": [
+      "data URL 总是更快",
+      "图片无法被输出",
+      "data URL 完全绕过了缓存",
+      "对于极小的资源，省去一次额外的 HTTP 请求可能更划算，代价是 JS 体积更大"
+    ],
+    "correctIndex": 3,
+    "explanation": "资源内联阈值针对小型静态资源，在请求开销与打包体积之间做权衡。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Client-side_tools/Overview",
+    "topics": [
+      "bundlers",
+      "performance"
+    ]
+  },
+  {
+    "id": 2077,
+    "type": "theoretical",
+    "question": "廉价的 devtool source map 设置（例如基于 eval 的）通常做出什么权衡？",
+    "options": [
+      "重建更快，代价是开发环境中堆栈跟踪/行号精度失真",
+      "生产文件更大",
+      "不生成 source map",
+      "冷构建更慢"
+    ],
+    "correctIndex": 0,
+    "explanation": "廉价的 source map 模式重建很快，但与完整映射相比，堆栈帧的映射不够精确。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Client-side_tools/Overview",
+    "topics": [
+      "bundlers",
+      "debugging"
+    ]
+  },
+  {
+    "id": 2078,
+    "type": "theoretical",
+    "question": "将某个模块配置为 `external` 通常对打包意味着什么？",
+    "options": [
+      "它从输出中被删除",
+      "它不会被打包；运行时通过提供的全局变量/URL/import map 来解析它",
+      "它会被更激进地 tree-shaking",
+      "它被内联两次"
+    ],
+    "correctIndex": 1,
+    "explanation": "外部依赖会保留为运行时引用（CDN 全局变量、由宿主提供的 peer 依赖），而不是被打进包中。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Client-side_tools/Overview",
+    "topics": [
+      "bundlers"
+    ]
+  },
+  {
+    "id": 2079,
+    "type": "theoretical",
+    "question": "按路由进行代码分割如何影响下载？",
+    "options": [
+      "所有路由都能更快地预先加载",
+      "它移除了入口块",
+      "共享的入口代码先加载；路由专属的块在导航时才获取，从而推迟其开销",
+      "它按路由复制共享代码"
+    ],
+    "correctIndex": 2,
+    "explanation": "路由级分割把功能块推迟到访问时才加载，减少初始加载量，同时便于缓存。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Client-side_tools/Overview",
+    "topics": [
+      "bundlers",
+      "performance"
+    ]
+  },
+  {
+    "id": 2080,
+    "type": "theoretical",
+    "question": "为什么在文件名中使用确定性的内容哈希而不是时间戳？",
+    "options": [
+      "哈希压缩得更好",
+      "时间戳在 URL 中无效",
+      "哈希隐藏了文件内容",
+      "未变化的内容保持相同名称（便于缓存），变化的内容获得新 URL（重新获取）"
+    ],
+    "correctIndex": 3,
+    "explanation": "内容寻址在字节确实变化时才刷新缓存，而在未变化时提供稳定的 URL。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Client-side_tools/Overview",
+    "topics": [
+      "bundlers"
+    ]
+  },
+  {
+    "id": 2081,
+    "type": "theoretical",
+    "question": "作用域提升（模块拼接）在打包产物中移除了什么？",
+    "options": [
+      "通过把模块合并到一个作用域，移除每模块的包装函数和作用域间接层",
+      "所有包装器/函数",
+      "source map",
+      "压缩"
+    ],
+    "correctIndex": 0,
+    "explanation": "拼接后的作用域减少了包装开销，并让更多代码暴露给 tree-shaking/压缩。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Client-side_tools/Overview",
+    "topics": [
+      "bundlers"
+    ]
+  },
+  {
+    "id": 2082,
+    "type": "theoretical",
+    "question": "为什么 JSON 导入在原生 ESM 中通常必须携带导入断言/属性，而在打包工具的输出中却不需要？",
+    "options": [
+      "打包工具使用 eval",
+      "打包工具在构建时就把 JSON 解析/转换为 JS 值，因此不需要运行时断言",
+      "JSON 无法被打包",
+      "断言只用于 CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "打包工具在编译期间把 JSON 模块内联为数据，从而绕过运行时的模块类型检查。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "bundlers",
+      "modules",
+      "json"
+    ]
+  },
+  {
+    "id": 2083,
+    "type": "theoretical",
+    "question": "在 Jest 风格的匹配器中，对于对象，`toBe` 和 `toEqual` 有什么区别？",
+    "options": [
+      "它们完全相同",
+      "`toEqual` 使用同一性比较",
+      "`toBe` 使用同一性（Object.is）；`toEqual` 执行递归的结构相等比较，并忽略值为 undefined 的属性",
+      "`toBe` 进行深度检查"
+    ],
+    "correctIndex": 2,
+    "explanation": "toBe 是引用/SameValue 相等，而 toEqual 比较结构（并容忍值为 undefined 的多余键）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 2084,
+    "type": "theoretical",
+    "question": "为什么针对浮点结果有 `toBeCloseTo` 而不是用 toBe？",
+    "options": [
+      "浮点运算在双精度数中是精确的",
+      "toBe 更慢",
+      "toCloseTo 会四舍五入为整数",
+      "二进制浮点使 0.1 + 0.2 !== 0.3，因此需要近似比较"
+    ],
+    "correctIndex": 3,
+    "explanation": "像 0.1 这样的小数是不精确的二进制分数，因此结果在容差范围内进行比较。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing",
+      "data-types"
+    ]
+  },
+  {
+    "id": 2085,
+    "type": "theoretical",
+    "question": "异步测试必须怎么做，await 之后的断言才算数？",
+    "options": [
+      "返回/await 该 promise（异步测试函数），以便测试运行器等待其完成",
+      "什么都不用做；延迟的断言总是算数",
+      "使用假定时器",
+      "用 setTimeout 包裹"
+    ],
+    "correctIndex": 0,
+    "explanation": "如果不 await，测试可能在异步断言运行之前就结束，从而产生假通过。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing",
+      "async-await"
+    ]
+  },
+  {
+    "id": 2086,
+    "type": "theoretical",
+    "question": "把假定时器推进 1000 ms，对分别安排在 500 ms 和 1500 ms 的回调会有什么影响？",
+    "options": [
+      "两者都运行",
+      "只运行 500 ms 的回调；1500 ms 的那个仍然挂起",
+      "两者都不运行",
+      "以相反顺序运行它们"
+    ],
+    "correctIndex": 1,
+    "explanation": "假定时器推进一个虚拟时钟，只触发在目标时间点或之前到期的定时器。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing",
+      "timers"
+    ]
+  },
+  {
+    "id": 2087,
+    "type": "theoretical",
+    "question": "对协作对象使用 spy 能验证什么，而返回值断言无法验证？",
+    "options": [
+      "没有额外的东西",
+      "私有字段的值",
+      "交互行为：它是否被调用、调用了多少次、以及用了哪些参数",
+      "协作对象的源代码"
+    ],
+    "correctIndex": 2,
+    "explanation": "spy 记录调用历史，因此测试可以断言协议/交互，而不仅是结果。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 2088,
+    "type": "theoretical",
+    "question": "为什么要在 `beforeEach` 中重置共享状态？",
+    "options": [
+      "为了加快测试套件",
+      "为了提高覆盖率",
+      "为了模拟定时器",
+      "为了隔离测试，使顺序和残留状态无法相互影响结果"
+    ],
+    "correctIndex": 3,
+    "explanation": "每个测试都重新准备状态，使测试相互独立且对顺序不敏感。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 2089,
+    "type": "theoretical",
+    "question": "盲目更新快照（`-u`）有什么风险？",
+    "options": [
+      "未经审查就接受渲染变化，从而掩盖非预期的变更",
+      "测试变慢",
+      "定时器不稳定",
+      "覆盖率下降"
+    ],
+    "correctIndex": 0,
+    "explanation": "自动更新快照可能把回归当成正确结果；应当审查差异，确认是有意变更。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 2090,
+    "type": "theoretical",
+    "question": "分支覆盖率能捕捉到行覆盖率遗漏的什么？",
+    "options": [
+      "文件大小",
+      "每个判定结果（true/false 路径）是否都被执行过，而不仅仅是执行了哪些行",
+      "测试时长",
+      "模拟调用的次数"
+    ],
+    "correctIndex": 1,
+    "explanation": "即使每一行都在某个结果下运行过，分支覆盖率也能区分条件的不同路径。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 2091,
+    "type": "theoretical",
+    "question": "只断言“不抛异常”有什么风险？",
+    "options": [
+      "它总是足够的",
+      "它在 CI 中会抛异常",
+      "它可能在返回错误值的情况下通过，从而掩盖测试名称所描述的行为",
+      "它更慢"
+    ],
+    "correctIndex": 2,
+    "explanation": "针对输出/状态的具体断言能捕捉到仅检查“没有崩溃”的做法所遗漏的错误结果缺陷。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 2092,
+    "type": "theoretical",
+    "question": "变异测试能量度什么而覆盖率无法量度？",
+    "options": [
+      "执行的行数",
+      "运行速度",
+      "快照数量",
+      "测试是否真的能抓住注入的故障（变异体），即断言的强度"
+    ],
+    "correctIndex": 3,
+    "explanation": "通过植入小的代码改动并期望测试失败，变异测试揭示了高覆盖率背后的薄弱断言。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 2093,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\n{ var shared = 5; } console.log(shared);\n```",
+    "options": [
+      "5",
+      "ReferenceError: shared is not defined",
+      "undefined",
+      "null"
+    ],
+    "correctIndex": 0,
+    "explanation": "var 忽略块级作用域，其作用域是外围脚本，因此该绑定在块之后仍然可达。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/var",
+    "topics": [
+      "variables"
+    ]
+  },
+  {
+    "id": 2094,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { { let hidden = 5; } console.log(hidden); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "5",
+      "ReferenceError",
+      "undefined",
+      "SyntaxError"
+    ],
+    "correctIndex": 1,
+    "explanation": "let 绑定在块结束时失效，因此之后再读取它就是一个未解析的引用，会抛出 ReferenceError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/let",
+    "topics": [
+      "variables",
+      "scope"
+    ]
+  },
+  {
+    "id": 2095,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(typeof missingThing);\n```",
+    "options": [
+      "'function'",
+      "会抛出 ReferenceError",
+      "'undefined'",
+      "'object'"
+    ],
+    "correctIndex": 2,
+    "explanation": "对于没有绑定的标识符，typeof 会特意返回 'undefined' 而不是抛出异常。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/typeof",
+    "topics": [
+      "variables"
+    ]
+  },
+  {
+    "id": 2096,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst tags = ['a']; tags.push('b'); console.log(tags.length);\n```",
+    "options": [
+      "1",
+      "TypeError: tags is constant",
+      "undefined",
+      "2"
+    ],
+    "correctIndex": 3,
+    "explanation": "const 固定的是绑定，而不是数组；像 push 这样的变异方法仍然可用于被引用的数组。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/const",
+    "topics": [
+      "variables",
+      "arrays"
+    ]
+  },
+  {
+    "id": 2097,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction read() { return total; var total = 9; } console.log(read());\n```",
+    "options": [
+      "undefined",
+      "9",
+      "ReferenceError",
+      "null"
+    ],
+    "correctIndex": 0,
+    "explanation": "var 声明在整个函数中提升，但其赋值尚未执行，因此该绑定的值为 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/var",
+    "topics": [
+      "variables",
+      "hoisting"
+    ]
+  },
+  {
+    "id": 2098,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { console.log(typeof later); let later = 1; } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "'number'",
+      "名称为 'ReferenceError'",
+      "'undefined'",
+      "在解析时抛出 SyntaxError"
+    ],
+    "correctIndex": 1,
+    "explanation": "在暂时性死区内，即使是 typeof 也会抛出异常，因为绑定存在但尚未初始化。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Variable",
+    "topics": [
+      "variables",
+      "hoisting"
+    ]
+  },
+  {
+    "id": 2099,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet n = 5; n += n++; console.log(n);\n```",
+    "options": [
+      "11",
+      "12",
+      "10",
+      "6"
+    ],
+    "correctIndex": 2,
+    "explanation": "复合赋值先读取 n（5），再求值 n++，它返回 5 并把 n 存为 6；5+5 又把 n 覆盖为 10。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Addition_assignment",
+    "topics": [
+      "variables",
+      "operators"
+    ]
+  },
+  {
+    "id": 2100,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet $price = 3, Price = 4; console.log($price + Price, typeof $Price);\n```",
+    "options": [
+      "7 'undefined'",
+      "7 'number'",
+      "34 'number'",
+      "因 $price 而抛出 SyntaxError"
+    ],
+    "correctIndex": 3,
+    "explanation": "$ 是合法的标识符起始字符，且标识符区分大小写，因此 $Price（大写 P）未声明，typeof 返回 'undefined'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Identifier",
+    "topics": [
+      "variables"
+    ]
+  },
+  {
+    "id": 2101,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet count = 0; count ??= 9; let other = null; other ??= 9; console.log(count, other);\n```",
+    "options": [
+      "0 9",
+      "9 9",
+      "0 0",
+      "9 0"
+    ],
+    "correctIndex": 0,
+    "explanation": "??= 仅在值为 null 或 undefined 时赋值，因此 0 被保留，而 null 被替换。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Logical_nullish_assignment",
+    "topics": [
+      "variables",
+      "nullish-coalescing"
+    ]
+  },
+  {
+    "id": 2102,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nvar x = 1; { var x = 2; } console.log(x);\n```",
+    "options": [
+      "1",
+      "2",
+      "ReferenceError",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "两个 var 声明指向同一个函数/脚本作用域的绑定，因此块内的赋值覆盖了它，最终保留 2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/var",
+    "topics": [
+      "variables",
+      "scope"
+    ]
+  },
+  {
+    "id": 2103,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(typeof null, null === undefined, Array.isArray([]));\n```",
+    "options": [
+      "'null' false false",
+      "'undefined' true true",
+      "'object' false true",
+      "'object' true false"
+    ],
+    "correctIndex": 2,
+    "explanation": "typeof null 得到的是历史遗留的 'object'，null 与 undefined 并不严格相等，而 Array.isArray 能识别出数组。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/typeof",
+    "topics": [
+      "data-types"
+    ]
+  },
+  {
+    "id": 2104,
+    "type": "practical",
+    "question": "在严格模式下运行这段代码会发生什么？\n\n```\nlet s = 'abc'; try { s[0] = 'x'; } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "不会输出任何内容，s 变成 'xbc'",
+      "SyntaxError",
+      "赋值被静默忽略，不会进入 catch",
+      "TypeError"
+    ],
+    "correctIndex": 3,
+    "explanation": "字符串的索引是只读的；在严格模式下给索引赋值会抛出 TypeError，而不是静默失败。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/String",
+    "topics": [
+      "data-types",
+      "strings"
+    ]
+  },
+  {
+    "id": 2105,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(0b101 + 0o10 + 0xff);\n```",
+    "options": [
+      "268",
+      "517",
+      "23",
+      "38"
+    ],
+    "correctIndex": 0,
+    "explanation": "这些字面量分别是 5（二进制）、8（八进制）和 255（十六进制），相加得 268。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Numbers_and_dates",
+    "topics": [
+      "data-types"
+    ]
+  },
+  {
+    "id": 2106,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(1 / 0, -1 / 0, 0 / 0, typeof (1 / 0));\n```",
+    "options": [
+      "Error, Error, Error, 'number'",
+      "Infinity -Infinity NaN 'number'",
+      "null null NaN 'object'",
+      "undefined -undefined NaN 'undefined'"
+    ],
+    "correctIndex": 1,
+    "explanation": "按 IEEE 754 的除法则，得到的是普通的 number 值 Infinity、-Infinity 和 NaN，它们的 typeof 仍然是 'number'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Infinity",
+    "topics": [
+      "data-types"
+    ]
+  },
+  {
+    "id": 2107,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(typeof new String('x'), typeof 'x', typeof new Number(1));\n```",
+    "options": [
+      "'string' 'string' 'number'",
+      "'object' 'object' 'object'",
+      "'object' 'string' 'object'",
+      "'string' 'object' 'number'"
+    ],
+    "correctIndex": 2,
+    "explanation": "用 new String/new Number 创建的包装对象是 object 类型，与原始字面量不同。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String",
+    "topics": [
+      "data-types",
+      "strings"
+    ]
+  },
+  {
+    "id": 2108,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(1_000 + 1, Number('1_000'));\n```",
+    "options": [
+      "1001 1000",
+      "该字面量会报 SyntaxError",
+      "2 1000",
+      "1001 NaN"
+    ],
+    "correctIndex": 3,
+    "explanation": "下划线只是源码字面量中的分隔符；字符串 '1_000' 并不是合法的数字字符串，所以 Number 返回 NaN。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Lexical_grammar",
+    "topics": [
+      "data-types"
+    ]
+  },
+  {
+    "id": 2109,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(Symbol('id') === Symbol('id'), Symbol('id').description);\n```",
+    "options": [
+      "false 'id'",
+      "true 'id'",
+      "false undefined",
+      "true undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "每次调用 Symbol() 都会创建一个唯一的值，传入的字符串会作为它的 description 保留下来。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol",
+    "topics": [
+      "data-types",
+      "symbols"
+    ]
+  },
+  {
+    "id": 2110,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(1 / -0, 1 / +0, Object.is(1 / -0, -Infinity));\n```",
+    "options": [
+      "Infinity Infinity false",
+      "-Infinity Infinity true",
+      "NaN NaN false",
+      "-Infinity Infinity false"
+    ],
+    "correctIndex": 1,
+    "explanation": "零的符号在取倒数后仍会保留：1/-0 是 -Infinity，而 1/+0 是 Infinity。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Infinity",
+    "topics": [
+      "data-types"
+    ]
+  },
+  {
+    "id": 2111,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(0.1 + 0.2 === 0.3, (0.1 + 0.2).toFixed(1));\n```",
+    "options": [
+      "true '0.3'",
+      "true '0.30000000000000004'",
+      "false '0.3'",
+      "false '0.4'"
+    ],
+    "correctIndex": 2,
+    "explanation": "二进制浮点数使得 0.1+0.2 与 0.3 略有差异，但保留一位小数后显示为 0.3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Numbers_and_dates",
+    "topics": [
+      "data-types"
+    ]
+  },
+  {
+    "id": 2112,
+    "type": "practical",
+    "question": "这段代码在解析时会发生什么？\n\n```\nconst big = 1.5n;\n```",
+    "options": [
+      "`big` 是 BigInt 1n",
+      "运行时会抛出 TypeError",
+      "`big` 是 Number 1.5",
+      "SyntaxError：不允许带小数的 BigInt 字面量"
+    ],
+    "correctIndex": 3,
+    "explanation": "BigInt 字面量只能包含整数数字；小数点会让整个字面量在解析阶段就报 SyntaxError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "data-types",
+      "bigint"
+    ]
+  },
+  {
+    "id": 2113,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst o = { valueOf() { return 42; }, toString() { return 'str'; } }; console.log(String(o), Number(o), o + 1, '' + o);\n```",
+    "options": [
+      "str 42 43 42",
+      "42 42 str1 str",
+      "str str str1 str",
+      "42 str 43 42"
+    ],
+    "correctIndex": 0,
+    "explanation": "String 使用字符串提示（优先调用 toString），而 Number 和 + 使用数值/默认提示，此时 valueOf 优先，因此结果都以 42 为基础。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf",
+    "topics": [
+      "coercion"
+    ]
+  },
+  {
+    "id": 2114,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst p = { [Symbol.toPrimitive](h) { return h === 'string' ? 'S' : 'N'; } }; console.log(String(p), Number(p), p + 1);\n```",
+    "options": [
+      "S 0 N1",
+      "S NaN N1",
+      "N NaN N1",
+      "S NaN S1"
+    ],
+    "correctIndex": 1,
+    "explanation": "String 传入的是字符串提示，而 Number 和 + 收到的是其他提示，得到 'N'；Number('N') 为 NaN，'N'+1 则进行字符串拼接。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toPrimitive",
+    "topics": [
+      "coercion",
+      "symbols"
+    ]
+  },
+  {
+    "id": 2115,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(true == '1', true == 'true', false == '');\n```",
+    "options": [
+      "true true true",
+      "false false false",
+      "true false true",
+      "false true false"
+    ],
+    "correctIndex": 2,
+    "explanation": "宽松相等会先把布尔值转换为数字：1=='1' 为 true，1=='true'（NaN）为 false，而 0=='' 为 true。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
+    "topics": [
+      "coercion",
+      "equality"
+    ]
+  },
+  {
+    "id": 2116,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(null == undefined, null == 0, null + 1, undefined + 1);\n```",
+    "options": [
+      "true true 1 1",
+      "false false NaN NaN",
+      "true false 0 NaN",
+      "true false 1 NaN"
+    ],
+    "correctIndex": 3,
+    "explanation": "null 在宽松相等下只等于 undefined，但在算术运算中 null 被转换为 0（得到 1），undefined 则转换为 NaN。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/null",
+    "topics": [
+      "coercion"
+    ]
+  },
+  {
+    "id": 2117,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst bad = { valueOf() { return {}; }, toString() { return 'fallback'; } }; console.log(String(bad), Number(bad));\n```",
+    "options": [
+      "fallback NaN",
+      "'[object Object]' NaN",
+      "fallback 42",
+      "会抛出 TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "String 直接使用 toString；Number 先尝试 valueOf，丢弃其返回的对象结果，退回 toString 得到 'fallback'，最后转换为 NaN。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf",
+    "topics": [
+      "coercion"
+    ]
+  },
+  {
+    "id": 2118,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log([1, [2, 3]] + '', [10] + 5);\n```",
+    "options": [
+      "'1,[2,3]' 15",
+      "'1,2,3' 105",
+      "'123' '105'",
+      "'1,2,3' 15"
+    ],
+    "correctIndex": 1,
+    "explanation": "数组转换为原始值时会用逗号连接嵌套元素；[10] 变成 '10'，再与 5 拼接。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/toString",
+    "topics": [
+      "coercion",
+      "arrays"
+    ]
+  },
+  {
+    "id": 2119,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { console.log('x' + Symbol('s')); } catch (e) { console.log(e.name); } console.log(String(Symbol('s')));\n```",
+    "options": [
+      "xSymbol(s)，然后 Symbol(s)",
+      "TypeError，然后 undefined",
+      "TypeError，然后 Symbol(s)",
+      "catch 不会输出任何内容"
+    ],
+    "correctIndex": 2,
+    "explanation": "对 Symbol 进行隐式字符串转换会抛出 TypeError，而显式调用 String() 函数会返回其描述形式。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol",
+    "topics": [
+      "coercion",
+      "symbols"
+    ]
+  },
+  {
+    "id": 2120,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log('banana' > 'apple', '2' > '10', '2' > 10);\n```",
+    "options": [
+      "true false true",
+      "false true false",
+      "true true true",
+      "true true false"
+    ],
+    "correctIndex": 3,
+    "explanation": "字符串之间的比较按字典序进行（首字符上 '2' 大于 '1'），但字符串与数字比较时会把 '2' 转换为 2，而它并不大于 10。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Less_than",
+    "topics": [
+      "coercion",
+      "operators"
+    ]
+  },
+  {
+    "id": 2121,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(!!{ valueOf() { return false; } }, Boolean('false'));\n```",
+    "options": [
+      "true true",
+      "false false",
+      "true false",
+      "false true"
+    ],
+    "correctIndex": 0,
+    "explanation": "无论 valueOf 返回什么，每个对象都是真值，非空字符串 'false' 也是真值；Boolean() 并不会解析单词含义。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Truthy",
+    "topics": [
+      "coercion",
+      "truthiness"
+    ]
+  },
+  {
+    "id": 2122,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(Number({ toString() { return '8'; } }), +'4' + 1);\n```",
+    "options": [
+      "NaN 5",
+      "8 5",
+      "8 '41'",
+      "0 41"
+    ],
+    "correctIndex": 1,
+    "explanation": "默认的 valueOf 返回对象本身，所以 Number 退回 toString 得到 '8' 并转换为 8；一元加号使 +'4' 变成数值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Number",
+    "topics": [
+      "coercion"
+    ]
+  },
+  {
+    "id": 2123,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet calls = 0; const r = false && (calls++); console.log(calls, r);\n```",
+    "options": [
+      "1 false",
+      "0 undefined",
+      "0 false",
+      "1 0"
+    ],
+    "correctIndex": 2,
+    "explanation": "左侧操作数为假值，&& 发生短路，因此 calls++ 不会执行，表达式返回 false。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Logical_AND",
+    "topics": [
+      "truthiness"
+    ]
+  },
+  {
+    "id": 2124,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet score = NaN; console.log(score || 'default', !!score);\n```",
+    "options": [
+      "NaN true",
+      "'default' true",
+      "undefined false",
+      "'default' false"
+    ],
+    "correctIndex": 3,
+    "explanation": "NaN 是假值，所以 || 会继续取到 'default'，双重取反则得到 false。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Falsy",
+    "topics": [
+      "truthiness"
+    ]
+  },
+  {
+    "id": 2125,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(JSON.stringify([0, -0, 0n, 'x', '', null, 2].filter(Boolean)));\n```",
+    "options": [
+      "[\"x\",2]",
+      "[0,\"x\",null,2]",
+      "[0,-0,\"x\",\"\",2]",
+      "[]"
+    ],
+    "correctIndex": 0,
+    "explanation": "filter(Boolean) 只保留真值元素；0、-0、0n、'' 和 null 都被过滤掉，只剩下 'x' 和 2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+    "topics": [
+      "truthiness",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2126,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log('' === false, !!'', Boolean('false'));\n```",
+    "options": [
+      "true true true",
+      "false false true",
+      "true false false",
+      "false true true"
+    ],
+    "correctIndex": 1,
+    "explanation": "'' 是假值但并不严格等于 false；!!'' 为 false，而非空字符串 'false' 是真值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
+    "topics": [
+      "truthiness",
+      "equality"
+    ]
+  },
+  {
+    "id": 2127,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(0n ? 'yes' : 'no', Symbol('s') ? 'yes' : 'no');\n```",
+    "options": [
+      "'yes' 'yes'",
+      "'no' 'no'",
+      "'no' 'yes'",
+      "'yes' 'no'"
+    ],
+    "correctIndex": 2,
+    "explanation": "0n 是假值，但每个 Symbol 都是真值，所以只走第二个分支。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Falsy",
+    "topics": [
+      "truthiness",
+      "bigint"
+    ]
+  },
+  {
+    "id": 2128,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet queue = ['a', 'b']; let seen = []; while (queue.length) { seen.push(queue.shift()); } console.log(seen.join(','));\n```",
+    "options": [
+      "''",
+      "'b,a'",
+      "ReferenceError",
+      "'a,b'"
+    ],
+    "correctIndex": 3,
+    "explanation": "只要还有元素，length 就是真值，为 0 时则为假值，因此循环会按顺序取出队列中的所有元素。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Truthy",
+    "topics": [
+      "truthiness"
+    ]
+  },
+  {
+    "id": 2129,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst pct = 0; console.log(pct || '' || 'n/a');\n```",
+    "options": [
+      "'n/a'",
+      "0",
+      "''",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "|| 会跳过每个假值操作数——先是 0，然后是 ''——并返回第一个真值 'n/a'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Logical_OR",
+    "topics": [
+      "truthiness"
+    ]
+  },
+  {
+    "id": 2130,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log((null ?? 0) || 5, typeof !!'x');\n```",
+    "options": [
+      "0 'string'",
+      "5 'boolean'",
+      "null 'boolean'",
+      "5 'string'"
+    ],
+    "correctIndex": 1,
+    "explanation": "null ?? 0 得到 0，它是假值，所以 || 返回 5；!!'x' 是真正的布尔值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Logical_OR",
+    "topics": [
+      "truthiness",
+      "nullish-coalescing"
+    ]
+  },
+  {
+    "id": 2131,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst user = { name: 'Ada' }; console.log(user && user.name.length, !user.missing);\n```",
+    "options": [
+      "undefined false",
+      "0 true",
+      "3 true",
+      "3 false"
+    ],
+    "correctIndex": 2,
+    "explanation": "user 为真值时，&& 链返回最后一个操作数（3），而对缺失属性取 !undefined 得到 true。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Logical_AND",
+    "topics": [
+      "truthiness",
+      "objects"
+    ]
+  },
+  {
+    "id": 2132,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet hits = 0; if (hits) { hits++; } console.log(hits ? 'some' : 'none');\n```",
+    "options": [
+      "'some'",
+      "1",
+      "ReferenceError",
+      "'none'"
+    ],
+    "correctIndex": 3,
+    "explanation": "0 是假值，因此 if 的主体被跳过，三元表达式也走假值分支。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Falsy",
+    "topics": [
+      "truthiness"
+    ]
+  },
+  {
+    "id": 2133,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet a, b; const v = (a = b = 5); console.log(a, b, v);\n```",
+    "options": [
+      "5 5 5",
+      "undefined undefined 5",
+      "5 undefined 5",
+      "0 0 0"
+    ],
+    "correctIndex": 0,
+    "explanation": "赋值是右结合的：b 先得到 5，a 再得到同一个 5，整个表达式的值也是 5。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Assignment",
+    "topics": [
+      "operators"
+    ]
+  },
+  {
+    "id": 2134,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet count = 7; console.log(typeof count + 1);\n```",
+    "options": [
+      "'8'",
+      "'number1'",
+      "'number' 1",
+      "NaN"
+    ],
+    "correctIndex": 1,
+    "explanation": "typeof 的优先级高于 +，先得到字符串 'number'，再与 1 拼接。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/typeof",
+    "topics": [
+      "operators",
+      "data-types"
+    ]
+  },
+  {
+    "id": 2135,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nclass C {} const x = new C(); console.log(!x instanceof C);\n```",
+    "options": [
+      "true",
+      "SyntaxError",
+      "false",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "! 的优先级高于 instanceof，所以这里判断的是 `false instanceof C`，结果为 false，而不是对 instanceof 结果取反。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/instanceof",
+    "topics": [
+      "operators"
+    ]
+  },
+  {
+    "id": 2136,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet n = 3; console.log(n++, ++n, n);\n```",
+    "options": [
+      "4 5 5",
+      "3 4 4",
+      "4 4 4",
+      "3 5 5"
+    ],
+    "correctIndex": 3,
+    "explanation": "n++ 返回旧值 3，然后自增为 4；++n 自增为 5 并返回 5；n 最终为 5。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Increment",
+    "topics": [
+      "operators"
+    ]
+  },
+  {
+    "id": 2137,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst a = true, b = false, c = false; console.log(a || b && c);\n```",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "SyntaxError"
+    ],
+    "correctIndex": 0,
+    "explanation": "&& 的优先级高于 ||，而 true 使 || 短路，所以无论 b && c 如何，结果都是 true。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Logical_AND",
+    "topics": [
+      "operators",
+      "truthiness"
+    ]
+  },
+  {
+    "id": 2138,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log((-2) ** 3, 2 ** -1);\n```",
+    "options": [
+      "8 0.5",
+      "-8 0.5",
+      "-8 -0.5",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "括号内的 -2 的立方是 -8，负指数则得到倒数 0.5。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Exponentiation",
+    "topics": [
+      "operators"
+    ]
+  },
+  {
+    "id": 2139,
+    "type": "practical",
+    "question": "在严格模式下，会输出什么？\n\n```\nconst o = {}; Object.defineProperty(o, 'fixed', { value: 1, configurable: false }); try { delete o.fixed; } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "'SyntaxError'",
+      "'ReferenceError'",
+      "'TypeError'",
+      "没有输出：delete 返回 false"
+    ],
+    "correctIndex": 2,
+    "explanation": "在严格模式下，删除不可配置的属性会抛出 TypeError，而不是静默返回 false。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/delete",
+    "topics": [
+      "operators",
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 2140,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(4294967296 | 0, 5.9 | 0, ~1);\n```",
+    "options": [
+      "4294967296 5 -2",
+      "0 6 -2",
+      "1 5 -2",
+      "0 5 -2"
+    ],
+    "correctIndex": 3,
+    "explanation": "| 0 会强制进行 ToInt32 转换：2^32 回绕为 0，5.9 截断为 5，~1 则为 -2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Bitwise_OR",
+    "topics": [
+      "operators",
+      "data-types"
+    ]
+  },
+  {
+    "id": 2141,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet x = 1; console.log(x > 0 ? 'pos' : x < 0 ? 'neg' : 'zero');\n```",
+    "options": [
+      "'pos'",
+      "'neg'",
+      "'zero'",
+      "SyntaxError"
+    ],
+    "correctIndex": 0,
+    "explanation": "右结合的三元表达式链会先判断 x > 0，并立即返回 'pos'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Conditional_operator",
+    "topics": [
+      "operators"
+    ]
+  },
+  {
+    "id": 2142,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet n = 1; console.log((++n, n * 10, n + 100));\n```",
+    "options": [
+      "20",
+      "102",
+      "101",
+      "110"
+    ],
+    "correctIndex": 1,
+    "explanation": "逗号运算符从左到右求值——n 变成 2，接着 20 被丢弃，最后一个操作数 2 + 100 = 102 就是结果。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Comma_operator",
+    "topics": [
+      "operators"
+    ]
+  },
+  {
+    "id": 2143,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nconst s = new Set(); s.add(NaN); s.add(NaN); s.add(+0); s.add(-0); console.log(s.size);\n```",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "1"
+    ],
+    "correctIndex": 2,
+    "explanation": "Set 的键按 SameValueZero 比较，重复的 NaN 会被合并，+0/-0 被视为同一个键，因此只剩下两个条目。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Set",
+    "topics": [
+      "equality",
+      "map-set"
+    ]
+  },
+  {
+    "id": 2144,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nconsole.log([NaN, 1].includes(NaN), [NaN, 1].indexOf(NaN));\n```",
+    "options": [
+      "false -1",
+      "true 0",
+      "false 0",
+      "true -1"
+    ],
+    "correctIndex": 3,
+    "explanation": "includes 使用 SameValueZero，因此能找到 NaN；而 indexOf 使用严格相等，永远匹配不到 NaN。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/includes",
+    "topics": [
+      "equality",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2145,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nlet out = 'none'; switch (1) { case '1': out = 'string'; break; default: out = 'default'; } console.log(out);\n```",
+    "options": [
+      "'default'",
+      "'string'",
+      "'none'",
+      "SyntaxError"
+    ],
+    "correctIndex": 0,
+    "explanation": "switch 使用严格相等进行匹配，因此数字 1 不匹配字符串分支 '1'，于是执行 default。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/switch",
+    "topics": [
+      "equality"
+    ]
+  },
+  {
+    "id": 2146,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nconsole.log(1n == '1', 1n === '1', 1n == 1);\n```",
+    "options": [
+      "false false false",
+      "true false true",
+      "true true true",
+      "抛出 TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "宽松相等会在 BigInt、字符串和数字表示之间进行转换，而严格相等因类型不同而失败。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "equality",
+      "bigint"
+    ]
+  },
+  {
+    "id": 2147,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nconsole.log(new Number(5) == 5, new Number(5) === 5);\n```",
+    "options": [
+      "false true",
+      "true true",
+      "true false",
+      "false false"
+    ],
+    "correctIndex": 2,
+    "explanation": "宽松相等会把 Number 对象拆箱为 5，而严格相等会因对象与数字的类型不匹配而拒绝相等。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Number",
+    "topics": [
+      "equality",
+      "data-types"
+    ]
+  },
+  {
+    "id": 2148,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nconsole.log(Object.is(+0, -0), +0 === -0, Object.is(NaN, NaN));\n```",
+    "options": [
+      "true true true",
+      "false false true",
+      "true false false",
+      "false true true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Object.is 区分 +0 与 -0，却认为 NaN 等于自身；而 === 在这两点上恰好相反。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/is",
+    "topics": [
+      "equality"
+    ]
+  },
+  {
+    "id": 2149,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nconsole.log(NaN < 1, NaN >= 1, NaN == NaN);\n```",
+    "options": [
+      "false false false",
+      "true false false",
+      "false true false",
+      "false false true"
+    ],
+    "correctIndex": 0,
+    "explanation": "任何涉及 NaN 的比较都会失败：关系运算符和相等比较都返回 false。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/NaN",
+    "topics": [
+      "equality",
+      "data-types"
+    ]
+  },
+  {
+    "id": 2150,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nconst a = {}; const b = a; const c = {}; console.log(a === b, a === c, a == c);\n```",
+    "options": [
+      "true true true",
+      "true false false",
+      "false false false",
+      "true true false"
+    ],
+    "correctIndex": 1,
+    "explanation": "对象按引用身份比较：b 与 a 引用同一个对象，而结构相同的 c 是另一个对象。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
+    "topics": [
+      "equality",
+      "objects"
+    ]
+  },
+  {
+    "id": 2151,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nconsole.log('' == 0, '' === 0, false == '');\n```",
+    "options": [
+      "true true true",
+      "false false false",
+      "true false true",
+      "true false false"
+    ],
+    "correctIndex": 2,
+    "explanation": "宽松相等会把 '' 转换为 0、把 false 转换为 0，而严格相等从不在空字符串与 0 之间做类型转换。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
+    "topics": [
+      "equality",
+      "coercion"
+    ]
+  },
+  {
+    "id": 2152,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nconst m = new Map(); m.set(NaN, 'nan'); m.set(-0, 'zero'); console.log(m.get(NaN), m.get(0), m.size);\n```",
+    "options": [
+      "undefined undefined 2",
+      "nan zero 3",
+      "nan undefined 2",
+      "nan zero 2"
+    ],
+    "correctIndex": 3,
+    "explanation": "Map 的键使用 SameValueZero：NaN 可以作为键取回，且 -0/+0 指向同一条目，因此 size 保持为 2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map/set",
+    "topics": [
+      "equality",
+      "map-set"
+    ]
+  },
+  {
+    "id": 2153,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\ntry { throw new Error('boom'); } catch (err) { console.log(err.message); } try { console.log(err); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "boom ReferenceError",
+      "boom boom",
+      "boom undefined",
+      "ReferenceError boom"
+    ],
+    "correctIndex": 0,
+    "explanation": "err 的作用域仅限 catch 块，因此第二次读取无法解析，抛出 ReferenceError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/try...catch",
+    "topics": [
+      "scope",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2154,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nconst fact = function compute(n) { return n <= 1 ? 1 : n * compute(n - 1); }; console.log(fact(5));\n```",
+    "options": [
+      "1",
+      "120",
+      "ReferenceError",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "具名函数表达式可以通过其私有名称 `compute` 进行递归，该名称在函数体内部可见。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function",
+    "topics": [
+      "scope",
+      "recursion"
+    ]
+  },
+  {
+    "id": 2155,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nfunction f(a = b, b = 2) { return a; } try { f(); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "2",
+      "undefined",
+      "ReferenceError",
+      "调用时 SyntaxError"
+    ],
+    "correctIndex": 2,
+    "explanation": "默认参数在各自的作用域中按顺序初始化；在轮到 b 之前读取它会落入暂时性死区。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/arguments",
+    "topics": [
+      "scope",
+      "functions"
+    ]
+  },
+  {
+    "id": 2156,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nlet label = 'outer'; const get = (() => { let label = 'inner'; return () => label; })(); console.log(get());\n```",
+    "options": [
+      "'outer'",
+      "ReferenceError",
+      "undefined",
+      "'inner'"
+    ],
+    "correctIndex": 3,
+    "explanation": "返回的箭头函数在其定义处的词法作用域中解析 `label`，因此内部的绑定胜出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Scope",
+    "topics": [
+      "scope",
+      "closures"
+    ]
+  },
+  {
+    "id": 2157,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nfor (let i = 0; i < 2; i++) {} try { console.log(i); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "ReferenceError",
+      "2",
+      "undefined",
+      "SyntaxError"
+    ],
+    "correctIndex": 0,
+    "explanation": "for 头部的 let 变量作用域限于循环之内，因此循环之后再读取它会得到 ReferenceError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/for",
+    "topics": [
+      "scope"
+    ]
+  },
+  {
+    "id": 2158,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\n'use strict'; { function helper() { return 7; } console.log(helper()); } try { console.log(helper()); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "7 7",
+      "7 ReferenceError",
+      "ReferenceError 7",
+      "7 undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "在严格模式下，块级函数声明被限制在块内，因此块外的调用无法解析。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function",
+    "topics": [
+      "scope",
+      "hoisting"
+    ]
+  },
+  {
+    "id": 2159,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nfunction outer() { let x = 'function'; { let x = 'block'; console.log(x); } console.log(x); } outer();\n```",
+    "options": [
+      "'block' 'block'",
+      "'function' 'block'",
+      "'block' 'function'",
+      "'function' 'function'"
+    ],
+    "correctIndex": 2,
+    "explanation": "块内的 let 只在块内遮蔽函数作用域的变量；块结束后，函数作用域的绑定重新可见。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/let",
+    "topics": [
+      "scope"
+    ]
+  },
+  {
+    "id": 2160,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nlet depth = 'global'; function a() { let depth = 'a'; function b() { return depth; } return b(); } console.log(a());\n```",
+    "options": [
+      "'global'",
+      "ReferenceError",
+      "undefined",
+      "'a'"
+    ],
+    "correctIndex": 3,
+    "explanation": "b 沿词法链解析 depth：它自身作用域中没有，随后在全局之前先找到 a 的绑定 'a'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Scope",
+    "topics": [
+      "scope",
+      "closures"
+    ]
+  },
+  {
+    "id": 2161,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nconst read = (() => { const secret = 42; return () => secret; })(); try { console.log(secret); } catch (e) { console.log(e.name); } console.log(read());\n```",
+    "options": [
+      "ReferenceError 42",
+      "42 42",
+      "undefined 42",
+      "ReferenceError ReferenceError"
+    ],
+    "correctIndex": 0,
+    "explanation": "secret 是 IIFE 作用域私有的；只有返回的闭包能读取它，而在外层直接读取会抛出异常。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Scope",
+    "topics": [
+      "scope",
+      "closures"
+    ]
+  },
+  {
+    "id": 2162,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nfunction f(x) { if (true) { var y = x + 1; } return y; } console.log(f(4));\n```",
+    "options": [
+      "undefined",
+      "5",
+      "ReferenceError",
+      "4"
+    ],
+    "correctIndex": 1,
+    "explanation": "var 会逃出 if 块进入函数作用域，因此在块之后仍可读取 y，其值为 5。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/var",
+    "topics": [
+      "scope",
+      "variables"
+    ]
+  },
+  {
+    "id": 2163,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nfunction greet() { return 'first'; } function greet() { return 'second'; } console.log(greet());\n```",
+    "options": [
+      "'first'",
+      "重复声明导致 SyntaxError",
+      "'second'",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "重复的函数声明会按顺序实例化，因此在任何代码执行之前，最后一个生效。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function",
+    "topics": [
+      "hoisting",
+      "functions"
+    ]
+  },
+  {
+    "id": 2164,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nconsole.log(typeof f); var f = 9; function f() {} console.log(typeof f, f);\n```",
+    "options": [
+      "'undefined' 9 number",
+      "'function' 9 number",
+      "'number' 9 number",
+      "'function' number 9"
+    ],
+    "correctIndex": 3,
+    "explanation": "实例化阶段会把 f 初始化为该函数，因此最初 typeof 为 'function'；随后 var 赋值将它覆盖为 9。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Hoisting",
+    "topics": [
+      "hoisting"
+    ]
+  },
+  {
+    "id": 2165,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nconsole.log(start()); function start() { return 'booted'; }\n```",
+    "options": [
+      "'booted'",
+      "ReferenceError",
+      "undefined",
+      "SyntaxError"
+    ],
+    "correctIndex": 0,
+    "explanation": "函数声明在实例化阶段就已初始化，因此在文本位置上先调用后声明也能正常工作。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Hoisting",
+    "topics": [
+      "hoisting",
+      "functions"
+    ]
+  },
+  {
+    "id": 2166,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\ntry { boot(); } catch (e) { console.log(e.name); } const boot = () => 'go';\n```",
+    "options": [
+      "'go'",
+      "ReferenceError",
+      "TypeError",
+      "SyntaxError"
+    ],
+    "correctIndex": 1,
+    "explanation": "const 箭头函数绑定在其初始化表达式执行前处于暂时性死区，因此提前调用会抛出 ReferenceError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Arrow_function",
+    "topics": [
+      "hoisting"
+    ]
+  },
+  {
+    "id": 2167,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nfunction f(flag) { if (flag) { var note = 'set'; } return note; } console.log(f(false));\n```",
+    "options": [
+      "'set'",
+      "ReferenceError",
+      "undefined",
+      "null"
+    ],
+    "correctIndex": 2,
+    "explanation": "var 绑定被提升到函数顶部并初始化为 undefined；跳过该分支只是跳过了赋值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/var",
+    "topics": [
+      "hoisting",
+      "variables"
+    ]
+  },
+  {
+    "id": 2168,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\ntry { const w = new Widget(); } catch (e) { console.log(e.name); } class Widget {}\n```",
+    "options": [
+      "构造出 'Widget'",
+      "SyntaxError",
+      "TypeError",
+      "ReferenceError"
+    ],
+    "correctIndex": 3,
+    "explanation": "类绑定在声明执行之前处于暂时性死区，因此提前构造会抛出 ReferenceError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes",
+    "topics": [
+      "hoisting",
+      "classes"
+    ]
+  },
+  {
+    "id": 2169,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nfunction show(a, b) { console.log(a, b); var c = a + b; return c; } console.log(show(2, 3));\n```",
+    "options": [
+      "先 2 3，然后 5",
+      "先 undefined undefined，然后 5",
+      "ReferenceError",
+      "先 2 3，然后 undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "参数在函数体执行之前就已用实参值实例化，因此 a 和 b 立即读到 2 和 3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Hoisting",
+    "topics": [
+      "hoisting",
+      "functions"
+    ]
+  },
+  {
+    "id": 2170,
+    "type": "practical",
+    "question": "模块 A：`import './b.js'; console.log('A');` 模块 B：`console.log('B');` 输出的顺序是什么？",
+    "options": [
+      "先 A 后 B",
+      "先 B 后 A",
+      "先 A 两次，再 B",
+      "什么都没有：导入是惰性的"
+    ],
+    "correctIndex": 1,
+    "explanation": "import 声明会被提升：依赖模块在被导入模块的主体之前求值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "hoisting",
+      "modules"
+    ]
+  },
+  {
+    "id": 2171,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nfunction outer() { const r = inner(); function inner() { return 'nested'; } return r; } console.log(outer());\n```",
+    "options": [
+      "ReferenceError",
+      "undefined",
+      "'nested'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "inner 是 outer 作用域中的函数声明，在实例化时已完全初始化，因此提前调用也能成功。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function",
+    "topics": [
+      "hoisting",
+      "functions"
+    ]
+  },
+  {
+    "id": 2172,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nlet get; try { get(); } catch (e) { console.log(e.name); } get = () => x; let x = 5; console.log(get());\n```",
+    "options": [
+      "先 ReferenceError，然后 5",
+      "先 SyntaxError，然后 5",
+      "先 undefined，然后 5",
+      "先 TypeError，然后 5"
+    ],
+    "correctIndex": 3,
+    "explanation": "调用仍为 undefined 的 get 会抛出 TypeError；两次赋值之后，调用 get 会读取已初始化的 x 并返回 5。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Hoisting",
+    "topics": [
+      "hoisting",
+      "closures"
+    ]
+  },
+  {
+    "id": 2173,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nfunction makePair() { let count = 0; return [() => ++count, () => count]; } const [inc, get] = makePair(); inc(); inc(); console.log(get());\n```",
+    "options": [
+      "2",
+      "0",
+      "1",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "返回的两个闭包共享 makePair 调用中的同一个 `count` 绑定，因此 get 能看到两次自增。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures"
+    ]
+  },
+  {
+    "id": 2174,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nlet n = 1; const read = () => n; n = 99; console.log(read());\n```",
+    "options": [
+      "1",
+      "99",
+      "undefined",
+      "ReferenceError"
+    ],
+    "correctIndex": 1,
+    "explanation": "闭包捕获的是绑定本身，而非创建时的值，因此 read() 看到的是后来赋的 99。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures"
+    ]
+  },
+  {
+    "id": 2175,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nfunction adder(a) { return (b) => a + b; } const add10 = adder(10); const add1 = adder(1); console.log(add10(5), add1(5));\n```",
+    "options": [
+      "11 11",
+      "5 5",
+      "15 6",
+      "15 15"
+    ],
+    "correctIndex": 2,
+    "explanation": "每次调用 adder 都会创建一个持有各自 `a` 的新环境，因此两个闭包相加的基数不同。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures",
+      "functions"
+    ]
+  },
+  {
+    "id": 2176,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nconst callbacks = []; [10, 20, 30].forEach((n) => callbacks.push(() => n)); console.log(callbacks.map((f) => f()).join(','));\n```",
+    "options": [
+      "'30,30,30'",
+      "''",
+      "'10,10,10'",
+      "'10,20,30'"
+    ],
+    "correctIndex": 3,
+    "explanation": "每次 forEach 调用都有各自的参数绑定 n，每个回调捕获的是其所在迭代的那一个。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2177,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nfunction outer() { let total = 0; function add(x) { total += x; } add(3); add(4); return () => total; } const get = outer(); console.log(get());\n```",
+    "options": [
+      "7",
+      "4",
+      "3",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "add 在多次调用中修改共享捕获的 `total`，而 outer 返回之后，返回的读取函数读到累计的 7。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures"
+    ]
+  },
+  {
+    "id": 2178,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nfunction memoize(fn) { const cache = {}; return (x) => { if (!(x in cache)) cache[x] = fn(x); return cache[x]; }; } let calls = 0; const f = memoize((x) => { calls++; return x * 2; }); f(4); f(4); console.log(calls);\n```",
+    "options": [
+      "2",
+      "1",
+      "0",
+      "4"
+    ],
+    "correctIndex": 1,
+    "explanation": "第二次 f(4) 命中闭包中保留的缓存，因此底层函数只运行一次。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures"
+    ]
+  },
+  {
+    "id": 2179,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nfunction make() { return () => 'x'; } console.log(make() === make());\n```",
+    "options": [
+      "true",
+      "undefined",
+      "false",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "每次求值 make() 都会创建一个全新的函数对象，因此两个闭包的身份不同。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures",
+      "functions"
+    ]
+  },
+  {
+    "id": 2180,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nconst state = { n: 1 }; const bump = () => state.n++; bump(); bump(); console.log(state.n);\n```",
+    "options": [
+      "2",
+      "1",
+      "undefined",
+      "3"
+    ],
+    "correctIndex": 3,
+    "explanation": "闭包捕获 `state` 对象的绑定，并在每次调用时修改其属性，最终变为 3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures",
+      "objects"
+    ]
+  },
+  {
+    "id": 2181,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nfunction level1() { let a = 'from1'; function level2() { function level3() { return a; } return level3(); } return level2(); } console.log(level1());\n```",
+    "options": [
+      "'from1'",
+      "undefined",
+      "ReferenceError",
+      "'from2'"
+    ],
+    "correctIndex": 0,
+    "explanation": "level3 沿词法链解析 `a`：level2 中没有 `a`，因此由 level1 的绑定提供该值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures",
+      "scope"
+    ]
+  },
+  {
+    "id": 2182,
+    "type": "practical",
+    "question": "输出是什么？\n\n```\nconst runner = (() => { let laps = 0; return () => ++laps; })(); runner(); runner(); console.log(runner());\n```",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "IIFE 的 `laps` 只存在于其被捕获的环境中；对返回的 runner 的三次调用将它自增到 3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures",
+    "topics": [
+      "closures"
+    ]
+  },
+  {
+    "id": 2183,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction f(a, b = 2, ...rest) {} console.log(f.length);\n```",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "0"
+    ],
+    "correctIndex": 2,
+    "explanation": "length 只计入第一个默认值之前的参数，所以只算 `a` 一个。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/length",
+    "topics": [
+      "functions"
+    ]
+  },
+  {
+    "id": 2184,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nconst handler = function () {}; const obj = { run() {} }; console.log(handler.name, obj.run.name);\n```",
+    "options": [
+      "'' ''",
+      "'function' 'obj'",
+      "'anonymous' 'run'",
+      "'handler' 'run'"
+    ],
+    "correctIndex": 3,
+    "explanation": "匿名函数表达式会从赋值目标推断出名称：变量 handler 和属性 run。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/name",
+    "topics": [
+      "functions"
+    ]
+  },
+  {
+    "id": 2185,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction f(...args) { args.push(99); return Array.isArray(args) + ':' + args.join(','); } console.log(f(1, 2));\n```",
+    "options": [
+      "'true:1,2,99'",
+      "'false:1,2'",
+      "'true:1,2'",
+      "'false:1,2,99'"
+    ],
+    "correctIndex": 0,
+    "explanation": "剩余参数在每次调用时都会收集成一个真正的新 Array，因此 Array.isArray 为 true，push 会追加 99。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/rest_parameters",
+    "topics": [
+      "functions"
+    ]
+  },
+  {
+    "id": 2186,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction f(a) { console.log(Array.isArray(arguments), arguments.length, arguments[2]); } f(1, 2, 3);\n```",
+    "options": [
+      "true 3 undefined",
+      "false 3 3",
+      "false 1 undefined",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "arguments 是类数组对象而不是 Array；它的 length 为 3，且 arguments[2] === 3，尽管只声明了一个形参。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/arguments",
+    "topics": [
+      "functions"
+    ]
+  },
+  {
+    "id": 2187,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction f(x = 5) { return x === null ? 'null-kept' : x; } console.log(f(undefined), f(null), f());\n```",
+    "options": [
+      "5 5 5",
+      "undefined 'null-kept' 5",
+      "5 'null-kept' 5",
+      "'null-kept' 5 5"
+    ],
+    "correctIndex": 2,
+    "explanation": "默认值只在参数为 undefined 或被省略时触发；显式传入的 null 会原样通过。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Functions",
+    "topics": [
+      "functions"
+    ]
+  },
+  {
+    "id": 2188,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction f(a, b, c) { return [a, b, c].join('|'); } console.log(f(1)); console.log(f(1, 2, 3, 4));\n```",
+    "options": [
+      "'1||' 然后 '1|2|3|4'",
+      "'undefined' 然后 TypeError",
+      "'1' 然后 '1|2|3'",
+      "'1||' 然后 '1|2|3'"
+    ],
+    "correctIndex": 3,
+    "explanation": "缺失的参数会变成 undefined（拼接时为空），而超出声明数量的多余参数会被忽略。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Functions",
+    "topics": [
+      "functions"
+    ]
+  },
+  {
+    "id": 2189,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction* gen() { yield 1; yield 2; } const it = gen(); console.log(it.next().value, it.next().value);\n```",
+    "options": [
+      "1 2",
+      "1 undefined",
+      "undefined undefined",
+      "2 1"
+    ],
+    "correctIndex": 0,
+    "explanation": "调用生成器会返回一个迭代器而不执行函数体；每次 next() 都会前进到下一个 yield。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator",
+    "topics": [
+      "functions",
+      "generators"
+    ]
+  },
+  {
+    "id": 2190,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction f() { return 1; } f.meta = 'info'; console.log(f.meta, typeof f);\n```",
+    "options": [
+      "undefined 'function'",
+      "'info' 'function'",
+      "'info' 'object'",
+      "赋值时抛出 TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "函数是可调用对象，可以接受扩展属性，而 typeof 仍是 'function'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function",
+    "topics": [
+      "functions",
+      "objects"
+    ]
+  },
+  {
+    "id": 2191,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction isEven(n) { return n % 2 === 0; } console.log([1, 2, 3, 4].filter(isEven).join(','));\n```",
+    "options": [
+      "'1,3'",
+      "'1,2,3,4'",
+      "'2,4'",
+      "TypeError: filter 需要一个箭头函数"
+    ],
+    "correctIndex": 2,
+    "explanation": "函数是一等值，可作为谓词传给 filter；isEven 只保留偶数。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Functions",
+    "topics": [
+      "functions",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2192,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction f(a = 1, b = a + 1) { return b; } console.log(f(), f(10));\n```",
+    "options": [
+      "1 2",
+      "undefined 11",
+      "2 2",
+      "2 11"
+    ],
+    "correctIndex": 3,
+    "explanation": "默认值在调用时按顺序求值，因此 b 的默认值 a+1 使用已初始化的 a：先是 2，然后是 11。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Functions",
+    "topics": [
+      "functions"
+    ]
+  },
+  {
+    "id": 2193,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction isEven(n) { return n === 0 ? true : isOdd(n - 1); } function isOdd(n) { return n === 0 ? false : isEven(n - 1); } console.log(isEven(10), isOdd(8));\n```",
+    "options": [
+      "true false",
+      "false true",
+      "undefined undefined",
+      "RangeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "这两个函数交替调用并递减 n；10 和 8 都是偶数，因此 isEven 到达返回 true 的基本情况，而 isOdd 到达返回 false 的基本情况。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Recursion",
+    "topics": [
+      "recursion"
+    ]
+  },
+  {
+    "id": 2194,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction sum(n) { if (n > 0) { sum(n - 1); } return n; } console.log(sum(3));\n```",
+    "options": [
+      "6",
+      "3",
+      "undefined",
+      "0"
+    ],
+    "correctIndex": 1,
+    "explanation": "递归调用的结果被丢弃（没有返回），每一层都返回自己的 n —— 最外层返回 3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Recursion",
+    "topics": [
+      "recursion"
+    ]
+  },
+  {
+    "id": 2195,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction count(n, acc = 0) { return n === 0 ? acc : count(n - 1, acc + 1); } console.log(count(4));\n```",
+    "options": [
+      "0",
+      "10",
+      "4",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "累加器在每次嵌套调用时加一，并在基本情况返回，结果为 4。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Recursion",
+    "topics": [
+      "recursion"
+    ]
+  },
+  {
+    "id": 2196,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction down(n) { return n === 0 ? 0 : down(n - 1) + 1; } try { console.log(down(200000)); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "200000",
+      "undefined",
+      "TypeError",
+      "RangeError"
+    ],
+    "correctIndex": 3,
+    "explanation": "200,000 个挂起的栈帧使调用栈溢出，因此 RangeError 被捕获并打印它的 name。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/RangeError",
+    "topics": [
+      "recursion",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2197,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nlet f = function fact(n) { return n <= 1 ? 1 : n * fact(n - 1); }; const alias = f; f = () => 0; console.log(alias(4));\n```",
+    "options": [
+      "24",
+      "0",
+      "undefined",
+      "ReferenceError"
+    ],
+    "correctIndex": 0,
+    "explanation": "alias 仍然引用原来的函数，其内部名称 `fact` 驱动递归，与 f 是否被重新赋值无关。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function",
+    "topics": [
+      "recursion",
+      "functions"
+    ]
+  },
+  {
+    "id": 2198,
+    "type": "practical",
+    "question": "在严格模式下会发生什么？\n\n```\n'use strict'; const g = function (n) { return n === 0 ? 0 : arguments.callee(n - 1); }; try { console.log(g(2)); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "0",
+      "TypeError",
+      "2",
+      "SyntaxError"
+    ],
+    "correctIndex": 1,
+    "explanation": "严格模式使 arguments.callee 变成一个一访问就抛出 TypeError 的访问器，因此递归调用立即失败。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/arguments",
+    "topics": [
+      "recursion",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 2199,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction trampoline(fn) { let r = fn(); while (typeof r === 'function') r = r(); return r; } function step(n, acc = 0) { return n === 0 ? acc : () => step(n - 1, acc + n); } console.log(trampoline(() => step(4)));\n```",
+    "options": [
+      "4",
+      "undefined",
+      "10",
+      "RangeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "每一步返回一个待执行的函数而不是递归调用；trampoline 循环在恒定的栈深度下驱动所有步骤，累加得到 10。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Recursion",
+    "topics": [
+      "recursion"
+    ]
+  },
+  {
+    "id": 2200,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nconst memo = new Map(); let calls = 0; function fib(n) { if (memo.has(n)) return memo.get(n); calls++; const v = n < 2 ? n : fib(n - 1) + fib(n - 2); memo.set(n, v); return v; } console.log(fib(8), calls);\n```",
+    "options": [
+      "21 34",
+      "13 9",
+      "undefined 9",
+      "21 9"
+    ],
+    "correctIndex": 3,
+    "explanation": "记忆化让 0..8 的每个 n 都恰好计算一次（9 次未命中），而 fib(8) 为 21。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Recursion",
+    "topics": [
+      "recursion"
+    ]
+  },
+  {
+    "id": 2201,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction ways(n) { return n <= 1 ? 1 : ways(n - 1) + ways(n - 2); } console.log(ways(4));\n```",
+    "options": [
+      "5",
+      "3",
+      "4",
+      "8"
+    ],
+    "correctIndex": 0,
+    "explanation": "爬楼梯式递归把走一步和走两步两种选择相加：对于 n = 0..4，ways 依次为 1,1,2,3,5。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Recursion",
+    "topics": [
+      "recursion"
+    ]
+  },
+  {
+    "id": 2202,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction flatten(arr) { return arr.reduce((acc, x) => acc.concat(Array.isArray(x) ? flatten(x) : x), []); } console.log(flatten([1, [2, [3]], 4]).join(','));\n```",
+    "options": [
+      "'1,[2,[3]],4'",
+      "'1,2,3,4'",
+      "'4,3,2,1'",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "递归展平会深入嵌套数组并按顺序拼接叶子元素，得到 1,2,3,4。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Recursion",
+    "topics": [
+      "recursion",
+      "arrays"
+    ]
+  },
+  {
+    "id": 2203,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nconst outer = { name: 'outer', inner: { name: 'inner', who() { return this.name; } } }; console.log(outer.inner.who());\n```",
+    "options": [
+      "'outer'",
+      "undefined",
+      "'inner'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "接收者是调用中紧邻的基对象 `inner`，因此返回它的 name。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/this",
+    "topics": [
+      "this-binding"
+    ]
+  },
+  {
+    "id": 2204,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\n'use strict'; function read() { return this.label; } const g = read.bind({ label: 'bound' }); console.log(g.call({ label: 'changed' }));\n```",
+    "options": [
+      "'changed'",
+      "undefined",
+      "TypeError",
+      "'bound'"
+    ],
+    "correctIndex": 3,
+    "explanation": "一旦绑定，函数的 this 就无法被 call 覆盖 —— 绑定时的 label 胜出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/bind",
+    "topics": [
+      "this-binding",
+      "functions"
+    ]
+  },
+  {
+    "id": 2205,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction F() { this.source = 'constructed'; } const B = F.bind({ source: 'bound' }); console.log(new B().source);\n```",
+    "options": [
+      "'constructed'",
+      "'bound'",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "用 new 调用已绑定的函数时会忽略绑定的 this，而是构造一个新的实例。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/bind",
+    "topics": [
+      "this-binding",
+      "functions"
+    ]
+  },
+  {
+    "id": 2206,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nconst obj = { n: 42, make() { return () => this.n; } }; const detached = obj.make(); console.log(detached());\n```",
+    "options": [
+      "undefined",
+      "42",
+      "TypeError",
+      "ReferenceError"
+    ],
+    "correctIndex": 1,
+    "explanation": "箭头函数在创建时从词法上把 obj 捕获为 this，因此即使把它拆下来再普通调用，仍然读取 obj.n。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/this",
+    "topics": [
+      "this-binding",
+      "functions"
+    ]
+  },
+  {
+    "id": 2207,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\n'use strict'; function run(cb) { return cb(); } const o = { v: 8, get() { return this.v; } }; try { console.log(run(o.get)); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "8",
+      "undefined",
+      "TypeError",
+      "'global'"
+    ],
+    "correctIndex": 2,
+    "explanation": "以引用方式传递方法会使其脱离原对象；在严格模式下普通调用时 this === undefined，因此 this.v 会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/this",
+    "topics": [
+      "this-binding",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 2208,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nconst proto = { get label() { return this.name; } }; const child = Object.create(proto); child.name = 'kid'; console.log(child.label);\n```",
+    "options": [
+      "undefined",
+      "TypeError",
+      "'proto'",
+      "'kid'"
+    ],
+    "correctIndex": 3,
+    "explanation": "通过 child 访问继承的 getter 时，child 成为接收者，因此 this.name 读到 'kid'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/get",
+    "topics": [
+      "this-binding",
+      "getters-setters"
+    ]
+  },
+  {
+    "id": 2209,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nclass A { static who() { return this.tag; } } A.tag = 'A'; class B extends A {} B.tag = 'B'; console.log(B.who());\n```",
+    "options": [
+      "'B'",
+      "'A'",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "继承的静态方法接收调用它的子类，因此 B.who() 读取的是 B.tag。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/static",
+    "topics": [
+      "this-binding",
+      "classes"
+    ]
+  },
+  {
+    "id": 2210,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction F() { this.kind = 'instance'; return { kind: 'replacement' }; } console.log(new F().kind);\n```",
+    "options": [
+      "'instance'",
+      "'replacement'",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "构造函数返回对象时，该对象会成为 new 表达式的结果，覆盖原本创建的实例。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/new",
+    "topics": [
+      "this-binding",
+      "functions"
+    ]
+  },
+  {
+    "id": 2211,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction Animal() {} Animal.prototype.speak = function () { return this.sound; }; const pet = Object.create(Animal.prototype); pet.sound = 'woof'; console.log(pet.speak());\n```",
+    "options": [
+      "undefined",
+      "TypeError",
+      "'woof'",
+      "'Animal'"
+    ],
+    "correctIndex": 2,
+    "explanation": "在 pet 上调用原型方法时，接收者是 pet，因此 this.sound 是 pet 自身的 'woof'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/this",
+    "topics": [
+      "this-binding",
+      "prototypes"
+    ]
+  },
+  {
+    "id": 2212,
+    "type": "practical",
+    "question": "在严格模式下输出了什么？\n\n```\nfunction probe() { return this === undefined; } console.log(probe.apply(undefined));\n```",
+    "options": [
+      "false",
+      "undefined",
+      "TypeError",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "在严格模式下，apply 会把 undefined 原样传入而不做替换，因此在 probe 内部 this 严格等于 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/apply",
+    "topics": [
+      "this-binding",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 2213,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nclass C { get only() { return 1; } run() { try { this.only = 2; } catch (e) { console.log(e.name); } } } new C().run();\n```",
+    "options": [
+      "TypeError",
+      "不打印任何内容",
+      "SyntaxError",
+      "ReferenceError"
+    ],
+    "correctIndex": 0,
+    "explanation": "类体是严格模式代码，因此给只有 get 访问器（没有 set 访问器）的属性赋值会抛出 TypeError，而不是静默失败。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes",
+    "topics": [
+      "strict-mode",
+      "classes"
+    ]
+  },
+  {
+    "id": 2214,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\n'use strict'; const o = Object.seal({ a: 1 }); try { o.b = 2; } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "不打印任何内容",
+      "TypeError",
+      "SyntaxError",
+      "ReferenceError"
+    ],
+    "correctIndex": 1,
+    "explanation": "密封的对象无法新增属性；严格模式把这种静默失败变成 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Strict_mode",
+    "topics": [
+      "strict-mode",
+      "objects"
+    ]
+  },
+  {
+    "id": 2215,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\n'use strict'; function probe() { return arguments.callee; } try { probe(); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "'function probe'",
+      "不打印任何内容",
+      "TypeError",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "严格模式使 arguments.callee 不可用，读取它会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/arguments",
+    "topics": [
+      "strict-mode",
+      "functions"
+    ]
+  },
+  {
+    "id": 2216,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\n'use strict'; eval('function hidden() { return 1; }'); console.log(typeof hidden);\n```",
+    "options": [
+      "'function'",
+      "typeof 抛出 ReferenceError",
+      "SyntaxError",
+      "'undefined'"
+    ],
+    "correctIndex": 3,
+    "explanation": "严格模式下的直接 eval 拥有自己的作用域，因此函数声明不会泄漏出去；对未声明的名称使用 typeof 得到 'undefined'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Strict_mode",
+    "topics": [
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 2217,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\n'use strict'; function f(a, b) { arguments[0] = 99; return a + ',' + b; } console.log(f(1, 2));\n```",
+    "options": [
+      "'1,2'",
+      "'99,2'",
+      "TypeError",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "严格模式解除了 arguments 与形参的关联，因此写入 arguments[0] 之后 a 仍为 1。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/arguments",
+    "topics": [
+      "strict-mode",
+      "functions"
+    ]
+  },
+  {
+    "id": 2218,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\n'use strict'; try { Infinity = 5; } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "不打印任何内容",
+      "TypeError",
+      "SyntaxError",
+      "ReferenceError"
+    ],
+    "correctIndex": 1,
+    "explanation": "Infinity 是不可写的全局属性；严格模式下对该赋值会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Infinity",
+    "topics": [
+      "strict-mode",
+      "data-types"
+    ]
+  },
+  {
+    "id": 2219,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\n'use strict'; function f() {} try { f.name = 'renamed'; } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "不打印任何内容",
+      "SyntaxError",
+      "TypeError",
+      "ReferenceError"
+    ],
+    "correctIndex": 2,
+    "explanation": "函数的 name 是不可写（但可配置）的属性，因此严格模式下的赋值会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/name",
+    "topics": [
+      "strict-mode",
+      "functions"
+    ]
+  },
+  {
+    "id": 2220,
+    "type": "practical",
+    "question": "在嵌套函数中这段代码会怎样？\n\n```\nfunction outer() { function inner() { 'use strict'; ghost = 1; } try { inner(); } catch (e) { console.log(e.name); } } outer();\n```",
+    "options": [
+      "inner 会静默地创建非严格模式的全局变量",
+      "解析时抛出 SyntaxError",
+      "TypeError",
+      "ReferenceError"
+    ],
+    "correctIndex": 3,
+    "explanation": "inner 函数体顶部的指令使它进入严格模式，因此给未声明的 ghost 赋值会抛出 ReferenceError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Strict_mode",
+    "topics": [
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 2221,
+    "type": "practical",
+    "question": "输出了什么？\n\n```\nfunction f() { { 'use strict'; } ghost = 7; return ghost; } console.log(f());\n```",
+    "options": [
+      "7",
+      "ReferenceError",
+      "undefined",
+      "SyntaxError"
+    ],
+    "correctIndex": 0,
+    "explanation": "位于代码块内的字符串不构成函数的指令序言，因此 f 保持非严格模式，对未声明变量的赋值会创建全局变量并返回 7。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Strict_mode",
+    "topics": [
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 2222,
+    "type": "practical",
+    "question": "这个严格模式脚本在解析时会发生什么？\n\n```\n'use strict'; let package = 5; console.log(package);\n```",
+    "options": [
+      "输出 5",
+      "SyntaxError: 'package' 在严格模式下是未来保留字",
+      "输出 undefined",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "未来保留字在严格模式下不能用作标识符，因此该声明会引发 SyntaxError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Strict_mode",
+    "topics": [
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 2223,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nfunction f() { try { console.log('try'); return 'ret'; } finally { console.log('fin'); } } console.log(f());\n```",
+    "options": [
+      "'ret' 'try' 'fin'",
+      "'fin' 'try' 'ret'",
+      "'try' 'fin' 'ret'",
+      "'try' 'ret' 'fin'"
+    ],
+    "correctIndex": 2,
+    "explanation": "finally 在返回值到达调用方之前执行，所以顺序是先 try，再 fin，最后 ret。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/try...catch",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2224,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction f() { try { throw new Error('x'); } finally { return 42; } } console.log(f());\n```",
+    "options": [
+      "Error: x 向外传播",
+      "undefined",
+      "1",
+      "42"
+    ],
+    "correctIndex": 3,
+    "explanation": "finally 中的 return 覆盖了待抛出的异常，因此 f() 返回 42，错误被吞掉了。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/try...catch",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2225,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst payload = { code: 503 }; try { throw payload; } catch (e) { console.log(e === payload, e.code); }\n```",
+    "options": [
+      "true 503",
+      "false 503",
+      "true undefined",
+      "false undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "throw 把同一个对象本身交给 catch，因此引用相等成立，code 属性的值为 503。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/throw",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2226,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { try { throw new RangeError('inner'); } catch (e) { throw e; } } catch (e) { console.log(e.name, e.message); }\n```",
+    "options": [
+      "Error inner",
+      "RangeError inner",
+      "undefined inner",
+      "TypeError inner"
+    ],
+    "correctIndex": 1,
+    "explanation": "重新抛出 e 会把同一个 RangeError 传播到外层的 catch。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/throw",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2227,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst root = new Error('root cause'); const wrapped = new Error('wrapped', { cause: root }); console.log(wrapped.cause.message, wrapped.message);\n```",
+    "options": [
+      "'wrapped' 'root cause'",
+      "undefined 'wrapped'",
+      "'root cause' 'wrapped'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "cause 选项把原始错误存到包装错误上，可通过 wrapped.cause 访问。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Error/cause",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2228,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nclass HttpError extends Error { constructor(status) { super('HTTP ' + status); this.name = 'HttpError'; this.status = status; } } const e = new HttpError(404); console.log(e instanceof Error, e.name, e.status);\n```",
+    "options": [
+      "false 'Error' 404",
+      "true 'Error' undefined",
+      "TypeError",
+      "true 'HttpError' 404"
+    ],
+    "correctIndex": 3,
+    "explanation": "原生 Error 的子类保留原型链，并且可以设置自己的 name 和额外字段。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Error",
+    "topics": [
+      "error-handling",
+      "classes"
+    ]
+  },
+  {
+    "id": 2229,
+    "type": "practical",
+    "question": "这段代码同步执行时会输出什么？\n\n```\ntry { setTimeout(() => { throw new Error('late'); }, 0); } catch { console.log('caught'); } console.log('done');\n```",
+    "options": [
+      "'done'，仅此一项（稍后的 throw 逃出了已结束的 try）",
+      "先 'caught' 再 'done'",
+      "什么都不输出：throw 阻止了 'done'",
+      "先 'done' 再 'caught'"
+    ],
+    "correctIndex": 0,
+    "explanation": "setTimeout 的回调在 try 块退出之后才运行，所以 'done' 是同步输出的，而 catch 永远捕获不到延迟的 throw。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/try...catch",
+    "topics": [
+      "error-handling",
+      "timers"
+    ]
+  },
+  {
+    "id": 2230,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nasync function f() { try { await Promise.reject(new Error('bad')); } catch (e) { console.log('caught ' + e.message); } console.log('after'); } f();\n```",
+    "options": [
+      "'after' 'caught bad'",
+      "先 'caught bad' 再 'after'",
+      "只有 'caught bad'",
+      "只有 'after'"
+    ],
+    "correctIndex": 1,
+    "explanation": "await 的拒绝被捕获，输出 'caught bad'，随后 async 函数内的执行继续输出 'after'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "error-handling",
+      "async-await"
+    ]
+  },
+  {
+    "id": 2231,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { throw new Error('ignored'); } catch { console.log('cleanup'); }\n```",
+    "options": [
+      "'ignored'",
+      "ReferenceError",
+      "'cleanup'",
+      "什么都不输出"
+    ],
+    "correctIndex": 2,
+    "explanation": "可选的 catch 绑定让代码块无需命名错误即可运行，输出 cleanup。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/try...catch",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2232,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction make() { return new Error('made here'); } const e = make(); console.log(e.stack.includes('make'));\n```",
+    "options": [
+      "false",
+      "undefined",
+      "TypeError",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "调用栈是在 make 内部构造错误时捕获的，因此其中会把 make 记为创建位置。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Error/stack",
+    "topics": [
+      "error-handling",
+      "debugging"
+    ]
+  },
+  {
+    "id": 2233,
+    "type": "practical",
+    "question": "会发生什么？\n\n```\nconsole.assert(false, 'total must be positive'); console.log('continued');\n```",
+    "options": [
+      "先输出 'Assertion failed: total must be positive'，然后输出 'continued'",
+      "执行因异常而中止",
+      "什么都不输出",
+      "只输出 'continued'"
+    ],
+    "correctIndex": 0,
+    "explanation": "console.assert 只记录一条断言失败信息而不会抛出异常，所以后面的语句仍会执行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Console_API",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 2234,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.count('a'); console.count('b'); console.count('a');\n```",
+    "options": [
+      "a: 1, b: 2, a: 3",
+      "a: 1, b: 1, a: 2",
+      "a: 3（共享计数器）",
+      "a: 1, a: 1, a: 1"
+    ],
+    "correctIndex": 1,
+    "explanation": "console.count 为每个标签维护独立的计数器，所以 b 从 1 开始，而 a 递增到 2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Console_API",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 2235,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.group('g'); console.log('inside'); console.groupEnd(); console.log('after');\n```",
+    "options": [
+      "'g' 'inside' 'after'，在每个控制台里都是三行普通输出",
+      "什么都不输出：分组会抑制日志",
+      "'inside' 'after'（分组标签在控制台里把它们归为一组）",
+      "SyntaxError: groupEnd 需要一个标签"
+    ],
+    "correctIndex": 2,
+    "explanation": "group 会在内部日志周围创建一个带标签 g 的缩进/可折叠区域；消息本身分别是 'inside' 和 'after'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Console_API",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 2236,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst log = []; function trace(v) { log.push(v); return v; } trace(trace(2) + trace(3)); console.log(log.join(','));\n```",
+    "options": [
+      "'5,2,3'",
+      "'5'",
+      "'2,3'",
+      "'2,3,5'"
+    ],
+    "correctIndex": 3,
+    "explanation": "参数在调用外层函数之前从左到右求值：trace(2)、trace(3)，最后才输出 trace(5)。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+    "topics": [
+      "debugging",
+      "functions"
+    ]
+  },
+  {
+    "id": 2237,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction outer() { function inner() { return new Error('x').stack.includes('outer'); } return inner(); } console.log(outer());\n```",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "inner 中创建的错误捕获到的调用栈包含其调用者 outer，所以 includes('outer') 为 true。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Error/stack",
+    "topics": [
+      "debugging",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2238,
+    "type": "practical",
+    "question": "在 `process(item);` 上设置的条件断点，其条件是 `item.id === 'x-3'`。各项的 id 分别为 x-1、x-2、x-3、x-3 的孪生项以及 x-4。它会暂停多少次？",
+    "options": [
+      "3 次",
+      "1 次（只有 x-3）",
+      "4 次",
+      "0 次：条件应该改用日志实现"
+    ],
+    "correctIndex": 1,
+    "explanation": "该条件只对 x-3 这一项为真，所以执行恰好在那里暂停一次。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 2239,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction a() { console.log('a'); b(); console.log('a2'); } function b() { console.log('b'); } a();\n```",
+    "options": [
+      "'a' 'a2' 'b'",
+      "'b' 'a' 'a2'",
+      "'a' 'b' 'a2'",
+      "'a2' 'b' 'a'"
+    ],
+    "correctIndex": 2,
+    "explanation": "执行进入 a，在函数体中途调用 b，然后回到 a 继续执行——也就是经典的调用栈顺序 a、b、a2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+    "topics": [
+      "debugging",
+      "functions"
+    ]
+  },
+  {
+    "id": 2240,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(new Error('oops').stack.split('\\n')[0]);\n```",
+    "options": [
+      "'at Object.<anonymous>'",
+      "'oops'",
+      "undefined",
+      "'Error: oops'"
+    ],
+    "correctIndex": 3,
+    "explanation": "V8 调用栈字符串的第一行是该处所创建错误的 '<name>: <message>'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Error/stack",
+    "topics": [
+      "debugging",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2241,
+    "type": "practical",
+    "question": "在开发者工具关闭的情况下，会输出什么？\n\n```\nconsole.log('before'); debugger; console.log('after');\n```",
+    "options": [
+      "'before' 'after'（没有附加调试器时 debugger 是空操作）",
+      "只有 'before'，随后执行永远暂停",
+      "两行都不输出",
+      "'after' 'before'"
+    ],
+    "correctIndex": 0,
+    "explanation": "debugger 语句只有在开发者工具打开时才会暂停；否则执行会直接继续。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/debugger",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 2242,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet total = 0; [5, 15, 25].forEach((n) => { total += n; if (total > 20) console.log('over at', n); });\n```",
+    "options": [
+      "'over at 15' 'over at 25'",
+      "只有 'over at 25'",
+      "什么都不输出",
+      "'over at 5' 'over at 15' 'over at 25'"
+    ],
+    "correctIndex": 1,
+    "explanation": "累计值依次是 5、20 和 45；严格的 > 20 判断在 n = 25 时首次为真，所以只输出那一行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+    "topics": [
+      "debugging"
+    ]
+  },
+  {
+    "id": 2243,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst o = { z: 1, 10: 'ten', 2: 'two', a: 2 }; console.log(Object.keys(o).join(','));\n```",
+    "options": [
+      "'z,10,2,a'",
+      "'10,2,z,a'",
+      "'2,10,z,a'",
+      "'a,2,10,z'"
+    ],
+    "correctIndex": 2,
+    "explanation": "整数索引键按升序排在最前（2、10），随后是按插入顺序排列的字符串键（z、a）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+    "topics": [
+      "objects"
+    ]
+  },
+  {
+    "id": 2244,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\n'use strict'; const o = Object.freeze({ nested: { x: 1 } }); o.nested.x = 9; try { o.extra = 1; } catch (e) { console.log(e.name); } console.log(o.nested.x);\n```",
+    "options": [
+      "先 1 再 TypeError",
+      "9，然后什么都不输出",
+      "ReferenceError",
+      "先 9 再 TypeError"
+    ],
+    "correctIndex": 3,
+    "explanation": "freeze 是浅冻结：nested.x 会被改成 9，而在严格模式下给冻结的顶层对象添加 extra 会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze",
+    "topics": [
+      "objects"
+    ]
+  },
+  {
+    "id": 2245,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\n'use strict'; const o = Object.seal({ a: 1 }); o.a = 5; try { o.b = 2; } catch (e) { console.log(e.name); } console.log(o.a);\n```",
+    "options": [
+      "先 5 再 TypeError",
+      "先 1 再 TypeError",
+      "5，然后什么都不输出",
+      "立即抛出 TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "seal 允许修改已有值（a 变成 5），但在严格模式下添加 b 会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/seal",
+    "topics": [
+      "objects"
+    ]
+  },
+  {
+    "id": 2246,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\n'use strict'; const o = Object.preventExtensions({ a: 1 }); delete o.a; try { o.b = 2; } catch (e) { console.log(e.name); } console.log('a' in o);\n```",
+    "options": [
+      "先 true 再 TypeError",
+      "先 false 再 TypeError",
+      "false，然后什么都不输出",
+      "delete 时抛出 TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "preventExtensions 仍允许删除已有属性，但在严格模式下添加 b 会抛出异常，而 'a' 已经不存在了。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/preventExtensions",
+    "topics": [
+      "objects"
+    ]
+  },
+  {
+    "id": 2247,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet backing = 1; const src = { get v() { return backing; } }; const copy = { ...src }; backing = 99; console.log(copy.v);\n```",
+    "options": [
+      "99",
+      "undefined",
+      "1",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "展开运算在复制时读取一次 getter，存入的是普通值 1；之后修改 backing 不会影响 copy。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "objects",
+      "spread-rest"
+    ]
+  },
+  {
+    "id": 2248,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(JSON.stringify(Object.fromEntries([['k', 1], ['k', 2], ['j', 3]])));\n```",
+    "options": [
+      "'{\"k\":1,\"j\":3}'",
+      "'{\"k\":2}'",
+      "'{\"k\":1}'",
+      "'{\"k\":2,\"j\":3}'"
+    ],
+    "correctIndex": 3,
+    "explanation": "键值对按顺序应用，所以第二个 'k' 用 2 覆盖了第一个，随后再加入 j。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries",
+    "topics": [
+      "objects"
+    ]
+  },
+  {
+    "id": 2249,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst o = Object.create(null); o.a = 1; console.log(Object.prototype.hasOwnProperty.call(o, 'a'), typeof o.toString);\n```",
+    "options": [
+      "true 'undefined'",
+      "false 'function'",
+      "TypeError: hasOwnProperty 不存在",
+      "true 'function'"
+    ],
+    "correctIndex": 0,
+    "explanation": "该无原型对象没有继承来的辅助方法，但显式调用 Object.prototype 上的方法仍然有效；toString 是 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/create",
+    "topics": [
+      "objects",
+      "prototypes"
+    ]
+  },
+  {
+    "id": 2250,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst o = { a: 1 }; console.log(delete o.missing, delete o.a, 'a' in o);\n```",
+    "options": [
+      "false true false",
+      "true true false",
+      "true true true",
+      "undefined true false"
+    ],
+    "correctIndex": 1,
+    "explanation": "删除不存在的属性返回 true，删除已有属性成功，之后 'a' 就不存在了。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/delete",
+    "topics": [
+      "objects"
+    ]
+  },
+  {
+    "id": 2251,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst o = {}; o['1'] = 'one'; o['01'] = 'zero-one'; console.log(o[1], o['01'], Object.keys(o).length);\n```",
+    "options": [
+      "undefined 'zero-one' 2",
+      "'one' undefined 1",
+      "'one' 'zero-one' 2",
+      "'zero-one' 'zero-one' 1"
+    ],
+    "correctIndex": 2,
+    "explanation": "o[1] 使用的是字符串键 '1'，它不同于非规范形式的键 '01'，因此两个属性同时存在。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+    "topics": [
+      "objects"
+    ]
+  },
+  {
+    "id": 2252,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst a = { list: [1] }; const b = structuredClone(a); b.list.push(2); console.log(a.list.length, b.list.length);\n```",
+    "options": [
+      "2 2",
+      "1 1",
+      "2 1",
+      "1 2"
+    ],
+    "correctIndex": 3,
+    "explanation": "structuredClone 会深拷贝嵌套数组，所以向克隆对象的 list 推入元素后，原数组的长度仍为 1。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/structuredClone",
+    "topics": [
+      "objects"
+    ]
+  },
+  {
+    "id": 2253,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst proto = {}; const o = Object.create(proto); proto.hello = () => 'hi'; console.log(o.hello());\n```",
+    "options": [
+      "'hi'",
+      "undefined",
+      "TypeError",
+      "ReferenceError"
+    ],
+    "correctIndex": 0,
+    "explanation": "原型链接是实时的，因此创建之后才加到 proto 上的方法，o 的查找依然能找到。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/create",
+    "topics": [
+      "prototypes"
+    ]
+  },
+  {
+    "id": 2254,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst proto = { count: 1 }; const o = Object.create(proto); o.count = 5; console.log(proto.count, o.count);\n```",
+    "options": [
+      "5 5",
+      "1 5",
+      "5 1",
+      "undefined 5"
+    ],
+    "correctIndex": 1,
+    "explanation": "给 o.count 赋值会创建自有属性来遮蔽原型；原型的 count 保持为 1，而 o 读到 5。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Prototype",
+    "topics": [
+      "prototypes"
+    ]
+  },
+  {
+    "id": 2255,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst proto = { set score(v) { this._score = v + 10; }, get score() { return this._score; } }; const o = Object.create(proto); o.score = 5; console.log(o.score, Object.prototype.hasOwnProperty.call(o, 'score'));\n```",
+    "options": [
+      "undefined false",
+      "5 true",
+      "15 false",
+      "15 true"
+    ],
+    "correctIndex": 2,
+    "explanation": "继承来的 setter 把 _score 存到 o 上（值为 15），而不是创建自有的 'score' 数据属性。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/set",
+    "topics": [
+      "prototypes",
+      "getters-setters"
+    ]
+  },
+  {
+    "id": 2256,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction Widget() {} const w = new Widget(); Widget.prototype = {}; console.log(w instanceof Widget);\n```",
+    "options": [
+      "true",
+      "TypeError",
+      "undefined",
+      "false"
+    ],
+    "correctIndex": 3,
+    "explanation": "w 的原型链中保存的是最初的 Widget.prototype 对象，而 instanceof 比较的是后来替换的新对象，所以结果为 false。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/instanceof",
+    "topics": [
+      "prototypes"
+    ]
+  },
+  {
+    "id": 2257,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst proto = { label: 'proto' }; const o = Object.create(proto); o.label = 'own'; delete o.label; console.log(o.label);\n```",
+    "options": [
+      "'proto'",
+      "'own'",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "删除自有的遮蔽属性后，下一次读取就会暴露原型的 label。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/delete",
+    "topics": [
+      "prototypes"
+    ]
+  },
+  {
+    "id": 2258,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst o = Object.create({ kind: 'base' }, { extra: { value: 42, enumerable: true } }); console.log(o.kind, o.extra, Object.keys(o).join(','));\n```",
+    "options": [
+      "'base' 42 ''",
+      "'base' 42 'extra'",
+      "undefined 42 'extra'",
+      "'base' undefined 'kind'"
+    ],
+    "correctIndex": 1,
+    "explanation": "描述符参数把 extra 定义为自有的可枚举属性，而 kind 是从原型继承来的。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/create",
+    "topics": [
+      "prototypes",
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 2259,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst grand = {}; const parent = Object.create(grand); const child = Object.create(parent); console.log(Object.getPrototypeOf(child) === parent, Object.getPrototypeOf(parent) === grand);\n```",
+    "options": [
+      "false true",
+      "true false",
+      "true true",
+      "false false"
+    ],
+    "correctIndex": 2,
+    "explanation": "每次 Object.create 都把新对象直接链接到它的 proto 参数，形成 child -> parent -> grand。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/getPrototypeOf",
+    "topics": [
+      "prototypes"
+    ]
+  },
+  {
+    "id": 2260,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst o = Object.create(null); console.log(o.__proto__);\n```",
+    "options": [
+      "[object Object]",
+      "null",
+      "TypeError",
+      "undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "__proto__ 访问器位于 Object.prototype 上，而无原型对象不会继承它，所以读取结果是 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/proto",
+    "topics": [
+      "prototypes"
+    ]
+  },
+  {
+    "id": 2261,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction Greeter() {} const g = new Greeter(); Greeter.prototype.greet = () => 'added later'; console.log(g.greet());\n```",
+    "options": [
+      "'added later'",
+      "undefined",
+      "TypeError: greet 不存在",
+      "'missing'"
+    ],
+    "correctIndex": 0,
+    "explanation": "g 的原型是 Greeter.prototype，所以构造之后加到它上面的方法，在已有实例上也能看到。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Prototype",
+    "topics": [
+      "prototypes"
+    ]
+  },
+  {
+    "id": 2262,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst proto = { size: 'proto-size' }; const o = Object.create(proto); o.size = 'own-size'; console.log(o.size);\n```",
+    "options": [
+      "'proto-size'",
+      "'own-size'",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "自有属性会遮蔽继承来的属性，所以 o.size 读到的是自有值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Glossary/Prototype",
+    "topics": [
+      "prototypes"
+    ]
+  },
+  {
+    "id": 2263,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass Vault { #code = 9; static check(o) { return #code in o; } } const v = new Vault(); console.log(Vault.check(v), Vault.check({}));\n```",
+    "options": [
+      "true true",
+      "false false",
+      "true false",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "私有品牌检查 `#code in o` 仅对作为 Vault 实例构造的对象为 true。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/Private_fields",
+    "topics": [
+      "classes"
+    ]
+  },
+  {
+    "id": 2264,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass A { constructor() { this.x = 1; } } class B extends A { x = 2; constructor() { super(); console.log(this.x); } } new B();\n```",
+    "options": [
+      "1",
+      "undefined",
+      "ReferenceError: this before super",
+      "2"
+    ],
+    "correctIndex": 3,
+    "explanation": "派生类的公共字段在 super() 之后、构造函数主体继续执行之前初始化，所以 this.x 读到的是 2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/Public_class_fields",
+    "topics": [
+      "classes"
+    ]
+  },
+  {
+    "id": 2265,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass C extends null {} const c = new C(); console.log(Object.getPrototypeOf(Object.getPrototypeOf(c)) === null);\n```",
+    "options": [
+      "true",
+      "false",
+      "TypeError",
+      "SyntaxError（类定义处）"
+    ],
+    "correctIndex": 0,
+    "explanation": "继承 null 会让 C.prototype 自身的原型为 null，而这正是此检查中实例的原型之原型。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/extends",
+    "topics": [
+      "classes",
+      "prototypes"
+    ]
+  },
+  {
+    "id": 2266,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass A { constructor(a, b) { this.sum = a + b; } } class B extends A {} console.log(new B(3, 4).sum);\n```",
+    "options": [
+      "undefined",
+      "7",
+      "34",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "没有显式构造函数时，B 会得到默认的派生构造函数，把 (3, 4) 转发给 A，而 A 的 sum 为 7。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/constructor",
+    "topics": [
+      "classes",
+      "inheritance"
+    ]
+  },
+  {
+    "id": 2267,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nconst C = class Inner { static check() { return Inner === C; } }; console.log(C.check()); try { console.log(Inner); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "false，然后 ReferenceError",
+      "true，然后 'Inner'",
+      "true，然后 ReferenceError",
+      "先 ReferenceError，再 true"
+    ],
+    "correctIndex": 2,
+    "explanation": "在类体内部，Inner 指向类本身，但该名称在外层作用域中并不存在。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/class",
+    "topics": [
+      "classes"
+    ]
+  },
+  {
+    "id": 2268,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass A { static label() { return this.tag; } } A.tag = 'base'; class B extends A {} B.tag = 'sub'; console.log(B.label());\n```",
+    "options": [
+      "'base'",
+      "undefined",
+      "TypeError",
+      "'sub'"
+    ],
+    "correctIndex": 3,
+    "explanation": "继承来的静态方法以 B 作为 this 运行，因此读取到 B.tag = 'sub'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/static",
+    "topics": [
+      "classes"
+    ]
+  },
+  {
+    "id": 2269,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass A { m() { return 1; } get g() { return 2; } } const a = new A(); a.own = 3; console.log(Object.keys(a).join(','));\n```",
+    "options": [
+      "'own'",
+      "'m,g,own'",
+      "'g,own'",
+      "'m,g'"
+    ],
+    "correctIndex": 0,
+    "explanation": "类方法和 getter 以不可枚举的方式存在于原型上，所以只列出自身数据属性 'own'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes",
+    "topics": [
+      "classes"
+    ]
+  },
+  {
+    "id": 2270,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass Box { #v = 5; get #secret() { return this.#v * 2; } reveal() { return this.#secret; } } console.log(new Box().reveal());\n```",
+    "options": [
+      "5",
+      "10",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "私有 getter 计算 #v * 2 = 10，在类内部可通过 reveal() 访问。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/Private_elements",
+    "topics": [
+      "classes"
+    ]
+  },
+  {
+    "id": 2271,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass A { f() { return 'A'; } } class B extends A { f() { return super.f() + 'B'; } } class C extends B { f() { return super.f() + 'C'; } } console.log(new C().f());\n```",
+    "options": [
+      "'A'",
+      "'C'",
+      "'ABC'",
+      "'ACB'"
+    ],
+    "correctIndex": 2,
+    "explanation": "每个重写方法都在 super 调用的结果后追加自己的字母，依次串联 A、B、C，得到 'ABC'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/super",
+    "topics": [
+      "classes",
+      "inheritance"
+    ]
+  },
+  {
+    "id": 2272,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass Shape { area() { throw new Error('implement area'); } } try { new Shape().area(); } catch (e) { console.log(e.message); }\n```",
+    "options": [
+      "undefined",
+      "什么也不会输出",
+      "SyntaxError",
+      "'implement area'"
+    ],
+    "correctIndex": 3,
+    "explanation": "基类方法抛出它约定要抛出的错误，外层的 catch 将其输出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes",
+    "topics": [
+      "classes",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2273,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass Animal {} class Dog extends Animal {} class Puppy extends Dog {} const p = new Puppy(); console.log(p instanceof Puppy, p instanceof Dog, p instanceof Animal);\n```",
+    "options": [
+      "true true true",
+      "true false false",
+      "false true true",
+      "true true false"
+    ],
+    "correctIndex": 0,
+    "explanation": "原型链上包含 Puppy.prototype、Dog.prototype 和 Animal.prototype，所以三个 instanceof 检查都通过。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/instanceof",
+    "topics": [
+      "inheritance"
+    ]
+  },
+  {
+    "id": 2274,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass A {} class B extends A {} console.log(Object.getPrototypeOf(B) === A);\n```",
+    "options": [
+      "false",
+      "true",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "子类构造函数的 [[Prototype]] 就是它的父类，这正是静态继承的机制。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/extends",
+    "topics": [
+      "inheritance",
+      "prototypes"
+    ]
+  },
+  {
+    "id": 2275,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass Base { describe() { return 'base:' + this.label(); } label() { return 'B'; } } class Sub extends Base { label() { return 'S'; } } console.log(new Sub().describe());\n```",
+    "options": [
+      "'base:B'",
+      "'S'",
+      "'base:S'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "describe() 以多态方式把 this.label() 分派到 Sub 的重写方法，得到 'base:S'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/this",
+    "topics": [
+      "inheritance",
+      "this-binding"
+    ]
+  },
+  {
+    "id": 2276,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass A { get who() { return 'A'; } } class B extends A { get who() { return super.who + 'B'; } } console.log(new B().who);\n```",
+    "options": [
+      "'B'",
+      "'A'",
+      "undefined",
+      "'AB'"
+    ],
+    "correctIndex": 3,
+    "explanation": "super.who 调用基类的 getter，子类 getter 在其后追加 'B'，得到 'AB'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/super",
+    "topics": [
+      "inheritance",
+      "getters-setters"
+    ]
+  },
+  {
+    "id": 2277,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nconst M = (Base) => class extends Base { extra() { return 'extra'; } }; class A { base() { return 'base'; } } class C extends M(A) {} const c = new C(); console.log(c.base(), c.extra());\n```",
+    "options": [
+      "'base' 'extra'",
+      "'extra' 'base'",
+      "TypeError",
+      "undefined undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "混入工厂把 A 包装成添加了 extra() 的子类；C 继承它，因此两个方法都可访问。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/extends",
+    "topics": [
+      "inheritance"
+    ]
+  },
+  {
+    "id": 2278,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass A { constructor() { this.x = 1; } } class B extends A { x = 2; constructor() { super(); this.x = 3; } } console.log(new B().x);\n```",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "顺序是基类构造函数（1）、派生字段（2）、再是派生类主体中的赋值（3），所以最终值为 3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/Public_class_fields",
+    "topics": [
+      "inheritance",
+      "classes"
+    ]
+  },
+  {
+    "id": 2279,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass A { constructor(v) { this.v = v * 10; } } class B extends A { constructor(v) { super(v + 1); } } console.log(new B(4).v);\n```",
+    "options": [
+      "40",
+      "5",
+      "50",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "super(v + 1) 把 5 传给 A 的构造函数，后者存下 50。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/constructor",
+    "topics": [
+      "inheritance"
+    ]
+  },
+  {
+    "id": 2280,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass A { #token = 'secret'; token() { return this.#token; } } class B extends A { reveal() { return this.token(); } } console.log(new B().reveal());\n```",
+    "options": [
+      "undefined",
+      "ReferenceError",
+      "TypeError",
+      "'secret'"
+    ],
+    "correctIndex": 3,
+    "explanation": "基类方法 token() 读取私有字段并可被子类使用；B 的 reveal() 调用了它。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/Private_fields",
+    "topics": [
+      "inheritance",
+      "classes"
+    ]
+  },
+  {
+    "id": 2281,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nfunction Animal(name) { this.name = name; } function Dog(name) { Animal.call(this, name); } Dog.prototype = Object.create(Animal.prototype); Dog.prototype.constructor = Dog; Dog.prototype.bark = function () { return this.name + ' barks'; }; console.log(new Dog('Rex').bark());\n```",
+    "options": [
+      "'Rex barks'",
+      "undefined",
+      "TypeError",
+      "'Dog barks'"
+    ],
+    "correctIndex": 0,
+    "explanation": "类语法之前的模式把 Dog.prototype 链接到 Animal 的链上，该原型上的 bark 读取实例的 name。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain",
+    "topics": [
+      "inheritance",
+      "prototypes"
+    ]
+  },
+  {
+    "id": 2282,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass A { static who() { return 'A'; } } class B extends A {} console.log(B.hasOwnProperty('who'), B.who());\n```",
+    "options": [
+      "true 'A'",
+      "false 'A'",
+      "false undefined",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "who 不是 B 的自身属性（而是通过构造函数链继承），但 B.who() 仍以 B 作为 this 调用 A 的静态方法。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes/static",
+    "topics": [
+      "inheritance",
+      "classes"
+    ]
+  },
+  {
+    "id": 2283,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\n'use strict'; const o = {}; Object.defineProperty(o, 'id', { value: 42 }); try { o.id = 7; } catch (e) { console.log(e.name); } console.log(o.id, Object.keys(o).length);\n```",
+    "options": [
+      "7 1",
+      "42 1",
+      "TypeError 42 0",
+      "42 0（没有 catch）"
+    ],
+    "correctIndex": 2,
+    "explanation": "省略的标志默认为 false，因此 id 不可写（严格模式下抛 TypeError）且不可枚举（keys 长度为 0），而读取它得到 42。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
+    "topics": [
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 2284,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\ntry { Object.defineProperty({}, 'x', { value: 1, get() { return 2; } }); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "什么也不会输出",
+      "SyntaxError",
+      "ReferenceError",
+      "TypeError"
+    ],
+    "correctIndex": 3,
+    "explanation": "在同一个描述符中混合数据字段（value）与访问器字段（get）会抛 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
+    "topics": [
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 2285,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\n'use strict'; const o = {}; Object.defineProperty(o, 'n', { value: 1, writable: true, configurable: false, enumerable: true }); Object.defineProperty(o, 'n', { writable: false }); try { o.n = 9; } catch (e) { console.log(e.name); } console.log(o.n);\n```",
+    "options": [
+      "TypeError，然后 1",
+      "9（赋值成功）",
+      "9，然后 TypeError",
+      "1（没有错误名）"
+    ],
+    "correctIndex": 0,
+    "explanation": "单向棘轮允许在不可配置属性上把 writable 从 true 改为 false；之后严格模式下赋值会抛异常，而 n 仍为 1。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
+    "topics": [
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 2286,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nconst proto = { x: 1 }; const child = Object.create(proto); console.log(Object.getOwnPropertyDescriptor(child, 'x')) ;\n```",
+    "options": [
+      "{ value: 1, writable: true, enumerable: true, configurable: true }",
+      "undefined",
+      "null",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "getOwnPropertyDescriptor 只报告自身属性，所以继承来的 x 得到 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor",
+    "topics": [
+      "property-descriptors",
+      "prototypes"
+    ]
+  },
+  {
+    "id": 2287,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nconst o = { x: 5 }; const d = Object.getOwnPropertyDescriptor(o, 'x'); d.value = 99; console.log(o.x);\n```",
+    "options": [
+      "99",
+      "undefined",
+      "5",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "返回的描述符只是一个快照；修改它并不会重新定义实际属性。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor",
+    "topics": [
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 2288,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nconst o = { visible: 1 }; Object.defineProperty(o, 'hidden', { value: 2, enumerable: false }); console.log(JSON.stringify(o), o.hidden);\n```",
+    "options": [
+      "'{\"visible\":1,\"hidden\":2}' 2",
+      "'{}' undefined",
+      "TypeError",
+      "'{\"visible\":1}' 2"
+    ],
+    "correctIndex": 3,
+    "explanation": "enumerable:false 使该属性不出现在 JSON 枚举中，但直接读取仍返回 2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
+    "topics": [
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 2289,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nconst o = { get x() { return 3; } }; const d = Object.getOwnPropertyDescriptor(o, 'x'); console.log(typeof d.get, d.set, 'value' in d);\n```",
+    "options": [
+      "'function' undefined false",
+      "'undefined' undefined true",
+      "'function' null true",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "访问器描述符带有 get/set 字段（set 缺失即 undefined），没有 value 字段。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor",
+    "topics": [
+      "property-descriptors",
+      "getters-setters"
+    ]
+  },
+  {
+    "id": 2290,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nconst o = {}; Object.defineProperty(o, 'x', { value: 1, configurable: false }); try { Object.defineProperty(o, 'x', { get() { return 2; } }); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "什么也不会输出",
+      "TypeError",
+      "SyntaxError",
+      "ReferenceError"
+    ],
+    "correctIndex": 1,
+    "explanation": "把不可配置的数据属性转换为访问器是被禁止的，会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
+    "topics": [
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 2291,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nconst o = { factor: 3 }; Object.defineProperties(o, { scaled: { get() { return this.factor * 10; }, enumerable: true }, tag: { value: 't', enumerable: false } }); console.log(o.scaled, Object.keys(o).join(','));\n```",
+    "options": [
+      "30 'factor'",
+      "undefined 'factor,scaled,tag'",
+      "30 'factor,scaled'",
+      "3 'factor,scaled'"
+    ],
+    "correctIndex": 2,
+    "explanation": "defineProperties 安装了一个可枚举的 getter（scaled 读取为 30）和一个隐藏的 tag；keys 只显示 factor 和 scaled。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperties",
+    "topics": [
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 2292,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\n'use strict'; const o = {}; Object.defineProperty(o, 'x', { value: 1, configurable: false }); try { delete o.x; } catch (e) { console.log(e.name); } console.log(o.x);\n```",
+    "options": [
+      "不输出任何内容，然后 undefined",
+      "SyntaxError，然后 1",
+      "false，然后 1",
+      "TypeError 1"
+    ],
+    "correctIndex": 3,
+    "explanation": "在严格模式下删除不可配置属性会抛 TypeError，且 x 仍为 1。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/delete",
+    "topics": [
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 2293,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nconst o = { _n: 0, get next() { return ++this._n; } }; console.log(o.next, o.next, o.next);\n```",
+    "options": [
+      "1 2 3",
+      "1 1 1",
+      "0 0 0",
+      "undefined undefined undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "getter 主体在每次读取时都会执行并递增 _n，所以连续读取得到 1、2、3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/get",
+    "topics": [
+      "getters-setters"
+    ]
+  },
+  {
+    "id": 2294,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nconst t = { _c: 20, set celsius(v) { this._c = Math.max(v, -273); }, get celsius() { return this._c; } }; t.celsius = -300; t.celsius = 25; console.log(t.celsius);\n```",
+    "options": [
+      "-300",
+      "25",
+      "-273",
+      "20"
+    ],
+    "correctIndex": 1,
+    "explanation": "setter 会把低于绝对零度的值钳制住；最后一次赋值存入 25，由 getter 返回。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/set",
+    "topics": [
+      "getters-setters"
+    ]
+  },
+  {
+    "id": 2295,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nconst o = { get x() { return 1; } }; console.log(Object.keys(o).join(','), Object.getOwnPropertyDescriptor(o, 'x').enumerable);\n```",
+    "options": [
+      "'' false",
+      "'x' false",
+      "'x' true",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "对象字面量中的 getter 与普通赋值创建的属性一样可枚举、可配置。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/get",
+    "topics": [
+      "getters-setters",
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 2296,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nconst o = { _v: 1, get v() { return 99; }, set v(x) { this._v = x; return 'ignored'; } }; console.log(o.v = 5, o._v);\n```",
+    "options": [
+      "'ignored' 5",
+      "99 5",
+      "5 1",
+      "5 5"
+    ],
+    "correctIndex": 3,
+    "explanation": "赋值表达式的值为所赋的 5（setter 的返回值被忽略），同时 setter 存入 _v = 5。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Assignment",
+    "topics": [
+      "getters-setters",
+      "operators"
+    ]
+  },
+  {
+    "id": 2297,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\n'use strict'; const o = { get only() { return 3; } }; try { o.only = 9; } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "TypeError",
+      "什么也不会输出",
+      "SyntaxError",
+      "ReferenceError"
+    ],
+    "correctIndex": 0,
+    "explanation": "在严格模式下给仅有 getter 的访问器赋值会抛 TypeError，因为不存在 setter。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/get",
+    "topics": [
+      "getters-setters",
+      "strict-mode"
+    ]
+  },
+  {
+    "id": 2298,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nconst o = {}; Object.defineProperty(o, 'hidden', { get() { return 7; } }); console.log(o.hidden, Object.keys(o).length);\n```",
+    "options": [
+      "7 1",
+      "7 0",
+      "undefined 0",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "defineProperty 的 enumerable 默认为 false，所以 getter 在读取时生效，但不会出现在 Object.keys 中。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
+    "topics": [
+      "getters-setters",
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 2299,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nclass Person { constructor(first, last) { this.first = first; this.last = last; } get fullName() { return this.first + ' ' + this.last; } } console.log(new Person('Ada', 'Lovelace').fullName);\n```",
+    "options": [
+      "'AdaLovelace'",
+      "undefined",
+      "'Ada Lovelace'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "原型上的 getter 用实例自身的 first/last 字段拼出完整姓名。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/get",
+    "topics": [
+      "getters-setters",
+      "classes"
+    ]
+  },
+  {
+    "id": 2300,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nconst src = { get stamp() { return 'built'; } }; const dst = {}; Object.assign(dst, src); console.log(dst.stamp, typeof Object.getOwnPropertyDescriptor(dst, 'stamp').get);\n```",
+    "options": [
+      "'built' 'function'",
+      "undefined 'undefined'",
+      "TypeError",
+      "'built' 'undefined'"
+    ],
+    "correctIndex": 3,
+    "explanation": "assign 读取 getter 的值并写入普通数据属性，所以 dst.stamp 为 'built'，且没有 getter 函数。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/assign",
+    "topics": [
+      "getters-setters",
+      "objects"
+    ]
+  },
+  {
+    "id": 2301,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nconst o = { _items: [], set add(v) { this._items.push(v); }, get count() { return this._items.length; } }; o.add = 'x'; o.add = 'y'; console.log(o.count);\n```",
+    "options": [
+      "2",
+      "0",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "每次赋值都会调用 setter，把值 push 进 _items；随后 count getter 报告 2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/set",
+    "topics": [
+      "getters-setters"
+    ]
+  },
+  {
+    "id": 2302,
+    "type": "practical",
+    "question": "输出的是什么？\n\n```\nconst o = { get computed() { return this.base * 2; }, base: 21 }; console.log(JSON.stringify(o));\n```",
+    "options": [
+      "'{\"base\":21}'",
+      "'{\"computed\":42,\"base\":21}'",
+      "'{}'",
+      "'{\"computed\":\"undefined\",\"base\":21}'"
+    ],
+    "correctIndex": 1,
+    "explanation": "JSON.stringify 会枚举自身可枚举属性并求值 getter，其中包括 computed: 42。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+    "topics": [
+      "getters-setters",
+      "json"
+    ]
+  },
+  {
+    "id": 2303,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\n// lib.js: export const b = 2; export const a = 1; export default 99; // main.js: import * as ns from './lib.js'; console.log(Object.keys(ns).join(','));\n```",
+    "options": [
+      "'b,a,default'",
+      "'a,b'",
+      "'a,b,default'",
+      "'default,a,b'"
+    ],
+    "correctIndex": 2,
+    "explanation": "命名空间对象自身的键就是它的导出名称按字母顺序排序的结果，因此 a、b 和 default 会按这个顺序出现。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/import",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 2304,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\n// lib.js: export let counter = 0; export function bump() { counter++; } // main.js: import { counter, bump } from './lib.js'; bump(); bump(); console.log(counter);\n```",
+    "options": [
+      "0（导入是快照）",
+      "TypeError",
+      "undefined",
+      "2（实时绑定反映导出方的修改）"
+    ],
+    "correctIndex": 3,
+    "explanation": "具名导入是实时绑定：导入方的 counter 读到的是导出方的当前值 2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 2305,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\n// lib.js: export const mode = 'on'; // main.js: import { mode } from './lib.js'; try { mode = 'off'; } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "'TypeError'",
+      "不输出任何内容",
+      "解析阶段抛出 SyntaxError",
+      "ReferenceError"
+    ],
+    "correctIndex": 0,
+    "explanation": "模块处于严格模式，且导入绑定是只读的；赋值会抛出 TypeError，这里被 catch 捕获后输出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 2306,
+    "type": "practical",
+    "question": "输出顺序是什么？\n\n```\n// side.js: console.log('side'); // main.js: console.log('main'); import './side.js';\n```",
+    "options": [
+      "先 main，后 side",
+      "先 side，后 main",
+      "只有 side",
+      "只有 main"
+    ],
+    "correctIndex": 1,
+    "explanation": "静态导入（即使只用于副作用的导入）会在导入模块的主体之前求值，尽管在文本上它出现在那条输出之后。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/import",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 2307,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\n// a.js: import { bFn } from './b.js'; console.log('a:' + bFn()); export const aVal = 1; // b.js: export function bFn() { return 'B'; } // main.js: import './a.js';\n```",
+    "options": [
+      "ReferenceError",
+      "'a:undefined'",
+      "'a:B'",
+      "什么都不输出"
+    ],
+    "correctIndex": 2,
+    "explanation": "bFn 是提升的函数声明绑定，在实例化阶段就已初始化，因此在循环依赖图中 a 的求值过程可以调用它。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 2308,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\n// lib.js: export const greeting = 'hello'; // main.js: import('./lib.js').then((m) => console.log(m.greeting)); console.log('sync');\n```",
+    "options": [
+      "先 'hello' 后 'sync'",
+      "只有 'sync'，动态导入永远惰性",
+      "SyntaxError",
+      "先 'sync' 后 'hello'"
+    ],
+    "correctIndex": 3,
+    "explanation": "同步的输出先执行；动态导入稍后完成，它的 .then 会输出 'hello'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/import",
+    "topics": [
+      "modules",
+      "promises"
+    ]
+  },
+  {
+    "id": 2309,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\n// lib.js: export const answer = await Promise.resolve(6 * 7); // main.js: import { answer } from './lib.js'; console.log(answer);\n```",
+    "options": [
+      "42",
+      "undefined",
+      "Promise { 42 }",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "顶层 await 会在依赖模块求值之前完成，因此 main 运行时 answer 已是解析后的 42。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/top-level_await",
+    "topics": [
+      "modules",
+      "async-await"
+    ]
+  },
+  {
+    "id": 2310,
+    "type": "practical",
+    "question": "会发生什么？\n\n```\n// lib.js: export const present = 1; // main.js: console.log('before'); import { missing } from './lib.js';\n```",
+    "options": [
+      "'before' 会输出，随后是运行时 TypeError",
+      "什么都不执行：链接在求值前就以 SyntaxError 失败",
+      "'before'，随后导入得到 undefined",
+      "该导入被忽略"
+    ],
+    "correctIndex": 1,
+    "explanation": "缺失的导出属于链接阶段的 SyntaxError；依赖图中的任何模块主体都不会执行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/import",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 2311,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\n// lib.js: export const value = 3; // barrel.js: export { value as renamed } from './lib.js'; // main.js: import { renamed } from './barrel.js'; console.log(renamed);\n```",
+    "options": [
+      "undefined",
+      "TypeError",
+      "3",
+      "'value'"
+    ],
+    "correctIndex": 2,
+    "explanation": "这个桶文件以 renamed 这个名字重新导出 value，导入方通过它读到 3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/export",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 2312,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\n// lib.js: console.log('eval'); export const x = 1; // main.js: import { x } from './lib.js'; import { x as again } from './lib.js'; console.log(x + again);\n```",
+    "options": [
+      "只有 2",
+      "'eval' 'eval'，然后是 2",
+      "SyntaxError：重复导入",
+      "'eval'，然后是 2"
+    ],
+    "correctIndex": 3,
+    "explanation": "两个说明符解析到同一个模块实例，只求值一次；两个本地名称都读到 1，相加为 2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "modules"
+    ]
+  },
+  {
+    "id": 2313,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet count = 0; for (const ch of 'a😀b') count++; console.log(count);\n```",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "1"
+    ],
+    "correctIndex": 0,
+    "explanation": "字符串迭代按码点前进，因此表情符号只算一项：a、表情符号、b，共 3 项。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/Symbol.iterator",
+    "topics": [
+      "iterators",
+      "strings"
+    ]
+  },
+  {
+    "id": 2314,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst bag = { values: [7, 8], [Symbol.iterator]() { let i = 0; const v = this.values; return { next() { return i < v.length ? { value: v[i++], done: false } : { done: true }; } }; } }; console.log([...bag].join(','), [...bag].join(','));\n```",
+    "options": [
+      "'7,8' ''",
+      "'7,8' '7,8'",
+      "'' ''",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "每次调用 Symbol.iterator() 都会针对这些值构建一个新的迭代器，因此两次展开都得到完整结果。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Iteration_protocols",
+    "topics": [
+      "iterators"
+    ]
+  },
+  {
+    "id": 2315,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst it = { i: 0, next() { this.i++; return this.i <= 2 ? { value: this.i * 10, done: false } : { value: 999, done: true }; }, [Symbol.iterator]() { return this; } }; const out = []; for (const v of it) out.push(v); console.log(out.join(','));\n```",
+    "options": [
+      "'10,20,999'",
+      "''",
+      "'10,20'",
+      "'999'"
+    ],
+    "correctIndex": 2,
+    "explanation": "for...of 会丢弃 done:true 结果上的 value，因此只收集到 10 和 20。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Iterator/next",
+    "topics": [
+      "iterators"
+    ]
+  },
+  {
+    "id": 2316,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst events = []; const it = { [Symbol.iterator]() { let i = 0; return { next() { return { value: ++i, done: i > 5 }; }, return() { events.push('returned'); return {}; } }; } }; for (const v of it) { if (v === 2) break; } console.log(events.join(','));\n```",
+    "options": [
+      "''",
+      "TypeError",
+      "'returned,returned'",
+      "'returned'"
+    ],
+    "correctIndex": 3,
+    "explanation": "从 for...of 中 break 会调用迭代器的 return() 方法一次以做清理。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Iteration_protocols",
+    "topics": [
+      "iterators"
+    ]
+  },
+  {
+    "id": 2317,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst m = new Map([['a', 1]]); const seen = []; for (const [k] of m) { seen.push(k); if (k === 'a') m.set('b', 2); } console.log(seen.join(','));\n```",
+    "options": [
+      "'a,b'",
+      "'a'",
+      "'b,a'",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "Map 的迭代器是实时的：循环期间新增的条目会在同一次迭代中稍后被访问到。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map",
+    "topics": [
+      "iterators",
+      "map-set"
+    ]
+  },
+  {
+    "id": 2318,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(Array.from({ length: 3, 0: 'x', 1: 'y' }).join(','));\n```",
+    "options": [
+      "'x,y'",
+      "'x,y,'",
+      "TypeError",
+      "'x,y,undefined'"
+    ],
+    "correctIndex": 1,
+    "explanation": "Array.from 接受类数组对象：索引 2 缺失，读作 undefined，join 时成为末尾的空字段。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/from",
+    "topics": [
+      "iterators",
+      "arrays"
+    ]
+  },
+  {
+    "id": 2319,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet visits = ''; for (const v of [1, , 3]) visits += v === undefined ? 'U' : v; console.log(visits);\n```",
+    "options": [
+      "'13'",
+      "'U'",
+      "'1U3'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "数组迭代器会访问每个索引，对 1 和 3 之间的空位产出 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/Symbol.iterator",
+    "topics": [
+      "iterators",
+      "arrays"
+    ]
+  },
+  {
+    "id": 2320,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst it = { next() { return { done: true }; }, [Symbol.iterator]() { return this; } }; console.log(it[Symbol.iterator]() === it);\n```",
+    "options": [
+      "false",
+      "undefined",
+      "TypeError",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "良好的迭代器会从 Symbol.iterator() 返回自身，这个对象正是如此。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Iteration_protocols",
+    "topics": [
+      "iterators"
+    ]
+  },
+  {
+    "id": 2321,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet order = ''; for (const v of new Set(['red', 'blue', 'red', 'green'])) order += v + ','; console.log(order);\n```",
+    "options": [
+      "'red,blue,green,'",
+      "'red,red,blue,green,'",
+      "'blue,green,red,'",
+      "'green,blue,red,'"
+    ],
+    "correctIndex": 0,
+    "explanation": "Set 会去重并保留首次插入的顺序：red、blue、green。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Set",
+    "topics": [
+      "iterators",
+      "map-set"
+    ]
+  },
+  {
+    "id": 2322,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst it = new Map([['only', 1]])[Symbol.iterator](); console.log(JSON.stringify(it.next()));\n```",
+    "options": [
+      "'{\"done\":true}'",
+      "'{\"value\":[\"only\",1],\"done\":false}'",
+      "'[\"only\",1]'",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Map 的迭代器产出 [key, value] 条目数组，外面包着 done:false 的结果对象。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map/Symbol.iterator",
+    "topics": [
+      "iterators",
+      "map-set"
+    ]
+  },
+  {
+    "id": 2323,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction* g() { const x = yield 'first'; yield x; } const it = g(); console.log(it.next(999).value, it.next(7).value);\n```",
+    "options": [
+      "999 7",
+      "undefined 7",
+      "'first' 7",
+      "'first' 999"
+    ],
+    "correctIndex": 2,
+    "explanation": "第一次 next(999) 的参数被丢弃，产出 'first'；第二次 next(7) 把 x = 7 送入第二个 yield。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator/next",
+    "topics": [
+      "generators"
+    ]
+  },
+  {
+    "id": 2324,
+    "type": "practical",
+    "question": "输出顺序是什么？\n\n```\nfunction* g() { console.log('body'); yield 1; } console.log('created'); const it = g(); console.log('after call'); it.next();\n```",
+    "options": [
+      "'body' 'created' 'after call'",
+      "'created' 'body' 'after call'",
+      "'after call' 'created' 'body'",
+      "'created' 'after call' 'body'"
+    ],
+    "correctIndex": 3,
+    "explanation": "创建生成器不会运行任何主体代码；只有在 next() 首次推进它时才会输出 'body'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator",
+    "topics": [
+      "generators"
+    ]
+  },
+  {
+    "id": 2325,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction* g() { yield 1; } const it = g(); try { it.return(); it.next(); console.log('resumed'); } catch (e) { console.log(e.name); } console.log(it.next().done);\n```",
+    "options": [
+      "'resumed' 之后是 true",
+      "TypeError 之后是 undefined",
+      "什么都不输出，之后是 false",
+      "'resumed' 之后是 false"
+    ],
+    "correctIndex": 0,
+    "explanation": "return() 会立即结束尚未启动的生成器且不报错；之后的 next() 调用都报告 done:true。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator/return",
+    "topics": [
+      "generators"
+    ]
+  },
+  {
+    "id": 2326,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction* g() { try { yield 'ready'; } catch (e) { yield 'recovered:' + e.message; } } const it = g(); it.next(); console.log(it.throw(new Error('boom')).value);\n```",
+    "options": [
+      "'ready'",
+      "'recovered:boom'",
+      "undefined",
+      "Error: boom 向外传播"
+    ],
+    "correctIndex": 1,
+    "explanation": "throw() 在 yield 处注入异常；生成器里的 catch 会产出恢复后的值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator/throw",
+    "topics": [
+      "generators",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2327,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction* inner() { yield 10; return 32; } function* outer() { const r = yield* inner(); yield r; } console.log([...outer()].join(','));\n```",
+    "options": [
+      "'10'",
+      "'32'",
+      "'10,32'",
+      "''"
+    ],
+    "correctIndex": 2,
+    "explanation": "yield* 转发 inner 产出的值（10），而它的返回值 32 成为 yield* 的结果，outer 随后将其产出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function*",
+    "topics": [
+      "generators"
+    ]
+  },
+  {
+    "id": 2328,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction* counter() { let n = 0; while (true) yield ++n; } let total = 0; for (const v of counter()) { if (v > 3) break; total += v; } console.log(total);\n```",
+    "options": [
+      "10",
+      "4",
+      "0",
+      "6"
+    ],
+    "correctIndex": 3,
+    "explanation": "1、2、3 被累加（总计 6）；v = 4 在累加之前就 break 了。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator",
+    "topics": [
+      "generators",
+      "iterators"
+    ]
+  },
+  {
+    "id": 2329,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction* self() { yield 1; selfIt.next(); yield 2; } const selfIt = self(); selfIt.next(); try { selfIt.next(); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "TypeError",
+      "不输出任何内容",
+      "1",
+      "ReferenceError"
+    ],
+    "correctIndex": 0,
+    "explanation": "生成器主体正在运行时，用 next() 重新进入它会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator",
+    "topics": [
+      "generators"
+    ]
+  },
+  {
+    "id": 2330,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction* g() { const a = yield 1; const b = yield a + 1; yield b + 1; } const it = g(); it.next(); it.next(10); console.log(it.next(20).value);\n```",
+    "options": [
+      "12",
+      "21",
+      "2",
+      "11"
+    ],
+    "correctIndex": 1,
+    "explanation": "it.next(10) 把 a 设为 10（产出 11，但被忽略）；it.next(20) 把 b 设为 20，因此最终输出的 yield 值是 b + 1 = 21。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator/next",
+    "topics": [
+      "generators"
+    ]
+  },
+  {
+    "id": 2331,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction* g() { yield 1; } const it = g(); it.next(); console.log(it.next().done, it.next().value, it.next().done);\n```",
+    "options": [
+      "false undefined false",
+      "true 1 true",
+      "true undefined true",
+      "undefined undefined undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "在唯一一次 yield 之后，每次 next() 都报告 done:true 且 value 为 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator/next",
+    "topics": [
+      "generators"
+    ]
+  },
+  {
+    "id": 2332,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nfunction* g() { try { yield 1; yield 2; } finally { console.log('fin'); } } for (const v of g()) { console.log(v); break; }\n```",
+    "options": [
+      "1 2 fin",
+      "fin 1",
+      "只有 1，finally 被跳过",
+      "1 fin"
+    ],
+    "correctIndex": 3,
+    "explanation": "break 会在生成器上调用 return()，在 for...of 交回控制权之前执行它的 finally。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Generator/return",
+    "topics": [
+      "generators",
+      "iterators"
+    ]
+  },
+  {
+    "id": 2333,
+    "type": "practical",
+    "question": "会按什么顺序输出？\n\n```\nconsole.log('before'); new Promise((res) => { console.log('executor'); res(1); }); console.log('after');\n```",
+    "options": [
+      "'before' 'executor' 'after'",
+      "'before' 'after' 'executor'",
+      "'executor' 'before' 'after'",
+      "只有 'after'"
+    ],
+    "correctIndex": 0,
+    "explanation": "执行器函数在构造函数内部同步运行，位于前后两条输出之间。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 2334,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst p = new Promise((res, rej) => { res('first'); rej(new Error('no')); res('second'); }); p.then((v) => console.log(v));\n```",
+    "options": [
+      "'second'",
+      "'first'",
+      "Error: no",
+      "什么都不输出：二次结算会抛错"
+    ],
+    "correctIndex": 1,
+    "explanation": "第一次 resolve 就以 'first' 结算了这个 Promise；之后的结算尝试都会被忽略。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 2335,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nPromise.resolve(42).finally(function () { console.log(arguments.length); });\n```",
+    "options": [
+      "1",
+      "42",
+      "0",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "finally 回调被调用时不带任何参数，因此尽管已结算的值 42 会透传，arguments.length 仍是 0。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/finally",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 2336,
+    "type": "practical",
+    "question": "会按什么顺序输出？\n\n```\nPromise.all([new Promise((r) => setTimeout(() => r('slow'), 20)), Promise.resolve('fast')]).then((v) => console.log(v.join(',')));\n```",
+    "options": [
+      "'fast,slow'",
+      "什么都不输出：all 会等待竞速时序",
+      "TypeError",
+      "'slow,fast'"
+    ],
+    "correctIndex": 3,
+    "explanation": "即使 'fast' 先结算，Promise.all 仍按输入顺序报告结果。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 2337,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nPromise.any([Promise.reject('e1'), Promise.reject('e2')]).catch((e) => console.log(e.errors.join(',')));\n```",
+    "options": [
+      "'e1,e2'",
+      "'e1'",
+      "'e2'",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "所有输入都被拒绝，因此 any() 以一个 AggregateError 拒绝，其 errors 按输入顺序为 ['e1', 'e2']。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/any",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 2338,
+    "type": "practical",
+    "question": "会按什么顺序输出？\n\n```\nconst p = Promise.resolve(5); p.then((v) => console.log('a', v)); p.then((v) => console.log('b', v)); console.log('sync');\n```",
+    "options": [
+      "'a 5' 'b 5' 'sync'",
+      "'sync' 'a 5' 'b 5'",
+      "只有 'sync' 'b 5'",
+      "'a 5' 'sync' 'b 5'"
+    ],
+    "correctIndex": 1,
+    "explanation": "两个处理函数按挂载顺序作为微任务排队，排在同步输出之后；每个分支都收到 5。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/then",
+    "topics": [
+      "promises",
+      "microtasks"
+    ]
+  },
+  {
+    "id": 2339,
+    "type": "practical",
+    "question": "会按什么顺序输出？\n\n```\nPromise.reject('bad').then(() => console.log('no')).catch((e) => { console.log('caught', e); return 'ok'; }).then((v) => console.log('after', v));\n```",
+    "options": [
+      "'no' 'caught bad' 'after ok'",
+      "只有 'after ok'",
+      "'caught bad' 'after ok'",
+      "'caught bad'，后面跟着 undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "拒绝状态跳过了履行处理函数，catch 以 'ok' 恢复，链条随后继续以履行状态进行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 2340,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst thenable = { then(res) { res('A'); res('B'); } }; Promise.resolve(thenable).then((v) => console.log(v));\n```",
+    "options": [
+      "'B'",
+      "重复 resolve 导致的 TypeError",
+      "什么都不输出",
+      "'A'"
+    ],
+    "correctIndex": 3,
+    "explanation": "thenable 同化在第一次 resolve 调用时就完成结算；第二次被忽略，结果为 'A'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/resolve",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 2341,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst p = new Promise(() => { throw new TypeError('ctor fail'); }); p.catch((e) => console.log(e.name));\n```",
+    "options": [
+      "'TypeError'",
+      "不输出任何内容",
+      "SyntaxError",
+      "'Error'"
+    ],
+    "correctIndex": 0,
+    "explanation": "执行器内部同步抛出的异常会以该 TypeError 拒绝这个 Promise。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise",
+    "topics": [
+      "promises",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2342,
+    "type": "practical",
+    "question": "会按什么顺序输出？\n\n```\nPromise.resolve(1).then(() => Promise.reject('inner')).then(() => console.log('skip')).catch((e) => console.log('caught', e));\n```",
+    "options": [
+      "'skip'",
+      "'caught inner'",
+      "什么都不输出",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "返回一个已拒绝的 Promise 会让派生 Promise 也拒绝，从而跳过下一个履行处理函数直达 catch。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/then",
+    "topics": [
+      "promises"
+    ]
+  },
+  {
+    "id": 2343,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nasync function f() { console.log('f1'); await null; console.log('f2'); } console.log('before'); f(); console.log('after-call');\n```",
+    "options": [
+      "'f1' 'before' 'after-call' 'f2'",
+      "'before' 'f1' 'f2' 'after-call'",
+      "'before' 'f1' 'after-call' 'f2'",
+      "'before' 'after-call' 'f1' 'f2'"
+    ],
+    "correctIndex": 2,
+    "explanation": "f 同步执行直到 await null（输出 f1），调用方输出 after-call，随后恢复的 f2 在微任务中输出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await"
+    ]
+  },
+  {
+    "id": 2344,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nasync function boom() { throw new Error('early'); } try { boom().catch((e) => console.log('caught', e.message)); console.log('after-call'); } catch (e) { console.log('sync-catch'); }\n```",
+    "options": [
+      "只有 'sync-catch'",
+      "'sync-catch' 然后 'caught early'",
+      "什么都不输出",
+      "'after-call' 然后 'caught early'"
+    ],
+    "correctIndex": 3,
+    "explanation": "async 函数中的抛出会变成被拒绝的 Promise；同步的 try/catch 无法捕获它，因此先输出 after-call，之后 .catch 才执行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2345,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nasync function f() { try { return await Promise.reject('bad'); } catch (e) { console.log('caught', e); return 'recovered'; } finally { console.log('fin'); } } f().then((v) => console.log('value', v));\n```",
+    "options": [
+      "'caught bad' 'fin' 'value recovered'",
+      "'fin' 'value recovered'",
+      "'caught bad' 'value recovered' 'fin'",
+      "未处理的拒绝"
+    ],
+    "correctIndex": 0,
+    "explanation": "return await 让 catch 处理这次拒绝（返回 'recovered'），接着执行 finally，之后调用方的 .then 才输出该值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await"
+    ]
+  },
+  {
+    "id": 2346,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nconst delay = (v, ms) => new Promise((r) => setTimeout(() => r(v), ms)); (async () => { const a = delay('A', 20); const b = delay('B', 5); console.log(await b); console.log(await a); })();\n```",
+    "options": [
+      "'A' 'B'",
+      "'B' 'A'",
+      "只有 'A'",
+      "SyntaxError"
+    ],
+    "correctIndex": 1,
+    "explanation": "两个定时器都在调用 delay() 时启动；先 await b，5ms 后得到 B，然后才是 A。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
+    "topics": [
+      "async-await",
+      "promises"
+    ]
+  },
+  {
+    "id": 2347,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nasync function f() { console.log(1); const v = await 10; console.log(2, v); } f(); console.log(3);\n```",
+    "options": [
+      "1 '2 10' 3",
+      "3 1 然后 '2 10'",
+      "1 3 然后 '2 10'",
+      "1 2 3"
+    ],
+    "correctIndex": 2,
+    "explanation": "1 同步输出；await 10 即使值是普通值也会挂起；接着输出 3，然后续体输出 '2 10'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/await",
+    "topics": [
+      "async-await"
+    ]
+  },
+  {
+    "id": 2348,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nasync function seq() { let total = 0; for (const n of [1, 2, 3]) { total += await n; } return total; } seq().then((v) => console.log(v));\n```",
+    "options": [
+      "undefined",
+      "3",
+      "0",
+      "6"
+    ],
+    "correctIndex": 3,
+    "explanation": "每次 await 的循环迭代依次累加 n（普通值会被包装），总计为 6。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await"
+    ]
+  },
+  {
+    "id": 2349,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nasync function inner() { console.log('inner-sync'); await null; return 'done'; } async function outer() { console.log('outer-before'); const v = await inner(); console.log('outer-after', v); } outer(); console.log('caller');\n```",
+    "options": [
+      "'outer-before' 'inner-sync' 'caller' 'outer-after done'",
+      "'inner-sync' 'outer-before' 'caller' 'outer-after done'",
+      "'outer-before' 'caller' 'inner-sync' 'outer-after done'",
+      "只有 'caller'"
+    ],
+    "correctIndex": 0,
+    "explanation": "outer 先输出并调用 inner，inner 在其 await 之前同步输出；caller 在挂起期间输出，之后 outer 在 inner 完成后恢复。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await"
+    ]
+  },
+  {
+    "id": 2350,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nasync function f() { return 5; } try { console.log(f() instanceof Promise); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "undefined",
+      "true",
+      "false",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "async 函数总是返回一个 Promise 对象，即使返回的是普通值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await",
+      "promises"
+    ]
+  },
+  {
+    "id": 2351,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nasync function f() { try { return Promise.reject('x'); } finally { console.log('fin'); } } f().catch((e) => console.log('caught', e)); console.log('sync');\n```",
+    "options": [
+      "'sync' 'fin' 'caught x'",
+      "'fin' 'caught x' 'sync'",
+      "'fin' 'sync' 'caught x'",
+      "什么都不输出（未处理）"
+    ],
+    "correctIndex": 2,
+    "explanation": "直接返回被拒绝的 Promise 会在 f 返回前同步执行 finally；接着输出 'sync'，然后 catch 在微任务中处理 x。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/async_function",
+    "topics": [
+      "async-await"
+    ]
+  },
+  {
+    "id": 2352,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nasync function f() { const v = await { then(res) { res('thenable-value'); } }; console.log(v); } f();\n```",
+    "options": [
+      "undefined",
+      "TypeError",
+      "[object Object]",
+      "'thenable-value'"
+    ],
+    "correctIndex": 3,
+    "explanation": "await 通过调用 thenable 的 then 方法同化它，最终解析为 'thenable-value'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/await",
+    "topics": [
+      "async-await",
+      "promises"
+    ]
+  },
+  {
+    "id": 2353,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nconsole.log('sync'); queueMicrotask(() => console.log('micro')); Promise.resolve().then(() => console.log('promise')); setTimeout(() => console.log('timer'), 0);\n```",
+    "options": [
+      "'sync' 'micro' 'promise' 'timer'",
+      "'sync' 'promise' 'micro' 'timer'",
+      "'micro' 'promise' 'sync' 'timer'",
+      "'sync' 'timer' 'micro' 'promise'"
+    ],
+    "correctIndex": 0,
+    "explanation": "同步代码执行完毕，然后微任务按队列顺序运行（queueMicrotask 先于 promise），最后是定时器任务。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/HTML_DOM_API/Microtask_guide",
+    "topics": [
+      "event-loop",
+      "microtasks"
+    ]
+  },
+  {
+    "id": 2354,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nPromise.resolve().then(() => { console.log('a'); Promise.resolve().then(() => console.log('c')); }); Promise.resolve().then(() => console.log('b'));\n```",
+    "options": [
+      "'a' 'c' 'b'",
+      "'a' 'b' 'c'",
+      "'b' 'a' 'c'",
+      "'c' 'a' 'b'"
+    ],
+    "correctIndex": 1,
+    "explanation": "a 先运行（最先入队），并把 c 排在已入队的 b 之后，所以顺序是 a、b、c。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Execution_model",
+    "topics": [
+      "event-loop",
+      "microtasks"
+    ]
+  },
+  {
+    "id": 2355,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nsetTimeout(() => { console.log('t1'); Promise.resolve().then(() => console.log('m1')); }, 0); setTimeout(() => console.log('t2'), 0); Promise.resolve().then(() => console.log('m0'));\n```",
+    "options": [
+      "'m0' 't1' 't2' 'm1'",
+      "'t1' 't2' 'm0' 'm1'",
+      "'m0' 't1' 'm1' 't2'",
+      "'t1' 'm1' 't2' 'm0'"
+    ],
+    "correctIndex": 2,
+    "explanation": "m0 在定时器之前耗尽；t1 作为一个任务运行，它的微任务 m1 紧随其后耗尽，然后是 t2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Execution_model",
+    "topics": [
+      "event-loop",
+      "timers"
+    ]
+  },
+  {
+    "id": 2356,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nconsole.log('a'); setTimeout(() => console.log('b'), 0); queueMicrotask(() => console.log('c'));\n```",
+    "options": [
+      "'a' 'b' 'c'",
+      "'c' 'a' 'b'",
+      "'b' 'a' 'c'",
+      "'a' 'c' 'b'"
+    ],
+    "correctIndex": 3,
+    "explanation": "a 是同步的；微任务 c 在定时器任务 b 之前耗尽。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/HTML_DOM_API/Microtask_guide",
+    "topics": [
+      "event-loop"
+    ]
+  },
+  {
+    "id": 2357,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nasync function f() { console.log('f1'); await Promise.resolve(); console.log('f2'); } console.log('s1'); f(); console.log('s2');\n```",
+    "options": [
+      "'s1' 'f1' 's2' 'f2'",
+      "'s1' 's2' 'f1' 'f2'",
+      "'f1' 'f2' 's1' 's2'",
+      "'s1' 'f1' 'f2' 's2'"
+    ],
+    "correctIndex": 0,
+    "explanation": "f 同步输出直到 await，调用方输出 s2，随后挂起的续体输出 f2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Execution_model",
+    "topics": [
+      "event-loop",
+      "async-await"
+    ]
+  },
+  {
+    "id": 2358,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nqueueMicrotask(() => { console.log('q1'); queueMicrotask(() => console.log('q3')); }); queueMicrotask(() => console.log('q2'));\n```",
+    "options": [
+      "'q1' 'q3' 'q2'",
+      "'q1' 'q2' 'q3'",
+      "'q2' 'q1' 'q3'",
+      "'q3' 'q1' 'q2'"
+    ],
+    "correctIndex": 1,
+    "explanation": "q1 运行，把 q3 排到 q2 之后的队尾，检查点继续按 FIFO 执行：q1、q2、q3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/HTML_DOM_API/Microtask_guide",
+    "topics": [
+      "event-loop",
+      "microtasks"
+    ]
+  },
+  {
+    "id": 2359,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nsetTimeout(() => console.log('t'), 0); Promise.resolve().then(() => { console.log('p1'); return Promise.resolve(); }).then(() => console.log('p2')); console.log('s');\n```",
+    "options": [
+      "'s' 'p1' 't' 'p2'",
+      "微任务会永远饿死定时器",
+      "'s' 'p1' 'p2' 't'",
+      "'t' 's' 'p1' 'p2'"
+    ],
+    "correctIndex": 2,
+    "explanation": "所有 Promise 链上的微任务（p1 及其采纳的 p2）都在定时器任务运行前耗尽。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Execution_model",
+    "topics": [
+      "event-loop",
+      "promises"
+    ]
+  },
+  {
+    "id": 2360,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nconsole.log('start'); setTimeout(() => { console.log('timer'); queueMicrotask(() => console.log('in-timer-micro')); }, 0); Promise.resolve().then(() => console.log('micro-after-sync'));\n```",
+    "options": [
+      "'start' 'timer' 'micro-after-sync' 'in-timer-micro'",
+      "'start' 'timer' 'in-timer-micro' 'micro-after-sync'",
+      "'micro-after-sync' 'start' 'timer' 'in-timer-micro'",
+      "'start' 'micro-after-sync' 'timer' 'in-timer-micro'"
+    ],
+    "correctIndex": 3,
+    "explanation": "同步代码先输出，最初的微任务耗尽，然后定时器任务运行，它自己的微任务紧随其后。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Execution_model",
+    "topics": [
+      "event-loop",
+      "timers"
+    ]
+  },
+  {
+    "id": 2361,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nconst id = setTimeout(() => console.log('never'), 0); clearTimeout(id); Promise.resolve().then(() => console.log('micro')); console.log('sync');\n```",
+    "options": [
+      "'sync' 'micro'",
+      "'micro' 'sync'",
+      "'sync' 'never' 'micro'",
+      "只有 'never'"
+    ],
+    "correctIndex": 0,
+    "explanation": "clearTimeout 在定时器触发前取消了它；先输出 sync，然后是微任务。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setTimeout",
+    "topics": [
+      "event-loop",
+      "timers"
+    ]
+  },
+  {
+    "id": 2362,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nasync function f() { await null; console.log('after-await'); } f(); Promise.resolve().then(() => console.log('plain-then')); console.log('sync');\n```",
+    "options": [
+      "'after-await' 'plain-then' 'sync'",
+      "'sync' 'after-await' 'plain-then'",
+      "'sync' 'plain-then' 'after-await'",
+      "'plain-then' 'sync' 'after-await'"
+    ],
+    "correctIndex": 1,
+    "explanation": "调用 f 会在普通 .then 入队之前先将其 await 之后的续体入队，所以在 sync 之后，续体先输出 'after-await'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Execution_model",
+    "topics": [
+      "event-loop",
+      "async-await"
+    ]
+  },
+  {
+    "id": 2363,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nconst log = []; Promise.resolve().finally(() => log.push('fin')).then(() => log.push('after')); queueMicrotask(() => log.push('q')); Promise.resolve().then(() => log.push('then')); setTimeout(() => console.log(log.join(',')), 0);\n```",
+    "options": [
+      "'q,fin,then,after'",
+      "'fin,then,q,after'",
+      "'fin,q,then,after'",
+      "'q,then,fin,after'"
+    ],
+    "correctIndex": 2,
+    "explanation": "finally 的任务最先入队，然后是 q 和 then；派生的 after 回调晚一个 tick 才落定，因此顺序是 fin,q,then,after。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/finally",
+    "topics": [
+      "microtasks",
+      "promises"
+    ]
+  },
+  {
+    "id": 2364,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nconst log = []; const t = { then(res) { log.push('then-called'); res('v'); } }; Promise.resolve(t).then((v) => log.push('got ' + v)); queueMicrotask(() => log.push('q')); setTimeout(() => console.log(log.join(',')), 0);\n```",
+    "options": [
+      "'q,then-called,got v'",
+      "'got v,q,then-called'",
+      "'q,got v,then-called'",
+      "'then-called,q,got v'"
+    ],
+    "correctIndex": 3,
+    "explanation": "对 thenable 的同化在 q 之前作为任务入队，输出 then-called；解析后值的处理程序落在 q 之后。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/resolve",
+    "topics": [
+      "microtasks",
+      "promises"
+    ]
+  },
+  {
+    "id": 2365,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nconst log = []; queueMicrotask(() => { log.push('q1'); queueMicrotask(() => log.push('q-inner')); Promise.resolve().then(() => log.push('p-inner')); }); Promise.resolve().then(() => log.push('p1')); setTimeout(() => console.log(log.join(',')), 0);\n```",
+    "options": [
+      "'q1,p1,q-inner,p-inner'",
+      "'q1,q-inner,p-inner,p1'",
+      "'p1,q1,q-inner,p-inner'",
+      "'q1,p1,p-inner,q-inner'"
+    ],
+    "correctIndex": 0,
+    "explanation": "q1 先运行，把 q-inner 和 p-inner 排在已入队的 p1 之后，因此 FIFO 得到 q1,p1,q-inner,p-inner。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/HTML_DOM_API/Microtask_guide",
+    "topics": [
+      "microtasks"
+    ]
+  },
+  {
+    "id": 2366,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nconst log = []; (async () => { log.push('a1'); await null; log.push('a2'); })(); queueMicrotask(() => log.push('q')); Promise.resolve().then(() => log.push('p')); log.push('sync'); setTimeout(() => console.log(log.join(',')), 0);\n```",
+    "options": [
+      "'a1,a2,sync,q,p'",
+      "'a1,sync,a2,q,p'",
+      "'a1,sync,q,p,a2'",
+      "'sync,a1,q,p,a2'"
+    ],
+    "correctIndex": 1,
+    "explanation": "a1 和 sync 同步输出，await 的续体在微任务中最先入队，随后是 q 和 p。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/await",
+    "topics": [
+      "microtasks",
+      "async-await"
+    ]
+  },
+  {
+    "id": 2367,
+    "type": "practical",
+    "question": "按顺序会输出什么（在浏览器中）？\n\n```\nconst el = document.createElement('div'); const obs = new MutationObserver(() => console.log('observer')); obs.observe(el, { attributes: true }); el.setAttribute('id', 'x'); console.log('sync-after');\n```",
+    "options": [
+      "'observer' 'sync-after'",
+      "只有 'sync-after'",
+      "'sync-after' 'observer'",
+      "SyntaxError"
+    ],
+    "correctIndex": 2,
+    "explanation": "MutationObserver 的回调在同步的变更代码执行完后作为微任务投递。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/MutationObserver",
+    "topics": [
+      "microtasks",
+      "dom"
+    ]
+  },
+  {
+    "id": 2368,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nconsole.log('task'); setTimeout(() => { console.log('timer1'); queueMicrotask(() => console.log('micro-in-timer')); }, 0); setTimeout(() => console.log('timer2'), 0);\n```",
+    "options": [
+      "'task' 'timer1' 'timer2' 'micro-in-timer'",
+      "'micro-in-timer' 'task' 'timer1' 'timer2'",
+      "'task' 'micro-in-timer' 'timer1' 'timer2'",
+      "'task' 'timer1' 'micro-in-timer' 'timer2'"
+    ],
+    "correctIndex": 3,
+    "explanation": "每个定时器都是独立的任务；timer1 之后的检查点会先耗尽它的微任务，然后 timer2 才运行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Execution_model",
+    "topics": [
+      "microtasks",
+      "timers"
+    ]
+  },
+  {
+    "id": 2369,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nPromise.resolve().then(() => console.log('p1')).then(() => console.log('p2')); queueMicrotask(() => console.log('q1')); console.log('sync');\n```",
+    "options": [
+      "'sync' 'q1' 'p1' 'p2'",
+      "'sync' 'p1' 'q1' 'p2'",
+      "'q1' 'sync' 'p1' 'p2'",
+      "'sync' 'p1' 'p2' 'q1'"
+    ],
+    "correctIndex": 0,
+    "explanation": "sync 先输出；然后是 p1（最先入队）、q1，最后是 p1 完成时入队的 p2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/then",
+    "topics": [
+      "microtasks",
+      "promises"
+    ]
+  },
+  {
+    "id": 2370,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nlet n = 0; function again() { n++; if (n < 3) queueMicrotask(again); else console.log('done', n); } queueMicrotask(again); console.log('sync', n);\n```",
+    "options": [
+      "'done 3' 'sync 0'",
+      "'sync 0' 'done 3'",
+      "'sync 3' 然后 done",
+      "无限循环"
+    ],
+    "correctIndex": 1,
+    "explanation": "同步输出看到 n=0；递归的微任务随后在同一次检查点耗尽中递增到 3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/queueMicrotask",
+    "topics": [
+      "microtasks"
+    ]
+  },
+  {
+    "id": 2371,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nconsole.log('outer'); Promise.resolve().then(() => { console.log('p'); queueMicrotask(() => console.log('q-in-p')); }); queueMicrotask(() => console.log('q'));\n```",
+    "options": [
+      "'outer' 'q' 'p' 'q-in-p'",
+      "'p' 'outer' 'q' 'q-in-p'",
+      "'outer' 'p' 'q' 'q-in-p'",
+      "'outer' 'p' 'q-in-p' 'q'"
+    ],
+    "correctIndex": 2,
+    "explanation": "p 先于 q 入队；p 执行期间入队的 q-in-p 排在 q 之后的 FIFO 队列中。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/HTML_DOM_API/Microtask_guide",
+    "topics": [
+      "microtasks"
+    ]
+  },
+  {
+    "id": 2372,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nasync function f() { console.log('f-sync'); await Promise.resolve(); console.log('f-after'); } queueMicrotask(() => console.log('q-before')); f(); console.log('main-sync');\n```",
+    "options": [
+      "'q-before' 'f-sync' 'main-sync' 'f-after'",
+      "'f-sync' 'q-before' 'main-sync' 'f-after'",
+      "'main-sync' 'f-sync' 'q-before' 'f-after'",
+      "'f-sync' 'main-sync' 'q-before' 'f-after'"
+    ],
+    "correctIndex": 3,
+    "explanation": "f 的同步前缀和 main-sync 在任务期间输出；随后入队的微任务先运行 q-before，再运行 f 的续体。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Execution_model",
+    "topics": [
+      "microtasks",
+      "async-await"
+    ]
+  },
+  {
+    "id": 2373,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nsetTimeout((a, b) => console.log(a + '-' + b), 0, 'x', 'y'); console.log('sync');\n```",
+    "options": [
+      "'sync' 然后 'x-y'",
+      "'x-y' 然后 'sync'",
+      "只有 'sync'",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "定时器的额外参数会转发给回调，回调在同步输出之后作为后续任务运行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setTimeout",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 2374,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nsetTimeout(() => console.log('no-delay')); Promise.resolve().then(() => console.log('micro')); console.log('sync');\n```",
+    "options": [
+      "'sync' 'no-delay' 'micro'",
+      "'sync' 'micro' 'no-delay'",
+      "'no-delay' 'sync' 'micro'",
+      "'micro' 'sync' 'no-delay'"
+    ],
+    "correctIndex": 1,
+    "explanation": "省略延时意味着 0，但仍然是宏任务：sync 和微任务都在定时器回调之前运行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setTimeout",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 2375,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nsetTimeout(() => console.log('negative'), -100); console.log('sync');\n```",
+    "options": [
+      "'negative' 'sync'",
+      "RangeError",
+      "'sync' 'negative'",
+      "什么都不输出（无效延时被永久忽略）"
+    ],
+    "correctIndex": 2,
+    "explanation": "负延时会被钳制为 0，并在同步输出之后作为后续任务触发。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setTimeout",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 2376,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nclearTimeout(123456); clearInterval('nope'); console.log('survived');\n```",
+    "options": [
+      "ReferenceError",
+      "TypeError",
+      "SyntaxError",
+      "'survived'"
+    ],
+    "correctIndex": 3,
+    "explanation": "在浏览器中清除未知的 id 是静默的空操作，因此执行继续到输出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/clearTimeout",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 2377,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet n = 0; const tick = () => { n++; console.log(n); if (n < 3) setTimeout(tick, 1); }; setTimeout(tick, 1);\n```",
+    "options": [
+      "依次 1 2 3",
+      "只有 3",
+      "只有 1（递归定时器只触发一次）",
+      "无限循环"
+    ],
+    "correctIndex": 0,
+    "explanation": "每次 tick 都会重新调度自己，直到 n 达到 3，在连续的任务中依次输出 1、2、3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setTimeout",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 2378,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst id = setInterval(() => console.log('tick'), 5); clearTimeout(id); setTimeout(() => console.log('done'), 12);\n```",
+    "options": [
+      "'tick' 多次然后 'done'",
+      "只有 'done'（clearTimeout 取消了 interval 的 id）",
+      "'tick' 然后 'done'",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "setTimeout 和 setInterval 的 id 共用一个池，因此 clearTimeout 在任何 tick 之前就移除了该 interval。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/clearInterval",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 2379,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nsetTimeout(() => console.log('slow-timer'), 15); setTimeout(() => console.log('fast-timer'), 0); Promise.resolve().then(() => console.log('micro')); console.log('sync');\n```",
+    "options": [
+      "'sync' 'slow-timer' 'micro' 'fast-timer'",
+      "'fast-timer' 'sync' 'micro' 'slow-timer'",
+      "'sync' 'micro' 'fast-timer' 'slow-timer'",
+      "'sync' 'fast-timer' 'slow-timer' 'micro'"
+    ],
+    "correctIndex": 2,
+    "explanation": "先同步，再微任务，最后按延时顺序执行定时器：fast-timer（0）先于 slow-timer（15）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setTimeout",
+    "topics": [
+      "timers",
+      "event-loop"
+    ]
+  },
+  {
+    "id": 2380,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst c = new AbortController(); const s = AbortSignal.any([c.signal, AbortSignal.timeout(50)]); c.abort(); console.log(s.aborted, s.reason.name);\n```",
+    "options": [
+      "false TimeoutError",
+      "true TimeoutError",
+      "undefined undefined",
+      "true AbortError"
+    ],
+    "correctIndex": 3,
+    "explanation": "组合信号因手动控制器立即中止，携带其 AbortError 原因，而不是等待超时。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal/any_static",
+    "topics": [
+      "timers",
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 2381,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nPromise.resolve().then(() => { setTimeout(() => console.log('timer-from-micro'), 0); console.log('micro'); }); console.log('sync');\n```",
+    "options": [
+      "'sync' 'micro'，然后定时器在后续任务中执行",
+      "'micro' 'sync' 'timer-from-micro'",
+      "'sync' 'timer-from-micro' 'micro'",
+      "只有 'timer-from-micro'"
+    ],
+    "correctIndex": 0,
+    "explanation": "sync 先输出，微任务第二个输出，并调度一个宏任务定时器，后者随后触发。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setTimeout",
+    "topics": [
+      "timers",
+      "microtasks"
+    ]
+  },
+  {
+    "id": 2382,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet count = 0; const id = setInterval(() => { count++; if (count === 3) { clearInterval(id); console.log('stopped', count); } }, 2);\n```",
+    "options": [
+      "'stopped 1'",
+      "'stopped 3'（三次触发后，仅一次）",
+      "什么都不输出：interval 无法自行清除",
+      "无限次触发"
+    ],
+    "correctIndex": 1,
+    "explanation": "该 interval 反复触发；在第三次触发时它清除自己，并只输出一次最终计数。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setInterval",
+    "topics": [
+      "timers"
+    ]
+  },
+  {
+    "id": 2383,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nasync function* g() { yield 'a'; yield 'b'; } (async () => { const it = g(); const p1 = it.next(); const p2 = it.next(); console.log((await p1).value, (await p2).value); })();\n```",
+    "options": [
+      "'b' 'a'",
+      "undefined undefined",
+      "'a' 'b'",
+      "TypeError：并发的 next()"
+    ],
+    "correctIndex": 2,
+    "explanation": "异步生成器的 next() 调用会在内部排队，并按调用顺序依次完成，先产出 'a' 再产出 'b'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/AsyncGenerator/next",
+    "topics": [
+      "async-iteration",
+      "generators"
+    ]
+  },
+  {
+    "id": 2384,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\n(async () => { for await (const v of [Promise.resolve(1), 2, Promise.resolve(3)]) console.log(v); })();\n```",
+    "options": [
+      "Promise Promise Promise（对象）",
+      "仅 1",
+      "TypeError",
+      "1 2 3"
+    ],
+    "correctIndex": 3,
+    "explanation": "对同步数组使用 for await 会依次等待每个元素，得到已兑现的值 1、2 和 3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/for-await...of",
+    "topics": [
+      "async-iteration"
+    ]
+  },
+  {
+    "id": 2385,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nasync function* g() { try { yield 1; yield 2; } finally { console.log('cleanup'); } } (async () => { for await (const v of g()) { console.log(v); break; } console.log('after'); })();\n```",
+    "options": [
+      "1 'cleanup' 'after'",
+      "1 'after' 'cleanup'",
+      "1 2 'cleanup' 'after'",
+      "什么都没有"
+    ],
+    "correctIndex": 0,
+    "explanation": "break 会等待生成器的 return()，因此其 finally 会在 'after' 之前输出 'cleanup'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/for-await...of",
+    "topics": [
+      "async-iteration",
+      "generators"
+    ]
+  },
+  {
+    "id": 2386,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst src = { [Symbol.asyncIterator]() { let i = 10; return { next: async () => i < 13 ? { value: i++, done: false } : { done: true } }; } }; (async () => { let s = ''; for await (const v of src) s += v + ','; console.log(s); })();\n```",
+    "options": [
+      "'10,'",
+      "'10,11,12,'",
+      "''",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "异步迭代器在报告完成之前依次产出 10、11 和 12，循环将这些值拼接起来。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Symbol/asyncIterator",
+    "topics": [
+      "async-iteration"
+    ]
+  },
+  {
+    "id": 2387,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nasync function* g() { try { yield 1; } catch (e) { yield 'caught:' + e.message; } } (async () => { const it = g(); await it.next(); const r = await it.throw(new Error('bad')); console.log(r.value); })();\n```",
+    "options": [
+      "1",
+      "undefined",
+      "'caught:bad'",
+      "Error: bad 向外传播"
+    ],
+    "correctIndex": 2,
+    "explanation": "throw() 会在 yield 处注入；内部的 catch 将 'caught:bad' 作为结果值产出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/AsyncGenerator/throw",
+    "topics": [
+      "async-iteration",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2388,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nasync function* inner() { yield 'x'; yield 'y'; } async function* outer() { yield* inner(); yield 'z'; } (async () => { let s = ''; for await (const v of outer()) s += v; console.log(s); })();\n```",
+    "options": [
+      "'zxy'",
+      "'xzy'",
+      "''",
+      "'xyz'"
+    ],
+    "correctIndex": 3,
+    "explanation": "异步 yield* 会流式产出被委托生成器的 x 和 y，随后 outer 继续产出 z。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/function*",
+    "topics": [
+      "async-iteration",
+      "generators"
+    ]
+  },
+  {
+    "id": 2389,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst response = { body: (async function* () { yield 'foo'; yield 'bar'; })() }; (async () => { let s = ''; for await (const chunk of response.body) s += chunk; console.log(s); })();\n```",
+    "options": [
+      "'foobar'",
+      "'foo'",
+      "'undefinedundefined'",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "伪造的 body 异步生成器产出的各个分块拼接成 'foobar'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Streams/ReadableStream",
+    "topics": [
+      "async-iteration",
+      "fetch"
+    ]
+  },
+  {
+    "id": 2390,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nasync function* g() { yield 1; throw new Error('stream fail'); } (async () => { try { for await (const v of g()) console.log(v); } catch (e) { console.log('caught', e.message); } })();\n```",
+    "options": [
+      "仅 'caught stream fail'",
+      "先 1，再 'caught stream fail'",
+      "仅 1，错误被吞掉",
+      "未处理的拒绝"
+    ],
+    "correctIndex": 1,
+    "explanation": "循环体输出 1，生成器的 throw 使挂起的 next() 被拒绝，外层的 catch 输出该消息。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/for-await...of",
+    "topics": [
+      "async-iteration",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2391,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nasync function* g() { yield 7; return 99; } (async () => { const it = g(); await it.next(); const r = await it.next(); console.log(r.value, r.done); })();\n```",
+    "options": [
+      "7 true",
+      "undefined true",
+      "99 true",
+      "99 false"
+    ],
+    "correctIndex": 2,
+    "explanation": "第二次手动调用 next() 会越过 `yield 7` 继续执行到 `return 99`，产生 { value: 99, done: true } 供调用方读取。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/AsyncGenerator/next",
+    "topics": [
+      "async-iteration",
+      "generators"
+    ]
+  },
+  {
+    "id": 2392,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nasync function* count() { let i = 0; while (i < 3) { i++; yield i; } } (async () => { let s = ''; for await (const v of count()) s += v; console.log(s); })();\n```",
+    "options": [
+      "'321'",
+      "'12'",
+      "''",
+      "'123'"
+    ],
+    "correctIndex": 3,
+    "explanation": "异步生成器按顺序产出 1、2 和 3，拼接成 '123'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/for-await...of",
+    "topics": [
+      "async-iteration"
+    ]
+  },
+  {
+    "id": 2393,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst res = new Response('created', { status: 201 }); console.log(res.status, res.ok);\n```",
+    "options": [
+      "201 true",
+      "201 false",
+      "200 true",
+      "undefined true"
+    ],
+    "correctIndex": 0,
+    "explanation": "构造出的 201 响应报告 status 为 201、ok 为 true，因为 201 处于 200-299 范围内。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Response/ok",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 2394,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\n(async () => { const res = new Response('data'); console.log(res.bodyUsed); await res.text(); console.log(res.bodyUsed); })();\n```",
+    "options": [
+      "true true",
+      "false true",
+      "false false",
+      "undefined undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "bodyUsed 初始为 false，一旦 text() 消费了主体流就变为 true。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Response/bodyUsed",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 2395,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\n(async () => { const res = new Response('payload'); await res.text(); try { await res.text(); } catch (e) { console.log(e.name); } })();\n```",
+    "options": [
+      "什么都不输出",
+      "再次输出 'payload'",
+      "TypeError（主体已被读取）",
+      "SyntaxError"
+    ],
+    "correctIndex": 2,
+    "explanation": "对已消费的主体再次读取会以 TypeError 拒绝，提示主体流已被读取。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Response/text",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 2396,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\n(async () => { const res = new Response('shared'); const copy = res.clone(); console.log(await res.text(), await copy.text()); })();\n```",
+    "options": [
+      "'shared' undefined",
+      "克隆时抛出 TypeError",
+      "仅 'shared'",
+      "'shared' 'shared'"
+    ],
+    "correctIndex": 3,
+    "explanation": "在任何读取之前调用 clone() 会将流分叉，因此两个副本各自独立地产出 'shared'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Response/clone",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 2397,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst h = new Headers(); h.append('X-Tag', 'a'); h.append('x-tag', 'b'); console.log(h.get('X-TAG'), h.has('x-tag'));\n```",
+    "options": [
+      "'a, b' true",
+      "'a' true",
+      "'b' true",
+      "null false"
+    ],
+    "correctIndex": 0,
+    "explanation": "头部名称不区分大小写，追加的值会合并为 'a, b' 供 get() 返回。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Headers/get",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 2398,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst params = new URLSearchParams(); params.append('q', 'a'); params.append('q', 'b'); params.append('page', '2'); console.log(params.getAll('q').join(','), params.get('page'));\n```",
+    "options": [
+      "'a' '2'",
+      "'a,b' '2'",
+      "'b' '2'",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "重复的键会累积：getAll 返回 ['a','b']，get('page') 返回 '2'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/URLSearchParams/getAll",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 2399,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst fd = new FormData(); fd.append('user', 'ada'); console.log(fd.get('user'), fd.get('missing'), fd.has('user'));\n```",
+    "options": [
+      "'ada' undefined false",
+      "'ada' 'missing' true",
+      "'ada' null true",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "FormData.get 对缺失的键返回 null（存在则返回值）；has('user') 为 true。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/FormData/get",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 2400,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\n(async () => { try { await new Response('not json').json(); } catch (e) { console.log(e.name); } })();\n```",
+    "options": [
+      "TypeError",
+      "什么都没有（json 返回文本）",
+      "'not json'",
+      "SyntaxError"
+    ],
+    "correctIndex": 3,
+    "explanation": "把 'not json' 当作 JSON 解析会使 json() 返回的 Promise 以 SyntaxError 被拒绝。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Response/json",
+    "topics": [
+      "fetch",
+      "json"
+    ]
+  },
+  {
+    "id": 2401,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\n(async () => { const res = new Response(null, { status: 204 }); console.log(res.status, res.ok, JSON.stringify(await res.text())); })();\n```",
+    "options": [
+      "204 true '\"\"'",
+      "204 false 'null'",
+      "200 true '\"\"'",
+      "undefined undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "状态为 204 的无内容响应是 ok 的，其（空的）文本读出来是空字符串。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Response/status",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 2402,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst h = new Headers({ 'X-B': '2', 'X-A': '1' }); const names = []; for (const [name] of h) names.push(name); console.log(names.join(','));\n```",
+    "options": [
+      "'x-b,x-a'",
+      "'x-a,x-b'",
+      "'X-B,X-A'",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "Headers 的迭代会按小写合并后的名称排序产出条目：x-a 在 x-b 之前。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Headers",
+    "topics": [
+      "fetch"
+    ]
+  },
+  {
+    "id": 2403,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nconst c = new AbortController(); c.signal.addEventListener('abort', () => console.log('listener')); console.log('before'); c.abort(); console.log('after');\n```",
+    "options": [
+      "'before' 'after' 'listener'",
+      "'listener' 'before' 'after'",
+      "'before' 'listener' 'after'",
+      "仅 'after'"
+    ],
+    "correctIndex": 2,
+    "explanation": "abort 事件在 abort() 内部同步派发，位于 'before' 与 'after' 两次输出之间。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal/abort_event",
+    "topics": [
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 2404,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst c = new AbortController(); let n = 0; c.signal.addEventListener('abort', () => n++); c.abort(); c.abort(); c.abort(); console.log(n);\n```",
+    "options": [
+      "3",
+      "0",
+      "TypeError",
+      "1"
+    ],
+    "correctIndex": 3,
+    "explanation": "只有第一次 abort 会触发事件；重复调用不产生任何效果，因此 n 最终为 1。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortController/abort",
+    "topics": [
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 2405,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst c = new AbortController(); c.abort(); let called = false; c.signal.addEventListener('abort', () => { called = true; }); console.log(called, c.signal.aborted);\n```",
+    "options": [
+      "false true",
+      "true true",
+      "false false",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "迟到的监听器错过了已经派发过的事件，但对于会检查的代码来说 signal.aborted 仍为 true。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal",
+    "topics": [
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 2406,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst c = new AbortController(); const reason = new Error('halt-now'); c.abort(reason); console.log(c.signal.reason === reason, c.signal.reason.message);\n```",
+    "options": [
+      "false 'AbortError'",
+      "true 'halt-now'",
+      "true undefined",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "自定义的 reason 会按同一引用存入 signal.reason。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal/reason",
+    "topics": [
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 2407,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst c = new AbortController(); const combined = AbortSignal.any([c.signal, AbortSignal.timeout(5)]); setTimeout(() => console.log(combined.reason.name), 20);\n```",
+    "options": [
+      "'AbortError'",
+      "undefined",
+      "'TimeoutError'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "手动控制器从不中止，因此 5 毫秒的超时先触发，并提供了 TimeoutError 作为 reason。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal/any_static",
+    "topics": [
+      "abort-controller",
+      "timers"
+    ]
+  },
+  {
+    "id": 2408,
+    "type": "practical",
+    "question": "按顺序会输出什么？\n\n```\nconst c = new AbortController(); const op = (label) => new Promise((_, rej) => c.signal.addEventListener('abort', () => rej(label), { once: true })); const p1 = op('op1'); const p2 = op('op2'); p1.catch((e) => console.log(e)); p2.catch((e) => console.log(e)); c.abort();\n```",
+    "options": [
+      "仅 'op1'",
+      "先 'op2' 再 'op1'",
+      "什么都没有",
+      "先 'op1' 再 'op2'"
+    ],
+    "correctIndex": 3,
+    "explanation": "两个操作共享同一个 signal；abort 会按监听器注册顺序拒绝二者。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal",
+    "topics": [
+      "abort-controller",
+      "promises"
+    ]
+  },
+  {
+    "id": 2409,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst c = new AbortController(); c.abort(); fetch('https://example.test/items', { signal: c.signal }).catch((e) => console.log(e.name));\n```",
+    "options": [
+      "'AbortError'",
+      "'TypeError'",
+      "什么都没有（fetch 仍会执行）",
+      "'TimeoutError'"
+    ],
+    "correctIndex": 0,
+    "explanation": "使用已中止的 signal 进行 fetch 会立即以 AbortError 拒绝。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Fetch_API",
+    "topics": [
+      "abort-controller",
+      "fetch"
+    ]
+  },
+  {
+    "id": 2410,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst c = new AbortController(); c.abort(); try { c.signal.throwIfAborted(); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "什么都不输出",
+      "'AbortError'",
+      "'TypeError'",
+      "'Error'"
+    ],
+    "correctIndex": 1,
+    "explanation": "throwIfAborted 会抛出 signal 默认的 AbortError 原因，在此被捕获并输出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal/throwIfAborted",
+    "topics": [
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 2411,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst c = new AbortController(); const fn = () => console.log('fired'); c.signal.addEventListener('abort', fn); c.signal.removeEventListener('abort', fn); c.abort(); console.log('done');\n```",
+    "options": [
+      "先 'fired' 再 'done'",
+      "什么都没有",
+      "仅 'done'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "在 abort() 之前移除监听器意味着 fn 永远不会执行；只会出现最后一次输出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortController",
+    "topics": [
+      "abort-controller",
+      "events"
+    ]
+  },
+  {
+    "id": 2412,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst c = new AbortController(); const req = new Request('https://example.test/data', { signal: c.signal }); console.log(req.signal === c.signal);\n```",
+    "options": [
+      "false（Request 会复制 signal）",
+      "undefined",
+      "TypeError",
+      "true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Request 会保留构造时传入的同一个 AbortSignal 对象，因此 fetch(request) 会遵循它。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Request/signal",
+    "topics": [
+      "abort-controller",
+      "fetch"
+    ]
+  },
+  {
+    "id": 2413,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(Array(3).length, 0 in Array(3), Array.of(3)[0]);\n```",
+    "options": [
+      "3 false 3",
+      "3 true 3",
+      "1 false 3",
+      "3 undefined undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Array(3) 的长度为 3，但没有自有索引 0（是一个空位），而 Array.of(3) 把 3 存为第一个元素。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/of",
+    "topics": [
+      "arrays"
+    ]
+  },
+  {
+    "id": 2414,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst a = [1, 2]; a.length = 4; console.log(a.length, 2 in a, a[2]);\n```",
+    "options": [
+      "2 false undefined",
+      "4 false undefined",
+      "4 true undefined",
+      "SyntaxError"
+    ],
+    "correctIndex": 1,
+    "explanation": "增大 length 会产生空位：长度为 4，索引 2 不是自有属性，读取它得到 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/length",
+    "topics": [
+      "arrays"
+    ]
+  },
+  {
+    "id": 2415,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst a = [1, 2, 3]; a.length = 1; console.log(a.join(','), a.length);\n```",
+    "options": [
+      "'1,2,3' 3",
+      "'1,' 2",
+      "'1' 1",
+      "'' 0"
+    ],
+    "correctIndex": 2,
+    "explanation": "减小 length 会删除其之后的元素，只剩下 [1]，长度为 1。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/length",
+    "topics": [
+      "arrays"
+    ]
+  },
+  {
+    "id": 2416,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst a = [{ n: 1 }]; const b = a.slice(); b[0].n = 9; console.log(a[0].n);\n```",
+    "options": [
+      "1",
+      "undefined",
+      "TypeError",
+      "9"
+    ],
+    "correctIndex": 3,
+    "explanation": "slice 对槽位做浅拷贝，因此两个数组引用同一个对象，其 n 变为 9。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/slice",
+    "topics": [
+      "arrays"
+    ]
+  },
+  {
+    "id": 2417,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst a = [1, 4]; const removed = a.splice(1, 0, 2, 3); console.log(JSON.stringify({ a, removed }));\n```",
+    "options": [
+      "'{\"a\":[1,2,3,4],\"removed\":[]}'",
+      "'{\"a\":[1,4],\"removed\":[2,3]}'",
+      "'{\"a\":[1,2,3,4],\"removed\":[2,3]}'",
+      "'{\"a\":[1],\"removed\":[]}'"
+    ],
+    "correctIndex": 0,
+    "explanation": "splice(1, 0, ...) 不删除任何元素（removed 为 []），并在原位置插入 2、3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/splice",
+    "topics": [
+      "arrays",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2418,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log([10, 2, 1].sort().join(','), [10, 2, 1].sort((a, b) => b - a).join(','));\n```",
+    "options": [
+      "'1,2,10' '10,2,1'",
+      "'1,10,2' '10,2,1'",
+      "'1,10,2' '1,2,10'",
+      "'10,2,1' '10,2,1'"
+    ],
+    "correctIndex": 1,
+    "explanation": "默认的 sort 会把元素转成字符串（'1','10','2'），而数值降序比较器得到 10,2,1。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+    "topics": [
+      "arrays"
+    ]
+  },
+  {
+    "id": 2419,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log([].every(Boolean), [].some(Boolean), [0].every(Boolean));\n```",
+    "options": [
+      "false false false",
+      "true true true",
+      "true false false",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "空数组的 every 依据空真原则返回 true，some 返回 false，而 [0] 不能通过 Boolean 转换。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/every",
+    "topics": [
+      "arrays",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2420,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { console.log([].reduce((a, b) => a + b)); } catch (e) { console.log(e.name); } console.log([].reduce((a, b) => a + b, 5));\n```",
+    "options": [
+      "先 undefined 再 5",
+      "先 0 再 5",
+      "SyntaxError",
+      "先 TypeError 再 5"
+    ],
+    "correctIndex": 3,
+    "explanation": "对空数组在没有初始值的情况下做归约会抛出 TypeError；提供初始值 5 时返回 5。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+    "topics": [
+      "arrays",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2421,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst a = []; console.log(a.pop(), a.length);\n```",
+    "options": [
+      "undefined 0",
+      "null 0",
+      "undefined -1",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "对空数组调用 pop 返回 undefined，length 保持为 0。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/pop",
+    "topics": [
+      "arrays"
+    ]
+  },
+  {
+    "id": 2422,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log([1, 2, 3].flatMap((x) => [x, x * 10]).join(','));\n```",
+    "options": [
+      "'1,2,3'",
+      "'1,10,2,20,3,30'",
+      "'10,20,30'",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "flatMap 将每个元素映射为一对，并展平一层，使这些值交错排列。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap",
+    "topics": [
+      "arrays",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2423,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log([1, 2].map(function () { return this.x; }, { x: 9 }).join(','));\n```",
+    "options": [
+      "'undefined,undefined'",
+      "'1,2'",
+      "'9,9'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "thisArg {x:9} 成为回调的 this，因此两次迭代都返回 9。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+    "topics": [
+      "array-methods",
+      "this-binding"
+    ]
+  },
+  {
+    "id": 2424,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet seen = ''; [1, 2, 3].forEach((n) => { if (n === 1) return; seen += n; }); console.log(seen);\n```",
+    "options": [
+      "'1'",
+      "''",
+      "'123'",
+      "'23'"
+    ],
+    "correctIndex": 3,
+    "explanation": "回调中的 return 只跳过当次迭代；2 和 3 仍会被追加。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach",
+    "topics": [
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2425,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log([5, 12, 8].find((n) => n > 20), [5, 12, 8].findLastIndex((n) => n > 10));\n```",
+    "options": [
+      "undefined 1",
+      "undefined -1",
+      "5 2",
+      "null -1"
+    ],
+    "correctIndex": 0,
+    "explanation": "find 找不到匹配时返回 undefined；findLastIndex 从末尾向前扫描，在索引 1 找到 12。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/findLastIndex",
+    "topics": [
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2426,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(JSON.stringify([1, [2]].flat(-1)));\n```",
+    "options": [
+      "'[1,2]'",
+      "'[1,[2]]'",
+      "'[]'",
+      "RangeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "负的深度会被钳制为 0，因此嵌套数组保持嵌套。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/flat",
+    "topics": [
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2427,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(JSON.stringify([1].concat([2, [3]], 4)));\n```",
+    "options": [
+      "'[1,2,3,4]'",
+      "'[1,[2,[3]],4]'",
+      "'[1,2,[3],4]'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "concat 只会展开一层数组参数，保留内层的 [3] 数组。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/concat",
+    "topics": [
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2428,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log([1, 2, 3, 4].fill(9, 1, 3).join(','));\n```",
+    "options": [
+      "'9,9,9,9'",
+      "'1,9,3,4'",
+      "'9,9,9,4'",
+      "'1,9,9,4'"
+    ],
+    "correctIndex": 3,
+    "explanation": "fill 只写入索引 1 和 2（结束索引不包含），1 和 4 保持原位。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/fill",
+    "topics": [
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2429,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log([1, 2, 3, 4, 5].copyWithin(1, 3).join(','));\n```",
+    "options": [
+      "'1,4,5,4,5'",
+      "'1,3,4,5,5'",
+      "'1,4,4,4,4'",
+      "'1,1,1,4,5'"
+    ],
+    "correctIndex": 0,
+    "explanation": "copyWithin(1,3) 先快照 [4,5] 再写到索引 1-2，得到 1,4,5,4,5，不会发生重叠涂抹。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin",
+    "topics": [
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2430,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet calls = 0; const r = [1, , 3].map((x) => { calls++; return x * 2; }); console.log(calls, JSON.stringify(r));\n```",
+    "options": [
+      "3 '[2,null,6]'",
+      "2 '[2,null,6]'",
+      "2 '[2,6]'",
+      "1 '[2,null,6]'"
+    ],
+    "correctIndex": 1,
+    "explanation": "map 跳过空位（回调只执行两次）并将其保留为空位，序列化时为 null。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+    "topics": [
+      "array-methods",
+      "arrays"
+    ]
+  },
+  {
+    "id": 2431,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst a = [3, 1, 2]; const b = a.toSorted(); console.log(a.join(','), b.join(','));\n```",
+    "options": [
+      "'1,2,3' '1,2,3'",
+      "'3,1,2' '3,1,2'",
+      "'3,1,2' '1,2,3'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "toSorted 返回新的已排序数组，而原数组 a 保持原有顺序。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted",
+    "topics": [
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2432,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst a = [1, 2, 3]; const b = a.with(1, 99); console.log(a.join(','), b.join(','));\n```",
+    "options": [
+      "'1,99,3' '1,2,3'",
+      "'1,99,3' '1,99,3'",
+      "TypeError",
+      "'1,2,3' '1,99,3'"
+    ],
+    "correctIndex": 3,
+    "explanation": "with 返回一个替换了索引 1 的副本；原数组保持不变。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/with",
+    "topics": [
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2433,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log('7'.padStart(3, 'ab'), '7'.padEnd(3, 'ab'));\n```",
+    "options": [
+      "'ab7' '7ab'",
+      "'7ab' 'ab7'",
+      "'007' '700'",
+      "'7' '7'"
+    ],
+    "correctIndex": 0,
+    "explanation": "填充字符串会被重复/截断以补足两个额外字符：padStart 在前面补 'ab'，padEnd 在后面补。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/padStart",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2434,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { 'ab'.repeat(-1); } catch (e) { console.log(e.name); } console.log('ab'.repeat(2.9));\n```",
+    "options": [
+      "'' 'abab'",
+      "RangeError 'abab'",
+      "RangeError 'ab'",
+      "TypeError 'abab'"
+    ],
+    "correctIndex": 1,
+    "explanation": "负数次数会抛出 RangeError；小数次数会被截断，因此 repeat(2.9) 重复两次。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/repeat",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2435,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log('a-b-c-d'.split('-', 2).join('|'));\n```",
+    "options": [
+      "'a-b-c-d'",
+      "'a|b|c|d'",
+      "'a|b'",
+      "'b|c'"
+    ],
+    "correctIndex": 2,
+    "explanation": "limit 参数把结果限制为两项，'a' 和 'b'；字符串的其余部分从结果中被丢弃。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/split",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2436,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log('abc'.replace('b', '[$&]'), 'abc'.replace('b', '$$'));\n```",
+    "options": [
+      "'abc' 'abc'",
+      "'a$b$c' 'a$$c'",
+      "TypeError",
+      "'a[b]c' 'a$c'"
+    ],
+    "correctIndex": 3,
+    "explanation": "$& 插入匹配到的 'b'，$$ 在替换文本中插入一个字面量美元符号。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/replace",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2437,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log('a1b22'.match(/\\d+/)[0], 'a1b22'.match(/\\d+/g).join(','));\n```",
+    "options": [
+      "'1' '1,22'",
+      "'1' '1'",
+      "'11' '1,22'",
+      "undefined '1,22'"
+    ],
+    "correctIndex": 0,
+    "explanation": "非全局匹配返回第一个匹配（'1'）；全局匹配返回所有匹配到的数字片段。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/match",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2438,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log('hello'.search(/l+/), 'hello'.search('z'));\n```",
+    "options": [
+      "3 -1",
+      "2 -1",
+      "'ll' -1",
+      "0 0"
+    ],
+    "correctIndex": 1,
+    "explanation": "search 返回第一个匹配的索引（'ll' 为 2），没有匹配时返回 -1。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/search",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2439,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log('😀'[0].length, '😀'.codePointAt(0));\n```",
+    "options": [
+      "2 128512",
+      "1 55357",
+      "1 128512",
+      "undefined 128512"
+    ],
+    "correctIndex": 2,
+    "explanation": "方括号访问只得到一个 UTF-16 码元（长度 1）；codePointAt 解码出完整的 128512 标量值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/codePointAt",
+    "topics": [
+      "strings"
+    ]
+  },
+  {
+    "id": 2440,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log('abcdef'.substring(-2, 3), 'abcdef'.substring(4, 1));\n```",
+    "options": [
+      "'def' 'a'",
+      "'cde' 'bc'",
+      "RangeError",
+      "'abc' 'bcd'"
+    ],
+    "correctIndex": 3,
+    "explanation": "substring 把负数钳制为 0（'abc'），并在 start > end 时交换边界（1..4 得到 'bcd'）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/substring",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2441,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { 'abc'.matchAll(/b/); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "TypeError（需要全局标志）",
+      "什么都不会输出",
+      "SyntaxError",
+      "ReferenceError"
+    ],
+    "correctIndex": 0,
+    "explanation": "对于非全局正则，matchAll 会抛出 TypeError，因为迭代需要全局标志。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2442,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log('Key'.toLowerCase() === 'key', 'ß'.toUpperCase());\n```",
+    "options": [
+      "false 'SS'",
+      "true 'SS'",
+      "true 'ß'",
+      "true 'ẞ'"
+    ],
+    "correctIndex": 1,
+    "explanation": "大小写折叠把 'Key' 规范化为 'key'，而在 JS 默认映射中 'ß' 大写为两个字符的 'SS'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/toUpperCase",
+    "topics": [
+      "strings",
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2443,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log('7'.padStart(3, ''));\n```",
+    "options": [
+      "'007'",
+      "'  7'",
+      "'7'",
+      "RangeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "空的填充字符串无法扩展结果，因此 padStart 原样返回 '7'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/padStart",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2444,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(JSON.stringify('abc'.at(9)), JSON.stringify('abc'.charAt(9)));\n```",
+    "options": [
+      "'\"\"' 'undefined'",
+      "两者都是 '\"\"'",
+      "TypeError",
+      "'undefined' '\"\"'"
+    ],
+    "correctIndex": 3,
+    "explanation": "越界时 at() 返回 undefined（字符串化为 undefined），而 charAt 返回空字符串。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/at",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2445,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(['a10', 'a2', 'a1'].sort((x, y) => x.localeCompare(y, undefined, { numeric: true })).join(','));\n```",
+    "options": [
+      "'a1,a2,a10'",
+      "'a1,a10,a2'",
+      "'a10,a2,a1'",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "数字排序规则按数值排列内嵌数字：a1、a2、a10。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2446,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { console.log('x'.concat(Symbol('s'))); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "'xSymbol(s)'",
+      "TypeError",
+      "'x'",
+      "SyntaxError"
+    ],
+    "correctIndex": 1,
+    "explanation": "concat 会把参数隐式转换为字符串，对 Symbol 而言这会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/concat",
+    "topics": [
+      "string-methods",
+      "symbols"
+    ]
+  },
+  {
+    "id": 2447,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst it = 'a1b22'.matchAll(/\\d+/g); console.log(it.next().value[0], it.next().value[0]);\n```",
+    "options": [
+      "'22' '1'",
+      "undefined undefined",
+      "'1' '22'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "matchAll 的迭代器按顺序依次产出各个数字片段匹配：先是 1，然后是 22。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2448,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log('aaa'.replaceAll('a', 'b'));\n```",
+    "options": [
+      "'baa'",
+      "'aaa'",
+      "TypeError",
+      "'bbb'"
+    ],
+    "correctIndex": 3,
+    "explanation": "replaceAll 使用字符串模式时会替换每一个不重叠的出现。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/replaceAll",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2449,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log('a1b2'.split(/(\\d)/).join('-'));\n```",
+    "options": [
+      "'a-1-b-2-'",
+      "'a-b-'",
+      "'a-1-b-2'",
+      "'1-2'"
+    ],
+    "correctIndex": 0,
+    "explanation": "被捕获的分隔符分组会被交错插入结果中，包括末尾的空片段。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/split",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2450,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log('banana'.lastIndexOf('na', 3), 'banana'.lastIndexOf('na'));\n```",
+    "options": [
+      "4 4",
+      "2 4",
+      "2 2",
+      "-1 4"
+    ],
+    "correctIndex": 1,
+    "explanation": "从索引 3 向前搜索会在 2 处找到 'na'；从末尾搜索则找到更靠后的 4。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/lastIndexOf",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2451,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst s = 'e\\u0301'; console.log(s.normalize('NFC').length, s.normalize('NFD').length);\n```",
+    "options": [
+      "2 2",
+      "2 1",
+      "1 2",
+      "1 1"
+    ],
+    "correctIndex": 2,
+    "explanation": "NFC 把 e + 组合尖音符合成为一个码元（长度 1）；NFD 保留分解形式（长度 2）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/normalize",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2452,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log('abcdef'.startsWith('cd', 2), 'abcdef'.startsWith('cd', 1));\n```",
+    "options": [
+      "true true",
+      "false true",
+      "false false",
+      "true false"
+    ],
+    "correctIndex": 3,
+    "explanation": "startsWith 精确检查从给定位置开始的子串：'cd' 从索引 2 开始，而不是 1。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith",
+    "topics": [
+      "string-methods"
+    ]
+  },
+  {
+    "id": 2453,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst s = Symbol('k'); const m = new Map([[s, 'v']]); console.log(m.get(s), m.get(Symbol('k')));\n```",
+    "options": [
+      "'v' undefined",
+      "'v' 'v'",
+      "undefined 'v'",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "相同的 Symbol 能命中，但新建的 Symbol('k') 是不同的键，因此未命中。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map/get",
+    "topics": [
+      "map-set",
+      "symbols"
+    ]
+  },
+  {
+    "id": 2454,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst a = new Set([1, 2, 3]); const b = new Set([2, 3, 4]); console.log([...a.intersection(b)].join(','), [...a.difference(b)].join(','), a.size);\n```",
+    "options": [
+      "'2,3' '1' 2",
+      "'2,3' '1' 3",
+      "'1,2,3' '' 3",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "intersection 为 {2,3}，difference 为 {1}，而操作数 a 保持不变，大小为 3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Set/intersection",
+    "topics": [
+      "map-set"
+    ]
+  },
+  {
+    "id": 2455,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(JSON.stringify(Object.groupBy([1, 2, 3, 4], (x) => x % 2)));\n```",
+    "options": [
+      "'{\"1\":[1,3],\"0\":[2,4]}'",
+      "'[1,3,2,4]'",
+      "'{\"0\":[2,4],\"1\":[1,3]}'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "Object.groupBy 按回调输出对结果分组；类整数键按数值升序序列化，0 在 1 之前。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy",
+    "topics": [
+      "map-set"
+    ]
+  },
+  {
+    "id": 2456,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst wm = new WeakMap(); console.log(wm.get('seed'), wm.has('seed'), wm.delete('seed'));\n```",
+    "options": [
+      "'seed' true true",
+      "在 get 时抛出 TypeError",
+      "null null null",
+      "undefined false false"
+    ],
+    "correctIndex": 3,
+    "explanation": "对 WeakMap 的读取而言，原始值键根本不存在：get 为 undefined，has/delete 为 false。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/WeakMap/get",
+    "topics": [
+      "map-set"
+    ]
+  },
+  {
+    "id": 2457,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst m = new Map([['a', 1], ['b', 2], ['c', 3]]); m.delete('b'); m.set('b', 9); console.log([...m.keys()].join(','));\n```",
+    "options": [
+      "'a,c,b'",
+      "'a,b,c'",
+      "'b,a,c'",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "delete 移除了 b 的槽位；再次 set 会把它插入到末尾。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map/delete",
+    "topics": [
+      "map-set"
+    ]
+  },
+  {
+    "id": 2458,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst m = new Map([['x', 1]]); const alias = m; m.clear(); console.log(m.size, alias.size, alias === m);\n```",
+    "options": [
+      "1 1 true",
+      "0 0 true",
+      "0 1 false",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "clear 清空了同一个 Map 对象，因此别名报告的 size 为 0，且身份相等仍然成立。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map/clear",
+    "topics": [
+      "map-set"
+    ]
+  },
+  {
+    "id": 2459,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst result = new Map().set('a', 1).set('b', 2); console.log(result instanceof Map, result.size, result.get('b'));\n```",
+    "options": [
+      "false 1 undefined",
+      "true 2 'a'",
+      "true 2 2",
+      "true 1 2"
+    ],
+    "correctIndex": 2,
+    "explanation": "set 返回 Map 本身，从而支持链式调用；结果 map 有两个条目，get('b') 为 2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map/set",
+    "topics": [
+      "map-set"
+    ]
+  },
+  {
+    "id": 2460,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst m = new Map([['a', 1]]); const it = m.entries(); const first = it.next(); m.set('b', 2); console.log(first.value.join(':'), it.next().value.join(':'));\n```",
+    "options": [
+      "'a:1' undefined",
+      "TypeError",
+      "'b:2' 'a:1'",
+      "'a:1' 'b:2'"
+    ],
+    "correctIndex": 3,
+    "explanation": "Map 迭代器是实时的：第一次 next() 之后添加的条目会被第二次 next() 产出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map/entries",
+    "topics": [
+      "map-set",
+      "iterators"
+    ]
+  },
+  {
+    "id": 2461,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst m = new Map(); m.set(1, 'num'); m.set('1', 'str'); console.log(m.size, m.get(1), m.get('1'));\n```",
+    "options": [
+      "2 'num' 'str'",
+      "1 'str' 'str'",
+      "2 'str' 'num'",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "Map 的键区分数字 1 和字符串 '1'（SameValueZero 比较），因此两个条目共存。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map",
+    "topics": [
+      "map-set"
+    ]
+  },
+  {
+    "id": 2462,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst parts = []; new Map([['a', 1], ['b', 2]]).forEach((v, k) => parts.push(k + '=' + v)); console.log(parts.join(','));\n```",
+    "options": [
+      "'1=a,2=b'",
+      "'a=1,b=2'",
+      "'a=1'",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "Map 的 forEach 传入 (value, key)，因此推入的字符串正确格式化为 key=value。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map/forEach",
+    "topics": [
+      "map-set"
+    ]
+  },
+  {
+    "id": 2463,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst { a = 1, b = a + 1 } = {}; console.log(a, b);\n```",
+    "options": [
+      "1 undefined",
+      "undefined 1",
+      "1 2",
+      "ReferenceError"
+    ],
+    "correctIndex": 2,
+    "explanation": "绑定按从左到右的顺序初始化，因此 b 的默认值看到 a = 1，于是变成 2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring"
+    ]
+  },
+  {
+    "id": 2464,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { const { user: { name } } = {}; console.log(name); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "undefined",
+      "ReferenceError",
+      "null",
+      "TypeError"
+    ],
+    "correctIndex": 3,
+    "explanation": "从 undefined 解构嵌套的 `user` 模式会在建立任何绑定之前抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring"
+    ]
+  },
+  {
+    "id": 2465,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst s = Symbol('s'); const obj = { [s]: 1, a: 2, b: 3 }; const { a, ...rest } = obj; console.log(rest[s], Object.keys(rest).join(','));\n```",
+    "options": [
+      "1 'b'",
+      "undefined 'b'",
+      "1 'a,b'",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "对象剩余属性会复制其余自有的可枚举属性（包括符号键），因此 rest 保留了 s:1 和 b。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring",
+      "symbols"
+    ]
+  },
+  {
+    "id": 2466,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction f({ x = 1 } = {}) { return x; } try { console.log(f(null)); } catch (e) { console.log(e.name); } console.log(f());\n```",
+    "options": [
+      "1，然后 TypeError",
+      "TypeError，然后 1",
+      "undefined，然后 1",
+      "1，然后 1"
+    ],
+    "correctIndex": 1,
+    "explanation": "整个参数的默认值 {} 覆盖了 f()（返回 1），但 f(null) 以 null 为目标并抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring",
+      "functions"
+    ]
+  },
+  {
+    "id": 2467,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst [first] = '😀x'; console.log(first);\n```",
+    "options": [
+      "undefined",
+      "TypeError",
+      "'😀'",
+      "'x'"
+    ],
+    "correctIndex": 2,
+    "explanation": "字符串迭代产生码点，因此解构出的第一项是整个表情符号。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring",
+      "strings"
+    ]
+  },
+  {
+    "id": 2468,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet x = 1, y = 2; [x, y] = [y, x]; console.log(x, y);\n```",
+    "options": [
+      "1 2",
+      "undefined undefined",
+      "ReferenceError",
+      "2 1"
+    ],
+    "correctIndex": 3,
+    "explanation": "先求值右侧数组，然后在同一个解构步骤中把两个绑定都从它赋值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring",
+      "variables"
+    ]
+  },
+  {
+    "id": 2469,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst [a, , c] = ['red', 'green', 'blue']; console.log(a, c);\n```",
+    "options": [
+      "'red' 'blue'",
+      "'red' 'green'",
+      "'green' 'blue'",
+      "SyntaxError"
+    ],
+    "correctIndex": 0,
+    "explanation": "省略项跳过了 'green'，将 a='red' 和 c='blue' 绑定。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring",
+      "arrays"
+    ]
+  },
+  {
+    "id": 2470,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst key = 'score'; const { [key]: value, other = 0 } = { score: 7 }; console.log(value, other);\n```",
+    "options": [
+      "undefined 0",
+      "7 0",
+      "7 undefined",
+      "ReferenceError"
+    ],
+    "correctIndex": 1,
+    "explanation": "计算键读取 `key` 变量，取出 score=7；other 默认为 0。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring"
+    ]
+  },
+  {
+    "id": 2471,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst data = { cfg: { retries: 1 } }; const { cfg } = data; cfg.retries = 5; console.log(data.cfg.retries);\n```",
+    "options": [
+      "1",
+      "undefined",
+      "5",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "解构按引用绑定嵌套对象，因此修改 cfg.retries 也会改变 data.cfg。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring",
+      "objects"
+    ]
+  },
+  {
+    "id": 2472,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction entries() { return new Set(['first', 'second', 'third']); } const [one, two] = entries(); console.log(one, two);\n```",
+    "options": [
+      "undefined undefined",
+      "'second' 'first'",
+      "TypeError（Set 不是数组）",
+      "'first' 'second'"
+    ],
+    "correctIndex": 3,
+    "explanation": "数组解构可以消费任何可迭代对象，因此按 Set 的顺序得到 'first' 和 'second'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Destructuring",
+    "topics": [
+      "destructuring",
+      "iterators"
+    ]
+  },
+  {
+    "id": 2473,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(JSON.stringify({ ...null, a: 1, ...undefined, b: 2 }));\n```",
+    "options": [
+      "'{\"a\":1,\"b\":2}'",
+      "TypeError",
+      "'{\"a\":1}'",
+      "'{}'"
+    ],
+    "correctIndex": 0,
+    "explanation": "对象展开会忽略 null 和 undefined 源，只复制真实属性。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "spread-rest",
+      "objects"
+    ]
+  },
+  {
+    "id": 2474,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst src = JSON.parse('{\"__proto__\": {\"polluted\": 1}, \"a\": 2}'); const o = { ...src }; console.log(Object.getPrototypeOf(o) === Object.prototype, Object.prototype.hasOwnProperty.call(o, '__proto__'), o.a);\n```",
+    "options": [
+      "false true 2",
+      "true true 2",
+      "true false 2",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "展开会把 __proto__ 定义为自有数据属性（不改变原型，也不造成污染），因此三项检查都成立。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "spread-rest",
+      "objects"
+    ]
+  },
+  {
+    "id": 2475,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(JSON.stringify({ ...{ x: 1, y: 1 }, y: 2, ...{ y: 3 } }));\n```",
+    "options": [
+      "'{\"x\":1,\"y\":1}'",
+      "'{\"x\":1,\"y\":2}'",
+      "'{\"x\":1,\"y\":3}'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "后面的展开源会覆盖前面重复的键，因此 y 最终为 3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "spread-rest"
+    ]
+  },
+  {
+    "id": 2476,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log([...'a😀b'].length, [...'a😀b'].join('|'));\n```",
+    "options": [
+      "4 'a|\\ud83d|\\ude00|b'",
+      "2 'a😀b'",
+      "TypeError",
+      "3 'a|😀|b'"
+    ],
+    "correctIndex": 3,
+    "explanation": "字符串展开按码点迭代，把表情符号作为单个元素（共 3 项）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "spread-rest",
+      "strings"
+    ]
+  },
+  {
+    "id": 2477,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst order = []; const a = { get x() { order.push('a'); return 1; } }; const b = { get x() { order.push('b'); return 2; } }; const o = { ...a, ...b }; console.log(order.join(','), o.x);\n```",
+    "options": [
+      "'a,b' 2",
+      "'b,a' 2",
+      "'a' 1",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "对象展开从左到右求值取值函数（先 a 后 b），重复键由 b 的值胜出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "spread-rest",
+      "getters-setters"
+    ]
+  },
+  {
+    "id": 2478,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction collect(first, ...rest) { rest.push(99); console.log(Array.isArray(rest), arguments.length); return rest.join(','); } console.log(collect(1, 2, 3));\n```",
+    "options": [
+      "false 3，然后 '2,3,99'",
+      "true 3，然后 '2,3,99'",
+      "true 2，然后 '2,3,99'",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "剩余参数是真正的、由尾部参数组成的新数组（修改它相当于追加 99），而 arguments.length 统计的是传入的全部 3 个值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/rest_parameters",
+    "topics": [
+      "spread-rest",
+      "functions"
+    ]
+  },
+  {
+    "id": 2479,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst inner = { n: 1 }; const arr = [inner]; const copy = [...arr]; copy[0].n = 8; console.log(inner.n);\n```",
+    "options": [
+      "1",
+      "undefined",
+      "8",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "数组展开是浅拷贝，因此 copy[0] 引用的是同一个内部对象。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "spread-rest",
+      "arrays"
+    ]
+  },
+  {
+    "id": 2480,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst proto = {}; Object.defineProperty(proto, 'x', { set(v) { this._x = 'setter:' + v; } }); const o = Object.create(proto); const p = { ...o, x: 5 }; console.log(o._x, p._x, Object.prototype.hasOwnProperty.call(p, 'x'));\n```",
+    "options": [
+      "undefined undefined false",
+      "'setter:5' 'setter:5' false",
+      "TypeError",
+      "undefined undefined true"
+    ],
+    "correctIndex": 3,
+    "explanation": "对象字面量中的值会作为自有数据属性定义（CreateDataProperty），因此原型上的设置器从不运行，p 拥有自己的 x。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "spread-rest",
+      "property-descriptors"
+    ]
+  },
+  {
+    "id": 2481,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(Math.max(...[3, 9, 1]), Math.min(...[7, 3, 10]));\n```",
+    "options": [
+      "9 3",
+      "9 10",
+      "3 3",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "调用展开把每个数组的元素作为参数传入，因此最大值是 9，最小值是 3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Math/max",
+    "topics": [
+      "spread-rest",
+      "functions"
+    ]
+  },
+  {
+    "id": 2482,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst queue = [2, 3]; queue.unshift(...[0, 1]); console.log(queue.join(','));\n```",
+    "options": [
+      "'2,3,0,1'",
+      "'0,1,2,3'",
+      "'0,2,3'",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "把 [0,1] 展开传入 unshift，会按顺序把两者插入到最前面。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+    "topics": [
+      "spread-rest",
+      "array-methods"
+    ]
+  },
+  {
+    "id": 2483,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst o = { fn: 5 }; try { o.fn?.(); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "不会输出任何内容",
+      "undefined",
+      "TypeError",
+      "SyntaxError"
+    ],
+    "correctIndex": 2,
+    "explanation": "fn 存在但不可调用；可选调用并不会保护非函数值，因此抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+    "topics": [
+      "optional-chaining"
+    ]
+  },
+  {
+    "id": 2484,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst a = { b: 1 }; console.log(delete a?.b, JSON.stringify(a));\n```",
+    "options": [
+      "false '{}'",
+      "undefined '{}'",
+      "SyntaxError",
+      "true '{}'"
+    ],
+    "correctIndex": 3,
+    "explanation": "delete 可以作用于可选链：b 被删除，delete 返回 true。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/delete",
+    "topics": [
+      "optional-chaining",
+      "operators"
+    ]
+  },
+  {
+    "id": 2485,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet calls = 0; const key = () => { calls++; return 'x'; }; const result = null?.[key()]?.val; console.log(result, calls);\n```",
+    "options": [
+      "undefined 0",
+      "undefined 1",
+      "null 0",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "基线为 null 或 undefined 时整条链短路，因此计算键函数 key() 从不执行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+    "topics": [
+      "optional-chaining"
+    ]
+  },
+  {
+    "id": 2486,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { console.log((null?.profile).name); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "undefined",
+      "TypeError",
+      "null",
+      "SyntaxError"
+    ],
+    "correctIndex": 1,
+    "explanation": "括号结束了可选链，因此 .name 是对 undefined 的普通访问，会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+    "topics": [
+      "optional-chaining"
+    ]
+  },
+  {
+    "id": 2487,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst counter = { n: 10, read() { return this.n * 2; } }; console.log(counter.read?.());\n```",
+    "options": [
+      "10",
+      "undefined",
+      "20",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "可选方法调用保留接收者，因此 this.n 为 10，结果是 20。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+    "topics": [
+      "optional-chaining",
+      "this-binding"
+    ]
+  },
+  {
+    "id": 2488,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(null?.5:3);\n```",
+    "options": [
+      "undefined",
+      "0.5",
+      "SyntaxError",
+      "3"
+    ],
+    "correctIndex": 3,
+    "explanation": "`?.` 后面紧跟数字时不构成可选链记号，因此这里解析为条件表达式 null ? .5 : 3，结果为 3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Conditional_operator",
+    "topics": [
+      "optional-chaining",
+      "operators"
+    ]
+  },
+  {
+    "id": 2489,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst o = { zero: 0, empty: '' }; console.log(o?.zero, JSON.stringify(o?.empty));\n```",
+    "options": [
+      "0 '\"\"'",
+      "undefined undefined",
+      "0 undefined",
+      "null '\"\"'"
+    ],
+    "correctIndex": 0,
+    "explanation": "0 和 '' 都不是 null 或 undefined，因此链继续执行，原样返回这两个假值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+    "topics": [
+      "optional-chaining"
+    ]
+  },
+  {
+    "id": 2490,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst user = { profile: { name: 'Ivy' } }; console.log(user?.profile?.name, user?.missing?.() ?? 'no-fn');\n```",
+    "options": [
+      "undefined 'no-fn'",
+      "'Ivy' 'no-fn'",
+      "'Ivy' undefined",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "存在的链读出 'Ivy'；缺失的方法调用得到 undefined，再由 ?? 替换为 'no-fn'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+    "topics": [
+      "optional-chaining",
+      "nullish-coalescing"
+    ]
+  },
+  {
+    "id": 2491,
+    "type": "practical",
+    "question": "这段代码被解析时会发生什么？\n\n```\nconst o = { C: class {} }; new o?.C();\n```",
+    "options": [
+      "构造一个实例",
+      "运行时抛出 TypeError",
+      "SyntaxError：构造函数不能在 new 位置使用可选链",
+      "返回 undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "`new` 后面跟着包含 `?.` 的成员表达式，属于语法层面的 SyntaxError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+    "topics": [
+      "optional-chaining"
+    ]
+  },
+  {
+    "id": 2492,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet hits = 0; const maybe = null; console.log(maybe?.run(hits++), hits);\n```",
+    "options": [
+      "undefined 1",
+      "0 0",
+      "TypeError",
+      "undefined 0"
+    ],
+    "correctIndex": 3,
+    "explanation": "可选调用在求值参数之前就短路，因此 hits++ 从不执行，结果为 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+    "topics": [
+      "optional-chaining"
+    ]
+  },
+  {
+    "id": 2493,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(NaN ?? 42, 0n ?? 5, false ?? true);\n```",
+    "options": [
+      "NaN 0n false",
+      "42 5 true",
+      "NaN 5 false",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "NaN、0n 和 false 都是已定义（非 null 或 undefined）的值，因此每个 ?? 都保留左侧。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "nullish-coalescing"
+    ]
+  },
+  {
+    "id": 2494,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet settings = { retries: 0, theme: null }; settings.retries ??= 3; settings.theme ??= 'dark'; settings.timeout ??= 2000; console.log(settings.retries, settings.theme, settings.timeout);\n```",
+    "options": [
+      "3 'dark' 2000",
+      "0 'dark' 2000",
+      "0 null 2000",
+      "3 null undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "??= 只在值为 null、undefined 或缺失时赋值：retries 的 0 被保留，theme 和 timeout 被填充。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Logical_nullish_assignment",
+    "topics": [
+      "nullish-coalescing",
+      "objects"
+    ]
+  },
+  {
+    "id": 2495,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction f(v = 9) { return v ?? 7; } console.log(f(null), f(), f(undefined));\n```",
+    "options": [
+      "9 9 9",
+      "null 9 9",
+      "7 9 7",
+      "7 7 7"
+    ],
+    "correctIndex": 2,
+    "explanation": "显式的 null 会跳过参数默认值，经 ?? 落到 7；省略参数或传 undefined 则使用默认值 9。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "nullish-coalescing",
+      "functions"
+    ]
+  },
+  {
+    "id": 2496,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet calls = 0; const v = 'x' ?? (calls++); const w = null ?? (calls++); console.log(v, w, calls);\n```",
+    "options": [
+      "'x' undefined 1",
+      "'x' 0 2",
+      "'x' 0 0",
+      "'x' 0 1"
+    ],
+    "correctIndex": 3,
+    "explanation": "第一个 ?? 短路，不求值 calls++；null 的回退值对 calls++ 求值一次（得到 0），使 calls 保持为 1。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "nullish-coalescing"
+    ]
+  },
+  {
+    "id": 2497,
+    "type": "practical",
+    "question": "这段代码被解析时会发生什么？\n\n```\nconst result = null ?? 1 || 2;\n```",
+    "options": [
+      "SyntaxError：不加括号不能混用 ?? 与 ||",
+      "输出或赋值 1",
+      "赋值 2",
+      "运行时抛出 TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "语法不允许不加括号地混用 ?? 与 ||，因此在任何求值之前解析就失败了。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "nullish-coalescing",
+      "operators"
+    ]
+  },
+  {
+    "id": 2498,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst obj = { a: 1 }; console.log((obj ?? {}) === obj);\n```",
+    "options": [
+      "false",
+      "true",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "obj 不是 null 或 undefined，因此 ?? 返回同一个对象引用。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "nullish-coalescing",
+      "objects"
+    ]
+  },
+  {
+    "id": 2499,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet calls = 0; const cfg = {}; cfg.timeout ??= (calls++, 3000); cfg.timeout ??= (calls++, 9000); console.log(cfg.timeout, calls);\n```",
+    "options": [
+      "9000 2",
+      "3000 2",
+      "3000 1",
+      "undefined 0"
+    ],
+    "correctIndex": 2,
+    "explanation": "第一个 ??= 填充缺失的 timeout（calls=1）；第二个看到已有定义的值，不再求值其右侧。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Logical_nullish_assignment",
+    "topics": [
+      "nullish-coalescing"
+    ]
+  },
+  {
+    "id": 2500,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(JSON.stringify(['0' ?? 'fallback', '0' || 'fallback']));\n```",
+    "options": [
+      "'[\"0\",\"fallback\"]'",
+      "'[\"fallback\",\"0\"]'",
+      "TypeError",
+      "'[\"0\",\"0\"]'"
+    ],
+    "correctIndex": 3,
+    "explanation": "'0' 是非空（真值）字符串，因此两个运算符都保留它。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "nullish-coalescing",
+      "truthiness"
+    ]
+  },
+  {
+    "id": 2501,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst data = { user: null }; console.log(data?.user?.role ?? 'guest');\n```",
+    "options": [
+      "'guest'",
+      "'admin'",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "user 为 null，因此链得到 undefined，由 ?? 提供 'guest'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "nullish-coalescing",
+      "optional-chaining"
+    ]
+  },
+  {
+    "id": 2502,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(undefined ?? null ?? 0 ?? 9);\n```",
+    "options": [
+      "9",
+      "0",
+      "null",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "链依次跳过 undefined 和 null，在已定义的 0 处停下。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
+    "topics": [
+      "nullish-coalescing"
+    ]
+  },
+  {
+    "id": 2503,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst o = { label: 'obj', tag(parts, v) { return this.label + ':' + v; } }; console.log(o.tag`x${41 + 1}`);\n```",
+    "options": [
+      "'undefined:42'",
+      "TypeError",
+      "'obj:42'",
+      "'x:42'"
+    ],
+    "correctIndex": 2,
+    "explanation": "成员标签函数是一次方法调用，因此标签函数的 `this` 是 o，它的 label 会作为前缀加到替换值 42 之前。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
+    "topics": [
+      "template-literals",
+      "this-binding"
+    ]
+  },
+  {
+    "id": 2504,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction cap(parts) { return String(parts[0]) + '|' + parts.raw[0]; } console.log(cap`\\u{}`);\n```",
+    "options": [
+      "'\\u{}|\\u{}'",
+      "SyntaxError（标签函数不会执行）",
+      "'|\\u{}'",
+      "'undefined|\\u{}'"
+    ],
+    "correctIndex": 3,
+    "explanation": "对于带标签模板中的非法转义，cooked 段为 undefined，而 raw 会保留源文本。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
+    "topics": [
+      "template-literals"
+    ]
+  },
+  {
+    "id": 2505,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst seen = []; function tag(parts) { seen.push(parts); } function run() { tag`same`; } run(); run(); console.log(seen[0] === seen[1], Object.isFrozen(seen[0]));\n```",
+    "options": [
+      "true true",
+      "false false",
+      "true false",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "同一调用点会复用它那个已冻结的字符串数组，因此引用同一性成立，而且该数组是冻结的。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
+    "topics": [
+      "template-literals"
+    ]
+  },
+  {
+    "id": 2506,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { console.log(`${Symbol('id')}`); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "'Symbol(id)'",
+      "TypeError",
+      "undefined",
+      "SyntaxError"
+    ],
+    "correctIndex": 1,
+    "explanation": "对 Symbol 的隐式字符串转换会抛出 TypeError，这里按名称捕获了它。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol",
+    "topics": [
+      "template-literals",
+      "symbols"
+    ]
+  },
+  {
+    "id": 2507,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(typeof `${40 + 2}`);\n```",
+    "options": [
+      "'number'",
+      "'object'",
+      "'string'",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "不带标签的模板始终产生原始字符串，即使插值是数字也是如此。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
+    "topics": [
+      "template-literals",
+      "data-types"
+    ]
+  },
+  {
+    "id": 2508,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst o = { toString() { return 'OBJ!'; } }; console.log(`val=${o}`);\n```",
+    "options": [
+      "'val=[object Object]'",
+      "'val=undefined'",
+      "TypeError",
+      "'val=OBJ!'"
+    ],
+    "correctIndex": 3,
+    "explanation": "插值通过 ToString 转换对象，这里调用了自定义的 toString()。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
+    "topics": [
+      "template-literals",
+      "coercion"
+    ]
+  },
+  {
+    "id": 2509,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(`${[1, [2, 3]]}`);\n```",
+    "options": [
+      "'1,2,3'",
+      "'[1,[2,3]]'",
+      "'1,[2,3]'",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "数组转字符串时会用逗号递归连接，得到 1,2,3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/toString",
+    "topics": [
+      "template-literals",
+      "arrays"
+    ]
+  },
+  {
+    "id": 2510,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(String.raw`path\\nfile`);\n```",
+    "options": [
+      "'path\\nfile'，带一个真实的换行符",
+      "\"path\\\\nfile\"（反斜杠按字面保留）",
+      "'pathfile'",
+      "SyntaxError"
+    ],
+    "correctIndex": 1,
+    "explanation": "String.raw 使用 raw 段，因此反斜杠加 n 仍保留为两个字面字符。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/raw",
+    "topics": [
+      "template-literals"
+    ]
+  },
+  {
+    "id": 2511,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(`outer ${`inner ${2 + 3}`} done`);\n```",
+    "options": [
+      "'outer inner ${2 + 3} done'",
+      "'inner 5'",
+      "'outer inner 5 done'",
+      "SyntaxError：不允许嵌套"
+    ],
+    "correctIndex": 2,
+    "explanation": "嵌套模板先作为子表达式求值为 'inner 5'，然后再进行外层替换。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
+    "topics": [
+      "template-literals"
+    ]
+  },
+  {
+    "id": 2512,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nfunction tag(parts, ...vals) { return parts.join('|') + '#' + vals.join(','); } console.log(tag`a${1}b${2}c`);\n```",
+    "options": [
+      "'abc#1,2'",
+      "'a|b|c#12'",
+      "TypeError",
+      "'a|b|c#1,2'"
+    ],
+    "correctIndex": 3,
+    "explanation": "标签函数接收到三个 cooked 段（这里用 | 连接），再加上两个替换值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Template_literals",
+    "topics": [
+      "template-literals"
+    ]
+  },
+  {
+    "id": 2513,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(Symbol.for('app') === Symbol.for('app'), Symbol.keyFor(Symbol.for('app')));\n```",
+    "options": [
+      "true 'app'",
+      "false undefined",
+      "true undefined",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "Symbol.for 返回该键在注册表中的单例，而 keyFor 会取回那个键。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/for",
+    "topics": [
+      "symbols"
+    ]
+  },
+  {
+    "id": 2514,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(Symbol.keyFor(Symbol('local')), Symbol('x').description, Symbol().description);\n```",
+    "options": [
+      "'local' 'x' ''",
+      "undefined 'x' undefined",
+      "'' '' ''",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "非注册表中的 Symbol 没有键（undefined）；有描述的 Symbol 其 description 为 'x'，而无参数时为 undefined。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/keyFor",
+    "topics": [
+      "symbols"
+    ]
+  },
+  {
+    "id": 2515,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { new Symbol('x'); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "不会输出任何内容",
+      "SyntaxError",
+      "TypeError",
+      "ReferenceError"
+    ],
+    "correctIndex": 2,
+    "explanation": "Symbol 不能用 new 调用；TypeError 被捕获并输出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol",
+    "topics": [
+      "symbols"
+    ]
+  },
+  {
+    "id": 2516,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst s = Symbol('wrapped'); const boxed = Object(s); console.log(typeof boxed, boxed == s, boxed === s);\n```",
+    "options": [
+      "'symbol' true true",
+      "'object' false false",
+      "TypeError",
+      "'object' true false"
+    ],
+    "correctIndex": 3,
+    "explanation": "装箱会创建包装对象：宽松相等会解包到 Symbol，而严格相等则不成立。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object",
+    "topics": [
+      "symbols",
+      "data-types"
+    ]
+  },
+  {
+    "id": 2517,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nclass C { static [Symbol.hasInstance](x) { return x && x.tag === 'C'; } } console.log({ tag: 'C' } instanceof C, {} instanceof C);\n```",
+    "options": [
+      "true false",
+      "true true",
+      "false false",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "自定义的 hasInstance 依据 tag 决定是否属于该类，因此只有带该 tag 的对象能通过。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/hasInstance",
+    "topics": [
+      "symbols",
+      "classes"
+    ]
+  },
+  {
+    "id": 2518,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(Object.prototype.toString.call({ [Symbol.toStringTag]: 'Widget' }));\n```",
+    "options": [
+      "'[object Object]'",
+      "'[object Widget]'",
+      "'Widget'",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "toStringTag 提供了 Object.prototype.toString 所使用的方括号内的名称。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toStringTag",
+    "topics": [
+      "symbols"
+    ]
+  },
+  {
+    "id": 2519,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst weird = { length: 2, 0: 'a', 1: 'b', [Symbol.isConcatSpreadable]: false }; console.log([].concat(weird).length, Array.isArray([].concat(weird)[0]));\n```",
+    "options": [
+      "2 true",
+      "1 true",
+      "1 false",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "当 isConcatSpreadable 为 false 时，concat 会把 weird 作为单个元素追加，而不是展开它的索引。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/isConcatSpreadable",
+    "topics": [
+      "symbols",
+      "arrays"
+    ]
+  },
+  {
+    "id": 2520,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst a = Symbol('k'); const b = Symbol('k'); const m = new Map([[a, 1], [b, 2]]); console.log(m.size, m.get(a), m.get(b));\n```",
+    "options": [
+      "1 2 2",
+      "2 2 1",
+      "TypeError",
+      "2 1 2"
+    ],
+    "correctIndex": 3,
+    "explanation": "描述相同并不会让 Symbol 合并；a 和 b 是不同的 Map 键。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map",
+    "topics": [
+      "symbols",
+      "map-set"
+    ]
+  },
+  {
+    "id": 2521,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(typeof [][Symbol.iterator], Array.prototype[Symbol.iterator] === [].__proto__[Symbol.iterator]);\n```",
+    "options": [
+      "'function' true",
+      "'undefined' false",
+      "'object' true",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "数组在其原型上暴露了共享的知名迭代器函数。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator",
+    "topics": [
+      "symbols",
+      "iterators"
+    ]
+  },
+  {
+    "id": 2522,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst s = Symbol('s'); const o = { [s]: 5, plain: 6 }; console.log(o[s], Object.keys(o).join(','), Object.getOwnPropertySymbols(o).length);\n```",
+    "options": [
+      "undefined 'plain' 0",
+      "5 'plain' 1",
+      "5 'plain,s' 1",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "以 Symbol 为键的值可以直接读取，会被 Object.keys 隐藏，但可通过 getOwnPropertySymbols 看到。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertySymbols",
+    "topics": [
+      "symbols",
+      "objects"
+    ]
+  },
+  {
+    "id": 2523,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { console.log(1n + 1); } catch (e) { console.log(e.name); } console.log(1n > 0);\n```",
+    "options": [
+      "先输出 2，然后 true",
+      "先 TypeError，然后 TypeError",
+      "先 TypeError，然后 true",
+      "不会输出任何内容"
+    ],
+    "correctIndex": 2,
+    "explanation": "混合算术运算会抛出 TypeError，而混合的关系比较是允许的并返回 true。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "bigint"
+    ]
+  },
+  {
+    "id": 2524,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { console.log(2n ** -1n); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "0",
+      "0.5",
+      "2n",
+      "RangeError"
+    ],
+    "correctIndex": 3,
+    "explanation": "BigInt 的负指数会抛出 RangeError，因为结果会是分数。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "bigint"
+    ]
+  },
+  {
+    "id": 2525,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(-7n / 2n, -7n % 2n, 8n / 3n);\n```",
+    "options": [
+      "-3n -1n 2n",
+      "-4n -1n 2n",
+      "-3n 1n 2n",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "除法向零截断（-3n），余数保留被除数的符号（-1n）；8/3 截断为 2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "bigint"
+    ]
+  },
+  {
+    "id": 2526,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(1n << 64n);\n```",
+    "options": [
+      "1n",
+      "18446744073709551616n",
+      "0n",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "BigInt 的移位是任意精度的，因此 1 左移 64 位就是 2^64。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "bigint",
+      "operators"
+    ]
+  },
+  {
+    "id": 2527,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(BigInt.asUintN(3, -1n), BigInt.asIntN(3, 8n));\n```",
+    "options": [
+      "-1n 8n",
+      "255n -8n",
+      "7n 0n",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "asUintN(3,-1) 回绕为 7；asIntN(3,8) 在有符号 3 位范围内把 8 对 8 取模回绕为 0。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt/asUintN",
+    "topics": [
+      "bigint"
+    ]
+  },
+  {
+    "id": 2528,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(JSON.stringify({ n: 10n }, (k, v) => typeof v === 'bigint' ? v.toString() : v));\n```",
+    "options": [
+      "'{\"n\":10}'，其中 10 是数字",
+      "仍然抛出 TypeError",
+      "'{}'",
+      "'{\"n\":\"10\"}'"
+    ],
+    "correctIndex": 3,
+    "explanation": "把 BigInt 转换为字符串的 replacer 会生成有效的 JSON，其中 \"10\" 是字符串值。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+    "topics": [
+      "bigint",
+      "json"
+    ]
+  },
+  {
+    "id": 2529,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { BigInt('1.5'); } catch (e) { console.log(e.name); } try { BigInt(1.5); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "SyntaxError RangeError",
+      "RangeError SyntaxError",
+      "两者都是 TypeError",
+      "两者都返回 1n"
+    ],
+    "correctIndex": 0,
+    "explanation": "字符串形式解析失败（SyntaxError）；数字形式不是整数（RangeError）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "bigint",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 2530,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(BigInt(true), BigInt(false)); try { BigInt(null); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "1n 0n null",
+      "1n 0n TypeError",
+      "TypeError TypeError TypeError",
+      "0n 0n TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "布尔值会转换为 1n/0n，而 null 会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "bigint"
+    ]
+  },
+  {
+    "id": 2531,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(5n == '5', 5n === 5, 5n == 5);\n```",
+    "options": [
+      "true true true",
+      "false false false",
+      "true false true",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "宽松相等会在字符串/数字表示之间转换，而严格相等要求类型也相同。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "bigint",
+      "equality"
+    ]
+  },
+  {
+    "id": 2532,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet x = 10n; x += 5n; x--; console.log(x, typeof x);\n```",
+    "options": [
+      "15n 'number'",
+      "14n 'number'",
+      "TypeError",
+      "14n 'bigint'"
+    ],
+    "correctIndex": 3,
+    "explanation": "复合的 BigInt 赋值和自减都保持在 BigInt 中：10+5-1 = 14n，类型为 bigint。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+    "topics": [
+      "bigint",
+      "operators"
+    ]
+  },
+  {
+    "id": 2533,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst o = JSON.parse('{\\\"a\\\":1,\\\"b\\\":2}', (k, v) => k === 'b' ? undefined : v); console.log(Object.keys(o).join(','));\n```",
+    "options": [
+      "'a'",
+      "'a,b'",
+      "'b'",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "对键 b 在 reviver 中返回 undefined 会从解析出的对象中删除该属性。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 2534,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(JSON.stringify({ a: 1 }, null, 2).split('\\n').length);\n```",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "0"
+    ],
+    "correctIndex": 1,
+    "explanation": "使用 2 空格缩进的格式化输出会产生三行：开括号、a 成员、闭括号。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 2535,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(JSON.parse('{\\\"a\\\":1,\\\"a\\\":2}').a);\n```",
+    "options": [
+      "1",
+      "undefined",
+      "2",
+      "SyntaxError"
+    ],
+    "correctIndex": 2,
+    "explanation": "JSON 文本中的重复键会按顺序应用，因此最后一个 a 的值（2）生效。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 2536,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(JSON.parse('9007199254740993'));\n```",
+    "options": [
+      "9007199254740993",
+      "'9007199254740993'",
+      "SyntaxError",
+      "9007199254740992"
+    ],
+    "correctIndex": 3,
+    "explanation": "该整数超过了 MAX_SAFE_INTEGER，会舍入到最接近的双精度浮点数 9007199254740992。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+    "topics": [
+      "json",
+      "bigint"
+    ]
+  },
+  {
+    "id": 2537,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst x = { inner: { toJSON(key) { return key + '!'; } } }; console.log(JSON.stringify(x));\n```",
+    "options": [
+      "'{\"inner\":\"inner!\"}'",
+      "'{}'",
+      "'{\"inner\":{}}'",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "toJSON 接收到它的键（'inner'），其返回值替换了被序列化的成员。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 2538,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(JSON.stringify([undefined, () => 1, Symbol('s'), null]));\n```",
+    "options": [
+      "'[]'",
+      "'[null,null,null,null]'",
+      "'[null]'",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "不受支持的数组元素（undefined、函数、symbol）会被序列化为 null，并保留全部四个位置。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 2539,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst o = JSON.parse(JSON.stringify({ d: new Date(0) })); console.log(typeof o.d);\n```",
+    "options": [
+      "'object'",
+      "'number'",
+      "'string'",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Date 的 toJSON 会生成 ISO 字符串，parse 会把它作为普通字符串返回（默认不会还原）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 2540,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { const o = {}; o.self = o; JSON.stringify(o); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "不会输出任何内容",
+      "SyntaxError",
+      "RangeError",
+      "TypeError"
+    ],
+    "correctIndex": 3,
+    "explanation": "循环结构无法被序列化；stringify 会抛出关于循环转换的 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 2541,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst keys = []; JSON.parse('{\\\"outer\\\":{\\\"inner\\\":1}}', (k, v) => { keys.push(k); return v; }); console.log(keys.filter((k) => k !== '').join(','));\n```",
+    "options": [
+      "'inner,outer'",
+      "'outer,inner'",
+      "'outer'",
+      "''"
+    ],
+    "correctIndex": 0,
+    "explanation": "reviver 自底向上运行，因此 inner 会先于它的父级 outer 被访问并记录。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 2542,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconsole.log(JSON.stringify({ keep: 1, drop: 2 }, ['keep']));\n```",
+    "options": [
+      "'{\"keep\":1,\"drop\":2}'",
+      "'{\"keep\":1}'",
+      "'{}'",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "数组形式的 replacer 只白名单列出所给的键，因此只有 keep 被序列化。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+    "topics": [
+      "json"
+    ]
+  },
+  {
+    "id": 2543,
+    "type": "practical",
+    "question": "HTML：`<div id=\"parent\"><button id=\"child\">go</button></div>` 会输出什么？\n\n```\nparent.addEventListener('click', (e) => console.log(e.target.id, e.currentTarget.id)); child.click();\n```",
+    "options": [
+      "'parent' 'parent'",
+      "'child' 'child'",
+      "'child' 'parent'",
+      "什么都不输出（没有处理函数运行）"
+    ],
+    "correctIndex": 2,
+    "explanation": "冒泡事件的 target 是被点击的子元素，而在父元素监听器上的 currentTarget 是父元素。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Event/target",
+    "topics": [
+      "dom",
+      "events"
+    ]
+  },
+  {
+    "id": 2544,
+    "type": "practical",
+    "question": "HTML：`<div id=\"parent\"><button id=\"child\">go</button></div>` 按顺序会输出什么？\n\n```\nparent.addEventListener('click', () => console.log('capture'), true); child.addEventListener('click', () => console.log('bubble')); child.click();\n```",
+    "options": [
+      "'bubble' 'capture'",
+      "仅 'bubble'",
+      "仅 'capture'",
+      "'capture' 'bubble'"
+    ],
+    "correctIndex": 3,
+    "explanation": "祖先元素上的捕获监听器在捕获阶段运行，早于目标/冒泡处理函数。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener",
+    "topics": [
+      "dom",
+      "events"
+    ]
+  },
+  {
+    "id": 2545,
+    "type": "practical",
+    "question": "HTML：`<button id=\"child\">go</button>` 会输出什么？\n\n```\nchild.addEventListener('click', () => console.log('hit'), { once: true }); child.click(); child.click();\n```",
+    "options": [
+      "'hit'",
+      "'hit' 'hit'",
+      "什么都不输出",
+      "'hit' 输出两次后移除"
+    ],
+    "correctIndex": 0,
+    "explanation": "once 监听器在第一次触发后会移除自身，因此第二次点击不会再输出任何内容。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener",
+    "topics": [
+      "dom",
+      "events"
+    ]
+  },
+  {
+    "id": 2546,
+    "type": "practical",
+    "question": "HTML：`<div id=\"parent\"><button id=\"child\">go</button></div>` 按顺序会输出什么？\n\n```\nchild.addEventListener('click', (e) => { console.log('one'); e.stopImmediatePropagation(); }); child.addEventListener('click', () => console.log('two')); parent.addEventListener('click', () => console.log('parent')); child.click();\n```",
+    "options": [
+      "'one' 'two' 'parent'",
+      "仅 'one'",
+      "'one' 'parent'",
+      "什么都不输出"
+    ],
+    "correctIndex": 1,
+    "explanation": "stopImmediatePropagation 会阻止同一元素上剩余的监听器以及所有祖先元素上的监听器。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Event/stopImmediatePropagation",
+    "topics": [
+      "dom",
+      "events"
+    ]
+  },
+  {
+    "id": 2547,
+    "type": "practical",
+    "question": "HTML：`<div id=\"box\"><b>old</b></div>` 会输出什么？\n\n```\nbox.textContent = '<b>new</b>'; console.log(box.childNodes.length, box.textContent);\n```",
+    "options": [
+      "2 '<b>new</b>'",
+      "0 ''",
+      "1 '<b>new</b>'",
+      "1 'new'"
+    ],
+    "correctIndex": 2,
+    "explanation": "textContent 会用单个纯文本节点替换子节点；标记字符会作为文本存储，而不是元素。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Node/textContent",
+    "topics": [
+      "dom",
+      "security"
+    ]
+  },
+  {
+    "id": 2548,
+    "type": "practical",
+    "question": "HTML：`<div class=\"item\"></div><div class=\"item\"></div>` 会输出什么？\n\n```\nconst all = document.querySelectorAll('.item'); const live = document.getElementsByClassName('item'); const d = document.createElement('div'); d.className = 'item'; document.body.append(d); console.log(all.length, live.length);\n```",
+    "options": [
+      "3 3",
+      "3 2",
+      "2 2",
+      "2 3"
+    ],
+    "correctIndex": 3,
+    "explanation": "querySelectorAll 返回的 NodeList 是静态快照（2），而实时的 HTMLCollection 在追加后会增长到 3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Document/querySelectorAll",
+    "topics": [
+      "dom"
+    ]
+  },
+  {
+    "id": 2549,
+    "type": "practical",
+    "question": "HTML：`<button id=\"child\" data-user-id=\"42\">go</button>` 会输出什么？\n\n```\nconsole.log(child.dataset.userId); child.dataset.userId = '7'; console.log(child.getAttribute('data-user-id'));\n```",
+    "options": [
+      "'42' '7'",
+      "'undefined' '42'",
+      "'42' '42'",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "dataset.userId 与 data-user-id 双向映射，先读取 '42'，随后把 '7' 写入该属性。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLElement/dataset",
+    "topics": [
+      "dom"
+    ]
+  },
+  {
+    "id": 2550,
+    "type": "practical",
+    "question": "HTML：`<button id=\"child\" class=\"active\">go</button>` 会输出什么？\n\n```\nchild.classList.toggle('active', false); child.classList.toggle('active', false); console.log(child.classList.contains('active'));\n```",
+    "options": [
+      "true",
+      "false",
+      "TypeError",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "带 force=false 的 toggle 总是移除，因此重复调用是幂等的，active 始终不存在。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/DOMTokenList/toggle",
+    "topics": [
+      "dom"
+    ]
+  },
+  {
+    "id": 2551,
+    "type": "practical",
+    "question": "HTML：`<button id=\"child\">go</button>` 会输出什么？\n\n```\nconst ac = new AbortController(); child.addEventListener('click', () => console.log('hit'), { signal: ac.signal }); ac.abort(); child.click(); console.log('done');\n```",
+    "options": [
+      "'hit' 'done'",
+      "什么都不输出",
+      "仅 'done'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "中止 signal 会移除监听器，因此点击不会触发它，只会输出 'done'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal",
+    "topics": [
+      "dom",
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 2552,
+    "type": "practical",
+    "question": "HTML：`<div id=\"box\"></div>` 会输出什么？\n\n```\nconst span = document.createElement('span'); box.append('text', span); console.log(box.childNodes.length, box.firstChild.textContent);\n```",
+    "options": [
+      "1 'text'",
+      "2 ''",
+      "TypeError（append 只接受一个节点）",
+      "2 'text'"
+    ],
+    "correctIndex": 3,
+    "explanation": "append 接受多个字符串/节点参数，会创建一个文本节点加上 span 元素（共 2 个子节点）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Element/append",
+    "topics": [
+      "dom"
+    ]
+  },
+  {
+    "id": 2553,
+    "type": "practical",
+    "question": "HTML：`<button id=\"child\">go</button>` 会输出什么？\n\n```\nchild.addEventListener('click', (e) => e.preventDefault()); console.log(child.dispatchEvent(new Event('click', { cancelable: true })));\n```",
+    "options": [
+      "false",
+      "true",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "处理函数取消了可取消事件，因此 dispatchEvent 返回 false。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/dispatchEvent",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 2554,
+    "type": "practical",
+    "question": "HTML：`<div id=\"scroller\">text</div>` 会输出什么？\n\n```\nscroller.addEventListener('wheel', (e) => { e.preventDefault(); console.log(e.defaultPrevented); }, { passive: true }); scroller.dispatchEvent(new Event('wheel', { cancelable: true }));\n```",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "被动监听器无法取消事件，因此尽管调用了 preventDefault，defaultPrevented 仍为 false。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 2555,
+    "type": "practical",
+    "question": "HTML：`<input id=\"field\">` 会输出什么？\n\n```\nfield.addEventListener('keydown', (e) => console.log(e.key, e.code)); field.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', code: 'KeyA' }));\n```",
+    "options": [
+      "'a' 'KeyQ'",
+      "undefined undefined",
+      "'a' 'KeyA'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "派发的 KeyboardEvent 会把 key 'a' 和物理按键 code 'KeyA' 传给处理函数。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/KeyboardEvent/key",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 2556,
+    "type": "practical",
+    "question": "HTML：`<input id=\"field\">` 按顺序会输出什么？\n\n```\nfield.addEventListener('input', () => console.log('input')); field.addEventListener('change', () => console.log('change')); field.dispatchEvent(new Event('input')); field.dispatchEvent(new Event('change'));\n```",
+    "options": [
+      "'change' 'input'",
+      "仅 'input'",
+      "什么都不输出",
+      "'input' 'change'"
+    ],
+    "correctIndex": 3,
+    "explanation": "每个派发的事件都会按派发顺序调用其对应的监听器：先 input，后 change。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLInputElement/input_event",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 2557,
+    "type": "practical",
+    "question": "HTML：`<div id=\"list\"><button data-action=\"save\"><span>Save</span></button></div>` 会输出什么？\n\n```\nlist.addEventListener('click', (e) => { const btn = e.target.closest('[data-action]'); console.log(btn && btn.dataset.action); }); list.querySelector('span').click();\n```",
+    "options": [
+      "'save'",
+      "null",
+      "undefined",
+      "'span'"
+    ],
+    "correctIndex": 0,
+    "explanation": "closest 找到被点击 span 的 save 按钮祖先，dataset.action 读取到 'save'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Element/closest",
+    "topics": [
+      "events",
+      "dom"
+    ]
+  },
+  {
+    "id": 2558,
+    "type": "practical",
+    "question": "HTML：`<div id=\"parent\"><button id=\"child\">go</button></div>` 按顺序会输出什么？\n\n```\nparent.addEventListener('click', (e) => { console.log('capture'); e.stopPropagation(); }, true); child.addEventListener('click', () => console.log('target')); child.click();\n```",
+    "options": [
+      "'capture' 'target'",
+      "仅 'capture'",
+      "'target' 'capture'",
+      "什么都不输出"
+    ],
+    "correctIndex": 1,
+    "explanation": "在捕获阶段停止传播会阻止事件到达目标处理函数。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Event/stopPropagation",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 2559,
+    "type": "practical",
+    "question": "HTML：`<button id=\"child\">go</button>` 会输出什么？\n\n```\nconst h = () => console.log('fired'); child.addEventListener('click', h, true); child.removeEventListener('click', h, false); child.click();\n```",
+    "options": [
+      "什么都不输出",
+      "'fired' 两次",
+      "'fired'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "移除时使用了错误的捕获标志（false 而注册时为 true），因此监听器仍然存在并触发了。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/removeEventListener",
+    "topics": [
+      "events"
+    ]
+  },
+  {
+    "id": 2560,
+    "type": "practical",
+    "question": "HTML：`<button id=\"child\">go</button>` 会输出什么？\n\n```\nconst ac = new AbortController(); child.addEventListener('click', () => console.log('old'), { signal: ac.signal }); ac.abort(); child.addEventListener('click', () => console.log('new')); child.click();\n```",
+    "options": [
+      "'old' 'new'",
+      "仅 'old'",
+      "什么都不输出",
+      "仅 'new'"
+    ],
+    "correctIndex": 3,
+    "explanation": "中止操作移除了第一个监听器；点击时只有随后添加的处理函数运行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/AbortSignal",
+    "topics": [
+      "events",
+      "abort-controller"
+    ]
+  },
+  {
+    "id": 2561,
+    "type": "practical",
+    "question": "HTML：`<div id=\"host\"></div>` 会输出什么？\n\n```\nconst root = host.attachShadow({ mode: 'open' }); root.innerHTML = '<button id=\"inner\">in</button>'; const inner = root.querySelector('#inner'); host.addEventListener('click', (e) => console.log(e.composedPath().includes(inner), e.target === host)); inner.click();\n```",
+    "options": [
+      "true true",
+      "false false",
+      "true false",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "composedPath 会跨越影子边界并包含 inner，而对外部监听器来说 target 会被重定向为 host。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Event/composedPath",
+    "topics": [
+      "events",
+      "dom"
+    ]
+  },
+  {
+    "id": 2562,
+    "type": "practical",
+    "question": "HTML：`<form id=\"form\"><input required></form>` 会输出什么？\n\n```\nform.addEventListener('submit', () => console.log('submitted')); form.requestSubmit(); console.log('done');\n```",
+    "options": [
+      "'submitted' 'done'",
+      "仅 'done'（校验阻止了提交）",
+      "什么都不输出",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "requestSubmit 会先运行校验；空的必填字段阻止了提交，因此只出现最后一行输出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLFormElement/requestSubmit",
+    "topics": [
+      "events",
+      "dom"
+    ]
+  },
+  {
+    "id": 2563,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlocalStorage.setItem('flag', true); localStorage.setItem('nothing', null); console.log(localStorage.getItem('flag'), typeof localStorage.getItem('flag'), localStorage.getItem('nothing'));\n```",
+    "options": [
+      "true 'boolean' null",
+      "1 'number' ''",
+      "'true' 'string' 'null'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "setItem 会把参数转为字符串：true 变成 'true'，null 变成 'null'，读回时都是字符串。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Storage/setItem",
+    "topics": [
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2564,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlocalStorage.setItem('prefs', { theme: 'dark' }); console.log(localStorage.getItem('prefs'));\n```",
+    "options": [
+      "'{\"theme\":\"dark\"}'",
+      "undefined",
+      "TypeError",
+      "'[object Object]'"
+    ],
+    "correctIndex": 3,
+    "explanation": "普通对象会通过 String() 转为字符串，除非显式使用 JSON.stringify，否则得到 '[object Object]'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Storage/setItem",
+    "topics": [
+      "browser-storage",
+      "json"
+    ]
+  },
+  {
+    "id": 2565,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlocalStorage.setItem('length', '999'); localStorage.setItem('a', '1'); console.log(localStorage.length, localStorage.getItem('length'));\n```",
+    "options": [
+      "2 '999'",
+      "999 '999'",
+      "1 '999'",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "存储的键会计入 length（2），而内置的 length 属性会遮蔽同名键；getItem 仍然返回 '999'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Storage/length",
+    "topics": [
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2566,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlocalStorage.setItem('b', '1'); localStorage.setItem('a', '2'); localStorage.setItem('b', '3'); console.log(localStorage.key(0), localStorage.key(1), localStorage.getItem('b'));\n```",
+    "options": [
+      "'a' 'b' '3'",
+      "'b' 'a' '3'",
+      "'b' 'a' '1'",
+      "undefined undefined '3'"
+    ],
+    "correctIndex": 1,
+    "explanation": "更新 b 会保留其原始插入位置，因此键顺序仍是 b、a，且 b 的值为新值 3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Storage/key",
+    "topics": [
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2567,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlocalStorage.setItem('only', 'x'); localStorage.removeItem('missing'); console.log(localStorage.length, localStorage.getItem('only'));\n```",
+    "options": [
+      "0 null",
+      "2 'x'",
+      "1 'x'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "移除不存在的键是无害的空操作；已有条目和 length 都不受影响。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Storage/removeItem",
+    "topics": [
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2568,
+    "type": "practical",
+    "question": "标签页 A（同源）执行 `localStorage.setItem('theme', 'dark')`。在标签页 B 中，监听器输出 `e.key, e.oldValue, e.newValue`。标签页 B 会输出什么？",
+    "options": [
+      "'theme' 'dark' null",
+      "什么都不输出（同标签页规则同样适用于跨标签页）",
+      "TypeError",
+      "'theme' null 'dark'"
+    ],
+    "correctIndex": 3,
+    "explanation": "共享该存储区域的其他文档会收到一个 StorageEvent，其 oldValue 为 null（新键），newValue 为 'dark'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/StorageEvent",
+    "topics": [
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2569,
+    "type": "practical",
+    "question": "原始标签页：`sessionStorage.setItem('step', '2')`。该标签页被复制；在副本中，代码输出该值，然后将其设为 '3'。随后原始标签页输出该值。会输出什么？",
+    "options": [
+      "副本 '2'，原始页 '2'（快照已分叉）",
+      "副本 '2'，原始页 '3'（共享实时状态）",
+      "副本 null，原始页 '2'",
+      "两者都抛出异常"
+    ],
+    "correctIndex": 0,
+    "explanation": "复制操作会克隆 sessionStorage 快照；副本之后的写入不会影响原始标签页。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/sessionStorage",
+    "topics": [
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2570,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlocalStorage.setItem('prefs', JSON.stringify({ theme: 'dark', volume: 7 })); const p = JSON.parse(localStorage.getItem('prefs')); console.log(p.theme, p.volume + 1);\n```",
+    "options": [
+      "'dark' '71'",
+      "'dark' 8",
+      "undefined undefined",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "显式的 JSON.stringify/parse 往返转换了对象，因此 volume 是数字 7，加 1 得到 8。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/localStorage",
+    "topics": [
+      "browser-storage",
+      "json"
+    ]
+  },
+  {
+    "id": 2571,
+    "type": "practical",
+    "question": "在 prefs 保存 '{bad' 的情况下，会输出什么？`try { JSON.parse(localStorage.getItem('prefs')); } catch (e) { console.log(e.name); }`",
+    "options": [
+      "不输出任何内容",
+      "TypeError",
+      "SyntaxError",
+      "'ok'"
+    ],
+    "correctIndex": 2,
+    "explanation": "存储的损坏文本不是有效 JSON，因此 JSON.parse 抛出 SyntaxError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+    "topics": [
+      "browser-storage",
+      "json"
+    ]
+  },
+  {
+    "id": 2572,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlocalStorage.setItem('mode', 'keep'); sessionStorage.setItem('mode', 'tab'); sessionStorage.clear(); console.log(localStorage.getItem('mode'), sessionStorage.getItem('mode'));\n```",
+    "options": [
+      "'tab' 'tab'",
+      "'keep' 'tab'",
+      "null null",
+      "'keep' null"
+    ],
+    "correctIndex": 3,
+    "explanation": "清空 sessionStorage 只会清空该标签页的存储区域；localStorage 中同名键的条目仍然保留。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Web_Storage_API",
+    "topics": [
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2573,
+    "type": "practical",
+    "question": "页面源 https://app.example 请求 https://api.example/data（简单 GET）。响应发送 Access-Control-Allow-Origin: https://other.example。catch 输出 e.name。会输出什么？",
+    "options": [
+      "'TypeError'",
+      "'SyntaxError'",
+      "'AbortError'",
+      "'什么都不输出（请求成功）'"
+    ],
+    "correctIndex": 0,
+    "explanation": "源与 ACAO 不匹配，因此浏览器阻止读取，fetch 以 TypeError 拒绝。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 2574,
+    "type": "practical",
+    "question": "页面源 https://app.example 携带请求头 X-Token 请求 https://api.example/items。预检允许了该方法，但没有发送 Access-Control-Allow-Headers。页面最终能从 catch 处理函数中输出什么？",
+    "options": [
+      "'SyntaxError'",
+      "'TypeError'",
+      "响应正文",
+      "'AbortError'"
+    ],
+    "correctIndex": 1,
+    "explanation": "由于没有获得 X-Token 的许可，真正的请求根本不会发送；fetch 以 TypeError 拒绝。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors",
+      "fetch"
+    ]
+  },
+  {
+    "id": 2575,
+    "type": "practical",
+    "question": "一个跨源响应包含 X-Trace-Id: t-9 和 Access-Control-Expose-Headers: X-Trace-Id。`res.headers.get('X-Trace-Id')` 会输出什么？",
+    "options": [
+      "null",
+      "'TypeError'",
+      "'t-9'",
+      "''"
+    ],
+    "correctIndex": 2,
+    "explanation": "被暴露的自定义响应头在跨源时变为可读，返回 't-9'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 2576,
+    "type": "practical",
+    "question": "页面源 https://app.example 以 credentials 'include' 请求 https://api.example/me。响应只发送了 Access-Control-Allow-Origin: *。catch 输出 e.name。会输出什么？",
+    "options": [
+      "'AbortError'",
+      "什么都不输出（通配符允许携带凭据）",
+      "'SyntaxError'",
+      "'TypeError'"
+    ],
+    "correctIndex": 3,
+    "explanation": "携带凭据的读取不能使用通配符源；浏览器以 TypeError 拒绝。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 2577,
+    "type": "practical",
+    "question": "`fetch(url, { mode: 'no-cors', method: 'POST' })` 跨源解析成功。`res.type` 和 `res.status` 分别读出什么？",
+    "options": [
+      "'opaque' 0",
+      "'basic' 200",
+      "'cors' 201",
+      "'default' 404"
+    ],
+    "correctIndex": 0,
+    "explanation": "no-cors 会产生一个不透明响应，其 type 为 'opaque'，status 为 0。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Fetch_API/Using_Fetch",
+    "topics": [
+      "cors",
+      "fetch"
+    ]
+  },
+  {
+    "id": 2578,
+    "type": "practical",
+    "question": "某个 URL 的预检响应发送了 Access-Control-Max-Age: 600。在一分钟内，相同的跨源请求再次发起。浏览器总共发送了多少次预检 OPTIONS 请求？",
+    "options": [
+      "2（每次 fetch 一次）",
+      "1（复用缓存的预检）",
+      "0（max-age 禁用预检）",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "在 max-age 有效期内会复用缓存的预检授权，因此只发送了第一次 OPTIONS。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 2579,
+    "type": "practical",
+    "question": "一个 PUT 请求触发了预检。响应的 Access-Control-Allow-Methods 只列出了 GET 和 POST。catch 输出 e.name。会输出什么？",
+    "options": [
+      "'AbortError'",
+      "'SyntaxError'",
+      "'TypeError'",
+      "什么都不输出（PUT 继续执行）"
+    ],
+    "correctIndex": 2,
+    "explanation": "PUT 不在允许的方法中，因此浏览器阻止真正的请求，fetch 以 TypeError 拒绝。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 2580,
+    "type": "practical",
+    "question": "发送了一个跨源简单 POST（text/plain），服务器递增了计数器但没有返回 CORS 响应头；JS 捕获了拒绝。计数器中的值是多少？",
+    "options": [
+      "0（请求从未发送）",
+      "2（拒绝后重试）",
+      "undefined",
+      "1（尽管读取被阻止，请求仍被处理）"
+    ],
+    "correctIndex": 3,
+    "explanation": "简单请求不会经过预检就直接发送；尽管 JS 无法读取响应，服务器仍处理了该 POST。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 2581,
+    "type": "practical",
+    "question": "一个携带凭据的 fetch 发送 Authorization: Bearer t。预检响应为 Access-Control-Allow-Headers: *。catch 输出 e.name。会输出什么？",
+    "options": [
+      "'TypeError'",
+      "什么都不输出（通配符覆盖了它）",
+      "'AbortError'",
+      "'SyntaxError'"
+    ],
+    "correctIndex": 0,
+    "explanation": "对于携带凭据的请求，通配符不覆盖 Authorization，因此以 TypeError 拒绝授权。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS",
+    "topics": [
+      "cors",
+      "security"
+    ]
+  },
+  {
+    "id": 2582,
+    "type": "practical",
+    "question": "页面源是 https://app.example。响应发送 Access-Control-Allow-Origin: https://app.example:8443。catch 输出 e.name。会输出什么？",
+    "options": [
+      "什么都不输出（主机匹配）",
+      "'TypeError'（端口不匹配属于不同的源）",
+      "'SyntaxError'",
+      "'AbortError'"
+    ],
+    "correctIndex": 1,
+    "explanation": "源包含端口：该许可指向不同端口的源，因此读取被以 TypeError 阻止。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Origin",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 2583,
+    "type": "practical",
+    "question": "服务器在 https://app.example 上只设置了 `Set-Cookie: session=xyz; HttpOnly; Secure; Path=/`。页面脚本读取 document.cookie 时会输出什么？",
+    "options": [
+      "'session=xyz'",
+      "'xyz'",
+      "''（空字符串：HttpOnly 使其对 JS 隐藏）",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "HttpOnly 标记会让 document.cookie 无法读到它，因此这里的脚本读到的是空字符串。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Security",
+    "topics": [
+      "security",
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2584,
+    "type": "practical",
+    "question": "https://app.example 把 localStorage 的键 'prefs' 设为 'dark'。https://other.example 上的代码运行 `localStorage.getItem('prefs')`。会输出什么？",
+    "options": [
+      "'dark'",
+      "TypeError",
+      "'dark'（经共享存储）",
+      "null（存储按源隔离）"
+    ],
+    "correctIndex": 3,
+    "explanation": "浏览器存储按源分区，因此另一个源看不到 'prefs' 键，得到的是 null。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Security/Same-origin_policy",
+    "topics": [
+      "security",
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2585,
+    "type": "practical",
+    "question": "HTML：`<div id=\"box\"></div>` 存储的 name 值为 `<img src=x onerror=\"window.__pwned = true\">`。执行 `box.innerHTML = localStorage.getItem('name'); console.log(box.querySelector('img') !== null);` 后会输出什么（忽略错误处理器的触发）？",
+    "options": [
+      "true（标记变成了真实的 img 元素）",
+      "false",
+      "null",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "innerHTML 会把存储的字符串解析成真实元素，从而创建 img 节点——这就是存储型 XSS 的载体。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Security",
+    "topics": [
+      "security",
+      "dom"
+    ]
+  },
+  {
+    "id": 2586,
+    "type": "practical",
+    "question": "攻击者代码在受害者浏览器中运行 `localStorage.setItem('role', 'admin')`，随后应用把它当作 `isAdmin` 读取。会输出什么？",
+    "options": [
+      "false（服务端的值优先）",
+      "true（客户端存储被篡改；信任它才是缺陷）",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "客户端上的角色现在读作 'admin'，这正说明为何必须在服务端重新校验授权。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Security",
+    "topics": [
+      "security",
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2587,
+    "type": "practical",
+    "question": "HTML：`<div id=\"box\"></div>` 存储的 name 值为 `<b>Ada</b>`。会输出什么？\n\n```\nbox.textContent = localStorage.getItem('name'); console.log(box.childNodes.length, box.textContent);\n```",
+    "options": [
+      "1 'Ada'",
+      "0 ''",
+      "1 '<b>Ada</b>'",
+      "2 '<b>Ada</b>'"
+    ],
+    "correctIndex": 2,
+    "explanation": "textContent 会把该值存为单个字面文本节点（连标签一起），不会创建任何元素。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Node/textContent",
+    "topics": [
+      "security",
+      "dom"
+    ]
+  },
+  {
+    "id": 2588,
+    "type": "practical",
+    "question": "页面加载时带有响应头 `Content-Security-Policy: script-src 'self'`，随后包含一个内联的 `<script>window.__inlineRan = true</script>`。会输出什么？",
+    "options": [
+      "true（内联脚本被豁免）",
+      "页面中抛出 TypeError",
+      "'self'",
+      "false/undefined（内联脚本被 CSP 阻止）"
+    ],
+    "correctIndex": 3,
+    "explanation": "没有 'unsafe-inline' 时，script-src 'self' 会阻止内联脚本执行，因此该标志永远不会被设置。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CSP",
+    "topics": [
+      "security"
+    ]
+  },
+  {
+    "id": 2589,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst data = JSON.parse('{\"x\": 1}'); console.log(typeof data, typeof data.x, data.constructor === Object);\n```",
+    "options": [
+      "'object' 'number' true",
+      "'undefined' undefined false",
+      "'function' 'number' true",
+      "SyntaxError"
+    ],
+    "correctIndex": 0,
+    "explanation": "JSON.parse 只会构建惰性数据——一个带数值成员的普通对象；不会执行任何代码。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+    "topics": [
+      "security",
+      "json"
+    ]
+  },
+  {
+    "id": 2590,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); const tag = (parts, v) => parts[0] + esc(v) + parts[1]; console.log(tag`<p>${'<script>'}</p>`);\n```",
+    "options": [
+      "'<p><script></p>'",
+      "'<p>&lt;script></p>'",
+      "'<p>undefined</p>'",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "转义标签函数会把插值的 '<' 编码为 &lt;，因此结果是惰性文本，而不是脚本元素。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Security",
+    "topics": [
+      "security",
+      "template-literals"
+    ]
+  },
+  {
+    "id": 2591,
+    "type": "practical",
+    "question": "HTML：`<div id=\"box\"></div>`，已加载 DOMPurify。会输出什么？\n\n```\nbox.innerHTML = DOMPurify.sanitize('<b onclick=\"x()\">Hi</b><script>alert(1)</script>'); console.log(box.innerHTML);\n```",
+    "options": [
+      "'<b onclick=\"x()\">Hi</b><script>alert(1)</script>'",
+      "''",
+      "'<b>Hi</b>'（事件处理器和脚本被剥离）",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "净化器保留安全的粗体元素和文本，同时移除脚本与事件处理器属性。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Security",
+    "topics": [
+      "security",
+      "dom"
+    ]
+  },
+  {
+    "id": 2592,
+    "type": "practical",
+    "question": "某个表单的会话 Cookie 为 `SameSite=Strict`。一个跨站 POST 尝试提交该表单。浏览器会发送什么？",
+    "options": [
+      "该 Cookie（SameSite 只影响 GET）",
+      "该 Cookie 外加自动附带的 CSRF 令牌",
+      "页面中出现 TypeError",
+      "跨站 POST 不携带该 Cookie（Strict 会扣留它），因此请求到达时是未认证的"
+    ],
+    "correctIndex": 3,
+    "explanation": "Strict 的 SameSite 在跨站时从不附带 Cookie，因此伪造的 POST 缺少环境权限。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Security/Same-origin_policy",
+    "topics": [
+      "security",
+      "browser-storage"
+    ]
+  },
+  {
+    "id": 2593,
+    "type": "practical",
+    "question": "在这段同步代码之后立即会输出什么（在任何动画帧之前）？\n\n```\nlet frames = 0; function tick() { frames++; if (frames < 3) requestAnimationFrame(tick); } requestAnimationFrame(tick); console.log(frames);\n```",
+    "options": [
+      "0",
+      "3",
+      "1",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "requestAnimationFrame 的回调在下一帧才运行，因此同步执行时 frames 仍为 0；之后它会达到 3。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/requestAnimationFrame",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 2594,
+    "type": "practical",
+    "question": "一个节流处理器（前沿触发、100 毫秒窗口、无尾随调用）在 0、40、90、120 和 210 毫秒时收到值为 1..5 的调用。哪些值会执行？",
+    "options": [
+      "仅 1 和 5",
+      "全部五个",
+      "1、4 和 5",
+      "仅 5"
+    ],
+    "correctIndex": 1,
+    "explanation": "前沿触发在 0 毫秒执行（值 1），忽略 40/90 毫秒，在 120 毫秒执行（值 4），然后在 210 毫秒执行（值 5）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setTimeout",
+    "topics": [
+      "performance",
+      "timers"
+    ]
+  },
+  {
+    "id": 2595,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nperformance.mark('a'); performance.mark('b'); const entries = performance.getEntriesByType('mark'); console.log(entries.length, entries[0].name, entries[1].name);\n```",
+    "options": [
+      "1 'a' undefined",
+      "0 undefined undefined",
+      "2 'a' 'b'",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "两个标记按顺序被记录，可通过 getEntriesByType('mark') 读回。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Performance/mark",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 2596,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst cache = new Map(); function sq(n) { if (!cache.has(n)) cache.set(n, n * n); return cache.get(n); } sq(4); sq(4); sq(5); console.log(cache.size, sq(4));\n```",
+    "options": [
+      "3 16",
+      "1 16",
+      "2 25",
+      "2 16"
+    ],
+    "correctIndex": 3,
+    "explanation": "只有不同的输入 4 和 5 会被缓存（size 为 2），重复的 sq(4) 返回已记忆化的 16。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map",
+    "topics": [
+      "performance",
+      "map-set"
+    ]
+  },
+  {
+    "id": 2597,
+    "type": "practical",
+    "question": "一个循环先读取 `el.offsetWidth`，再三次写入 `el.style.width`（读、写、读、写、读、写）。这可能造成多少次强制同步布局？",
+    "options": [
+      "最多每次写后读一次（3 次）",
+      "0（写入没有代价）",
+      "总共恰好 1 次",
+      "100（每帧一次）"
+    ],
+    "correctIndex": 0,
+    "explanation": "每次在样式写入之后读取都会使布局失效，并在得到值之前强制进行一次新的重排。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLElement/offsetWidth",
+    "topics": [
+      "performance",
+      "dom"
+    ]
+  },
+  {
+    "id": 2598,
+    "type": "practical",
+    "question": "任务被发送给 Web Worker：`worker.postMessage([2, 3, 4])`，worker 回复它们的乘积。主线程收到什么值？",
+    "options": [
+      "9",
+      "24",
+      "5",
+      "undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "worker 计算 2*3*4，并把 24 回传给主线程。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Web_Workers_API",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 2599,
+    "type": "practical",
+    "question": "一个 IntersectionObserver 观察位于首屏下方 800px 的图片，使用默认阈值 0（没有 rootMargin）。在滚动之前，会向回调发送什么？",
+    "options": [
+      "在相交之前什么也不发送",
+      "一个 isIntersecting 为 true 的条目",
+      "一个 isIntersecting 为 false 的条目（初始观察报告）",
+      "图片的字节内容"
+    ],
+    "correctIndex": 2,
+    "explanation": "观察器会为每个目标投递一个初始条目；首屏下方的图片在被滚动到视野内之前报告 isIntersecting 为 false。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/IntersectionObserver",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 2600,
+    "type": "practical",
+    "question": "一次构建列出 `main.js` 260 kB 和 `chart.[hash].js` 190 kB（惰性，仅在点击按钮时加载）。初始的 JS 下载量是多少？",
+    "options": [
+      "450 kB",
+      "190 kB",
+      "0 kB",
+      "260 kB（chart 分块被推迟）"
+    ],
+    "correctIndex": 3,
+    "explanation": "初始只下载入口分块（260 kB）；chart 分块按需加载。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/Performance",
+    "topics": [
+      "performance",
+      "bundlers"
+    ]
+  },
+  {
+    "id": 2601,
+    "type": "practical",
+    "question": "一个防抖处理器在最后一次调用后等待 200 毫秒。调用在 t=0、50、120 毫秒到达，值分别为 'a'、'b'、'c'。什么会执行，何时执行？",
+    "options": [
+      "'c' 在 320 毫秒（最后一次调用后 200 毫秒）",
+      "'a' 在 200 毫秒",
+      "'b' 在 250 毫秒",
+      "全部三个值"
+    ],
+    "correctIndex": 0,
+    "explanation": "每次调用都会重置计时器；只有最后一次调用的值 'c' 会执行，在 t=120 之后 200 毫秒。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/setTimeout",
+    "topics": [
+      "performance",
+      "timers"
+    ]
+  },
+  {
+    "id": 2602,
+    "type": "practical",
+    "question": "一个使用 `splice(i, 1)` 的循环在正向遍历 [1, 2, 3, 4] 并移除偶数时删除匹配项。哪些元素被访问/移除，最后剩下什么？",
+    "options": [
+      "[1, 3, 4]",
+      "[1, 3]",
+      "[1, 2, 3, 4]",
+      "[]"
+    ],
+    "correctIndex": 1,
+    "explanation": "在 i=1 时移除 2（数组变为 [1,3,4]）；循环接下来访问索引 2（值 4）并将其移除，剩下 [1, 3]——索引 1 处的 3 因元素前移而被跳过。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/splice",
+    "topics": [
+      "performance",
+      "arrays"
+    ]
+  },
+  {
+    "id": 2603,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst target = { id: 7 }; const ref = new WeakRef(target); console.log(ref.deref() === target, ref.deref().id);\n```",
+    "options": [
+      "false undefined",
+      "true undefined",
+      "true 7",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "只要存在强引用，deref() 就会返回同一个 target 对象。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/WeakRef/deref",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 2604,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst reg = new FinalizationRegistry(() => {}); const held = {}; const token = {}; console.log(reg.register(held, 'cleanup', token));\n```",
+    "options": [
+      "'cleanup'",
+      "true",
+      "TypeError",
+      "undefined"
+    ],
+    "correctIndex": 3,
+    "explanation": "register() 返回 undefined；回调只会在 held 被回收之后（如果发生）才运行。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/FinalizationRegistry/register",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 2605,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst big = [1, 2, 3]; const readFirst = () => big[0]; big.push(4); console.log(readFirst(), big.length);\n```",
+    "options": [
+      "1 4",
+      "1 3",
+      "undefined 4",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "闭包捕获的是数组绑定，因此它能观察到之后的 push；length 为 4，而第一个元素仍为 1。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Memory_management",
+    "topics": [
+      "memory-management",
+      "closures"
+    ]
+  },
+  {
+    "id": 2606,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst a = { name: 'a' }; const b = { name: 'b', peer: a }; a.peer = b; const ra = new WeakRef(a); console.log(ra.deref().peer.name);\n```",
+    "options": [
+      "'a'",
+      "'b'",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "在 a/b 变量作为根的情况下，这个循环引用保持存活，deref 会从 a.peer 遍历到 b。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/WeakRef",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 2607,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst wm = new WeakMap(); const k1 = {}, k2 = {}; wm.set(k1, 'one').set(k2, 'two'); wm.delete(k1); console.log(wm.get(k1), wm.get(k2));\n```",
+    "options": [
+      "'one' 'two'",
+      "'one' undefined",
+      "undefined 'two'",
+      "undefined undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "删除 k1 的条目后，对它的 get 返回 undefined，而 k2 的元数据仍为 'two'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/WeakMap/delete",
+    "topics": [
+      "memory-management",
+      "map-set"
+    ]
+  },
+  {
+    "id": 2608,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\ntry { new WeakSet().add(null); } catch (e) { console.log(e.name); }\n```",
+    "options": [
+      "不会输出任何内容",
+      "SyntaxError",
+      "ReferenceError",
+      "TypeError"
+    ],
+    "correctIndex": 3,
+    "explanation": "WeakSet 只接受对象；添加 null 会抛出 TypeError。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/WeakSet/add",
+    "topics": [
+      "memory-management",
+      "map-set"
+    ]
+  },
+  {
+    "id": 2609,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst listeners = new Set(); const on = (fn) => listeners.add(fn); const off = (fn) => listeners.delete(fn); const h = () => {}; on(h); off(h); console.log(listeners.size);\n```",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "add 和 delete 都作用于同一个函数引用，因此注册表回到 size 0（移除正是防止泄漏的关键）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Set/delete",
+    "topics": [
+      "memory-management",
+      "events"
+    ]
+  },
+  {
+    "id": 2610,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst cache = new Map(); for (let i = 0; i < 1000; i++) cache.set('key' + i, i); console.log(cache.size);\n```",
+    "options": [
+      "0",
+      "1000",
+      "1",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "没有任何条目被淘汰，因此这个无界缓存保留了全部 1000 个不同的键。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Map",
+    "topics": [
+      "memory-management",
+      "map-set"
+    ]
+  },
+  {
+    "id": 2611,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nconst roots = []; roots.push({ view: 'A' }); roots.pop(); console.log(roots.length);\n```",
+    "options": [
+      "1",
+      "undefined",
+      "0",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "pop 移除了对该 view 对象的唯一根引用，使注册表变为空。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Memory_management",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 2612,
+    "type": "practical",
+    "question": "会输出什么？\n\n```\nlet a = { n: 1 }; let b = a; a = null; b.n = 2; console.log(b.n);\n```",
+    "options": [
+      "1",
+      "undefined",
+      "TypeError",
+      "2"
+    ],
+    "correctIndex": 3,
+    "explanation": "在 a 被置为 null 之后，b 仍引用该对象，因此通过 b 能看到这次修改。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Memory_management",
+    "topics": [
+      "memory-management"
+    ]
+  },
+  {
+    "id": 2613,
+    "type": "practical",
+    "question": "打包分析器显示 `vendor.js` 240 kB、`main.js` 180 kB、`settings.[hash].js` 120 kB（惰性）。哪一项单独缩减最能减少初始加载？",
+    "options": [
+      "缩减/拆分 vendor 或 main，因为惰性分块不包含在初始下载中",
+      "再次压缩惰性的 settings 分块",
+      "重命名 settings 分块",
+      "删除源映射"
+    ],
+    "correctIndex": 0,
+    "explanation": "初始字节是 vendor 加上 main；惰性的 settings 分块不会预先下载。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Client-side_tools/Overview",
+    "topics": [
+      "bundlers",
+      "performance"
+    ]
+  },
+  {
+    "id": 2614,
+    "type": "practical",
+    "question": "`lib.js` 导出 `used` 和一个很大的 `unusedTable`。主模块只导入 `{ used }`；该包声明无副作用且已开启树摇。在生产包中 `unusedTable` 会怎样？",
+    "options": [
+      "它会被包含，因为它是导出的",
+      "它会作为未使用代码被丢弃（被树摇消除）",
+      "它会被惰性加载",
+      "它会导致构建错误"
+    ],
+    "correctIndex": 1,
+    "explanation": "由于没有需要保留的副作用，打包器会从生产输出中消除这个未被引用的导出。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Client-side_tools/Overview",
+    "topics": [
+      "bundlers"
+    ]
+  },
+  {
+    "id": 2615,
+    "type": "practical",
+    "question": "主模块执行 `import './polyfill.js';`，其中 polyfill.js 只设置 `globalThis.__patched = true`，不导出任何内容。假设副作用导入被保留，打包产物运行后 `globalThis.__patched` 是什么？",
+    "options": [
+      "undefined（作为未使用代码被丢弃）",
+      "false",
+      "true（副作用导入被求值）",
+      "TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "裸导入纯粹是为了副作用而存在，因此即使没有导入任何绑定，打包器也会求值该模块。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "bundlers",
+      "modules"
+    ]
+  },
+  {
+    "id": 2616,
+    "type": "practical",
+    "question": "某个打包器配置把 `react` 标记为 external，期望从 CDN 脚本获得全局的 `React`。应用导入了 React。运行时 React 的代码来自哪里？",
+    "options": [
+      "它被复制进打包产物",
+      "来自一个惰性分块",
+      "来自源映射",
+      "来自外部提供的全局变量/CDN，而不是打包产物"
+    ],
+    "correctIndex": 3,
+    "explanation": "被标记为 external 的依赖在运行时由宿主环境解析，而不是被打进输出产物。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Client-side_tools/Overview",
+    "topics": [
+      "bundlers"
+    ]
+  },
+  {
+    "id": 2617,
+    "type": "practical",
+    "question": "在任何点击之前，主模块只有对 shell 的静态导入。一个按钮处理器运行 `import('./chart.js')`。第一次点击之前已经下载了什么？",
+    "options": [
+      "只有 shell/入口分块；chart 分块在点击时才获取",
+      "chart 分块（动态导入会预加载）",
+      "在空闲之前什么也不下载",
+      "只有 vendor 分块"
+    ],
+    "correctIndex": 0,
+    "explanation": "动态导入的分块在 import() 调用执行时才获取——在这里是点击时——而不是预先获取。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/import",
+    "topics": [
+      "bundlers",
+      "modules"
+    ]
+  },
+  {
+    "id": 2618,
+    "type": "practical",
+    "question": "压缩后的生产代码把 `totalPrice` 重命名为 `t`。主逻辑在压缩后计算 `const t = 2 + 3; console.log(t);`。会输出什么？",
+    "options": [
+      "'t'",
+      "5",
+      "undefined",
+      "TypeError"
+    ],
+    "correctIndex": 1,
+    "explanation": "压缩只重命名标识符而不改变语义，因此输出的是计算得到的值 5。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Client-side_tools/Overview",
+    "topics": [
+      "bundlers"
+    ]
+  },
+  {
+    "id": 2619,
+    "type": "practical",
+    "question": "一个生产错误报告 `at parseTotal (app.min.js:1:8123)`。在开发者工具中加载源映射后，点击该栈帧会打开什么？",
+    "options": [
+      "压缩文件第 8123 列的位置",
+      "package.json",
+      "`parseTotal` 源模块中的原始源代码位置（文件/行）",
+      "打包分析器"
+    ],
+    "correctIndex": 2,
+    "explanation": "源映射会把压缩后的位置转换回原始文件和行号，便于调试。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Client-side_tools/Overview",
+    "topics": [
+      "bundlers",
+      "debugging"
+    ]
+  },
+  {
+    "id": 2620,
+    "type": "practical",
+    "question": "构建输出：`main.js` 300 kB，`reports.[hash].js` 150 kB，仅在 reports 路由打开时加载。首页路由的初始 JS 下载量是多少？",
+    "options": [
+      "450 kB",
+      "150 kB",
+      "0 kB",
+      "300 kB"
+    ],
+    "correctIndex": 3,
+    "explanation": "按路由进行代码分割，使 reports 分块不进入首页路由的初始下载（300 kB）。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Client-side_tools/Overview",
+    "topics": [
+      "bundlers",
+      "performance"
+    ]
+  },
+  {
+    "id": 2621,
+    "type": "practical",
+    "question": "两个别名 `@utils` 和 `@/utils` 解析到同一个物理模块，该模块在求值时递增一个模块级计数器。主模块通过两个别名导入它。模块体会被求值多少次？",
+    "options": [
+      "一次（同一个已解析的模块实例）",
+      "两次（每个别名一次）",
+      "零次（别名被去重为空）",
+      "TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "解析到同一文件的别名只产生一个模块实例，并且只求值一次。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
+    "topics": [
+      "bundlers",
+      "modules"
+    ]
+  },
+  {
+    "id": 2622,
+    "type": "practical",
+    "question": "一个汇总入口 `index.js` 重新导出 `aFn`（来自 `./a.js`）和 `bFn`（来自 `./b.js`）；主模块只导入 `{ aFn }`，已开启树摇，无副作用。bFn 的模块代码会怎样？",
+    "options": [
+      "它总会通过汇总入口被包含",
+      "它可以被丢弃（只需要 aFn 的依赖链）",
+      "它会自动惰性加载",
+      "构建会因未使用的汇总入口而失败"
+    ],
+    "correctIndex": 1,
+    "explanation": "对于纯 ES 模块，打包器只追踪 aFn 的依赖链，并消除 bFn 未使用的代码。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Client-side_tools/Overview",
+    "topics": [
+      "bundlers"
+    ]
+  },
+  {
+    "id": 2623,
+    "type": "practical",
+    "question": "在 Jest 中，`expect({ a: undefined, b: 2 }).toEqual({ b: 2 })` 的结果是什么？",
+    "options": [
+      "失败（多余的键 a）",
+      "抛出 TypeError",
+      "通过（toEqual 忽略值为 undefined 的属性）",
+      "只有在使用 toBe 时才通过"
+    ],
+    "correctIndex": 2,
+    "explanation": "toEqual 递归检查结构相等性，并忽略值为 undefined 的属性。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 2624,
+    "type": "practical",
+    "question": "配置了一个 stub：单次返回值 1，随后默认返回 2。依次调用 stub()、stub()、stub() 返回什么序列？",
+    "options": [
+      "2 2 2",
+      "1 1 1",
+      "undefined 2 2",
+      "1 2 2"
+    ],
+    "correctIndex": 3,
+    "explanation": "单次值仅对第一次调用生效；后续调用使用默认值 2。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 2625,
+    "type": "practical",
+    "question": "使用假定时器时：500 毫秒的定时器在触发时又调度一个 +400 毫秒的定时器；另一个独立的定时器设为 1500 毫秒。在推进 1000 毫秒之后，有多少个回调已经执行？",
+    "options": [
+      "2（500 及其嵌套的 900；1500 仍未到期）",
+      "3",
+      "1",
+      "0"
+    ],
+    "correctIndex": 0,
+    "explanation": "推进到 1000 毫秒会触发 500 毫秒的定时器以及它在 900 毫秒到期的嵌套定时器；1500 毫秒的定时器尚未到期。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing",
+      "timers"
+    ]
+  },
+  {
+    "id": 2626,
+    "type": "practical",
+    "question": "一个 spy 包装了 `obj.save`。代码调用了 `obj.save('x')` 两次，`obj.save('y')` 一次。`spy.mock.calls.length` 是多少，第一次调用的参数是什么？",
+    "options": [
+      "2 和 'y'",
+      "3 和 'x'",
+      "1 和 'x'",
+      "0 和 undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "该 spy 按顺序记录了全部三次调用，其中 'x' 是第一次调用的参数。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 2627,
+    "type": "practical",
+    "question": "给定 `function isStrong(pw) { return pw.length >= 8; }`，哪些边界断言会通过？",
+    "options": [
+      "isStrong('1234567') 为 true",
+      "两个边界情况都为 true",
+      "isStrong('12345678') 为 true 且 isStrong('1234567') 为 false",
+      "isStrong('') 为 true"
+    ],
+    "correctIndex": 2,
+    "explanation": "长度恰好为 8 满足 >= 8 的边界（true），而 7 则不满足——经典的刚好低于/刚好等于配对。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 2628,
+    "type": "practical",
+    "question": "一个测试这样写：`async () => { const v = await fetchName(); expect(v).toBe('Ada'); }`，其中 fetchName 解析为 'Bob'，但测试函数没有被运行器返回或等待。可能会发生什么？",
+    "options": [
+      "该断言必定使测试失败",
+      "运行器永远挂起",
+      "在定义时抛出 TypeError",
+      "测试可能在异步断言执行之前就报告通过（假通过）"
+    ],
+    "correctIndex": 3,
+    "explanation": "未被等待的异步断言可能在测试完成后才执行，从而让错误的值在未被察觉的情况下通过。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing",
+      "async-await"
+    ]
+  },
+  {
+    "id": 2629,
+    "type": "practical",
+    "question": "一个测试套件在 beforeEach 中重置 `state = { n: 0 }`。测试 1 递增三次；测试 2 递增一次。测试 2 断言什么（通过）？",
+    "options": [
+      "state.n 为 1",
+      "state.n 为 4",
+      "state.n 为 3",
+      "ReferenceError"
+    ],
+    "correctIndex": 0,
+    "explanation": "重置使各测试相互隔离：无论测试 1 如何，测试 2 都从 0 开始并在 1 结束。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 2630,
+    "type": "practical",
+    "question": "函数 `label(flag) { return flag ? 'on' : 'off'; }` 仅用 `label(true)` 进行了测试。它的分支覆盖率是多少？",
+    "options": [
+      "100%",
+      "50%（仅 true 分支）",
+      "0%",
+      "75%"
+    ],
+    "correctIndex": 1,
+    "explanation": "只执行了 true 这一结果；两个分支中仍有一个未被覆盖。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 2631,
+    "type": "practical",
+    "question": "一个快照期望 `<p class=\"a\">Hi</p>`，但组件现在渲染为 `<p class=\"b\">Hi</p>`。运行快照测试（不带 -u）会得到什么结果？",
+    "options": [
+      "通过（class 被忽略）",
+      "自动更新",
+      "失败，并显示 class 变更的差异",
+      "抛出 TypeError"
+    ],
+    "correctIndex": 2,
+    "explanation": "快照测试比较序列化后的输出；class 的变更会导致不匹配失败，直到它被审查或更新。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 2632,
+    "type": "practical",
+    "question": "Math.random 被 stub 为始终返回 0.2。代码：`const pick = Math.random() > 0.4 ? 'A' : 'B';` 在测试中 `pick` 是什么？",
+    "options": [
+      "'A'",
+      "undefined",
+      "TypeError",
+      "'B'"
+    ],
+    "correctIndex": 3,
+    "explanation": "0.2 > 0.4 为 false，因此在 stub 下三元表达式确定地返回 'B'。",
+    "mdnUrl": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "topics": [
+      "testing"
+    ]
   }
 ];
-
-export const questions = [...CODED_QUESTIONS.map(expandCodedQuestion), ...INLINE_QUESTIONS];
